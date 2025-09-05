@@ -1,3 +1,5 @@
+![Texto alternativo](Diagrama de clases Proyecto Final.png)
+
 # Entities
 Las siguientes clases fueron seleccionadas como Entity porque necesitamos la persistencia de sus datos para la aplicación y a su vez porque poseen atributos que conforman su identidad y los diferencian de otros objetos de su misma clase.
 
