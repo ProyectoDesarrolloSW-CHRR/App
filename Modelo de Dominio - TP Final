@@ -1,0 +1,62 @@
+# Entities
+Las siguientes clases fueron seleccionadas como Entity porque necesitamos la persistencia de sus datos para la aplicación y a su vez porque poseen atributos que conforman su identidad y los diferencian de otros objetos de su misma clase.
+
+
+-User: Representa a un usuario del sistema. Contiene sus datos personales, rol, métricas, estadísticas, notificaciones y preferencias. 
+-Destination: Representa un destino turístico, con información como nombre, país, población, coordenadas e imagen.
+-Notification: Representa una notificación enviada a un usuario, con título, mensaje y estado (leído o no).
+-Calification: Representa la calificación de un destino hecha por un usuario, con puntaje y comentarios.
+-Comment: Representa un comentario asociado a una calificación de un destino.
+
+
+#Services
+Las siguientes clases fueron seleccionadas como services, ya que encapsulan la lógica de negocios y orquestan los repositories y/o factories correspondientes.
+
+-UserAuditoryService: Gestiona auditorías relacionadas con los usuarios (consultas, comentarios, calificaciones).
+-DestinationService: Permite buscar y agregar destinos.
+-MetricaService: Exporta métricas y genera reportes (en CSV y PDF).
+-StatsService: Obtiene estadísticas de los destinos más buscados o guardados.
+-NotificationService: Envía notificaciones vía email, o por pantalla y recupera las notificaciones asociadas a un usuario.
+-CalificationService: Gestiona comentarios y calificaciones de destinos (crear, actualizar, eliminar).
+
+#Repositories
+Las siguientes clases fueron seleccionadas como repositories porque actúan como interfaz entre la lógica de negocio y la persistencia de información en la base de datos.
+
+-UserRepository: Maneja el acceso a los datos de los usuarios (alta, baja, modificación, búsqueda por id/username).
+-UserAuditoryRepository: Gestiona el almacenamiento de auditorías de usuario.
+-DestinationRepository: Administra la persistencia de destinos (alta, baja, modificación, búsqueda).
+-MetricRepository: Maneja la persistencia de métricas.
+-StatsRepository: Gestiona el almacenamiento de estadísticas.
+-NotificationRepository: Accede a las notificaciones guardadas en el sistema.
+-CalificationRepository: Gestiona el almacenamiento y recuperación de calificaciones.
+
+#Factories
+Las siguientes clases fueron seleccionadas como factories porque se encargan de la creación de objetos.
+
+-UserFactory: Se encarga de crear nuevos usuarios con sus datos iniciales.
+-DestinationFactory: Genera nuevos destinos con sus atributos.
+-NotificationFactory: Crea notificaciones a partir de un título y mensaje.
+-CalificationFactory: Construye calificaciones con sus datos asociados.
+
+#Value Objects
+Las siguientes clases fueron  seleccionadas como value objects pues no son objetos que poseen identidad propia, es decir, si dos objetos tiene mismos atributos no hay necesidad de diferenciarlos.
+
+-NotificationPref: Define las preferencias de notificación de un usuario (habilitado, frecuencia, etc.).
+-Coordinates: Representa las coordenadas geográficas de un destino (latitud y longitud).
+-Role: Define los roles posibles dentro del sistema (Admin, User).
+-FavDestination: Representa los destinos agregados a favoritos de un usuario. Relaciona un destino y un usuario guardando la calificación y los comentarios.
+
+#Enum
+Estas clases especifican valores que están predefinidos y se usan para delimitar los posibles valores de algún atributo de una clase. 
+
+-RoleType: Define los valores posibles de rol: Admin o User.
+-ErrorType: Tipos de error posibles (de la API, internos del sistema o de inicio de sesión).
+-FrequencyType: Define la frecuencia de notificación (inmediata, resumen semanal).
+
+#Domain Events
+Las siguientes clases fueron seleccionadas como domain events, porque persisten hechos importantes que ocurrieron dentro del modelo de negocio y del cual se notifica a otras partes del mismo dominio para que reaccionen.
+
+-UserAuditory: Evento que registra acciones realizadas por un usuario (comentarios, calificaciones, notificaciones recibidas).
+-Auditory: Guarda un registro de actividades de todos los usuarios (creación, modificaciones y cambios de rol).
+-Metrica: Representa una métrica, la cual guarda información asociada al uso de la api, por ejemplo, cuántas llamadas se realizaron, inclusive la cantidad de errores que se produjeron.
+-Stats: Almacena estadísticas generales del sistema, como la cantidad de búsquedas y destinos guardados.
