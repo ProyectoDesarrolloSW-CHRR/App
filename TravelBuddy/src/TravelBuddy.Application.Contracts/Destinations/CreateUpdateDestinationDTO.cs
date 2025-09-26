@@ -14,6 +14,7 @@ namespace TravelBuddy.Destinations
         [Required]
         public string Country { get; set; }
         [Required]
+        [Range(0,int.MaxValue)]
         public int Population { get; set; }
         [Required]
         [Range(-90,90)]
@@ -22,6 +23,7 @@ namespace TravelBuddy.Destinations
         [Range(-180,180)]
         public decimal Longitude { get; set; }
         [Required]
+        [Url]
         public string Image { get; set; }
     }
 }
