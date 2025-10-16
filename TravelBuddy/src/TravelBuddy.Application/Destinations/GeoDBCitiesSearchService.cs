@@ -9,22 +9,35 @@ using Volo.Abp.Application.Services;
 
 namespace TravelBuddy.Destinations
 {
-    public class CitySearchService : ApplicationService, ICitySearchService
+    public class GeoDBCitiesSearchService : ApplicationService, ICitySearchService
     {
-        private static readonly string apiKey = "1b87288382msh04081de1250362fp1acf94jsn6c66e7e31d14";
-        private static readonly string baseUrl = "https://wft-geo-db.p.rapidapi.com/v1/geo";
-        private readonly HttpClient _httpClient = new HttpClient();
+        private static readonly string ApiKey = "1b87288382msh04081de1250362fp1acf94jsn6c66e7e31d14";
+        private const string BaseUrl = "https://wft-geo-db.p.rapidapi.com/v1/geo";
+        private const string Host = "wft-geo-db.p.rapidapi.com";
+        private readonly HttpClient _httpClient;
 
-        public async Task<SearchByNameResponseDTO> SearchCities(SearchByNameRequestDTO searchByNameRequestDTO)
+        public GeoDBCitiesSearchService(HttpClient httpClient)
         {
-            _httpClient.DefaultRequestHeaders.Add("X-RapidAPI-Key", apiKey);
-            _httpClient.DefaultRequestHeaders.Add("X-RapidAPI-Host", "wft-geo-db.p.rapidapi.com");
-            string url = $"{baseUrl}/cities?namePrefix={Uri.EscapeDataString(searchByNameRequestDTO.PartialCityName)}&limit=5";
+            _httpClient = httpClient;
+        }
 
-            HttpResponseMessage response = await _httpClient.GetAsync(url);
+        public async Task<SearchByNameResponseDTO> SearchCities(SearchByNameRequestDTO request)
+        {
+            var result = new SearchByNameResponseDTO();
+            if (string.IsNullOrWhiteSpace(request?.PartialCityName))
+                return result;
 
-            if (response.IsSuccessStatusCode)
-            {
+            var url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&limit=5";
+            var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
+            httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
+            httpRequest.Headers.Add("X-RapidAPI-Host", Host);
+
+            try {
+                var response = await _httpClient.SendAsync(httpRequest);
+
+                if (!response.IsSuccessStatusCode)
+                    return result;
+
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
 
@@ -38,12 +51,10 @@ namespace TravelBuddy.Destinations
 
                 return responseDTO;
             }
-            else
-            {
-                 throw new Exception("Failed to fetch city data.");
+            catch (Exception) {
+                return new SearchByNameResponseDTO();
             }
         }
-
         private async Task<string> GetCityImageAsync(string wikiDataId)
         {
             if (string.IsNullOrEmpty(wikiDataId))

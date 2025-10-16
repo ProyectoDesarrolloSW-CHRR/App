@@ -8,6 +8,6 @@ namespace TravelBuddy.Destinations
 {
     public class SearchByNameResponseDTO
     {
-        public List<CityDTO> Cities { get; set; }
+        public List<CityDTO> Cities { get; set; } = new();
     }
 }
