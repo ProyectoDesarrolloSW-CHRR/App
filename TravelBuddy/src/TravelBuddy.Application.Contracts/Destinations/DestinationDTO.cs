@@ -15,5 +15,6 @@ namespace TravelBuddy.Destinations
         public decimal Latitude { get; set; }
         public decimal Longitude { get; set; }
         public string Image { get; set; }
+
     }
 }

@@ -18,9 +18,16 @@ namespace TravelBuddy.Destinations
             CreateUpdateDestinationDTO>,
         IDestinationAppService
     {
-        public DestinationAppService(IRepository<Destination,Guid> repository)
+        private readonly ICitySearchService _citySearchService;
+        public DestinationAppService(IRepository<Destination,Guid> repository, ICitySearchService citySearchService)
             : base(repository)
         {
+            _citySearchService = citySearchService;
+        }
+
+        public async Task<SearchByNameResponseDTO> searchCitiesAsync(SearchByNameRequestDTO request)
+        {
+            return await _citySearchService.SearchCities(request);
         }
     }
 }
