@@ -1,26 +1,152 @@
-﻿using Shouldly;
+﻿using NSubstitute;
+using Shouldly;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Volo.Abp;
 using Volo.Abp.Application.Dtos;
+using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Modularity;
+using Volo.Abp.Uow;
 using Volo.Abp.Validation;
 using Xunit;
 
 namespace TravelBuddy.Destinations
 {
+
+
     public abstract class DestinationsAppService_Tests<TStartupModule> : TravelBuddyApplicationTestBase<TStartupModule>
         where TStartupModule : IAbpModule
     {
         private readonly IDestinationAppService _destinationAppService;
+        private readonly ICitySearchService _citySearchService;
+        private readonly IRepository<Destination, Guid> _repository;
+        private readonly IUnitOfWorkManager _unitOfWorkManager;
 
         protected DestinationsAppService_Tests()
         {
+            _unitOfWorkManager = GetRequiredService<IUnitOfWorkManager>();
+            _repository = GetRequiredService<IRepository<Destination, Guid>>();
+            _citySearchService = Substitute.For<ICitySearchService>();
             _destinationAppService = GetRequiredService<IDestinationAppService>();
         }
 
+
+        [Fact]
+        public async Task Should_Return_List_Of_CityDTO_Mock()
+        {
+            var request = new SearchByNameRequestDTO
+            {
+                PartialCityName = "Paris"
+            };
+
+            var response = new SearchByNameResponseDTO
+            {
+                Cities = new List<CityDTO>
+                {
+                    new CityDTO
+                    {
+                        name = "Paris",
+                        country = "France",
+                        region = "Ile-de-France",
+                        latitude = 48.8566m,
+                        longitude = 2.3522m,
+                        population = 2140526,
+                        wikiDataId = "Q90"
+                    },
+                    new CityDTO
+                    {
+                        name = "Paris",
+                        country = "United States",
+                        region = "Texas",
+                        latitude = 33.6609m,
+                        longitude = -95.5555m,
+                        population = 25171,
+                        wikiDataId = "Q12345"
+                    }
+                }
+            };
+
+            _citySearchService.SearchCities(request).Returns(response);
+
+            var service = new DestinationAppService(_repository, _citySearchService);
+
+            var result = await service.searchCitiesAsync(request);
+
+            Assert.Equal(response, result);
+
+            _citySearchService.Received(1).SearchCities(request);
+        }
+
+        [Fact]
+        public async Task Should_Get_An_Empty_List_Mock()
+        {
+            var request = new SearchByNameRequestDTO
+            {
+                PartialCityName = "asldkfjalskdfj"
+            };
+
+            var response = new SearchByNameResponseDTO
+            {
+                Cities = new List<CityDTO>()
+            };
+
+            _citySearchService.SearchCities(request).Returns(response);
+
+            var service = new DestinationAppService(_repository, _citySearchService);
+
+            var result = await service.searchCitiesAsync(request);
+
+            Assert.Empty(result.Cities);
+
+            _citySearchService.Received(1).SearchCities(request);
+        }
+
+        [Fact]
+        public async Task Should_Get_An_Api_Calling_Exception_Mock()
+        {
+            var request = new SearchByNameRequestDTO
+            {
+                PartialCityName = "Paris"
+            };
+
+            _citySearchService
+                .When(x => x.SearchCities(request))
+                .Do(call => { throw new Exception("Failed to fetch city data."); });
+
+            var service = new DestinationAppService(_repository, _citySearchService);
+
+            await Assert.ThrowsAsync<Exception>(async () => await service.searchCitiesAsync(request));
+
+            _citySearchService.Received(1).SearchCities(request);
+        }
+
+        [Fact]
+        public async Task Should_Get_Empty_List_Cause_Of_Invalid_Input_Mock()
+        {
+            var request = new SearchByNameRequestDTO
+            {
+                PartialCityName = ""
+            };
+
+            var response = new SearchByNameResponseDTO
+            {
+                Cities = new List<CityDTO>()
+            };
+
+            _citySearchService.SearchCities(request).Returns(response);
+
+            var service = new DestinationAppService(_repository, _citySearchService);
+
+            var result = await service.searchCitiesAsync(request);
+
+            Assert.Empty(result.Cities);
+
+            _citySearchService.Received(1).SearchCities(request);
+        }
         [Fact]
         public async Task Should_Create_A_Valid_Destination()
         {

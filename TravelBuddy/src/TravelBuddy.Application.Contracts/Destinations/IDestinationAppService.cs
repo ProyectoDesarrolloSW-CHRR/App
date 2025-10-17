@@ -15,5 +15,6 @@ namespace TravelBuddy.Destinations
             PagedAndSortedResultRequestDto,
             CreateUpdateDestinationDTO>
     {
+        public Task<SearchByNameResponseDTO> searchCitiesAsync(SearchByNameRequestDTO request);
     }
 }
