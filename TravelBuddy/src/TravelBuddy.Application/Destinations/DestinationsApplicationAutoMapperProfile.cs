@@ -18,6 +18,8 @@ namespace TravelBuddy.Destinations
                 .ForMember(dest => dest.Longitude, opt => opt.MapFrom(src => src.Coordinates != null ? src.Coordinates.Longitude : 0));
             CreateMap<CreateUpdateDestinationDTO, Destination>()
                 .ForMember(dest => dest.Coordinates, opt => opt.MapFrom(src => new Coordinates(src.Latitude, src.Longitude)));
+            CreateMap<CreateUpdateCalificationDTO, Calification>();
+            CreateMap<Calification, CalificationDTO>();
         }
     }
 }
