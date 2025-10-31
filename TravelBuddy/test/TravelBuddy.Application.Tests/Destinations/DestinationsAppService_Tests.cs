@@ -16,8 +16,6 @@ using Xunit;
 
 namespace TravelBuddy.Destinations
 {
-
-
     public abstract class DestinationsAppService_Tests<TStartupModule> : TravelBuddyApplicationTestBase<TStartupModule>
         where TStartupModule : IAbpModule
     {

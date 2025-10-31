@@ -15,5 +15,6 @@ namespace TravelBuddy.Destinations
             PagedAndSortedResultRequestDto,
             CreateUpdateCalificationDTO>
     {
+        public Task<PagedResultDto<CalificationDTO>> GetListForUser(PagedAndSortedResultRequestDto input);
     }
 }
