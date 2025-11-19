@@ -1,4 +1,4 @@
-<div class="row mb-3">
+<!--<div class="row mb-3">
   <div class="col-xl-6 col-12 d-flex">
     <div class="card h-lg-100 w-100 overflow-hidden">
       <div class="card-body">
@@ -319,3 +319,64 @@
     </div>
   </div>
 </div>
+-->
+
+
+
+
+<form class="search-form" (ngSubmit)="searchCitiesByRequest()">
+  <div class="input-container">
+      <label for="city">City</label>
+      <input 
+        type="text"
+        name="cityName"
+        [(ngModel)]="namePrefix"
+        placeholder="Nombre de la ciudad" 
+      />
+  </div>
+  <button class="submit-button" type="submit">
+    Search
+    <app-search-icon
+      [size]="16"
+      [stroke]="'#fdfdfd'"
+      [strokeWidth]="1.5"
+    />
+  </button>
+</form>
+<main class="destinations-container">
+  <div class="destination-card" *ngFor="let city of destinationsList">
+    <img
+      [src]="city.image"
+      [alt]="city.name"
+      class="destination-image"
+    />
+    <div class="destination-info">
+      <h2>{{ city.name }}</h2>
+      <h3>{{ city.country }}</h3>
+      <p>
+        <app-population-icon
+          [size]="16"
+          [stroke]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        {{ city.population }} 
+      </p>
+      <p>
+        <app-location-icon
+          [size]="16"
+          [stroke]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        {{ city.latitude }}, {{ city.longitude }}
+      </p>
+      <a href="https://www.google.com/maps/search/?api=1&query={{city.latitude}},{{city.longitude}}" target="_blank">
+        View in Maps
+        <app-map-icon
+          [size]="16"
+          [stroke]="'#3A5A80'"
+          [strokeWidth]="2"
+        />
+      </a>
+    </div>
+  </div>
+</main>
