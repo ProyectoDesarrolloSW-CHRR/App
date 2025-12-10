@@ -1,0 +1,79 @@
+.search-form {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 16px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  margin: 32px auto;
+  width: 90%;
+  max-width: 900px;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-container label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input-container input {
+  padding: 0.7rem 1rem;
+  border: 1px solid #D0D8E4;
+  border-radius: 10px;
+  color: #000;
+  width: 230px;
+  font-size: 1rem;
+  background: #F8FAFD;
+  transition: all 0.2s;
+}
+
+.input-container input:focus {
+  outline: none;
+  border-color: #3A5A80;
+}
+
+.submit-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #4a74a7;
+  color: #fdfdfd;
+  font-size: .9rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.15s;
+}
+
+.submit-button:hover {
+  background: #315886;
+}
+
+.submit-button:active {
+  transform: scale(0.98);
+}
+
+
+@media (max-width: 768px) {
+  .search-form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .input-container input {
+    width: 100%;
+  }
+
+  .submit-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
