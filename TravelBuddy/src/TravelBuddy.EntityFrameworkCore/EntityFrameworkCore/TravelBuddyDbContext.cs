@@ -28,6 +28,7 @@ public class TravelBuddyDbContext :
 {
     /* Add DbSet properties for your Aggregate Roots / Entities here. */
     public DbSet<Destination> Destinations { get; set; }
+    public DbSet<Calification> Califications { get; set; }
 
     #region Entities from the modules
 
@@ -102,6 +103,16 @@ public class TravelBuddyDbContext :
                 coord.Property(c => c.Latitude).HasColumnName("Latitude").IsRequired();
                 coord.Property(c => c.Longitude).HasColumnName("Longitude").IsRequired();
             });
+        });
+
+        builder.Entity<Calification>(c =>
+        {
+            c.ToTable(TravelBuddyConsts.DbTablePrefix + "Califications", TravelBuddyConsts.DbSchema);
+            c.ConfigureByConvention();
+            c.Property(c => c.Rating).IsRequired();
+            c.Property(c => c.Comment).HasMaxLength(255);
+            c.HasOne<Destination>().WithMany().HasForeignKey(c => c.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+            c.HasOne<IdentityUser>().WithMany().HasForeignKey(c => c.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
