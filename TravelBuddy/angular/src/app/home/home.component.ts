@@ -35,17 +35,7 @@ export class HomeComponent implements OnInit {
     this.isLoading = true;
 
     this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix }).subscribe((result) => {
-      this.destinationsList = result.cities.map(city => (
-        {
-          id: city.id.toString(),
-          name: city.name,
-          country: city.country,
-          population: city.population,
-          latitude: city.latitude,
-          longitude: city.longitude,
-          image: ''
-        }
-      ))
+      this.destinationsList = result
     }).add(() => {
       this.isLoading = false;
     });
