@@ -21,13 +21,47 @@ namespace TravelBuddy.Destinations
             _httpClient = httpClient;
         }
 
-        public async Task<List<DestinationDTO>> SearchCities(SearchByNameRequestDTO request)
+        public async Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix)
+        {
+            var result = new List<CountryResponseDTO>();
+            if (string.IsNullOrWhiteSpace(countryNamePrefix))
+                return result;
+
+            var url = $"{BaseUrl}/countries?namePrefix={Uri.EscapeDataString(countryNamePrefix)}&limit=5";
+            var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
+            httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
+            httpRequest.Headers.Add("X-RapidAPI-Host", Host);
+
+            try
+            {
+                var response = await _httpClient.SendAsync(httpRequest);
+
+                if (!response.IsSuccessStatusCode)
+                    return result;
+
+                var json = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+
+                var data = doc.RootElement.GetProperty("data");
+                var dataArray = JsonSerializer.Deserialize<List<CountryResponseDTO>>(data.GetRawText());
+
+                if (dataArray != null) result = dataArray;
+
+                return result;
+            }
+            catch (Exception)
+            {
+                return new List<CountryResponseDTO>();
+            }
+        }
+
+        public async Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request)
         {
             var result = new List<DestinationDTO>();
             if (string.IsNullOrWhiteSpace(request?.PartialCityName))
                 return result;
 
-            var url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&limit=5";
+            var url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&countryIds={Uri.EscapeDataString(request.Country)}&minPopulation={request.MinPopulation}&limit=5";
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
             httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
             httpRequest.Headers.Add("X-RapidAPI-Host", Host);
@@ -44,18 +78,21 @@ namespace TravelBuddy.Destinations
                 var data = doc.RootElement.GetProperty("data");
                 var dataArray = JsonSerializer.Deserialize<List<CityDTO>>(data.GetRawText());
 
-                foreach (var city in dataArray)
-                {                     
-                    var imageUrl = await GetCityImageAsync(city.wikiDataId);
-                    result.Add(new DestinationDTO
+                if (dataArray != null)
+                {
+                    foreach (var city in dataArray)
                     {
-                        Name = city.name,
-                        Country = city.country,
-                        Population = city.population,
-                        Latitude = city.latitude,
-                        Longitude = city.longitude,
-                        Image = imageUrl
-                    });
+                        var imageUrl = await GetCityImageAsync(city.wikiDataId);
+                        result.Add(new DestinationDTO
+                        {
+                            Name = city.name,
+                            Country = city.country,
+                            Population = city.population,
+                            Latitude = city.latitude,
+                            Longitude = city.longitude,
+                            Image = imageUrl
+                        });
+                    }
                 }
 
                 return result;

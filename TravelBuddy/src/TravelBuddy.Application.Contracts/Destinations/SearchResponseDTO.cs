@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace TravelBuddy.Destinations
 {
-    public class SearchByNameRequestDTO
+    public class SearchResponseDTO
     {
-        public string PartialCityName { get; set; }
+        public List<CityDTO> Cities { get; set; } = new();
     }
 }

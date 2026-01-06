@@ -32,7 +32,7 @@ namespace TravelBuddy.Destinations
         {
             var service = CreateService();
 
-            var request = new SearchByNameRequestDTO { PartialCityName = "Santiag" };
+            var request = new SearchRequestDTO { PartialCityName = "Santiag" };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
@@ -44,7 +44,7 @@ namespace TravelBuddy.Destinations
         public async Task Should_Return_An_Empty_List()
         {
             var service = CreateService();
-            var request = new SearchByNameRequestDTO { PartialCityName = "daskdhaksdkasdnas" };
+            var request = new SearchRequestDTO { PartialCityName = "daskdhaksdkasdnas" };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
@@ -56,7 +56,7 @@ namespace TravelBuddy.Destinations
         public async Task Should_Return_An_Empty_List_Cause_Of_Invalid_Input()
         {
             var service = CreateService();
-            var request = new SearchByNameRequestDTO { PartialCityName = "" };
+            var request = new SearchRequestDTO { PartialCityName = "" };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
@@ -70,7 +70,7 @@ namespace TravelBuddy.Destinations
             var httpClient = new HttpClient(new FailingHandler());
             var service = new GeoDBCitiesSearchService(httpClient);
 
-            var request = new SearchByNameRequestDTO { PartialCityName = "Santiag" };
+            var request = new SearchRequestDTO { PartialCityName = "Santiag" };
             var result = await service.SearchCities(request);
             
             Assert.NotNull(result);
