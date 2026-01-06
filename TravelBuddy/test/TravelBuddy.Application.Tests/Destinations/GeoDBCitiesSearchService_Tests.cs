@@ -36,7 +36,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.NotEmpty(result.Cities);
+            Assert.NotEmpty(result);
         }
 
         [Fact]
@@ -48,7 +48,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.Empty(result.Cities);
+            Assert.Empty(result);
         }
 
         [Fact]
@@ -60,7 +60,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.Empty(result.Cities);
+            Assert.Empty(result);
         }
 
         [Fact]
@@ -74,7 +74,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
             
             Assert.NotNull(result);
-            Assert.Empty(result.Cities);
+            Assert.Empty(result);
         }
     }
 }

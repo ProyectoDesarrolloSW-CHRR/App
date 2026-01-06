@@ -7,22 +7,6 @@ export interface CalificationDTO extends AuditedEntityDto<string> {
   comment?: string;
 }
 
-export interface CityDTO {
-  id: number;
-  name?: string;
-  country?: string;
-  wikiDataId?: string;
-  type?: string;
-  city?: string;
-  countryCode?: string;
-  region?: string;
-  regionCode?: string;
-  regionWdId?: string;
-  population: number;
-  latitude: number;
-  longitude: number;
-}
-
 export interface CreateUpdateCalificationDTO {
   destinationId: string;
   rating: number;
@@ -49,8 +33,4 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
 
 export interface SearchByNameRequestDTO {
   partialCityName?: string;
-}
-
-export interface SearchByNameResponseDTO {
-  cities: CityDTO[];
 }

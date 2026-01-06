@@ -21,9 +21,9 @@ namespace TravelBuddy.Destinations
             _httpClient = httpClient;
         }
 
-        public async Task<SearchByNameResponseDTO> SearchCities(SearchByNameRequestDTO request)
+        public async Task<List<DestinationDTO>> SearchCities(SearchByNameRequestDTO request)
         {
-            var result = new SearchByNameResponseDTO();
+            var result = new List<DestinationDTO>();
             if (string.IsNullOrWhiteSpace(request?.PartialCityName))
                 return result;
 
@@ -44,15 +44,24 @@ namespace TravelBuddy.Destinations
                 var data = doc.RootElement.GetProperty("data");
                 var dataArray = JsonSerializer.Deserialize<List<CityDTO>>(data.GetRawText());
 
-                var responseDTO = new SearchByNameResponseDTO
-                {
-                    Cities = dataArray
-                };
+                foreach (var city in dataArray)
+                {                     
+                    var imageUrl = await GetCityImageAsync(city.wikiDataId);
+                    result.Add(new DestinationDTO
+                    {
+                        Name = city.name,
+                        Country = city.country,
+                        Population = city.population,
+                        Latitude = city.latitude,
+                        Longitude = city.longitude,
+                        Image = imageUrl
+                    });
+                }
 
-                return responseDTO;
+                return result;
             }
             catch (Exception) {
-                return new SearchByNameResponseDTO();
+                return new List<DestinationDTO>();
             }
         }
         private async Task<string> GetCityImageAsync(string wikiDataId)

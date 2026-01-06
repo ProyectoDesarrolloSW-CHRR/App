@@ -8,6 +8,6 @@ namespace TravelBuddy.Destinations
 {
     public interface ICitySearchService
     {
-        Task<SearchByNameResponseDTO> SearchCities(SearchByNameRequestDTO request);
+        Task<List<DestinationDTO>> SearchCities(SearchByNameRequestDTO request);
     }
 }

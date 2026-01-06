@@ -41,30 +41,26 @@ namespace TravelBuddy.Destinations
                 PartialCityName = "Paris"
             };
 
-            var response = new SearchByNameResponseDTO
+            var response = new List<DestinationDTO>
             {
-                Cities = new List<CityDTO>
+
+                new DestinationDTO
                 {
-                    new CityDTO
-                    {
-                        name = "Paris",
-                        country = "France",
-                        region = "Ile-de-France",
-                        latitude = 48.8566m,
-                        longitude = 2.3522m,
-                        population = 2140526,
-                        wikiDataId = "Q90"
-                    },
-                    new CityDTO
-                    {
-                        name = "Paris",
-                        country = "United States",
-                        region = "Texas",
-                        latitude = 33.6609m,
-                        longitude = -95.5555m,
-                        population = 25171,
-                        wikiDataId = "Q12345"
-                    }
+                    Name = "Paris",
+                    Country = "France",
+                    Latitude = 48.8566m,
+                    Longitude = 2.3522m,
+                    Population = 2140526,
+                    Image = "https://upload.wikimedia.org/wikipedia/commons/e/e6/Paris_Night.jpg"
+                },
+                new DestinationDTO
+                {
+                    Name = "Paris",
+                    Country = "United States",
+                    Latitude = 33.6609m,
+                    Longitude = -95.5555m,
+                    Population = 25171,
+                    Image = "https://upload.wikimedia.org/wikipedia/commons/4/4e/Paris_Texas_Courthouse.jpg"
                 }
             };
 
@@ -87,10 +83,7 @@ namespace TravelBuddy.Destinations
                 PartialCityName = "asldkfjalskdfj"
             };
 
-            var response = new SearchByNameResponseDTO
-            {
-                Cities = new List<CityDTO>()
-            };
+            var response = new List<DestinationDTO>();
 
             _citySearchService.SearchCities(request).Returns(response);
 
@@ -98,7 +91,7 @@ namespace TravelBuddy.Destinations
 
             var result = await service.searchCitiesAsync(request);
 
-            Assert.Empty(result.Cities);
+            Assert.Empty(result);
 
             _citySearchService.Received(1).SearchCities(request);
         }
@@ -130,10 +123,7 @@ namespace TravelBuddy.Destinations
                 PartialCityName = ""
             };
 
-            var response = new SearchByNameResponseDTO
-            {
-                Cities = new List<CityDTO>()
-            };
+            var response = new List<DestinationDTO>();
 
             _citySearchService.SearchCities(request).Returns(response);
 
@@ -141,7 +131,7 @@ namespace TravelBuddy.Destinations
 
             var result = await service.searchCitiesAsync(request);
 
-            Assert.Empty(result.Cities);
+            Assert.Empty(result);
 
             _citySearchService.Received(1).SearchCities(request);
         }

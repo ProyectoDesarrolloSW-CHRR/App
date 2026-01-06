@@ -1316,8 +1316,8 @@
                     }
                   ],
                   "returnValue": {
-                    "type": "TravelBuddy.Destinations.SearchByNameResponseDTO",
-                    "typeSimple": "TravelBuddy.Destinations.SearchByNameResponseDTO"
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
                   }
                 },
                 {
@@ -1448,8 +1448,8 @@
                 }
               ],
               "returnValue": {
-                "type": "TravelBuddy.Destinations.SearchByNameResponseDTO",
-                "typeSimple": "TravelBuddy.Destinations.SearchByNameResponseDTO"
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
@@ -1710,8 +1710,8 @@
                     }
                   ],
                   "returnValue": {
-                    "type": "TravelBuddy.Destinations.SearchByNameResponseDTO",
-                    "typeSimple": "TravelBuddy.Destinations.SearchByNameResponseDTO"
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
                   }
                 }
               ]
@@ -1749,8 +1749,8 @@
                 }
               ],
               "returnValue": {
-                "type": "TravelBuddy.Destinations.SearchByNameResponseDTO",
-                "typeSimple": "TravelBuddy.Destinations.SearchByNameResponseDTO"
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
@@ -4569,171 +4569,6 @@
         }
       ]
     },
-    "TravelBuddy.Destinations.CityDTO": {
-      "baseType": null,
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": [
-        {
-          "name": "id",
-          "jsonName": null,
-          "type": "System.Int32",
-          "typeSimple": "number",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "name",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "country",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "wikiDataId",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "type",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "city",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "countryCode",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "region",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "regionCode",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "regionWdId",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "population",
-          "jsonName": null,
-          "type": "System.Int32",
-          "typeSimple": "number",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "latitude",
-          "jsonName": null,
-          "type": "System.Decimal",
-          "typeSimple": "number",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "longitude",
-          "jsonName": null,
-          "type": "System.Decimal",
-          "typeSimple": "number",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
     "TravelBuddy.Destinations.CreateUpdateCalificationDTO": {
       "baseType": null,
       "isEnum": false,
@@ -4953,27 +4788,6 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
-    "TravelBuddy.Destinations.SearchByNameResponseDTO": {
-      "baseType": null,
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": [
-        {
-          "name": "Cities",
-          "jsonName": null,
-          "type": "[TravelBuddy.Destinations.CityDTO]",
-          "typeSimple": "[TravelBuddy.Destinations.CityDTO]",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,
