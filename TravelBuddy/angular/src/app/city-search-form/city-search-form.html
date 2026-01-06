@@ -1,0 +1,19 @@
+<form class="search-form" (ngSubmit)="searchCities()">
+  <div class="input-container">
+      <label for="city">City</label>
+      <input 
+        type="text"
+        name="cityName"
+        [(ngModel)]="namePrefix"
+        placeholder="City name" 
+      />
+  </div>
+  <button class="submit-button" type="submit">
+    Search
+    <app-search-icon
+      [size]="16"
+      [stroke]="'#fdfdfd'"
+      [strokeWidth]="1.5"
+    />
+  </button>
+</form>
