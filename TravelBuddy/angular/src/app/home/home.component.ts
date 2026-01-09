@@ -1,13 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '@abp/ng.core';
-import { DestinationDTO, GeoDBCitiesSearchService } from '../proxy/destinations';
+import { CountryResponseDTO, DestinationDTO, GeoDBCitiesSearchService } from '../proxy/destinations';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { SearchIcon } from '../shared/icons/search-icon/search-icon';
 import { LocationIcon } from '../shared/icons/location-icon/location-icon';
 import { PopulationIcon } from '../shared/icons/population-icon/population-icon';
 import { MapIcon } from '../shared/icons/map-icon/map-icon';
-import { CitySearchForm } from '../city-search-form/city-search-form';
+import { CitySearchForm, CitySearchFormModel } from '../city-search-form/city-search-form';
 import { DestinationsList } from '../destinations-list/destinations-list';
 
 @Component({
@@ -18,7 +18,9 @@ import { DestinationsList } from '../destinations-list/destinations-list';
 })
 export class HomeComponent implements OnInit {
   destinationsList: DestinationDTO[] = [];
+  countriesList: CountryResponseDTO[] = [];
   isLoading: boolean = false;
+  searchTimeout: any;
 
   constructor(
     private citiesSearchService: GeoDBCitiesSearchService,
@@ -29,18 +31,29 @@ export class HomeComponent implements OnInit {
     if (!this.hasLoggedIn) this.login();
   }
 
-  onSearch(namePrefix: string) {
+  onSearch(event: CitySearchFormModel) {
     if (this.isLoading) return;
 
+    const { namePrefix, country, minPopulation } = event;
+    console.log('Search requested for:', namePrefix, country, minPopulation);
     this.isLoading = true;
 
-    this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix }).subscribe((result) => {
+    this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix, country: country, minPopulation: minPopulation }).subscribe((result) => {
+      console.log('Search results:', result);
       this.destinationsList = result
     }).add(() => {
       this.isLoading = false;
     });
   }
-
+  onGetCountries(countryPrefix: string) {
+    clearTimeout(this.searchTimeout);
+    if (!countryPrefix) return;
+    this.searchTimeout = setTimeout(() => {
+    this.citiesSearchService.searchCountriesByCountryNamePrefix(countryPrefix).subscribe((result) => {
+      this.countriesList = result;
+    })
+    }, 800);
+  }
   private authService = inject(AuthService);
 
   get hasLoggedIn(): boolean {

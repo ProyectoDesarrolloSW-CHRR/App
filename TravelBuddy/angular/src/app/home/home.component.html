@@ -325,7 +325,9 @@
 
 
 <app-city-search-form
-  (search)="onSearch($event)">
+  (search)="onSearch($event)"
+  [countriesList]="countriesList"
+  (getCountries)="onGetCountries($event)">
 </app-city-search-form>
 
 <app-destinations-list

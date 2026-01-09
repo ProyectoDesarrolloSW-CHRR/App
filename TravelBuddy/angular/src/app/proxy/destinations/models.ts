@@ -7,6 +7,11 @@ export interface CalificationDTO extends AuditedEntityDto<string> {
   comment?: string;
 }
 
+export interface CountryResponseDTO {
+  code?: string;
+  name?: string;
+}
+
 export interface CreateUpdateCalificationDTO {
   destinationId: string;
   rating: number;
@@ -31,6 +36,9 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
   image?: string;
 }
 
-export interface SearchByNameRequestDTO {
+export interface SearchRequestDTO {
   partialCityName?: string;
+  country?: string;
+  region?: string;
+  minPopulation?: number;
 }

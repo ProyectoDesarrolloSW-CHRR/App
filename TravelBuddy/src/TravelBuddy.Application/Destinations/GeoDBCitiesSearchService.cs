@@ -58,8 +58,8 @@ namespace TravelBuddy.Destinations
         public async Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request)
         {
             var result = new List<DestinationDTO>();
-            if (string.IsNullOrWhiteSpace(request?.PartialCityName))
-                return result;
+            if (request == null)
+            return result;
 
             var url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&countryIds={Uri.EscapeDataString(request.Country)}&minPopulation={request.MinPopulation}&limit=5";
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);

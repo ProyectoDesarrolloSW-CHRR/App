@@ -1,4 +1,4 @@
-import type { CreateUpdateDestinationDTO, DestinationDTO, SearchByNameRequestDTO } from './models';
+import type { CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -53,11 +53,20 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
-  searchCities = (request: SearchByNameRequestDTO, config?: Partial<Rest.Config>) =>
+  searchCities = (request: SearchRequestDTO, config?: Partial<Rest.Config>) =>
     this.restService.request<any, DestinationDTO[]>({
       method: 'POST',
       url: '/api/app/destination/search-cities',
       body: request,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  searchCountries = (countryNamePrefix: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CountryResponseDTO[]>({
+      method: 'POST',
+      url: '/api/app/destination/search-countries',
+      params: { countryNamePrefix },
     },
     { apiName: this.apiName,...config });
 

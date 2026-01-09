@@ -8,6 +8,33 @@
         placeholder="City name" 
       />
   </div>
+  <div class="input-container">
+      <label for="country">Country</label>
+      <input 
+        (input)="fetchCountries()"
+        type="text"
+        name="country"
+        [(ngModel)]="country"
+        placeholder="Country" 
+      />
+      <ul *ngIf="countriesList.length > 0" class="suggestions-list">
+        <li 
+          *ngFor="let country of countriesList" 
+          (click)="selectCountry(country)"
+          >
+          {{ country.name }} ({{ country.code }})
+        </li>
+      </ul>
+  </div>
+  <div class="input-container">
+      <label for="minPopulation">Min Population</label>
+      <input 
+        type="number"
+        name="minPopulation"
+        [(ngModel)]="minPopulation"
+        placeholder="Minimum Population" 
+      />
+    </div>
   <button class="submit-button" type="submit">
     Search
     <app-search-icon

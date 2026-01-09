@@ -1304,13 +1304,30 @@
               "name": "IDestinationAppService",
               "methods": [
                 {
+                  "name": "searchCountriesAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "partialCountryName",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CountryResponseDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.CountryResponseDTO]"
+                  }
+                },
+                {
                   "name": "searchCitiesAsync",
                   "parametersOnMethod": [
                     {
                       "name": "request",
-                      "typeAsString": "TravelBuddy.Destinations.SearchByNameRequestDTO, TravelBuddy.Application.Contracts",
-                      "type": "TravelBuddy.Destinations.SearchByNameRequestDTO",
-                      "typeSimple": "TravelBuddy.Destinations.SearchByNameRequestDTO",
+                      "typeAsString": "TravelBuddy.Destinations.SearchRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.SearchRequestDTO",
+                      "typeSimple": "TravelBuddy.Destinations.SearchRequestDTO",
                       "isOptional": false,
                       "defaultValue": null
                     }
@@ -1417,6 +1434,43 @@
             }
           ],
           "actions": {
+            "searchCountriesAsyncByCountryNamePrefix": {
+              "uniqueName": "searchCountriesAsyncByCountryNamePrefix",
+              "name": "searchCountriesAsync",
+              "httpMethod": "POST",
+              "url": "api/app/destination/search-countries",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "countryNamePrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "countryNamePrefix",
+                  "name": "countryNamePrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CountryResponseDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.CountryResponseDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
+            },
             "searchCitiesAsyncByRequest": {
               "uniqueName": "searchCitiesAsyncByRequest",
               "name": "searchCitiesAsync",
@@ -1426,9 +1480,9 @@
               "parametersOnMethod": [
                 {
                   "name": "request",
-                  "typeAsString": "TravelBuddy.Destinations.SearchByNameRequestDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.SearchByNameRequestDTO",
-                  "typeSimple": "TravelBuddy.Destinations.SearchByNameRequestDTO",
+                  "typeAsString": "TravelBuddy.Destinations.SearchRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.SearchRequestDTO",
+                  "typeSimple": "TravelBuddy.Destinations.SearchRequestDTO",
                   "isOptional": false,
                   "defaultValue": null
                 }
@@ -1438,8 +1492,8 @@
                   "nameOnMethod": "request",
                   "name": "request",
                   "jsonName": null,
-                  "type": "TravelBuddy.Destinations.SearchByNameRequestDTO",
-                  "typeSimple": "TravelBuddy.Destinations.SearchByNameRequestDTO",
+                  "type": "TravelBuddy.Destinations.SearchRequestDTO",
+                  "typeSimple": "TravelBuddy.Destinations.SearchRequestDTO",
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
@@ -1698,13 +1752,30 @@
               "name": "ICitySearchService",
               "methods": [
                 {
+                  "name": "searchCountries",
+                  "parametersOnMethod": [
+                    {
+                      "name": "countryNamePrefix",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CountryResponseDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.CountryResponseDTO]"
+                  }
+                },
+                {
                   "name": "SearchCities",
                   "parametersOnMethod": [
                     {
                       "name": "request",
-                      "typeAsString": "TravelBuddy.Destinations.SearchByNameRequestDTO, TravelBuddy.Application.Contracts",
-                      "type": "TravelBuddy.Destinations.SearchByNameRequestDTO",
-                      "typeSimple": "TravelBuddy.Destinations.SearchByNameRequestDTO",
+                      "typeAsString": "TravelBuddy.Destinations.SearchRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.SearchRequestDTO",
+                      "typeSimple": "TravelBuddy.Destinations.SearchRequestDTO",
                       "isOptional": false,
                       "defaultValue": null
                     }
@@ -1718,6 +1789,43 @@
             }
           ],
           "actions": {
+            "searchCountriesByCountryNamePrefix": {
+              "uniqueName": "searchCountriesByCountryNamePrefix",
+              "name": "searchCountries",
+              "httpMethod": "POST",
+              "url": "api/app/geo-dBCities-search/search-countries",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "countryNamePrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "countryNamePrefix",
+                  "name": "countryNamePrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CountryResponseDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.CountryResponseDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
+            },
             "SearchCitiesByRequest": {
               "uniqueName": "SearchCitiesByRequest",
               "name": "SearchCities",
@@ -1727,9 +1835,9 @@
               "parametersOnMethod": [
                 {
                   "name": "request",
-                  "typeAsString": "TravelBuddy.Destinations.SearchByNameRequestDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.SearchByNameRequestDTO",
-                  "typeSimple": "TravelBuddy.Destinations.SearchByNameRequestDTO",
+                  "typeAsString": "TravelBuddy.Destinations.SearchRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.SearchRequestDTO",
+                  "typeSimple": "TravelBuddy.Destinations.SearchRequestDTO",
                   "isOptional": false,
                   "defaultValue": null
                 }
@@ -1739,8 +1847,8 @@
                   "nameOnMethod": "request",
                   "name": "request",
                   "jsonName": null,
-                  "type": "TravelBuddy.Destinations.SearchByNameRequestDTO",
-                  "typeSimple": "TravelBuddy.Destinations.SearchByNameRequestDTO",
+                  "type": "TravelBuddy.Destinations.SearchRequestDTO",
+                  "typeSimple": "TravelBuddy.Destinations.SearchRequestDTO",
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
@@ -4569,6 +4677,39 @@
         }
       ]
     },
+    "TravelBuddy.Destinations.CountryResponseDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "code",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "TravelBuddy.Destinations.CreateUpdateCalificationDTO": {
       "baseType": null,
       "isEnum": false,
@@ -4776,7 +4917,7 @@
         }
       ]
     },
-    "TravelBuddy.Destinations.SearchByNameRequestDTO": {
+    "TravelBuddy.Destinations.SearchRequestDTO": {
       "baseType": null,
       "isEnum": false,
       "enumNames": null,
@@ -4793,6 +4934,42 @@
           "maxLength": null,
           "minimum": null,
           "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Country",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Region",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "MinPopulation",
+          "jsonName": null,
+          "type": "System.Int32?",
+          "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": "0",
+          "maximum": "2147483647",
           "regex": null
         }
       ]
