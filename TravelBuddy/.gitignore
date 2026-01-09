@@ -272,3 +272,11 @@ src/TravelBuddy.Blazor.Server.Tiered/Logs/*
 # IdentityServer temp files
 tempkey.rsa
 tempkey.jwk
+
+# Archivos de configuración local o de secretos
+# Estos no deben subirse al repositorio
+**/*secrets.json
+**/*.Development.json
+
+# Archivos de configuración local de Docker
+docker-compose.yml
