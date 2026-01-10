@@ -325,9 +325,11 @@
 
 
 <app-city-search-form
-  (search)="onSearch($event)"
   [countriesList]="countriesList"
-  (getCountries)="onGetCountries($event)">
+  [regionsList]="regionsList"
+  (getCountries)="onGetCountries($event)"
+  (getRegions)="onGetRegions($event)"
+  (search)="onSearch($event)">
 </app-city-search-form>
 
 <app-destinations-list

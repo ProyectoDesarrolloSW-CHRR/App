@@ -32,6 +32,30 @@
       </li>
     </ul>
   </div>
+  <div class="input-container autocomplete">
+    <label for="region">Region</label>
+    <input 
+      type="text"
+      name="region"
+      placeholder="Region"
+      autocomplete="off" 
+      [(ngModel)]="regionInput"
+      (input)="fetchRegions()"
+    />
+
+    <ul 
+      *ngIf="regionsList.length > 0" 
+      class="suggestions-list"
+    >
+      <li 
+        *ngFor="let region of regionsList" 
+        class="suggestion-item"
+        (click)="selectRegion(region)"
+      >
+        {{ region.name }} ({{ region.isoCode }})
+      </li>
+    </ul>
+  </div>
   <div class="input-container">
       <label for="minPopulation">Min Population</label>
       <input 

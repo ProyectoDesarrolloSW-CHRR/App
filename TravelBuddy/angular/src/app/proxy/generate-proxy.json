@@ -1826,6 +1826,63 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
             },
+            "searchRegionsByCountryCodeAndRegionNamePrefix": {
+              "uniqueName": "searchRegionsByCountryCodeAndRegionNamePrefix",
+              "name": "searchRegions",
+              "httpMethod": "POST",
+              "url": "api/app/geo-dBCities-search/search-regions",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "countryCode",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "regionNamePrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "countryCode",
+                  "name": "countryCode",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "regionNamePrefix",
+                  "name": "regionNamePrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.RegionResponseDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.RegionResponseDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.GeoDBCitiesSearchService"
+            },
             "SearchCitiesByRequest": {
               "uniqueName": "SearchCitiesByRequest",
               "name": "SearchCities",
@@ -4905,6 +4962,39 @@
         },
         {
           "name": "Image",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Destinations.RegionResponseDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "isoCode",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "name",
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",

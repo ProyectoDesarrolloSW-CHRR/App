@@ -36,6 +36,11 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
   image?: string;
 }
 
+export interface RegionResponseDTO {
+  isoCode?: string;
+  name?: string;
+}
+
 export interface SearchRequestDTO {
   partialCityName?: string;
   country?: string;

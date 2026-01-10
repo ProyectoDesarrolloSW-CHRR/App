@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '@abp/ng.core';
-import { CountryResponseDTO, DestinationDTO, GeoDBCitiesSearchService } from '../proxy/destinations';
+import { CountryResponseDTO, DestinationDTO, GeoDBCitiesSearchService, RegionResponseDTO } from '../proxy/destinations';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { SearchIcon } from '../shared/icons/search-icon/search-icon';
@@ -19,6 +19,7 @@ import { DestinationsList } from '../destinations-list/destinations-list';
 export class HomeComponent implements OnInit {
   destinationsList: DestinationDTO[] = [];
   countriesList: CountryResponseDTO[] = [];
+  regionsList: RegionResponseDTO[] = [];
   isLoading: boolean = false;
 
   constructor(
@@ -33,10 +34,10 @@ export class HomeComponent implements OnInit {
   onSearch(event: CitySearchFormModel) {
     if (this.isLoading) return;
 
-    const { namePrefix, country, minPopulation } = event;
+    const { namePrefix, region, country, minPopulation } = event;
     this.isLoading = true;
 
-    this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix, country: country, minPopulation: minPopulation }).subscribe((result) => {
+    this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix, region: region, country: country, minPopulation: minPopulation }).subscribe((result) => {
       this.destinationsList = result
     }).add(() => {
       this.isLoading = false;
@@ -50,6 +51,17 @@ export class HomeComponent implements OnInit {
     });
   }
   private authService = inject(AuthService);
+
+  onGetRegions(event: { countryCode: string, regionPrefix: string }) {
+    const { countryCode, regionPrefix } = event;
+    console.log(`onGetRegions called with countryCode: ${countryCode}, regionPrefix: ${regionPrefix}`);
+    if (!countryCode) return;
+    console.log(`Fetching regions for country code: ${countryCode} with prefix: ${regionPrefix}`);
+    this.citiesSearchService.searchRegionsByCountryCodeAndRegionNamePrefix(countryCode, regionPrefix).subscribe((result) => {
+      console.log(result);
+      this.regionsList = result;
+    });
+  }
 
   get hasLoggedIn(): boolean {
     return this.authService.isAuthenticated

@@ -1,4 +1,4 @@
-import type { CountryResponseDTO, DestinationDTO, SearchRequestDTO } from './models';
+import type { CountryResponseDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
 
@@ -23,6 +23,15 @@ export class GeoDBCitiesSearchService {
       method: 'POST',
       url: '/api/app/geo-dBCities-search/search-countries',
       params: { countryNamePrefix },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  searchRegionsByCountryCodeAndRegionNamePrefix = (countryCode: string, regionNamePrefix: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, RegionResponseDTO[]>({
+      method: 'POST',
+      url: '/api/app/geo-dBCities-search/search-regions',
+      params: { countryCode, regionNamePrefix },
     },
     { apiName: this.apiName,...config });
 
