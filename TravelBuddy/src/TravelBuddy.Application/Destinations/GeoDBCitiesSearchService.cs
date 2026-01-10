@@ -116,6 +116,8 @@ namespace TravelBuddy.Destinations
             {
                 url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&countryIds={Uri.EscapeDataString(request.Country)}&minPopulation={request.MinPopulation}&limit=5";
             }
+            url += $"&sort=-population";
+            
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
             httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
             httpRequest.Headers.Add("X-RapidAPI-Host", Host);
