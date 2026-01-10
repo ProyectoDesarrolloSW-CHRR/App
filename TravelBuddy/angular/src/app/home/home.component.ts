@@ -20,7 +20,6 @@ export class HomeComponent implements OnInit {
   destinationsList: DestinationDTO[] = [];
   countriesList: CountryResponseDTO[] = [];
   isLoading: boolean = false;
-  searchTimeout: any;
 
   constructor(
     private citiesSearchService: GeoDBCitiesSearchService,
@@ -35,24 +34,20 @@ export class HomeComponent implements OnInit {
     if (this.isLoading) return;
 
     const { namePrefix, country, minPopulation } = event;
-    console.log('Search requested for:', namePrefix, country, minPopulation);
     this.isLoading = true;
 
     this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix, country: country, minPopulation: minPopulation }).subscribe((result) => {
-      console.log('Search results:', result);
       this.destinationsList = result
     }).add(() => {
       this.isLoading = false;
     });
   }
+
   onGetCountries(countryPrefix: string) {
-    clearTimeout(this.searchTimeout);
     if (!countryPrefix) return;
-    this.searchTimeout = setTimeout(() => {
     this.citiesSearchService.searchCountriesByCountryNamePrefix(countryPrefix).subscribe((result) => {
       this.countriesList = result;
-    })
-    }, 800);
+    });
   }
   private authService = inject(AuthService);
 

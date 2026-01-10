@@ -33,6 +33,52 @@
   transition: all 0.2s;
 }
 
+.input-container.autocomplete {
+  position: relative;
+}
+
+.suggestions-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+
+  background: #FFFFFF;
+  border: 1px solid #D0D8E4;
+  border-radius: 10px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.suggestion-item:hover {
+  background: #F1F5FB;
+}
+
+.suggestions-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.suggestions-list::-webkit-scrollbar-thumb {
+  background: #C3CDDA;
+  border-radius: 10px;
+}
+
 .input-container input:focus {
   outline: none;
   border-color: #3A5A80;

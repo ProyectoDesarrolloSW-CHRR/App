@@ -8,23 +8,29 @@
         placeholder="City name" 
       />
   </div>
-  <div class="input-container">
-      <label for="country">Country</label>
-      <input 
-        (input)="fetchCountries()"
-        type="text"
-        name="country"
-        [(ngModel)]="country"
-        placeholder="Country" 
-      />
-      <ul *ngIf="countriesList.length > 0" class="suggestions-list">
-        <li 
-          *ngFor="let country of countriesList" 
-          (click)="selectCountry(country)"
-          >
-          {{ country.name }} ({{ country.code }})
-        </li>
-      </ul>
+  <div class="input-container autocomplete">
+    <label for="country">Country</label>
+    <input 
+      type="text"
+      name="country"
+      placeholder="Country"
+      autocomplete="off" 
+      [(ngModel)]="countryInput"
+      (input)="fetchCountries()"
+    />
+
+    <ul 
+      *ngIf="countriesList.length > 0" 
+      class="suggestions-list"
+    >
+      <li 
+        *ngFor="let country of countriesList" 
+        class="suggestion-item"
+        (click)="selectCountry(country)"
+      >
+        {{ country.name }} ({{ country.code }})
+      </li>
+    </ul>
   </div>
   <div class="input-container">
       <label for="minPopulation">Min Population</label>

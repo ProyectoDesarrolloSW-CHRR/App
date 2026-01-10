@@ -18,9 +18,10 @@ export interface CitySearchFormModel {
 })
 export class CitySearchForm {
   namePrefix: string = '';
-  country: string = '';
+  countryInput: string = '';
+  countryCode: string = '';
   minPopulation: number = 0;
-  countrySelected: CountryResponseDTO = { name: '', code: ''};
+  countryDebounceTimer: any;
 
   @Output() search = new EventEmitter<CitySearchFormModel>();
   @Output() getCountries = new EventEmitter<string>();
@@ -28,18 +29,31 @@ export class CitySearchForm {
   searchCities() {
     this.search.emit({
       namePrefix: this.namePrefix,
-      country: this.country,
+      country: this.countryCode,
       minPopulation: this.minPopulation
     });
   }
 
   fetchCountries() {
-    this.getCountries.emit(this.country);
+    const value = this.countryInput.trim();
+
+    if (!value) {
+      this.countriesList = [];
+      this.countryCode = '';
+      clearTimeout(this.countryDebounceTimer);
+      return;
+    }
+
+    clearTimeout(this.countryDebounceTimer);
+
+    this.countryDebounceTimer = setTimeout(() => {
+      this.getCountries.emit(value);
+    }, 500);
   }
 
-  selectCountry(countryResponseDTO: CountryResponseDTO) {
-    this.countrySelected = countryResponseDTO;
-    this.country = countryResponseDTO.code;
+  selectCountry(country: CountryResponseDTO) {
+    this.countryInput = `${country.name} (${country.code})`;
+    this.countryCode = country.code;
     this.countriesList = [];
   }
 
