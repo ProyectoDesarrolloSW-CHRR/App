@@ -55,13 +55,67 @@ namespace TravelBuddy.Destinations
             }
         }
 
+        public async Task<List<RegionResponseDTO>> searchRegions(string countryCode, string? regionNamePrefix)
+        {
+            var result = new List<RegionResponseDTO>();
+            if (string.IsNullOrWhiteSpace(countryCode))
+                return result;
+
+            var queryParams = new List<string>();
+
+            if (!string.IsNullOrWhiteSpace(regionNamePrefix))
+            {
+                queryParams.Add(
+                    $"namePrefix={Uri.EscapeDataString(regionNamePrefix.Trim())}"
+                );
+            }
+
+            queryParams.Add("limit=5");
+            var url =
+                $"https://wft-geo-db.p.rapidapi.com/v1/geo/countries/{countryCode}/regions" +
+                $"?{string.Join("&", queryParams)}";
+
+            var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
+            httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
+            httpRequest.Headers.Add("X-RapidAPI-Host", Host);
+
+            try
+            {
+                var response = await _httpClient.SendAsync(httpRequest);
+
+                if (!response.IsSuccessStatusCode)
+                    return result;
+
+                var json = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+
+                var data = doc.RootElement.GetProperty("data");
+                var dataArray = JsonSerializer.Deserialize<List<RegionResponseDTO>>(data.GetRawText());
+
+                if (dataArray != null) result = dataArray;
+
+                return result;
+            }
+            catch (Exception)
+            {
+                return new List<RegionResponseDTO>();
+            }
+        }
+
         public async Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request)
         {
             var result = new List<DestinationDTO>();
+            var url = string.Empty;
             if (request == null)
             return result;
 
-            var url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&countryIds={Uri.EscapeDataString(request.Country)}&minPopulation={request.MinPopulation}&limit=5";
+            if (!string.IsNullOrWhiteSpace(request.Region) && !string.IsNullOrWhiteSpace(request.Country))
+            {
+                url = $"https://wft-geo-db.p.rapidapi.com/v1/geo/countries/{request.Country}/regions/{request.Region}/cities?minPopulation={request.MinPopulation}&namePrefix={request.PartialCityName}&limit=5";
+            } else 
+            {
+                url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&countryIds={Uri.EscapeDataString(request.Country)}&minPopulation={request.MinPopulation}&limit=5";
+            }
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
             httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
             httpRequest.Headers.Add("X-RapidAPI-Host", Host);
