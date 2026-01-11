@@ -11,6 +11,11 @@ export interface CitySearchFormModel {
   minPopulation: number;
 }
 
+export interface RegionRequestModel {
+  countryCode: string;
+  regionPrefix: string;
+}
+
 @Component({
   selector: 'app-city-search-form',
   imports: [FormsModule, SearchIcon, CommonModule],
@@ -27,11 +32,16 @@ export class CitySearchForm {
   regionCode: string = '';
   regionDebounceTimer: any;
 
+  @Input() isLoadingCountries: boolean = false;
+  @Input() isLoadingRegions: boolean = false;
   @Input() regionsList: RegionResponseDTO[] = [];
   @Input() countriesList: CountryResponseDTO[] = [];
+
+  @Output() startLoadingCountries = new EventEmitter<void>();
+  @Output() startLoadingRegions = new EventEmitter<void>();
   @Output() search = new EventEmitter<CitySearchFormModel>();
   @Output() getCountries = new EventEmitter<string>();
-  @Output() getRegions = new EventEmitter<{ countryCode: string, regionPrefix: string }>();
+  @Output() getRegions = new EventEmitter<RegionRequestModel>();
 
   searchCities() {
     this.search.emit({
@@ -44,36 +54,47 @@ export class CitySearchForm {
 
   fetchCountries() {
     const value = this.countryInput.trim();
+    
+    this.countryCode = '';
+    this.regionCode = '';
+    this.regionInput = '';
+    this.regionsList = [];
+
+    clearTimeout(this.countryDebounceTimer);
 
     if (!value) {
       this.countriesList = [];
-      this.countryCode = '';
       clearTimeout(this.countryDebounceTimer);
       return;
     }
 
-    clearTimeout(this.countryDebounceTimer);
 
+    this.startLoadingCountries.emit();
+    
     this.countryDebounceTimer = setTimeout(() => {
       this.getCountries.emit(value);
     }, 500);
   }
 
   fetchRegions() {
+    this.regionCode = '';
+    
     const regionValue = this.regionInput.trim();
     const countryValue = this.countryCode;
+    
+    clearTimeout(this.regionDebounceTimer);
 
     if (!countryValue) {
       this.regionsList = [];
-      this.regionCode = '';
       clearTimeout(this.regionDebounceTimer);
       return;
     }
 
-    clearTimeout(this.regionDebounceTimer);
+
+    this.startLoadingRegions.emit();
 
     this.regionDebounceTimer = setTimeout(() => {
-      this.getRegions.emit({countryCode:countryValue, regionPrefix:regionValue});
+      this.getRegions.emit({ countryCode: countryValue, regionPrefix: regionValue });
     }, 500);
   }
 
@@ -81,6 +102,12 @@ export class CitySearchForm {
     this.countryInput = `${country.name} (${country.code})`;
     this.countryCode = country.code;
     this.countriesList = [];
+
+    this.regionInput = '';
+    this.regionCode = '';
+    this.regionsList = [];
+
+    this.fetchRegions();
   }
 
   selectRegion(region: RegionResponseDTO) {

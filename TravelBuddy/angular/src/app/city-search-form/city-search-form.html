@@ -19,42 +19,73 @@
       (input)="fetchCountries()"
     />
 
-    <ul 
-      *ngIf="countriesList.length > 0" 
-      class="suggestions-list"
-    >
-      <li 
-        *ngFor="let country of countriesList" 
+    <ul *ngIf="countryInput.trim() !== '' && !countryCode" class="suggestions-list">
+      <li
+        *ngFor="let country of countriesList"
         class="suggestion-item"
         (click)="selectCountry(country)"
       >
         {{ country.name }} ({{ country.code }})
       </li>
+      <li
+        *ngIf="isLoadingCountries"
+        class="suggestion-item loading"
+      >
+        Loading...
+      </li>
+      <li
+        *ngIf="
+          !isLoadingCountries &&
+          countriesList.length === 0 &&
+          countryInput.trim() !== ''
+        "
+        class="suggestion-item no-results"
+      >
+        No results
+      </li>
     </ul>
   </div>
-  <div class="input-container autocomplete">
+  <div 
+    class="input-container autocomplete"   
+  >
     <label for="region">Region</label>
-    <input 
+    <input
+      [disabled]="!countryCode"
       type="text"
       name="region"
       placeholder="Region"
       autocomplete="off" 
       [(ngModel)]="regionInput"
+      (enabledChange)="fetchRegions()"
       (input)="fetchRegions()"
     />
 
-    <ul 
-      *ngIf="regionsList.length > 0" 
-      class="suggestions-list"
+   <ul *ngIf="!regionCode && countryCode" class="suggestions-list">
+    <li
+      *ngFor="let region of regionsList"
+      class="suggestion-item"
+      (click)="selectRegion(region)"
     >
-      <li 
-        *ngFor="let region of regionsList" 
-        class="suggestion-item"
-        (click)="selectRegion(region)"
-      >
-        {{ region.name }} ({{ region.isoCode }})
-      </li>
-    </ul>
+      {{ region.name }} ({{ region.isoCode }})
+    </li>
+
+    <li
+      *ngIf="isLoadingRegions"
+      class="suggestion-item loading"
+    >
+      Loading...
+    </li>
+
+    <li
+      *ngIf="
+        !isLoadingRegions &&
+        regionsList.length === 0
+      "
+      class="suggestion-item no-results"
+    >
+      No results
+    </li>
+  </ul>
   </div>
   <div class="input-container">
       <label for="minPopulation">Min Population</label>

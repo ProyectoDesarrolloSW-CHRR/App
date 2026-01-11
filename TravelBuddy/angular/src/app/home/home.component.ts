@@ -21,6 +21,8 @@ export class HomeComponent implements OnInit {
   countriesList: CountryResponseDTO[] = [];
   regionsList: RegionResponseDTO[] = [];
   isLoading: boolean = false;
+  isLoadingRegions: boolean = false;
+  isLoadingCountries: boolean = false;
 
   constructor(
     private citiesSearchService: GeoDBCitiesSearchService,
@@ -46,23 +48,45 @@ export class HomeComponent implements OnInit {
 
   onGetCountries(countryPrefix: string) {
     if (!countryPrefix) return;
-    this.citiesSearchService.searchCountriesByCountryNamePrefix(countryPrefix).subscribe((result) => {
-      this.countriesList = result;
-    });
-  }
-  private authService = inject(AuthService);
 
-  onGetRegions(event: { countryCode: string, regionPrefix: string }) {
+    this.citiesSearchService
+      .searchCountriesByCountryNamePrefix(countryPrefix)
+      .subscribe((result) => {
+        this.countriesList = result;
+      })
+      .add(() => {
+        this.isLoadingCountries = false;
+      });
+  }
+  
+  onGetRegions(event: { countryCode: string; regionPrefix: string }) {
     const { countryCode, regionPrefix } = event;
-    console.log(`onGetRegions called with countryCode: ${countryCode}, regionPrefix: ${regionPrefix}`);
+
     if (!countryCode) return;
-    console.log(`Fetching regions for country code: ${countryCode} with prefix: ${regionPrefix}`);
-    this.citiesSearchService.searchRegionsByCountryCodeAndRegionNamePrefix(countryCode, regionPrefix).subscribe((result) => {
-      console.log(result);
-      this.regionsList = result;
-    });
+
+    this.citiesSearchService
+      .searchRegionsByCountryCodeAndRegionNamePrefix(
+        countryCode,
+        regionPrefix
+      )
+      .subscribe((result) => {
+        this.regionsList = result;
+      })
+      .add(() => {
+        this.isLoadingRegions = false;
+      });
   }
 
+  onStartLoadingCountries() {
+    this.isLoadingCountries = true;
+  }
+
+  onStartLoadingRegions() {
+    this.isLoadingRegions = true;
+  }
+
+  private authService = inject(AuthService);
+  
   get hasLoggedIn(): boolean {
     return this.authService.isAuthenticated
   }
