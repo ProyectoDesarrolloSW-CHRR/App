@@ -24,6 +24,7 @@ namespace TravelBuddy.Destinations
         public async Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix)
         {
             var result = new List<CountryResponseDTO>();
+            
             if (string.IsNullOrWhiteSpace(countryNamePrefix))
                 return result;
 
@@ -105,18 +106,45 @@ namespace TravelBuddy.Destinations
         public async Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request)
         {
             var result = new List<DestinationDTO>();
-            var url = string.Empty;
-            if (request == null)
-            return result;
+            string url;
 
-            if (!string.IsNullOrWhiteSpace(request.Region) && !string.IsNullOrWhiteSpace(request.Country))
+            if (request == null)
+                return result;
+
+            var queryParams = new List<string>();
+
+            var cityName = request.PartialCityName?.Trim();
+            var country = request.Country?.Trim();
+            var region = request.Region?.Trim();
+
+            if (!string.IsNullOrWhiteSpace(cityName))
             {
-                url = $"https://wft-geo-db.p.rapidapi.com/v1/geo/countries/{request.Country}/regions/{request.Region}/cities?minPopulation={request.MinPopulation}&namePrefix={request.PartialCityName}&limit=5";
-            } else 
-            {
-                url = $"{BaseUrl}/cities?namePrefix={Uri.EscapeDataString(request.PartialCityName)}&countryIds={Uri.EscapeDataString(request.Country)}&minPopulation={request.MinPopulation}&limit=5";
+                queryParams.Add($"namePrefix={Uri.EscapeDataString(cityName)}");
             }
-            url += $"&sort=-population";
+
+            if (request.MinPopulation.HasValue && request.MinPopulation.Value > 0)
+            {
+                queryParams.Add($"minPopulation={request.MinPopulation.Value}");
+            }
+
+            queryParams.Add("limit=5");
+            queryParams.Add("sort=-population");
+
+            if (!string.IsNullOrWhiteSpace(region) && !string.IsNullOrWhiteSpace(country))
+            {
+                url =
+                    $"{BaseUrl}/countries/{country}/regions/{region}/cities" +
+                    $"?{string.Join("&", queryParams)}";
+            }
+            else
+            {
+                if (!string.IsNullOrWhiteSpace(country))
+                {
+                    queryParams.Insert(0, $"countryIds={Uri.EscapeDataString(country)}");
+                }
+
+                url = $"{BaseUrl}/cities?{string.Join("&", queryParams)}";
+            }
             
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
             httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
@@ -157,6 +185,7 @@ namespace TravelBuddy.Destinations
                 return new List<DestinationDTO>();
             }
         }
+
         private async Task<string> GetCityImageAsync(string wikiDataId)
         {
             if (string.IsNullOrEmpty(wikiDataId))

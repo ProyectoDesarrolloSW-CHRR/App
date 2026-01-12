@@ -135,6 +135,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.Received(1).SearchCities(request);
         }
+
         [Fact]
         public async Task Should_Create_A_Valid_Destination()
         {
