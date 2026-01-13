@@ -122,10 +122,22 @@ namespace TravelBuddy.Destinations
                 queryParams.Add($"namePrefix={Uri.EscapeDataString(cityName)}");
             }
 
-            if (request.MinPopulation.HasValue && request.MinPopulation.Value > 0)
+            if (request.MinPopulation.HasValue && request.MinPopulation.Value >= 0)
             {
                 queryParams.Add($"minPopulation={request.MinPopulation.Value}");
             }
+            else {
+                if (!request.MinPopulation.HasValue) {
+                    queryParams.Add($"minPopulation=0");
+                }
+                else{
+                    return result;
+                } 
+            }
+
+            /*En el else a lo sumo puede ponerse adentroun condicional que mire que si viene null el valor MinPoulation le ponga 
+            por defecto 0 para no obligar a que se tenga que pasar un valor en MinPopulation y se establece
+            que el valor por defecto de MinPopulation sea 0*/
 
             queryParams.Add("limit=5");
             queryParams.Add("sort=-population");

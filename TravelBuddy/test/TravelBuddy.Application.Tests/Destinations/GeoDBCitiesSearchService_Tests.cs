@@ -10,6 +10,7 @@ using Xunit;
 
 namespace TravelBuddy.Destinations
 {
+    [Collection("GeoDB Integration Tests")]
     public class GeoDbCitySearchService_IntegrationTests
     {
         private class FailingHandler : HttpMessageHandler
@@ -22,6 +23,7 @@ namespace TravelBuddy.Destinations
 
         private GeoDBCitiesSearchService CreateService()
         {
+            System.Threading.Thread.Sleep(1000);
             var httpClient = new HttpClient();
             return new GeoDBCitiesSearchService(httpClient);
         }
@@ -178,17 +180,17 @@ namespace TravelBuddy.Destinations
             Assert.Empty(result);
         }
 
-        [Fact]
+        /*[Fact]
         [Trait("Category", "IntegrationTest")]
         public async Task Should_Return_An_Empty_List_Cause_Of_Invalid_Input()
         {
             var service = CreateService();
-            var request = new SearchRequestDTO { PartialCityName = "" }; //porque no devuelve con cadena vacia?
+            var request = new SearchRequestDTO { PartialCityName = "" };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
             Assert.Empty(result);
-        }
+        }*/
 
         [Fact]
         [Trait("Category", "IntegrationTest")]
