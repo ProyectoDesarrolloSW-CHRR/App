@@ -1304,6 +1304,31 @@
               "name": "IDestinationAppService",
               "methods": [
                 {
+                  "name": "searchRegionsAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "CountryCode",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "regionNamePrefix",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.RegionResponseDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.RegionResponseDTO]"
+                  }
+                },
+                {
                   "name": "searchCountriesAsync",
                   "parametersOnMethod": [
                     {
@@ -1434,6 +1459,63 @@
             }
           ],
           "actions": {
+            "searchRegionsAsyncByCountryCodeAndRegionNamePrefix": {
+              "uniqueName": "searchRegionsAsyncByCountryCodeAndRegionNamePrefix",
+              "name": "searchRegionsAsync",
+              "httpMethod": "POST",
+              "url": "api/app/destination/search-regions",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "CountryCode",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "regionNamePrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "CountryCode",
+                  "name": "CountryCode",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "regionNamePrefix",
+                  "name": "regionNamePrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.RegionResponseDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.RegionResponseDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
+            },
             "searchCountriesAsyncByCountryNamePrefix": {
               "uniqueName": "searchCountriesAsyncByCountryNamePrefix",
               "name": "searchCountriesAsync",
@@ -1752,6 +1834,31 @@
               "name": "ICitySearchService",
               "methods": [
                 {
+                  "name": "searchRegions",
+                  "parametersOnMethod": [
+                    {
+                      "name": "CountryCode",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "regionNamePrefix",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.RegionResponseDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.RegionResponseDTO]"
+                  }
+                },
+                {
                   "name": "searchCountries",
                   "parametersOnMethod": [
                     {
@@ -1881,7 +1988,7 @@
                 "typeSimple": "[TravelBuddy.Destinations.RegionResponseDTO]"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.GeoDBCitiesSearchService"
+              "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
             },
             "SearchCitiesByRequest": {
               "uniqueName": "SearchCitiesByRequest",

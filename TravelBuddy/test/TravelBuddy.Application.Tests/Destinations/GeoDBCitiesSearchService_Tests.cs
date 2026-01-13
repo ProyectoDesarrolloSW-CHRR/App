@@ -180,18 +180,6 @@ namespace TravelBuddy.Destinations
             Assert.Empty(result);
         }
 
-        /*[Fact]
-        [Trait("Category", "IntegrationTest")]
-        public async Task Should_Return_An_Empty_List_Cause_Of_Invalid_Input()
-        {
-            var service = CreateService();
-            var request = new SearchRequestDTO { PartialCityName = "" };
-            var result = await service.SearchCities(request);
-
-            Assert.NotNull(result);
-            Assert.Empty(result);
-        }*/
-
         [Fact]
         [Trait("Category", "IntegrationTest")]
         public async Task Should_Return_An_Empty_List_Cause_Of_Http_Client_Exception()

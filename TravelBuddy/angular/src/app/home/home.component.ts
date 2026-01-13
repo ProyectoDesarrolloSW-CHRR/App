@@ -1,12 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '@abp/ng.core';
-import { CountryResponseDTO, DestinationDTO, GeoDBCitiesSearchService, RegionResponseDTO } from '../proxy/destinations';
-import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { SearchIcon } from '../shared/icons/search-icon/search-icon';
-import { LocationIcon } from '../shared/icons/location-icon/location-icon';
-import { PopulationIcon } from '../shared/icons/population-icon/population-icon';
-import { MapIcon } from '../shared/icons/map-icon/map-icon';
+import { CountryResponseDTO, DestinationDTO, DestinationService, RegionResponseDTO } from '../proxy/destinations';
 import { CitySearchForm, CitySearchFormModel } from '../city-search-form/city-search-form';
 import { DestinationsList } from '../destinations-list/destinations-list';
 
@@ -25,7 +19,7 @@ export class HomeComponent implements OnInit {
   isLoadingCountries: boolean = false;
 
   constructor(
-    private citiesSearchService: GeoDBCitiesSearchService,
+    private destinationService: DestinationService
   ) 
   {}
 
@@ -39,8 +33,13 @@ export class HomeComponent implements OnInit {
     const { namePrefix, region, country, minPopulation } = event;
     this.isLoading = true;
 
-    this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix, region: region, country: country, minPopulation: minPopulation }).subscribe((result) => {
-      this.destinationsList = result
+    this.destinationService.searchCities({
+      partialCityName: namePrefix,
+      region,
+      country,
+      minPopulation
+    }).subscribe((result) => {
+      this.destinationsList = result;
     }).add(() => {
       this.isLoading = false;
     });
@@ -49,8 +48,8 @@ export class HomeComponent implements OnInit {
   onGetCountries(countryPrefix: string) {
     if (!countryPrefix) return;
 
-    this.citiesSearchService
-      .searchCountriesByCountryNamePrefix(countryPrefix)
+    this.destinationService
+      .searchCountries(countryPrefix)
       .subscribe((result) => {
         this.countriesList = result;
       })
@@ -64,8 +63,8 @@ export class HomeComponent implements OnInit {
 
     if (!countryCode) return;
 
-    this.citiesSearchService
-      .searchRegionsByCountryCodeAndRegionNamePrefix(
+    this.destinationService
+      .searchRegions(
         countryCode,
         regionPrefix
       )

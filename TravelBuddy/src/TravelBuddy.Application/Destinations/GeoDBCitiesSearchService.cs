@@ -135,10 +135,6 @@ namespace TravelBuddy.Destinations
                 } 
             }
 
-            /*En el else a lo sumo puede ponerse adentroun condicional que mire que si viene null el valor MinPoulation le ponga 
-            por defecto 0 para no obligar a que se tenga que pasar un valor en MinPopulation y se establece
-            que el valor por defecto de MinPopulation sea 0*/
-
             queryParams.Add("limit=5");
             queryParams.Add("sort=-population");
 

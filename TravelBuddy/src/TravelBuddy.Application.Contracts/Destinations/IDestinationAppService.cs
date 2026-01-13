@@ -15,6 +15,7 @@ namespace TravelBuddy.Destinations
             PagedAndSortedResultRequestDto,
             CreateUpdateDestinationDTO>
     {
+        public Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix);
         public Task<List<CountryResponseDTO>> searchCountriesAsync(string partialCountryName);
         public Task<List<DestinationDTO>> searchCitiesAsync(SearchRequestDTO request);
     }

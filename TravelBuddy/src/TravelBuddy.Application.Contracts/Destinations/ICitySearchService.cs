@@ -8,6 +8,7 @@ namespace TravelBuddy.Destinations
 {
     public interface ICitySearchService
     {
+        Task<List<RegionResponseDTO>> searchRegions(string CountryCode, string? regionNamePrefix);
         Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix);
         Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request);
 
