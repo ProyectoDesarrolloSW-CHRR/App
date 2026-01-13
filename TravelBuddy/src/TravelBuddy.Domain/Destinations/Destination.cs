@@ -14,5 +14,7 @@ namespace TravelBuddy.Destinations
         public int Population { get; set; }
         public Coordinates Coordinates { get; set; }
         public string Image { get; set; }
+
+        public int ApiId { get; set; }
     }
 }

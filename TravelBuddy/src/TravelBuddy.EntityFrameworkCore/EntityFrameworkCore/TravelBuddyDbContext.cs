@@ -98,6 +98,7 @@ public class TravelBuddyDbContext :
             d.Property(d => d.Population).IsRequired();
             d.Property(d => d.Country).IsRequired();
             d.Property(d => d.Image).IsRequired();
+            d.Property(d => d.ApiId).IsRequired();
             d.OwnsOne(d => d.Coordinates, coord =>
             {
                 coord.Property(c => c.Latitude).HasColumnName("Latitude").IsRequired();

@@ -19,10 +19,12 @@ namespace TravelBuddy.Destinations
         IDestinationAppService
     {
         private readonly ICitySearchService _citySearchService;
-        public DestinationAppService(IRepository<Destination,Guid> repository, ICitySearchService citySearchService)
+        private readonly ICalificationService _calificationService;
+        public DestinationAppService(IRepository<Destination,Guid> repository, ICitySearchService citySearchService, ICalificationService calificationService)
             : base(repository)
         {
             _citySearchService = citySearchService;
+            _calificationService = calificationService;
         }
 
         public async Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix)
@@ -37,7 +39,83 @@ namespace TravelBuddy.Destinations
 
         public async Task<List<DestinationDTO>> searchCitiesAsync(SearchRequestDTO request)
         {
-            return await _citySearchService.SearchCities(request);
+            var destinations = await _citySearchService.SearchCities(request);
+
+            foreach (var dest in destinations)
+            {
+                var existing = await Repository.FirstOrDefaultAsync(d =>
+                    d.ApiId == dest.ApiId
+                );
+                if (existing != null)
+                {
+                    var avgRating = await _calificationService.GetAvgCalification(existing.Id);
+                    dest.AvgCalification = avgRating;
+                }
+            }
+
+            return destinations;
         }
+
+        public async Task<List<CalificationDTO>> GetCalifications(DestinationDTO destDTO)
+        {
+            var destination = await this.GetByApiIdAsync(destDTO.ApiId);
+            if (destination != null)
+            {
+                return await _calificationService.GetCalificationsByDestinationIdAsync(destination.Id);
+            }
+
+            await this.CreateAsync(
+                new CreateUpdateDestinationDTO
+                {
+                    Name = destDTO.Name,
+                    Country = destDTO.Country,
+                    Latitude = destDTO.Latitude,
+                    Longitude = destDTO.Longitude,
+                    Image = destDTO.Image,
+                    ApiId = destDTO.ApiId
+                }
+            );
+
+            return new List<CalificationDTO>();
+        }
+
+        public async Task<Guid> CreateCalification(DestinationDTO destDTO, int rating, string comment)
+        {
+            var destination = await this.GetByApiIdAsync(destDTO.ApiId);
+            if (destination == null)
+            {
+                destination = await this.CreateAsync(
+                    new CreateUpdateDestinationDTO
+                    {
+                        Name = destDTO.Name,
+                        Country = destDTO.Country,
+                        Latitude = destDTO.Latitude,
+                        Longitude = destDTO.Longitude,
+                        Image = destDTO.Image,
+                        ApiId = destDTO.ApiId
+                    }
+                );
+            }
+
+            var calification = await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+            {
+                DestinationId = destination.Id,
+                Rating = rating,
+                Comment = comment
+            });
+
+            return calification.Id;
+        }
+
+        public async Task<DestinationDTO> GetByApiIdAsync(int apiId)
+        {
+            var destination = await Repository.FirstOrDefaultAsync(d => d.ApiId == apiId);
+            if (destination == null)
+            {
+                throw new Exception("Destination not found");
+            }
+            return ObjectMapper.Map<Destination, DestinationDTO>(destination);
+        }
+
     }
 }

@@ -35,6 +35,22 @@ export class CalificationService {
     { apiName: this.apiName,...config });
   
 
+  getAvgCalificationByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, number>({
+      method: 'GET',
+      url: `/api/app/calification/avg-calification/${destinationId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getCalificationsByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CalificationDTO[]>({
+      method: 'GET',
+      url: `/api/app/calification/califications-by-destination-id/${destinationId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<CalificationDTO>>({
       method: 'GET',

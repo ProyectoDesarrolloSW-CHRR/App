@@ -25,5 +25,9 @@ namespace TravelBuddy.Destinations
         [Required]
         [Url]
         public string Image { get; set; }
+        
+        [Required]
+        public int ApiId { get; set; }
+
     }
 }

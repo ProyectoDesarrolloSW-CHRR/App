@@ -25,6 +25,7 @@ export interface CreateUpdateDestinationDTO {
   latitude: number;
   longitude: number;
   image: string;
+  apiId: number;
 }
 
 export interface DestinationDTO extends AuditedEntityDto<string> {
@@ -34,6 +35,8 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
   latitude: number;
   longitude: number;
   image?: string;
+  apiId: number;
+  avgCalification?: number;
 }
 
 export interface RegionResponseDTO {

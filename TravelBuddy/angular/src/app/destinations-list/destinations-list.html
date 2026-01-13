@@ -8,6 +8,7 @@
     <div class="destination-info">
       <h2>{{ city.name }}</h2>
       <h3>{{ city.country }}</h3>
+      <app-star-rating [rating]="city.avgCalification"></app-star-rating>
       <p>
         <app-population-icon
           [size]="16"

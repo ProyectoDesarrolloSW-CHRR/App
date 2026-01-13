@@ -16,5 +16,9 @@ namespace TravelBuddy.Destinations
         public decimal Longitude { get; set; }
         public string Image { get; set; }
 
+        public int ApiId { get; set; }
+
+        public float? AvgCalification { get; set; } = 0;
+
     }
 }

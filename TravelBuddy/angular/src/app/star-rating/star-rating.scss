@@ -1,0 +1,22 @@
+.stars {
+  display: flex;
+  font-size: 28px;
+}
+
+.star {
+  position: relative;
+  color: #ccc;
+}
+
+.star.full {
+  color: gold;
+}
+
+.star.half::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+  color: gold;
+}

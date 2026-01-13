@@ -1,4 +1,4 @@
-import type { CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
+import type { CalificationDTO, CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -19,6 +19,17 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
+  createCalificationByDestDTOAndRatingAndComment = (destDTO: DestinationDTO, rating: number, comment: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, string>({
+      method: 'POST',
+      responseType: 'text',
+      url: '/api/app/destination/calification',
+      params: { rating, comment },
+      body: destDTO,
+    },
+    { apiName: this.apiName,...config });
+  
+
   delete = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({
       method: 'DELETE',
@@ -31,6 +42,23 @@ export class DestinationService {
     this.restService.request<any, DestinationDTO>({
       method: 'GET',
       url: `/api/app/destination/${id}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getByApiId = (apiId: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, DestinationDTO>({
+      method: 'GET',
+      url: `/api/app/destination/by-api-id/${apiId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getCalificationsByDestDTO = (destDTO: DestinationDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CalificationDTO[]>({
+      method: 'GET',
+      url: '/api/app/destination/califications',
+      params: { name: destDTO.name, country: destDTO.country, population: destDTO.population, latitude: destDTO.latitude, longitude: destDTO.longitude, image: destDTO.image, apiId: destDTO.apiId, avgCalification: destDTO.avgCalification, lastModificationTime: destDTO.lastModificationTime, lastModifierId: destDTO.lastModifierId, creationTime: destDTO.creationTime, creatorId: destDTO.creatorId, id: destDTO.id },
     },
     { apiName: this.apiName,...config });
   

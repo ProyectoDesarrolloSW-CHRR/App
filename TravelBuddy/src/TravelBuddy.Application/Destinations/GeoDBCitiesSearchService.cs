@@ -24,7 +24,7 @@ namespace TravelBuddy.Destinations
         public async Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix)
         {
             var result = new List<CountryResponseDTO>();
-            
+
             if (string.IsNullOrWhiteSpace(countryNamePrefix))
                 return result;
 
@@ -126,13 +126,16 @@ namespace TravelBuddy.Destinations
             {
                 queryParams.Add($"minPopulation={request.MinPopulation.Value}");
             }
-            else {
-                if (!request.MinPopulation.HasValue) {
+            else
+            {
+                if (!request.MinPopulation.HasValue)
+                {
                     queryParams.Add($"minPopulation=0");
                 }
-                else{
+                else
+                {
                     return result;
-                } 
+                }
             }
 
             queryParams.Add("limit=5");
@@ -153,12 +156,13 @@ namespace TravelBuddy.Destinations
 
                 url = $"{BaseUrl}/cities?{string.Join("&", queryParams)}";
             }
-            
+
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
             httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
             httpRequest.Headers.Add("X-RapidAPI-Host", Host);
 
-            try {
+            try
+            {
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode)
@@ -182,14 +186,16 @@ namespace TravelBuddy.Destinations
                             Population = city.population,
                             Latitude = city.latitude,
                             Longitude = city.longitude,
-                            Image = imageUrl
+                            Image = imageUrl,
+                            ApiId = city.id
                         });
                     }
                 }
 
                 return result;
             }
-            catch (Exception) {
+            catch (Exception)
+            {
                 return new List<DestinationDTO>();
             }
         }
