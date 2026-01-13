@@ -36,7 +36,7 @@ namespace TravelBuddy.Destinations
         [Fact]
         public async Task Should_Return_List_Of_CityDTO_Mock()
         {
-            var request = new SearchByNameRequestDTO
+            var request = new SearchRequestDTO
             {
                 PartialCityName = "Paris"
             };
@@ -78,7 +78,7 @@ namespace TravelBuddy.Destinations
         [Fact]
         public async Task Should_Get_An_Empty_List_Mock()
         {
-            var request = new SearchByNameRequestDTO
+            var request = new SearchRequestDTO
             {
                 PartialCityName = "asldkfjalskdfj"
             };
@@ -99,7 +99,7 @@ namespace TravelBuddy.Destinations
         [Fact]
         public async Task Should_Get_An_Api_Calling_Exception_Mock()
         {
-            var request = new SearchByNameRequestDTO
+            var request = new SearchRequestDTO
             {
                 PartialCityName = "Paris"
             };
@@ -118,7 +118,7 @@ namespace TravelBuddy.Destinations
         [Fact]
         public async Task Should_Get_Empty_List_Cause_Of_Invalid_Input_Mock()
         {
-            var request = new SearchByNameRequestDTO
+            var request = new SearchRequestDTO
             {
                 PartialCityName = ""
             };
@@ -135,6 +135,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.Received(1).SearchCities(request);
         }
+
         [Fact]
         public async Task Should_Create_A_Valid_Destination()
         {

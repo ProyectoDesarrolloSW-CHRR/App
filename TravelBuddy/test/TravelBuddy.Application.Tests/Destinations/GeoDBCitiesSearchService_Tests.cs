@@ -10,6 +10,7 @@ using Xunit;
 
 namespace TravelBuddy.Destinations
 {
+    [Collection("GeoDB Integration Tests")]
     public class GeoDbCitySearchService_IntegrationTests
     {
         private class FailingHandler : HttpMessageHandler
@@ -22,17 +23,93 @@ namespace TravelBuddy.Destinations
 
         private GeoDBCitiesSearchService CreateService()
         {
+            System.Threading.Thread.Sleep(1000);
             var httpClient = new HttpClient();
             return new GeoDBCitiesSearchService(httpClient);
         }
 
         [Fact]
         [Trait("Category", "IntegrationTest")]
-        public async Task Should_Return_A_List_Of_Cities()
+        public async Task Should_Return_A_List_Of_Countries_By_Name()
+        {
+            var service = CreateService();
+            var request = "Unite";
+            var result = await service.searchCountries(request);
+
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_An_Empty_List_Of_Countries_Cause_Of_Invalid_Input()
+        {
+            var service = CreateService();
+            var request = "";
+            var result = await service.searchCountries(request);
+
+            Assert.NotNull(result);
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_A_List_Of_Regions_By_Name()
+        {
+            var service = CreateService();
+            var country = "US";
+            var region = "Calif";
+            var result = await service.searchRegions(country, region);
+
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_A_List_Of_Regions_By_CountryCode()
+        {
+            var service = CreateService();
+            var country = "US";
+            var region = "";
+            var result = await service.searchRegions(country, region);
+
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_An_Empty_List_Of_Regions_Cause_Of_Invalid_Input()
+        {
+            var service = CreateService();
+            var country = "";
+            var region = "";
+            var result = await service.searchRegions(country, region);
+            
+            Assert.NotNull(result);
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_A_List_Of_Cities_When_All_Optional_Fields_Are_Null()
         {
             var service = CreateService();
 
-            var request = new SearchByNameRequestDTO { PartialCityName = "Santiag" };
+            var request = new SearchRequestDTO();
+            var result = await service.SearchCities(request);
+
+            Assert.NotNull(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_A_List_Of_Cities_By_Name()
+        {
+            var service = CreateService();
+
+            var request = new SearchRequestDTO { PartialCityName = "Santiag" };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
@@ -41,10 +118,50 @@ namespace TravelBuddy.Destinations
 
         [Fact]
         [Trait("Category", "IntegrationTest")]
-        public async Task Should_Return_An_Empty_List()
+        public async Task Should_Return_A_List_Of_Cities_By_Country()
         {
             var service = CreateService();
-            var request = new SearchByNameRequestDTO { PartialCityName = "daskdhaksdkasdnas" };
+
+            var request = new SearchRequestDTO { Country = "AR" };
+            var result = await service.SearchCities(request);
+
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_A_List_Of_Cities_By_Region()
+        {
+            var service = CreateService();
+
+            var request = new SearchRequestDTO { Country = "AR", PartialCityName = "E" };
+            var result = await service.SearchCities(request);
+
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Return_A_List_Of_Cities_By_Population()
+        {
+            var service = CreateService();
+
+            var request = new SearchRequestDTO { MinPopulation = 100000 };
+            var result = await service.SearchCities(request);
+
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+        }
+
+        [Fact]
+        [Trait("Category", "IntegrationTest")]
+        public async Task Should_Not_Return_A_List_Of_Cities_When_MinPopulation_Is_Negative()
+        {
+            var service = CreateService();
+
+            var request = new SearchRequestDTO { MinPopulation = -100000 };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
@@ -53,10 +170,10 @@ namespace TravelBuddy.Destinations
 
         [Fact]
         [Trait("Category", "IntegrationTest")]
-        public async Task Should_Return_An_Empty_List_Cause_Of_Invalid_Input()
+        public async Task Should_Return_An_Empty_List()
         {
             var service = CreateService();
-            var request = new SearchByNameRequestDTO { PartialCityName = "" };
+            var request = new SearchRequestDTO { PartialCityName = "daskdhaksdkasdnas" };
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
@@ -70,7 +187,7 @@ namespace TravelBuddy.Destinations
             var httpClient = new HttpClient(new FailingHandler());
             var service = new GeoDBCitiesSearchService(httpClient);
 
-            var request = new SearchByNameRequestDTO { PartialCityName = "Santiag" };
+            var request = new SearchRequestDTO { PartialCityName = "Santiag" };
             var result = await service.SearchCities(request);
             
             Assert.NotNull(result);

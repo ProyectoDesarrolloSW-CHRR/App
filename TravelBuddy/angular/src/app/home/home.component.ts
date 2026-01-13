@@ -1,13 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '@abp/ng.core';
-import { DestinationDTO, GeoDBCitiesSearchService } from '../proxy/destinations';
-import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { SearchIcon } from '../shared/icons/search-icon/search-icon';
-import { LocationIcon } from '../shared/icons/location-icon/location-icon';
-import { PopulationIcon } from '../shared/icons/population-icon/population-icon';
-import { MapIcon } from '../shared/icons/map-icon/map-icon';
-import { CitySearchForm } from '../city-search-form/city-search-form';
+import { CountryResponseDTO, DestinationDTO, DestinationService, RegionResponseDTO } from '../proxy/destinations';
+import { CitySearchForm, CitySearchFormModel } from '../city-search-form/city-search-form';
 import { DestinationsList } from '../destinations-list/destinations-list';
 
 @Component({
@@ -18,10 +12,14 @@ import { DestinationsList } from '../destinations-list/destinations-list';
 })
 export class HomeComponent implements OnInit {
   destinationsList: DestinationDTO[] = [];
+  countriesList: CountryResponseDTO[] = [];
+  regionsList: RegionResponseDTO[] = [];
   isLoading: boolean = false;
+  isLoadingRegions: boolean = false;
+  isLoadingCountries: boolean = false;
 
   constructor(
-    private citiesSearchService: GeoDBCitiesSearchService,
+    private destinationService: DestinationService
   ) 
   {}
 
@@ -29,20 +27,65 @@ export class HomeComponent implements OnInit {
     if (!this.hasLoggedIn) this.login();
   }
 
-  onSearch(namePrefix: string) {
+  onSearch(event: CitySearchFormModel) {
     if (this.isLoading) return;
 
+    const { namePrefix, region, country, minPopulation } = event;
     this.isLoading = true;
 
-    this.citiesSearchService.searchCitiesByRequest({ partialCityName: namePrefix }).subscribe((result) => {
-      this.destinationsList = result
+    this.destinationService.searchCities({
+      partialCityName: namePrefix,
+      region,
+      country,
+      minPopulation
+    }).subscribe((result) => {
+      this.destinationsList = result;
     }).add(() => {
       this.isLoading = false;
     });
   }
 
-  private authService = inject(AuthService);
+  onGetCountries(countryPrefix: string) {
+    if (!countryPrefix) return;
 
+    this.destinationService
+      .searchCountries(countryPrefix)
+      .subscribe((result) => {
+        this.countriesList = result;
+      })
+      .add(() => {
+        this.isLoadingCountries = false;
+      });
+  }
+  
+  onGetRegions(event: { countryCode: string; regionPrefix: string }) {
+    const { countryCode, regionPrefix } = event;
+
+    if (!countryCode) return;
+
+    this.destinationService
+      .searchRegions(
+        countryCode,
+        regionPrefix
+      )
+      .subscribe((result) => {
+        this.regionsList = result;
+      })
+      .add(() => {
+        this.isLoadingRegions = false;
+      });
+  }
+
+  onStartLoadingCountries() {
+    this.isLoadingCountries = true;
+  }
+
+  onStartLoadingRegions() {
+    this.isLoadingRegions = true;
+  }
+
+  private authService = inject(AuthService);
+  
   get hasLoggedIn(): boolean {
     return this.authService.isAuthenticated
   }

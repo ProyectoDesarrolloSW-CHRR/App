@@ -19,8 +19,7 @@ using Xunit;
 
 namespace TravelBuddy.Destinations
 {
-    public abstract class CalificationsAppService_Tests<TStartupModule>
-        : TravelBuddyApplicationTestBase<TStartupModule>
+    public abstract class CalificationsAppService_Tests<TStartupModule>: TravelBuddyApplicationTestBase<TStartupModule>
         where TStartupModule : IAbpModule
     {
         private readonly IDestinationAppService _destinationAppService;

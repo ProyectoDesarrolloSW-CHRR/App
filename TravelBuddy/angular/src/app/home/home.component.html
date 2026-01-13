@@ -325,6 +325,14 @@
 
 
 <app-city-search-form
+  [countriesList]="countriesList"
+  [regionsList]="regionsList"
+  [isLoadingCountries]="isLoadingCountries"
+  [isLoadingRegions]="isLoadingRegions"
+  (getCountries)="onGetCountries($event)"
+  (getRegions)="onGetRegions($event)"
+  (startLoadingCountries)="onStartLoadingCountries()"
+  (startLoadingRegions)="onStartLoadingRegions()"
   (search)="onSearch($event)">
 </app-city-search-form>
 

@@ -25,7 +25,17 @@ namespace TravelBuddy.Destinations
             _citySearchService = citySearchService;
         }
 
-        public async Task<List<DestinationDTO>> searchCitiesAsync(SearchByNameRequestDTO request)
+        public async Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix)
+        {
+            return await _citySearchService.searchRegions(CountryCode, regionNamePrefix);
+        }
+
+        public async Task<List<CountryResponseDTO>> searchCountriesAsync(string countryNamePrefix)
+        {
+            return await _citySearchService.searchCountries(countryNamePrefix);
+        }
+
+        public async Task<List<DestinationDTO>> searchCitiesAsync(SearchRequestDTO request)
         {
             return await _citySearchService.SearchCities(request);
         }
