@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Services;
+using static System.Net.WebRequestMethods;
 
 namespace TravelBuddy.Destinations
 {
@@ -197,6 +198,55 @@ namespace TravelBuddy.Destinations
             catch (Exception)
             {
                 return new List<DestinationDTO>();
+            }
+        }
+
+        public async Task<DestinationDTO> searchCityByApiId(int apiId)
+        {
+            var result = new DestinationDTO();
+
+            if (apiId <= 0)
+                return result;
+
+            var url = $"{BaseUrl}/cities/{apiId}";
+
+            var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
+            httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
+            httpRequest.Headers.Add("X-RapidAPI-Host", Host);
+
+            try
+            {
+                var response = await _httpClient.SendAsync(httpRequest);
+
+                if (!response.IsSuccessStatusCode)
+                    return result;
+
+                var json = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+
+                var data = doc.RootElement.GetProperty("data");
+
+                var city = JsonSerializer.Deserialize<CityDTO>(data.GetRawText());
+
+                if (city != null)
+                {
+                    var imageUrl = await GetCityImageAsync(city.wikiDataId);
+                    result = new DestinationDTO
+                    {
+                        Name = city.name,
+                        Country = city.country,
+                        Population = city.population,
+                        Latitude = city.latitude,
+                        Longitude = city.longitude,
+                        Image = imageUrl,
+                        ApiId = apiId
+                    };
+                }
+                return result;
+            }
+            catch (Exception)
+            {
+                return new DestinationDTO();
             }
         }
 

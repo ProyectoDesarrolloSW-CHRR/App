@@ -1,1 +1,41 @@
-<p>{{ id }}</p>
+<div class="destination-page">
+
+  <!-- COLUMNA IZQUIERDA -->
+  <aside class="destination-info">
+    <img
+      class="destination-image"
+      [src]="destination.image"
+      alt="Imagen del destino"
+    />
+      
+    <h2 class="destination-name">{{ destination.name }}</h2>
+    <p class="destination-country">{{ destination.country }}</p>
+    
+    <app-star-rating
+    [rating]="destination.avgCalification">
+    </app-star-rating>
+    <div class="destination-meta">
+      <p>Población: {{ destination.population }}</p>
+      <p>Latitud: {{ destination.latitude }}</p>
+      <p>Longitud: {{ destination.longitude }}</p>
+    </div>
+
+  </aside>
+
+    
+    <section class="destination-comments">
+      <h3>Comentarios</h3>
+    
+        <div
+            class="comment-card"
+            *ngFor="let cal of califications">
+            <span class="comment-author">{{ cal.userName }}</span>
+            <app-star-rating
+                [rating]="cal.rating">
+            </app-star-rating>
+            <p class="comment-text">{{ cal.comment }}</p>
+            <p class="comment-date">{{ cal.creationTime| date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+    
+    </section>
+</div>

@@ -63,6 +63,14 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
+  getDestinationByApiIdFromApiByApiId = (apiId: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, DestinationDTO>({
+      method: 'GET',
+      url: `/api/app/destination/destination-by-api-id-from-api/${apiId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<DestinationDTO>>({
       method: 'GET',

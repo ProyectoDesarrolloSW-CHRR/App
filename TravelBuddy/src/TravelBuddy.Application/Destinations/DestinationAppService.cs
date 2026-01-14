@@ -58,25 +58,45 @@ namespace TravelBuddy.Destinations
 
         public async Task<List<CalificationDTO>> GetCalifications(DestinationDTO destDTO)
         {
-            var destination = await this.GetByApiIdAsync(destDTO.ApiId);
-            if (destination != null)
-            {
+            try {
+                var destination = await this.GetByApiIdAsync(destDTO.ApiId);
+
                 return await _calificationService.GetCalificationsByDestinationIdAsync(destination.Id);
+            } catch (Exception) {
+                await this.CreateAsync(
+                    new CreateUpdateDestinationDTO
+                    {
+                        Name = destDTO.Name,
+                        Country = destDTO.Country,
+                        Latitude = destDTO.Latitude,
+                        Longitude = destDTO.Longitude,
+                        Image = destDTO.Image,
+                        ApiId = destDTO.ApiId
+                    }
+                );
+                return new List<CalificationDTO>();
             }
 
-            await this.CreateAsync(
-                new CreateUpdateDestinationDTO
-                {
-                    Name = destDTO.Name,
-                    Country = destDTO.Country,
-                    Latitude = destDTO.Latitude,
-                    Longitude = destDTO.Longitude,
-                    Image = destDTO.Image,
-                    ApiId = destDTO.ApiId
-                }
-            );
+        }
 
-            return new List<CalificationDTO>();
+        public async Task<DestinationDTO> GetDestinationByApiIdFromApi(int apiId)
+        {
+            var result = new DestinationDTO();
+
+            var destination = await _citySearchService.searchCityByApiId(apiId);
+
+            if (destination == null) return result;
+
+            var existing = await Repository.FirstOrDefaultAsync(d =>
+                    d.ApiId == destination.ApiId
+                );
+            if (existing != null)
+            {
+                var avgRating = await _calificationService.GetAvgCalification(existing.Id);
+                destination.AvgCalification = avgRating;
+            }
+
+            return destination;
         }
 
         public async Task<Guid> CreateCalification(DestinationDTO destDTO, int rating, string comment)

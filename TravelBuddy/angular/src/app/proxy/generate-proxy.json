@@ -1879,6 +1879,43 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
             },
+            "GetDestinationByApiIdFromApiByApiId": {
+              "uniqueName": "GetDestinationByApiIdFromApiByApiId",
+              "name": "GetDestinationByApiIdFromApi",
+              "httpMethod": "GET",
+              "url": "api/app/destination/destination-by-api-id-from-api/{apiId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "apiId",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "apiId",
+                  "name": "apiId",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.DestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
             "CreateCalificationByDestDTOAndRatingAndComment": {
               "uniqueName": "CreateCalificationByDestDTOAndRatingAndComment",
               "name": "CreateCalification",
@@ -2294,6 +2331,23 @@
                     "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
                     "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
                   }
+                },
+                {
+                  "name": "searchCityByApiId",
+                  "parametersOnMethod": [
+                    {
+                      "name": "apiId",
+                      "typeAsString": "System.Int32, System.Private.CoreLib",
+                      "type": "System.Int32",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.DestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+                  }
                 }
               ]
             }
@@ -2426,6 +2480,43 @@
               "returnValue": {
                 "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
                 "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
+            },
+            "searchCityByApiIdByApiId": {
+              "uniqueName": "searchCityByApiIdByApiId",
+              "name": "searchCityByApiId",
+              "httpMethod": "POST",
+              "url": "api/app/geo-dBCities-search/search-city-by-api-id/{apiId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "apiId",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "apiId",
+                  "name": "apiId",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.DestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.ICitySearchService"

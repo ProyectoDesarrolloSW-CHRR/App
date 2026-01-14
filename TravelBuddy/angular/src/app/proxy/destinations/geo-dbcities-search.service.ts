@@ -18,6 +18,14 @@ export class GeoDBCitiesSearchService {
     { apiName: this.apiName,...config });
   
 
+  searchCityByApiIdByApiId = (apiId: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, DestinationDTO>({
+      method: 'POST',
+      url: `/api/app/geo-dBCities-search/search-city-by-api-id/${apiId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   searchCountriesByCountryNamePrefix = (countryNamePrefix: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, CountryResponseDTO[]>({
       method: 'POST',
