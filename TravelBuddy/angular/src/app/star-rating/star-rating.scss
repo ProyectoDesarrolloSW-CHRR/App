@@ -20,3 +20,44 @@
   overflow: hidden;
   color: gold;
 }
+
+
+.stars {
+  display: flex;
+  font-size: 28px;
+}
+
+.star {
+  position: relative;
+  color: #ccc;
+}
+
+.star.full {
+  color: gold;
+}
+
+.star.half::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+  color: gold;
+}
+
+
+.star.clickable {
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.2s ease;
+}
+
+.stars:hover .star.clickable {
+  color: #ccc;
+}
+
+.stars .star.clickable:hover,
+.stars .star.clickable:has(~ .star.clickable:hover) {
+  color: #facc15;
+}
+
+

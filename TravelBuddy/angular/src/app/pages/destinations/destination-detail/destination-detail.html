@@ -1,6 +1,5 @@
 <div class="destination-page">
 
-  <!-- COLUMNA IZQUIERDA -->
   <aside class="destination-info">
     <img
       class="destination-image"
@@ -15,17 +14,29 @@
     [rating]="destination.avgCalification">
     </app-star-rating>
     <div class="destination-meta">
-      <p>Población: {{ destination.population }}</p>
-      <p>Latitud: {{ destination.latitude }}</p>
-      <p>Longitud: {{ destination.longitude }}</p>
+      <p>
+        <app-population-icon
+          [size]="16"
+          [stroke]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        {{ destination.population }} 
+      </p>
+      <p>
+        <app-location-icon
+          [size]="16"
+          [stroke]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        {{ destination.latitude }}, {{ destination.longitude }}
+      </p>
     </div>
 
   </aside>
 
     
     <section class="destination-comments">
-      <h3>Comentarios</h3>
-    
+      <h3>Comments</h3>
         <div
             class="comment-card"
             *ngFor="let cal of califications">
@@ -40,13 +51,29 @@
     </section>
 </div>
 
-<form (ngSubmit)="createCalification()">
-
-  <input 
-    type="text" 
-    name="comment"
-    placeholder="Comment" 
-    [(ngModel)]="comment"
-  />
-  <button type="submit">Submit</button>
-</form>
+<section class="add-comment-section">
+  <h3>Add Your Comment</h3>
+  <form (ngSubmit)="createCalification()" class="calification-form">
+  
+    <app-star-rating
+      [rating]="selectedRating"
+      [selectable]="true"
+      (ratingChange)="onRatingSelected($event)">
+    </app-star-rating>
+  
+    <textarea
+      class="comment-input"
+      name="comment"
+      [(ngModel)]="comment"
+      placeholder="Write your comment..."
+    ></textarea>
+  
+    <button
+      class="submit-btn"
+      type="submit"
+      [disabled]="selectedRating === 0 || comment.trim() === ''">
+      Submit
+    </button>
+  
+  </form>
+</section>

@@ -46,6 +46,14 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
+  getAvgCalificationByDestinationIdByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, number>({
+      method: 'GET',
+      url: `/api/app/destination/avg-calification-by-destination-id/${destinationId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   getByApiId = (apiId: number, config?: Partial<Rest.Config>) =>
     this.restService.request<any, DestinationDTO>({
       method: 'GET',

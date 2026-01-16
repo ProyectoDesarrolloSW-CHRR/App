@@ -2030,6 +2030,43 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
             },
+            "GetAvgCalificationByDestinationIdByDestinationId": {
+              "uniqueName": "GetAvgCalificationByDestinationIdByDestinationId",
+              "name": "GetAvgCalificationByDestinationId",
+              "httpMethod": "GET",
+              "url": "api/app/destination/avg-calification-by-destination-id/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Single",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
             "CreateAsyncByInput": {
               "uniqueName": "CreateAsyncByInput",
               "name": "CreateAsync",

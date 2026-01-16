@@ -25,6 +25,9 @@ public class TravelBuddyApplicationTestModule : AbpModule
         var citySearchServiceMock = Substitute.For<ICitySearchService>();
         context.Services.AddSingleton(citySearchServiceMock);
 
+        var calificationServiceMock = Substitute.For<ICalificationService>();
+        context.Services.AddSingleton(calificationServiceMock);
+
         var userId = Guid.Parse("11111111-1111-1111-1111-111111111111");
 
         var currentUser = Substitute.For<ICurrentUser>();

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.Uow;
 
 namespace TravelBuddy.Destinations
 {
@@ -137,5 +138,9 @@ namespace TravelBuddy.Destinations
             return ObjectMapper.Map<Destination, DestinationDTO>(destination);
         }
 
+        public async Task<float> GetAvgCalificationByDestinationId(Guid destinationId)
+        {
+            return await _calificationService.GetAvgCalification(destinationId);
+        }
     }
 }
