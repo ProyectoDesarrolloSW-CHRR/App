@@ -187,7 +187,9 @@ namespace TravelBuddy.Destinations
                             Population = city.population,
                             Latitude = city.latitude,
                             Longitude = city.longitude,
-                            Image = imageUrl,
+                            Image = string.IsNullOrWhiteSpace(imageUrl)
+                                ? TravelBuddyConsts.DefaultDestinationImage
+                                : imageUrl,
                             ApiId = city.id
                         });
                     }
@@ -238,7 +240,9 @@ namespace TravelBuddy.Destinations
                         Population = city.population,
                         Latitude = city.latitude,
                         Longitude = city.longitude,
-                        Image = imageUrl,
+                        Image = string.IsNullOrWhiteSpace(imageUrl)
+                        ? TravelBuddyConsts.DefaultDestinationImage
+                        : imageUrl,
                         ApiId = apiId
                     };
                 }
