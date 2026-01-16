@@ -41,6 +41,7 @@ export class HomeComponent implements OnInit {
       minPopulation,
     }).subscribe((result) => {
       this.destinationsList = result;
+      console.log(result);
     }).add(() => {
       this.isLoading = false;
     });

@@ -25,14 +25,24 @@
         />
         {{ city.latitude }}, {{ city.longitude }}
       </p>
-      <a href="https://www.google.com/maps/search/?api=1&query={{city.latitude}},{{city.longitude}}" target="_blank">
-        View in Maps
-        <app-map-icon
-          [size]="16"
-          [stroke]="'#3A5A80'"
-          [strokeWidth]="2"
-        />
-      </a>
+      <div class="destination-links">
+        <a href="https://www.google.com/maps/search/?api=1&query={{city.latitude}},{{city.longitude}}" target="_blank">
+          View in Maps
+          <app-map-icon
+            [size]="16"
+            [stroke]="'#3A5A80'"
+            [strokeWidth]="2"
+          />
+        </a>
+        <a href="/destinations/{{city.apiId}}">
+          View Details
+          <app-search-icon
+            [size]="16"
+            [stroke]="'#3A5A80'"
+            [strokeWidth]="2"
+          />
+        </a>
+      </div>
     </div>
   </div>
 </main>
