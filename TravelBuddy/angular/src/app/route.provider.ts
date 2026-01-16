@@ -18,4 +18,5 @@ function configureRoutes() {
         layout: eLayoutType.application,
       },
   ]);
+  
 }

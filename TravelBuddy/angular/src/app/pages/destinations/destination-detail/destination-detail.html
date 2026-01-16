@@ -6,13 +6,14 @@
       [src]="destination.image"
       alt="Imagen del destino"
     />
-      
+
     <h2 class="destination-name">{{ destination.name }}</h2>
     <p class="destination-country">{{ destination.country }}</p>
-    
+
     <app-star-rating
-    [rating]="destination.avgCalification">
+      [rating]="destination.avgCalification">
     </app-star-rating>
+
     <div class="destination-meta">
       <p>
         <app-population-icon
@@ -20,7 +21,7 @@
           [stroke]="'#1F3A59'"
           [strokeWidth]="2"
         />
-        {{ destination.population }} 
+        {{ destination.population }}
       </p>
       <p>
         <app-location-icon
@@ -31,49 +32,74 @@
         {{ destination.latitude }}, {{ destination.longitude }}
       </p>
     </div>
-
   </aside>
 
-    
-    <section class="destination-comments">
-      <h3>Comments</h3>
-        <div
-            class="comment-card"
-            *ngFor="let cal of califications">
-            <span class="comment-author">{{ cal.userName }}</span>
-            <app-star-rating
-                [rating]="cal.calification.rating">
-            </app-star-rating>
-            <p class="comment-text">{{ cal.calification.comment }}</p>
-            <p class="comment-date">{{ cal.calification.creationTime | date:'dd/MM/yyyy HH:mm' }}</p>
-        </div>
-    
-    </section>
+  <section class="destination-comments">
+    <h3>Comments</h3>
+
+    <div
+      class="comment-card"
+      *ngFor="let cal of califications">
+
+      <span class="comment-author">{{ cal.userName }}</span>
+      <span class="comment-edited" *ngIf="cal.calification.lastModificationTime">
+        (edited)
+      </span>
+      <app-star-rating
+        [rating]="cal.calification.rating">
+      </app-star-rating>
+
+      <p class="comment-text">{{ cal.calification.comment }}</p>
+      <p class="comment-date">
+        {{cal.calification.lastModificationTime ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm') : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm') }}
+      </p>
+
+      <a
+        [routerLink]="['/destinations', destination.apiId]"
+        fragment="comment-section"
+        type="button"
+        class="edit-btn"
+        *ngIf="cal.calification.userId === user.id"
+        (click)="onEdit(cal.calification)">
+
+        <app-edit-icon
+          [size]="20"
+          [color]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        Edit
+    </a>
+    </div>
+  </section>
 </div>
 
-<section class="add-comment-section">
-  <h3>Add Your Comment</h3>
-  <form (ngSubmit)="createCalification()" class="calification-form">
-  
+<section class="add-comment-section" id="comment-section">
+  <h3>
+    {{ editingCalification ? 'Edit Your Comment' : 'Add Your Comment' }}
+  </h3>
+
+  <form
+    class="calification-form"
+    (ngSubmit)="createUpdateCalification()">
+
     <app-star-rating
       [rating]="selectedRating"
       [selectable]="true"
       (ratingChange)="onRatingSelected($event)">
     </app-star-rating>
-  
+
     <textarea
       class="comment-input"
       name="comment"
       [(ngModel)]="comment"
-      placeholder="Write your comment..."
-    ></textarea>
-  
+      placeholder="Write your comment...">
+    </textarea>
+
     <button
       class="submit-btn"
       type="submit"
       [disabled]="selectedRating === 0 || comment.trim() === ''">
-      Submit
+      {{ editingCalification ? 'Update' : 'Submit' }}
     </button>
-  
   </form>
 </section>

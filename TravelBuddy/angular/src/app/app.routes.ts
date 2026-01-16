@@ -1,5 +1,9 @@
 import { authGuard, permissionGuard } from '@abp/ng.core';
-import { Routes } from '@angular/router';
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter, Routes } from '@angular/router';
+import { withInMemoryScrolling } from '@angular/router';
+
+
 
 export const APP_ROUTES: Routes = [
   {
@@ -28,3 +32,15 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('./pages/destinations/destinations.routes').then(c => c.DESTINATIONS_ROUTES),
   }
 ];
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(
+      APP_ROUTES,
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled'
+      })
+    )
+  ]
+};
