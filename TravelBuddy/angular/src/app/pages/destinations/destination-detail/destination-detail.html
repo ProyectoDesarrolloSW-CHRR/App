@@ -37,45 +37,54 @@
   <section class="destination-comments">
     <h3>Comments</h3>
 
-    <div
+    <article
       class="comment-card"
       *ngFor="let cal of califications">
-
-      <span class="comment-author">{{ cal.userName }}</span>
-      <span class="comment-edited" *ngIf="cal.calification.lastModificationTime">
-        (edited)
-      </span>
-      <app-star-rating
-        [rating]="cal.calification.rating">
-      </app-star-rating>
-
-      <p class="comment-text">{{ cal.calification.comment }}</p>
-      <p class="comment-date">
-        {{cal.calification.lastModificationTime ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm') : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm') }}
-      </p>
-
-      <a
-        [routerLink]="['/destinations', destination.apiId]"
-        fragment="comment-section"
-        type="button"
-        class="edit-btn"
-        *ngIf="cal.calification.userId === user.id"
-        (click)="onEdit(cal.calification)">
-
-        <app-edit-icon
-          [size]="20"
-          [color]="'#1F3A59'"
-          [strokeWidth]="2"
-        />
-        Edit
-    </a>
-    </div>
+        <header class="comment-header">
+          <div class="comment-author-section">
+            <span class="comment-author">{{ cal.userName }}</span>
+            <span class="comment-edited" *ngIf="cal.calification.lastModificationTime">
+              (edited)
+            </span>
+          </div>
+          <p class="comment-date">
+            {{
+              cal.calification.lastModificationTime 
+                ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm') 
+                : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm') 
+            }}
+          </p>
+        </header>
+        <aside>
+          <app-star-rating
+            [rating]="cal.calification.rating">
+          </app-star-rating>
+    
+          <p class="comment-text">{{ cal.calification.comment }}</p>
+    
+          <a
+            [routerLink]="['/destinations', destination.apiId]"
+            fragment="comment-section"
+            type="button"
+            class="edit-btn"
+            *ngIf="cal.calification.userId === user.id"
+            (click)="onEdit(cal.calification)">
+    
+            <app-edit-icon
+              [size]="20"
+              [color]="'#1F2937'"
+              [strokeWidth]="2"
+            />
+            Edit
+          </a>
+        </aside>
+    </article>
   </section>
 </div>
 
 <section class="add-comment-section" id="comment-section">
   <h3>
-    {{ editingCalification ? 'Edit Your Comment' : 'Add Your Comment' }}
+    {{ hasUserCalification() ? 'Edit Your Comment' : 'Add Your Comment' }}
   </h3>
 
   <form
@@ -99,7 +108,8 @@
       class="submit-btn"
       type="submit"
       [disabled]="selectedRating === 0 || comment.trim() === ''">
-      {{ editingCalification ? 'Update' : 'Submit' }}
+      {{ hasUserCalification() ? 'Update' : 'Submit' }}
     </button>
   </form>
 </section>
+

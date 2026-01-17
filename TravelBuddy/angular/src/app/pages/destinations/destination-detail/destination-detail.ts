@@ -32,10 +32,12 @@ export interface Calification {
 export class DestinationDetail implements OnInit {
   destination!: DestinationDTO;
   califications: Calification[] = [];
-  comment: string = '';
-  selectedRating: number = 0;
-  editingCalification: CalificationDTO | null = null;
+
+  comment = '';
+  selectedRating = 0;
+
   user: any;
+  userCalification: CalificationDTO | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -55,19 +57,22 @@ export class DestinationDetail implements OnInit {
         .getDestinationByApiIdFromApiByApiId(apiId)
         .subscribe(dest => {
           this.destination = dest;
-          this.getCalifications();
+          this.loadCalifications();
         });
     });
   }
 
-  getCalifications() {
+  loadCalifications() {
     this.califications = [];
+    this.userCalification = null;
 
     this.destinationService
       .getCalificationsByDestDTO(this.destination)
-      .subscribe(cals => {
-        cals.forEach(async cal => {
-          const user = await this.identityUserService.get(cal.userId).toPromise();
+      .subscribe(async cals => {
+        for (const cal of cals) {
+          const user = await this.identityUserService
+            .get(cal.userId)
+            .toPromise();
 
           const entry = {
             calification: cal,
@@ -76,11 +81,14 @@ export class DestinationDetail implements OnInit {
                 ? `${user.userName} (you)`
                 : user.userName
           };
-          console.log(entry);
-          user.id === this.user.id
-            ? this.califications.unshift(entry)
-            : this.califications.push(entry);
-        });
+
+          if (user.id === this.user.id) {
+            this.userCalification = cal;
+            this.califications.unshift(entry);
+          } else {
+            this.califications.push(entry);
+          }
+        }
       });
   }
 
@@ -89,7 +97,6 @@ export class DestinationDetail implements OnInit {
   }
 
   onEdit(cal: CalificationDTO) {
-    this.editingCalification = cal;
     this.selectedRating = cal.rating;
     this.comment = cal.comment;
 
@@ -101,25 +108,23 @@ export class DestinationDetail implements OnInit {
   }
 
   createUpdateCalification() {
-    if (this.selectedRating === 0) return;
+    if (!this.selectedRating || !this.comment.trim()) return;
 
-    if (this.editingCalification) {
-      this.destinationService.getByApiId(this.destination.apiId!).subscribe(destination => {
-
+    if (this.userCalification) {
       this.calificationService
-        .update(
-          this.editingCalification.id,
-          {
-            destinationId: destination.id,
-            rating: this.selectedRating,
-            comment: this.comment
-          })
+        .update(this.userCalification.id, {
+          destinationId: this.userCalification.destinationId,
+          rating: this.selectedRating,
+          comment: this.comment
+        })
         .subscribe(() => {
-          this.editingCalification!.rating = this.selectedRating;
-          this.editingCalification!.comment = this.comment;
+          this.userCalification!.rating = this.selectedRating;
+          this.userCalification!.comment = this.comment;
+          this.userCalification!.lastModificationTime = new Date();
+
           this.resetForm();
         });
-      });
+
       return;
     }
 
@@ -130,30 +135,18 @@ export class DestinationDetail implements OnInit {
         this.comment
       )
       .subscribe(() => {
-        this.califications.unshift({
-          calification: {
-            destinationId: this.destination.id,
-            userId: this.user.id,
-            rating: this.selectedRating,
-            comment: this.comment,
-            creationTime: new Date()
-          },
-          userName: `${this.user.userName} (you)`
-        });
-
         this.resetForm();
+        this.loadCalifications();
       });
   }
 
   resetForm() {
     this.comment = '';
     this.selectedRating = 0;
-    this.editingCalification = null;
   }
 
-  currentUserHasCalification(): boolean {
-    return this.califications.some(
-      cal => cal.calification.userId === this.user.id
-    );
+  hasUserCalification(): boolean {
+    return !!this.userCalification;
   }
 }
+

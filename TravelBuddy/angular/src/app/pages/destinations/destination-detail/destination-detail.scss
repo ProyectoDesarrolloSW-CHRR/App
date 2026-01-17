@@ -48,6 +48,18 @@
   margin-bottom: 12px;
 }
 
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.comment-author-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .comment-text {
   margin: 0 0 8px 0;
 }
@@ -57,6 +69,23 @@
   color: #666;
 }
 
+.edit-btn {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  justify-self: end;
+  color: #1f2937;
+  font-weight: 600;
+  border-radius: 5px;
+  padding: 5px 10px;
+  background-color: #facc15;
+}
+
+.edit-btn:hover {
+  background-color: #eab308;
+}
 
 .submit-btn {
   margin-top: 10px;
