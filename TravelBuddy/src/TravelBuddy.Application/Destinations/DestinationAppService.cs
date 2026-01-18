@@ -50,7 +50,10 @@ namespace TravelBuddy.Destinations
                 if (existing != null)
                 {
                     var avgRating = await _calificationService.GetAvgCalification(existing.Id);
+                    var countCalifiations = await _calificationService.GetCalificationsCount(existing.Id);
+
                     dest.AvgCalification = avgRating;
+                    dest.countCalifications = countCalifiations;
                 }
             }
 
@@ -94,7 +97,10 @@ namespace TravelBuddy.Destinations
             if (existing != null)
             {
                 var avgRating = await _calificationService.GetAvgCalification(existing.Id);
+                var countCalifications = await _calificationService.GetCalificationsCount(existing.Id);
+
                 destination.AvgCalification = avgRating;
+                destination.countCalifications = countCalifications;
             }
 
             return destination;
@@ -141,6 +147,11 @@ namespace TravelBuddy.Destinations
         public async Task<float> GetAvgCalificationByDestinationId(Guid destinationId)
         {
             return await _calificationService.GetAvgCalification(destinationId);
+        }
+        
+        public async Task<int> GetCalificationsCountByDestinationId(Guid destinationId)
+        {
+            return await _calificationService.GetCalificationsCount(destinationId);
         }
     }
 }

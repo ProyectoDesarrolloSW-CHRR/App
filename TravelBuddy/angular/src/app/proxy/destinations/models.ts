@@ -37,6 +37,7 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
   image?: string;
   apiId: number;
   avgCalification?: number;
+  countCalifications: number;
 }
 
 export interface RegionResponseDTO {

@@ -9,6 +9,7 @@ import { ConfigStateService } from '@abp/ng.core';
 import { LocationIcon } from 'src/app/shared/icons/location-icon/location-icon';
 import { PopulationIcon } from 'src/app/shared/icons/population-icon/population-icon';
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
+import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
 
 export interface Calification {
   calification: CalificationDTO;
@@ -24,7 +25,8 @@ export interface Calification {
     LocationIcon,
     PopulationIcon,
     EditIcon,
-    RouterModule
+    RouterModule,
+    DeleteIcon
   ],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
@@ -35,7 +37,7 @@ export class DestinationDetail implements OnInit {
 
   comment = '';
   selectedRating = 0;
-
+  
   user: any;
   userCalification: CalificationDTO | null = null;
 
@@ -138,6 +140,12 @@ export class DestinationDetail implements OnInit {
         this.resetForm();
         this.loadCalifications();
       });
+  }
+
+  deleteCalification(id: string) {
+    this.calificationService.delete(id).subscribe(() => {
+      this.loadCalifications();
+    })
   }
 
   resetForm() {

@@ -937,6 +937,23 @@
                   }
                 },
                 {
+                  "name": "GetCalificationsCount",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Int32",
+                    "typeSimple": "number"
+                  }
+                },
+                {
                   "name": "GetAsync",
                   "parametersOnMethod": [
                     {
@@ -1294,6 +1311,43 @@
               ],
               "returnValue": {
                 "type": "System.Single",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.ICalificationService"
+            },
+            "GetCalificationsCountByDestinationId": {
+              "uniqueName": "GetCalificationsCountByDestinationId",
+              "name": "GetCalificationsCount",
+              "httpMethod": "GET",
+              "url": "api/app/calification/califications-count/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Int32",
                 "typeSimple": "number"
               },
               "allowAnonymous": false,
@@ -1813,6 +1867,18 @@
                 },
                 {
                   "nameOnMethod": "destDTO",
+                  "name": "countCalifications",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
                   "name": "LastModificationTime",
                   "jsonName": null,
                   "type": "System.DateTime?",
@@ -2062,6 +2128,43 @@
               ],
               "returnValue": {
                 "type": "System.Single",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetCalificationsCountByDestinationIdByDestinationId": {
+              "uniqueName": "GetCalificationsCountByDestinationIdByDestinationId",
+              "name": "GetCalificationsCountByDestinationId",
+              "httpMethod": "GET",
+              "url": "api/app/destination/califications-count-by-destination-id/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Int32",
                 "typeSimple": "number"
               },
               "allowAnonymous": null,
@@ -5639,6 +5742,18 @@
           "jsonName": null,
           "type": "System.Single?",
           "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "countCalifications",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

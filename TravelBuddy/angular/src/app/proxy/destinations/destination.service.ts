@@ -66,7 +66,15 @@ export class DestinationService {
     this.restService.request<any, CalificationDTO[]>({
       method: 'GET',
       url: '/api/app/destination/califications',
-      params: { name: destDTO.name, country: destDTO.country, population: destDTO.population, latitude: destDTO.latitude, longitude: destDTO.longitude, image: destDTO.image, apiId: destDTO.apiId, avgCalification: destDTO.avgCalification, lastModificationTime: destDTO.lastModificationTime, lastModifierId: destDTO.lastModifierId, creationTime: destDTO.creationTime, creatorId: destDTO.creatorId, id: destDTO.id },
+      params: { name: destDTO.name, country: destDTO.country, population: destDTO.population, latitude: destDTO.latitude, longitude: destDTO.longitude, image: destDTO.image, apiId: destDTO.apiId, avgCalification: destDTO.avgCalification, countCalifications: destDTO.countCalifications, lastModificationTime: destDTO.lastModificationTime, lastModifierId: destDTO.lastModifierId, creationTime: destDTO.creationTime, creatorId: destDTO.creatorId, id: destDTO.id },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getCalificationsCountByDestinationIdByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, number>({
+      method: 'GET',
+      url: `/api/app/destination/califications-count-by-destination-id/${destinationId}`,
     },
     { apiName: this.apiName,...config });
   

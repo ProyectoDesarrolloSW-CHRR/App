@@ -19,6 +19,12 @@
   object-fit: cover;
 }
 
+.destination-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .destination-info {
   padding: 18px;
 }

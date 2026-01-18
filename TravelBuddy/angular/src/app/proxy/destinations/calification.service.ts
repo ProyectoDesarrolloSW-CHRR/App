@@ -51,6 +51,14 @@ export class CalificationService {
     { apiName: this.apiName,...config });
   
 
+  getCalificationsCountByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, number>({
+      method: 'GET',
+      url: `/api/app/calification/califications-count/${destinationId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<CalificationDTO>>({
       method: 'GET',

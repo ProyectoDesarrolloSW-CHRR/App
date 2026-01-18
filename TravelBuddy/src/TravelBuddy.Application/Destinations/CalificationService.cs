@@ -136,6 +136,13 @@ namespace TravelBuddy.Destinations
             return (float)sum / totalCount;
         }
 
+        public async Task<int> GetCalificationsCount(Guid destinationId)
+        {
+            var queryable = await _repository.GetQueryableAsync();
+            var califications = queryable.Where(c => c.DestinationId == destinationId);
+            var totalCount = await AsyncExecuter.CountAsync(califications);
+            return totalCount;
+        }
         public override async Task DeleteAsync(Guid id)
         {
             if (!_currentUser.IsAuthenticated)
@@ -172,7 +179,5 @@ namespace TravelBuddy.Destinations
 
             return new PagedResultDto<CalificationDTO>(totalCount, calificationsDTOList);
         }
-
-
     }
 }

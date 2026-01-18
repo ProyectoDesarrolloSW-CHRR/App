@@ -20,5 +20,7 @@ namespace TravelBuddy.Destinations
 
         public float? AvgCalification { get; set; } = 0;
 
+        public int countCalifications { get; set; } = 0;
+
     }
 }

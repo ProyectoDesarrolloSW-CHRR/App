@@ -22,6 +22,16 @@
   font-size: 22px;
 }
 
+.destination-rating {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.destination-rating p {
+  margin: 0;
+}
+
 .destination-country {
   color: #777;
   margin-bottom: 16px;
@@ -85,6 +95,24 @@
 
 .edit-btn:hover {
   background-color: #eab308;
+}
+
+.comment-actions {
+  display: flex;
+  justify-self: end;
+  gap: 10px;
+}
+
+.delete-btn {
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #1f2937;
+  font-weight: 600;
+  gap: 5px;
+  padding: 5px 10px;
+  border: none;
 }
 
 .submit-btn {
