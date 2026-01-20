@@ -46,24 +46,24 @@
         <header class="comment-header">
           <div class="comment-author-section">
             <span class="comment-author">{{ cal.userName }}</span>
-            <span class="comment-edited" *ngIf="cal.calification.lastModificationTime">
+            <span class="comment-edited" *ngIf="cal.lastModificationTime">
               (edited)
             </span>
           </div>
           <p class="comment-date">
             {{
-              cal.calification.lastModificationTime 
-                ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm') 
-                : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm') 
+              cal.lastModificationTime 
+                ? (cal.lastModificationTime | date:'dd/MM/yyyy HH:mm') 
+                : (cal.creationTime | date:'dd/MM/yyyy HH:mm') 
             }}
           </p>
         </header>
         <aside>
           <app-star-rating
-            [rating]="cal.calification.rating">
+            [rating]="cal.rating">
           </app-star-rating>
     
-          <p class="comment-text">{{ cal.calification.comment }}</p>
+          <p class="comment-text">{{ cal.comment }}</p>
     
           <div class="comment-actions">
             <a
@@ -71,8 +71,8 @@
               fragment="comment-section"
               type="button"
               class="edit-btn"
-              *ngIf="cal.calification.userId === user.id"
-              (click)="onEdit(cal.calification)">
+              *ngIf="cal.userId === user.id"
+              (click)="onEdit(cal)">
       
               <app-edit-icon
                 [size]="20"
@@ -84,8 +84,8 @@
   
             <button 
               class="delete-btn"
-              *ngIf="cal.calification.userId === user.id"
-              (click)="deleteCalification(cal.calification.id)"
+              *ngIf="cal.userId === user.id"
+              (click)="deleteCalification(cal.id)"
               >
                 <app-delete-icon
                   [size]="20"

@@ -86,24 +86,30 @@ namespace TravelBuddy.Destinations
         public async Task<DestinationDTO> GetDestinationByApiIdFromApi(int apiId)
         {
             var result = new DestinationDTO();
-
-            var destination = await _citySearchService.searchCityByApiId(apiId);
-
-            if (destination == null) return result;
-
-            var existing = await Repository.FirstOrDefaultAsync(d =>
-                    d.ApiId == destination.ApiId
-                );
-            if (existing != null)
+            try
             {
-                var avgRating = await _calificationService.GetAvgCalification(existing.Id);
-                var countCalifications = await _calificationService.GetCalificationsCount(existing.Id);
 
-                destination.AvgCalification = avgRating;
-                destination.countCalifications = countCalifications;
+                var destination = await _citySearchService.searchCityByApiId(apiId);
+
+                if (destination == null) return result;
+
+                var existing = await Repository.FirstOrDefaultAsync(d =>
+                        d.ApiId == destination.ApiId
+                    );
+                if (existing != null)
+                {
+                    var avgRating = await _calificationService.GetAvgCalification(existing.Id);
+                    var countCalifications = await _calificationService.GetCalificationsCount(existing.Id);
+
+                    destination.AvgCalification = avgRating;
+                    destination.countCalifications = countCalifications;
+                }
+
+                return destination;
+            } catch (Exception)
+            {
+                return result;
             }
-
-            return destination;
         }
 
         public async Task<Guid> CreateCalification(DestinationDTO destDTO, int rating, string comment)

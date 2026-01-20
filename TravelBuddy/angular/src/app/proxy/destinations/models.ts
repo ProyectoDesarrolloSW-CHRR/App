@@ -3,6 +3,7 @@ import type { AuditedEntityDto } from '@abp/ng.core';
 export interface CalificationDTO extends AuditedEntityDto<string> {
   destinationId?: string;
   userId?: string;
+  userName?: string;
   rating: number;
   comment?: string;
 }

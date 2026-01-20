@@ -112,6 +112,7 @@ public class TravelBuddyDbContext :
             c.ConfigureByConvention();
             c.Property(c => c.Rating).IsRequired();
             c.Property(c => c.Comment).HasMaxLength(255);
+            c.Property(c => c.UserName).IsRequired();
             c.HasOne<Destination>().WithMany().HasForeignKey(c => c.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
             c.HasOne<IdentityUser>().WithMany().HasForeignKey(c => c.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
         });

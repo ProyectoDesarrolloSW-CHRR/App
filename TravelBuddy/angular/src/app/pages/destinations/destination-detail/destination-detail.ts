@@ -3,19 +3,12 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { StarRatingComponent } from 'src/app/star-rating/star-rating';
 import { DestinationDTO, DestinationService, CalificationDTO, CalificationService } from 'src/app/proxy/destinations';
 import { CommonModule } from '@angular/common';
-import { IdentityUserService } from '@abp/ng.identity/proxy';
 import { FormsModule } from '@angular/forms';
-import { ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { LocationIcon } from 'src/app/shared/icons/location-icon/location-icon';
 import { PopulationIcon } from 'src/app/shared/icons/population-icon/population-icon';
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
-
-export interface Calification {
-  calification: CalificationDTO;
-  userName: string;
-}
-
 @Component({
   selector: 'app-destination-detail',
   imports: [
@@ -33,7 +26,7 @@ export interface Calification {
 })
 export class DestinationDetail implements OnInit {
   destination!: DestinationDTO;
-  califications: Calification[] = [];
+  califications: CalificationDTO[] = [];
 
   comment = '';
   selectedRating = 0;
@@ -44,13 +37,15 @@ export class DestinationDetail implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private destinationService: DestinationService,
-    private identityUserService: IdentityUserService,
     private config: ConfigStateService,
+    private authService: AuthService,
     private calificationService: CalificationService
   ) {}
 
   ngOnInit() {
     this.user = this.config.getOne('currentUser');
+
+    if (!this.user) this.authService.navigateToLogin()
 
     this.route.paramMap.subscribe(params => {
       const apiId = Number(params.get('apiId'));
@@ -72,23 +67,15 @@ export class DestinationDetail implements OnInit {
       .getCalificationsByDestDTO(this.destination)
       .subscribe(async cals => {
         for (const cal of cals) {
-          const user = await this.identityUserService
-            .get(cal.userId)
-            .toPromise();
+          const username = cal.creatorId === this.user.id ? `${cal.userName} (you)` : cal.userName
 
-          const entry = {
-            calification: cal,
-            userName:
-              user.id === this.user.id
-                ? `${user.userName} (you)`
-                : user.userName
-          };
+          cal.userName = username
 
-          if (user.id === this.user.id) {
+          if (cal.creatorId === this.user.id) {
             this.userCalification = cal;
-            this.califications.unshift(entry);
+            this.califications.unshift(cal);
           } else {
-            this.califications.push(entry);
+            this.califications.push(cal);
           }
         }
       });
