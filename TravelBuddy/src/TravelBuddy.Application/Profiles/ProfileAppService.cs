@@ -9,21 +9,29 @@ using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Uow;
 using Volo.Abp.Identity;
 using Microsoft.AspNetCore.Authorization;
+using Volo.Abp.Users;
+using Volo.Abp.Authorization;
 
 namespace TravelBuddy.Profiles;
 
 [Authorize] 
-public class PublicUserAppService : ApplicationService
+public class ProfileAppService : ApplicationService
 {
     private readonly IIdentityUserRepository _userRepository;
+    private readonly ICurrentUser _currentUser;
 
-    public PublicUserAppService(IIdentityUserRepository userRepository)
+    public ProfileAppService(IIdentityUserRepository userRepository, ICurrentUser currentUser)
     {
         _userRepository = userRepository;
+        _currentUser = currentUser;
     }
 
     public async Task<PublicProfileDTO> GetProfileAsync(Guid id)
     {
+        if (!_currentUser.IsAuthenticated)
+        {
+            throw new AbpAuthorizationException("You must be logged in to see other profiles");
+        }
         var user = await _userRepository.GetAsync(id);
         return new PublicProfileDTO
         {
@@ -34,6 +42,10 @@ public class PublicUserAppService : ApplicationService
 
     public async Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName)
     {
+        if (!_currentUser.IsAuthenticated)
+        {
+            throw new AbpAuthorizationException("You must be logged in to see other profiles");
+        }
         var user = await _userRepository.FindByNormalizedUserNameAsync(userName);
         return new PublicProfileDTO
         {
@@ -42,18 +54,23 @@ public class PublicUserAppService : ApplicationService
         };
     }
 
-    public async Task<List<PublicProfileDTO>> GetProfilesByUsernameAsync(string partialUserName)
-{
-    var users = await _userRepository.GetListAsync(
-        sorting: "UserName", 
-        filter: partialUserName, 
-        maxResultCount: 10
-    );
-
-    return users.Select(user => new PublicProfileDTO
+    public async Task<List<PublicProfileDTO>> GetProfilesByUsernameAsync(string partialUserName, int skipCount = 0)
     {
-        Id = user.Id,
-        UserName = user.UserName
-    }).ToList();
-}
+        if (!_currentUser.IsAuthenticated)
+        {
+            throw new AbpAuthorizationException("You must be logged in to see other profiles");
+        }
+        var users = await _userRepository.GetListAsync(
+            sorting: "UserName", 
+            filter: partialUserName, 
+            maxResultCount: 10,
+            skipCount: skipCount
+        );
+
+        return users.Select(user => new PublicProfileDTO
+        {
+            Id = user.Id,
+            UserName = user.UserName
+        }).ToList();
+    }
 }
