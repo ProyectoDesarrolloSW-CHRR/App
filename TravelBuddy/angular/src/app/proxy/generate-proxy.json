@@ -886,6 +886,40 @@
               "name": "ICalificationService",
               "methods": [
                 {
+                  "name": "GetAvgCalification",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Single",
+                    "typeSimple": "number"
+                  }
+                },
+                {
+                  "name": "GetCalificationsByDestinationIdAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.CalificationDTO]"
+                  }
+                },
+                {
                   "name": "GetListForUser",
                   "parametersOnMethod": [
                     {
@@ -900,6 +934,23 @@
                   "returnValue": {
                     "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationDTO>",
                     "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationDTO>"
+                  }
+                },
+                {
+                  "name": "GetCalificationsCount",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Int32",
+                    "typeSimple": "number"
                   }
                 },
                 {
@@ -1154,6 +1205,43 @@
               "allowAnonymous": false,
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.CalificationDTO,TravelBuddy.Destinations.CalificationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
             },
+            "GetCalificationsByDestinationIdAsyncByDestinationId": {
+              "uniqueName": "GetCalificationsByDestinationIdAsyncByDestinationId",
+              "name": "GetCalificationsByDestinationIdAsync",
+              "httpMethod": "GET",
+              "url": "api/app/calification/califications-by-destination-id/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.CalificationDTO]"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.ICalificationService"
+            },
             "GetAsyncById": {
               "uniqueName": "GetAsyncById",
               "name": "GetAsync",
@@ -1190,6 +1278,80 @@
               },
               "allowAnonymous": false,
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.CalificationDTO,TravelBuddy.Destinations.CalificationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+            },
+            "GetAvgCalificationByDestinationId": {
+              "uniqueName": "GetAvgCalificationByDestinationId",
+              "name": "GetAvgCalification",
+              "httpMethod": "GET",
+              "url": "api/app/calification/avg-calification/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Single",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.ICalificationService"
+            },
+            "GetCalificationsCountByDestinationId": {
+              "uniqueName": "GetCalificationsCountByDestinationId",
+              "name": "GetCalificationsCount",
+              "httpMethod": "GET",
+              "url": "api/app/calification/califications-count/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Int32",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.ICalificationService"
             },
             "DeleteAsyncById": {
               "uniqueName": "DeleteAsyncById",
@@ -1590,6 +1752,424 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
+            "GetCalificationsByDestDTO": {
+              "uniqueName": "GetCalificationsByDestDTO",
+              "name": "GetCalifications",
+              "httpMethod": "GET",
+              "url": "api/app/destination/califications",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destDTO",
+                  "typeAsString": "TravelBuddy.Destinations.DestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.DestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Name",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Country",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Population",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Latitude",
+                  "jsonName": null,
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Longitude",
+                  "jsonName": null,
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Image",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "ApiId",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "AvgCalification",
+                  "jsonName": null,
+                  "type": "System.Single?",
+                  "typeSimple": "number?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "countCalifications",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "LastModificationTime",
+                  "jsonName": null,
+                  "type": "System.DateTime?",
+                  "typeSimple": "string?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "LastModifierId",
+                  "jsonName": null,
+                  "type": "System.Guid?",
+                  "typeSimple": "string?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "CreationTime",
+                  "jsonName": null,
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "CreatorId",
+                  "jsonName": null,
+                  "type": "System.Guid?",
+                  "typeSimple": "string?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                },
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "Id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "destDTO"
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.CalificationDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetDestinationByApiIdFromApiByApiId": {
+              "uniqueName": "GetDestinationByApiIdFromApiByApiId",
+              "name": "GetDestinationByApiIdFromApi",
+              "httpMethod": "GET",
+              "url": "api/app/destination/destination-by-api-id-from-api/{apiId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "apiId",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "apiId",
+                  "name": "apiId",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.DestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "CreateCalificationByDestDTOAndRatingAndComment": {
+              "uniqueName": "CreateCalificationByDestDTOAndRatingAndComment",
+              "name": "CreateCalification",
+              "httpMethod": "POST",
+              "url": "api/app/destination/calification",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destDTO",
+                  "typeAsString": "TravelBuddy.Destinations.DestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.DestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "rating",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "comment",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destDTO",
+                  "name": "destDTO",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Destinations.DestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "rating",
+                  "name": "rating",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "comment",
+                  "name": "comment",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Guid",
+                "typeSimple": "string"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetByApiIdAsyncByApiId": {
+              "uniqueName": "GetByApiIdAsyncByApiId",
+              "name": "GetByApiIdAsync",
+              "httpMethod": "GET",
+              "url": "api/app/destination/by-api-id/{apiId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "apiId",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "apiId",
+                  "name": "apiId",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.DestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetAvgCalificationByDestinationIdByDestinationId": {
+              "uniqueName": "GetAvgCalificationByDestinationIdByDestinationId",
+              "name": "GetAvgCalificationByDestinationId",
+              "httpMethod": "GET",
+              "url": "api/app/destination/avg-calification-by-destination-id/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Single",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetCalificationsCountByDestinationIdByDestinationId": {
+              "uniqueName": "GetCalificationsCountByDestinationIdByDestinationId",
+              "name": "GetCalificationsCountByDestinationId",
+              "httpMethod": "GET",
+              "url": "api/app/destination/califications-count-by-destination-id/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Int32",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
             "CreateAsyncByInput": {
               "uniqueName": "CreateAsyncByInput",
               "name": "CreateAsync",
@@ -1891,6 +2471,23 @@
                     "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
                     "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
                   }
+                },
+                {
+                  "name": "searchCityByApiId",
+                  "parametersOnMethod": [
+                    {
+                      "name": "apiId",
+                      "typeAsString": "System.Int32, System.Private.CoreLib",
+                      "type": "System.Int32",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.DestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+                  }
                 }
               ]
             }
@@ -2023,6 +2620,43 @@
               "returnValue": {
                 "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
                 "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
+            },
+            "searchCityByApiIdByApiId": {
+              "uniqueName": "searchCityByApiIdByApiId",
+              "name": "searchCityByApiId",
+              "httpMethod": "POST",
+              "url": "api/app/geo-dBCities-search/search-city-by-api-id/{apiId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "apiId",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "apiId",
+                  "name": "apiId",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.DestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
@@ -4816,6 +5450,18 @@
           "regex": null
         },
         {
+          "name": "UserName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "Rating",
           "jsonName": null,
           "type": "System.Int32",
@@ -4997,6 +5643,18 @@
           "minimum": null,
           "maximum": null,
           "regex": null
+        },
+        {
+          "name": "ApiId",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
         }
       ]
     },
@@ -5072,6 +5730,42 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ApiId",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "AvgCalification",
+          "jsonName": null,
+          "type": "System.Single?",
+          "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "countCalifications",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

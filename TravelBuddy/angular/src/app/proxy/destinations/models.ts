@@ -3,6 +3,7 @@ import type { AuditedEntityDto } from '@abp/ng.core';
 export interface CalificationDTO extends AuditedEntityDto<string> {
   destinationId?: string;
   userId?: string;
+  userName?: string;
   rating: number;
   comment?: string;
 }
@@ -25,6 +26,7 @@ export interface CreateUpdateDestinationDTO {
   latitude: number;
   longitude: number;
   image: string;
+  apiId: number;
 }
 
 export interface DestinationDTO extends AuditedEntityDto<string> {
@@ -34,6 +36,9 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
   latitude: number;
   longitude: number;
   image?: string;
+  apiId: number;
+  avgCalification?: number;
+  countCalifications: number;
 }
 
 export interface RegionResponseDTO {

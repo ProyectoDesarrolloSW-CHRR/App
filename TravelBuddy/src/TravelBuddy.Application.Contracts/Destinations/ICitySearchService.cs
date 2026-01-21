@@ -12,5 +12,6 @@ namespace TravelBuddy.Destinations
         Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix);
         Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request);
 
+        Task<DestinationDTO> searchCityByApiId(int apiId);
     }
 }

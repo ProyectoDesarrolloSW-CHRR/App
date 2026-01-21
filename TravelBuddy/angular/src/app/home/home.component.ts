@@ -30,6 +30,7 @@ export class HomeComponent implements OnInit {
   onSearch(event: CitySearchFormModel) {
     if (this.isLoading) return;
 
+
     const { namePrefix, region, country, minPopulation } = event;
     this.isLoading = true;
 
@@ -37,9 +38,10 @@ export class HomeComponent implements OnInit {
       partialCityName: namePrefix,
       region,
       country,
-      minPopulation
+      minPopulation,
     }).subscribe((result) => {
       this.destinationsList = result;
+      console.log(result);
     }).add(() => {
       this.isLoading = false;
     });

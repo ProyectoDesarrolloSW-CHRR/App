@@ -98,6 +98,7 @@ public class TravelBuddyDbContext :
             d.Property(d => d.Population).IsRequired();
             d.Property(d => d.Country).IsRequired();
             d.Property(d => d.Image).IsRequired();
+            d.Property(d => d.ApiId).IsRequired();
             d.OwnsOne(d => d.Coordinates, coord =>
             {
                 coord.Property(c => c.Latitude).HasColumnName("Latitude").IsRequired();
@@ -111,6 +112,7 @@ public class TravelBuddyDbContext :
             c.ConfigureByConvention();
             c.Property(c => c.Rating).IsRequired();
             c.Property(c => c.Comment).HasMaxLength(255);
+            c.Property(c => c.UserName).IsRequired();
             c.HasOne<Destination>().WithMany().HasForeignKey(c => c.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
             c.HasOne<IdentityUser>().WithMany().HasForeignKey(c => c.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
         });

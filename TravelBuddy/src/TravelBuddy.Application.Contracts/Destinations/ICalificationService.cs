@@ -15,6 +15,12 @@ namespace TravelBuddy.Destinations
             PagedAndSortedResultRequestDto,
             CreateUpdateCalificationDTO>
     {
+
+        public Task<float> GetAvgCalification(Guid destinationId);
+
+        public Task<List<CalificationDTO>> GetCalificationsByDestinationIdAsync(Guid destinationId);
         public Task<PagedResultDto<CalificationDTO>> GetListForUser(PagedAndSortedResultRequestDto input);
+
+        public Task<int> GetCalificationsCount(Guid destinationId);
     }
 }

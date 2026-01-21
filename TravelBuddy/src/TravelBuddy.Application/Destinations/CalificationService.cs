@@ -53,6 +53,7 @@ namespace TravelBuddy.Destinations
 
             var calification = ObjectMapper.Map<CreateUpdateCalificationDTO, Calification>(input);
             calification.UserId = _currentUser.Id.Value;
+            calification.UserName = _currentUser.UserName;
 
             await _repository.InsertAsync(calification);
 
@@ -99,18 +100,50 @@ namespace TravelBuddy.Destinations
             return new PagedResultDto<CalificationDTO>(totalCount, calificationsDTOList);
         }
 
+        public async Task<List<CalificationDTO>> GetCalificationsByDestinationIdAsync(Guid destinationId)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to see califications.");
+            }
+
+            var queryable = await _repository.GetQueryableAsync();
+            queryable = queryable.Where(c => c.DestinationId == destinationId);
+            var items = await AsyncExecuter.ToListAsync(queryable);
+            var calificationsDTOList = ObjectMapper.Map<List<Calification>, List<CalificationDTO>>(items);
+            return calificationsDTOList;
+        }
         public override async Task<CalificationDTO> GetAsync(Guid id)
         {
             if (!_currentUser.IsAuthenticated)
             {
-                throw new AbpAuthorizationException("You must be logged in to update a calification.");
+                throw new AbpAuthorizationException("You must be logged in to see califications.");
             }
 
             var calification = await _repository.GetAsync(id);
 
             return ObjectMapper.Map<Calification, CalificationDTO>(calification);
         }
+        public async Task<float> GetAvgCalification(Guid destinationId)
+        {
+            var queryable = await _repository.GetQueryableAsync();
+            var califications = queryable.Where(c => c.DestinationId == destinationId);
+            var totalCount = await AsyncExecuter.CountAsync(califications);
+            if (totalCount == 0)
+            {
+                return 0;
+            }
+            var sum = await AsyncExecuter.SumAsync(califications.Select(c => c.Rating));
+            return (float)sum / totalCount;
+        }
 
+        public async Task<int> GetCalificationsCount(Guid destinationId)
+        {
+            var queryable = await _repository.GetQueryableAsync();
+            var califications = queryable.Where(c => c.DestinationId == destinationId);
+            var totalCount = await AsyncExecuter.CountAsync(califications);
+            return totalCount;
+        }
         public override async Task DeleteAsync(Guid id)
         {
             if (!_currentUser.IsAuthenticated)
@@ -147,7 +180,5 @@ namespace TravelBuddy.Destinations
 
             return new PagedResultDto<CalificationDTO>(totalCount, calificationsDTOList);
         }
-
-
     }
 }

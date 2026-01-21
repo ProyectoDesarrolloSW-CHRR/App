@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Services;
+using static System.Net.WebRequestMethods;
 
 namespace TravelBuddy.Destinations
 {
@@ -24,7 +25,7 @@ namespace TravelBuddy.Destinations
         public async Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix)
         {
             var result = new List<CountryResponseDTO>();
-            
+
             if (string.IsNullOrWhiteSpace(countryNamePrefix))
                 return result;
 
@@ -126,13 +127,16 @@ namespace TravelBuddy.Destinations
             {
                 queryParams.Add($"minPopulation={request.MinPopulation.Value}");
             }
-            else {
-                if (!request.MinPopulation.HasValue) {
+            else
+            {
+                if (!request.MinPopulation.HasValue)
+                {
                     queryParams.Add($"minPopulation=0");
                 }
-                else{
+                else
+                {
                     return result;
-                } 
+                }
             }
 
             queryParams.Add("limit=5");
@@ -153,12 +157,13 @@ namespace TravelBuddy.Destinations
 
                 url = $"{BaseUrl}/cities?{string.Join("&", queryParams)}";
             }
-            
+
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
             httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
             httpRequest.Headers.Add("X-RapidAPI-Host", Host);
 
-            try {
+            try
+            {
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode)
@@ -182,15 +187,70 @@ namespace TravelBuddy.Destinations
                             Population = city.population,
                             Latitude = city.latitude,
                             Longitude = city.longitude,
-                            Image = imageUrl
+                            Image = string.IsNullOrWhiteSpace(imageUrl)
+                                ? TravelBuddyConsts.DefaultDestinationImage
+                                : imageUrl,
+                            ApiId = city.id
                         });
                     }
                 }
 
                 return result;
             }
-            catch (Exception) {
+            catch (Exception)
+            {
                 return new List<DestinationDTO>();
+            }
+        }
+
+        public async Task<DestinationDTO> searchCityByApiId(int apiId)
+        {
+            var result = new DestinationDTO();
+
+            if (apiId <= 0)
+                return result;
+
+            var url = $"{BaseUrl}/cities/{apiId}";
+
+            var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
+            httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
+            httpRequest.Headers.Add("X-RapidAPI-Host", Host);
+
+            try
+            {
+                var response = await _httpClient.SendAsync(httpRequest);
+
+                if (!response.IsSuccessStatusCode)
+                    return result;
+
+                var json = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+
+                var data = doc.RootElement.GetProperty("data");
+
+                var city = JsonSerializer.Deserialize<CityDTO>(data.GetRawText());
+
+                if (city != null)
+                {
+                    var imageUrl = await GetCityImageAsync(city.wikiDataId);
+                    result = new DestinationDTO
+                    {
+                        Name = city.name,
+                        Country = city.country,
+                        Population = city.population,
+                        Latitude = city.latitude,
+                        Longitude = city.longitude,
+                        Image = string.IsNullOrWhiteSpace(imageUrl)
+                        ? TravelBuddyConsts.DefaultDestinationImage
+                        : imageUrl,
+                        ApiId = apiId
+                    };
+                }
+                return result;
+            }
+            catch (Exception)
+            {
+                return new DestinationDTO();
             }
         }
 

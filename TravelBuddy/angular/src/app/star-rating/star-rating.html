@@ -1,0 +1,10 @@
+<div class="stars">
+  <span
+    *ngFor="let star of stars; let i = index"
+    class="star"
+    [ngClass]="star"
+    (click)="selectStar(i)"
+    [class.clickable]="selectable">
+    ★
+  </span>
+</div>

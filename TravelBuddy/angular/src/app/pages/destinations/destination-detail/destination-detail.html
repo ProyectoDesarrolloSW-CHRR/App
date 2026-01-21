@@ -1,0 +1,134 @@
+<div class="destination-page">
+
+  <aside class="destination-info">
+    <img
+      class="destination-image"
+      [src]="destination.image"
+      alt="Imagen del destino"
+    />
+
+    <h2 class="destination-name">{{ destination.name }}</h2>
+    <p class="destination-country">{{ destination.country }}</p>
+
+    <div class="destination-rating">
+      <app-star-rating
+        [rating]="destination.avgCalification">
+      </app-star-rating>
+      <p>({{ destination.countCalifications }})</p>
+    </div>
+
+    <div class="destination-meta">
+      <p>
+        <app-population-icon
+          [size]="16"
+          [stroke]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        {{ destination.population }}
+      </p>
+      <p>
+        <app-location-icon
+          [size]="16"
+          [stroke]="'#1F3A59'"
+          [strokeWidth]="2"
+        />
+        {{ destination.latitude }}, {{ destination.longitude }}
+      </p>
+    </div>
+  </aside>
+
+  <section class="destination-comments">
+    <h3>Comments</h3>
+
+    <article
+      class="comment-card"
+      *ngFor="let cal of califications">
+        <header class="comment-header">
+          <div class="comment-author-section">
+            <span class="comment-author">{{ cal.userName }}</span>
+            <span class="comment-edited" *ngIf="cal.lastModificationTime">
+              (edited)
+            </span>
+          </div>
+          <p class="comment-date">
+            {{
+              cal.lastModificationTime 
+                ? (cal.lastModificationTime | date:'dd/MM/yyyy HH:mm') 
+                : (cal.creationTime | date:'dd/MM/yyyy HH:mm') 
+            }}
+          </p>
+        </header>
+        <aside>
+          <app-star-rating
+            [rating]="cal.rating">
+          </app-star-rating>
+    
+          <p class="comment-text">{{ cal.comment }}</p>
+    
+          <div class="comment-actions">
+            <a
+              [routerLink]="['/destinations', destination.apiId]"
+              fragment="comment-section"
+              type="button"
+              class="edit-btn"
+              *ngIf="cal.userId === user.id"
+              (click)="onEdit(cal)">
+      
+              <app-edit-icon
+                [size]="20"
+                [color]="'#1F2937'"
+                [strokeWidth]="2"
+              />
+              Edit
+            </a>
+  
+            <button 
+              class="delete-btn"
+              *ngIf="cal.userId === user.id"
+              (click)="deleteCalification(cal.id)"
+              >
+                <app-delete-icon
+                  [size]="20"
+                  [color]="'#1f2937'"
+                  [strokeWidth]="2"
+                >
+                </app-delete-icon>
+              Delete
+            </button>
+          </div>
+        </aside>
+    </article>
+  </section>
+</div>
+
+<section class="add-comment-section" id="comment-section">
+  <h3>
+    {{ hasUserCalification() ? 'Edit Your Comment' : 'Add Your Comment' }}
+  </h3>
+
+  <form
+    class="calification-form"
+    (ngSubmit)="createUpdateCalification()">
+
+    <app-star-rating
+      [rating]="selectedRating"
+      [selectable]="true"
+      (ratingChange)="onRatingSelected($event)">
+    </app-star-rating>
+
+    <textarea
+      class="comment-input"
+      name="comment"
+      [(ngModel)]="comment"
+      placeholder="Write your comment...">
+    </textarea>
+
+    <button
+      class="submit-btn"
+      type="submit"
+      [disabled]="selectedRating === 0 || comment.trim() === ''">
+      {{ hasUserCalification() ? 'Update' : 'Submit' }}
+    </button>
+  </form>
+</section>
+
