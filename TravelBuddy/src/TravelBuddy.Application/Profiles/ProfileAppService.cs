@@ -1,17 +1,19 @@
+using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TravelBuddy.Destinations;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
-using Volo.Abp.Domain.Repositories;
-using Volo.Abp.Uow;
-using Volo.Abp.Identity;
-using Microsoft.AspNetCore.Authorization;
-using Volo.Abp.Users;
 using Volo.Abp.Authorization;
-using TravelBuddy.Destinations;
+using Volo.Abp.Data;
+using Volo.Abp.Domain.Repositories;
+using Volo.Abp.Identity;
+using Volo.Abp.Uow;
+using Volo.Abp.Users;
+using static Volo.Abp.Identity.Settings.IdentitySettingNames;
 
 namespace TravelBuddy.Profiles;
 
@@ -37,7 +39,14 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         return new PublicProfileDTO
         {
             Id = user.Id,
-            UserName = user.UserName
+            UserName = user.UserName,
+            Name = user.Name,
+            Surname = user.Surname,
+            Email = user.Email,
+            ProfilePhoto = user.GetProperty<string>("ProfilePhoto"),
+            ByMail = user.GetProperty<bool>("NotificationByMail"),
+            ByScreen = user.GetProperty<bool>("NotificationByScreen"),
+            WeeklySummary = user.GetProperty<bool>("WeeklySummary"),
         };
     }
 
@@ -51,7 +60,14 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         return new PublicProfileDTO
         {
             Id = user.Id,
-            UserName = user.UserName
+            UserName = user.UserName,
+            Name = user.Name,
+            Surname = user.Surname,
+            Email = user.Email,
+            ProfilePhoto = user.GetProperty<string>("ProfilePhoto"),
+            ByMail = user.GetProperty<bool>("NotificationByMail"),
+            ByScreen = user.GetProperty<bool>("NotificationByScreen"),
+            WeeklySummary = user.GetProperty<bool>("WeeklySummary"),
         };
     }
 
@@ -71,7 +87,14 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         return users.Select(user => new PublicProfileDTO
         {
             Id = user.Id,
-            UserName = user.UserName
+            UserName = user.UserName,
+            Name = user.Name,
+            Surname = user.Surname,
+            Email = user.Email,
+            ProfilePhoto = user.GetProperty<string>("ProfilePhoto"),
+            ByMail = user.GetProperty<bool>("NotificationByMail"),
+            ByScreen = user.GetProperty<bool>("NotificationByScreen"),
+            WeeklySummary = user.GetProperty<bool>("WeeklySummary"),
         }).ToList();
     }
 }
