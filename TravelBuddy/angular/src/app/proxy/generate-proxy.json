@@ -1939,8 +1939,8 @@
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.CalificationDTO]"
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationResponseDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.CalificationResponseDTO]"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
@@ -2660,6 +2660,214 @@
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
+            }
+          }
+        },
+        "TravelBuddy.Profiles.ProfileAppService": {
+          "controllerName": "Profile",
+          "controllerGroupName": "Profile",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Profiles.ProfileAppService",
+          "interfaces": [
+            {
+              "type": "TravelBuddy.Destinations.IProfileAppService",
+              "name": "IProfileAppService",
+              "methods": [
+                {
+                  "name": "GetProfileAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                    "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+                  }
+                },
+                {
+                  "name": "GetProfileByUserNameAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "userName",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                    "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+                  }
+                },
+                {
+                  "name": "GetProfilesByUsernameAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "partialUserName",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "skipCount",
+                      "typeAsString": "System.Int32, System.Private.CoreLib",
+                      "type": "System.Int32",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Profiles.PublicProfileDTO>",
+                    "typeSimple": "[TravelBuddy.Profiles.PublicProfileDTO]"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "GetProfileAsyncById": {
+              "uniqueName": "GetProfileAsyncById",
+              "name": "GetProfileAsync",
+              "httpMethod": "GET",
+              "url": "api/app/profile/{id}/profile",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.IProfileAppService"
+            },
+            "GetProfileByUserNameAsyncByUserName": {
+              "uniqueName": "GetProfileByUserNameAsyncByUserName",
+              "name": "GetProfileByUserNameAsync",
+              "httpMethod": "GET",
+              "url": "api/app/profile/profile-by-user-name",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "userName",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "userName",
+                  "name": "userName",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.IProfileAppService"
+            },
+            "GetProfilesByUsernameAsyncByPartialUserNameAndSkipCount": {
+              "uniqueName": "GetProfilesByUsernameAsyncByPartialUserNameAndSkipCount",
+              "name": "GetProfilesByUsernameAsync",
+              "httpMethod": "GET",
+              "url": "api/app/profile/profiles-by-username",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "partialUserName",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "skipCount",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": true,
+                  "defaultValue": 0
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "partialUserName",
+                  "name": "partialUserName",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "skipCount",
+                  "name": "skipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Profiles.PublicProfileDTO>",
+                "typeSimple": "[TravelBuddy.Profiles.PublicProfileDTO]"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Destinations.IProfileAppService"
             }
           }
         }
@@ -5450,18 +5658,6 @@
           "regex": null
         },
         {
-          "name": "UserName",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
           "name": "Rating",
           "jsonName": null,
           "type": "System.Int32",
@@ -5475,6 +5671,39 @@
         },
         {
           "name": "Comment",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Destinations.CalificationResponseDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Calification",
+          "jsonName": null,
+          "type": "TravelBuddy.Destinations.CalificationDTO",
+          "typeSimple": "TravelBuddy.Destinations.CalificationDTO",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "UserName",
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
@@ -5861,6 +6090,27 @@
           "maxLength": null,
           "minimum": "0",
           "maximum": "2147483647",
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Profiles.PublicProfileDTO": {
+      "baseType": "Volo.Abp.Application.Dtos.EntityDto<System.Guid>",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "UserName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
           "regex": null
         }
       ]

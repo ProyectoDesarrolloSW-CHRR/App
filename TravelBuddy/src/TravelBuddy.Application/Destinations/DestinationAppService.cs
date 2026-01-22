@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Volo.Abp.Account;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
@@ -21,11 +22,17 @@ namespace TravelBuddy.Destinations
     {
         private readonly ICitySearchService _citySearchService;
         private readonly ICalificationService _calificationService;
-        public DestinationAppService(IRepository<Destination,Guid> repository, ICitySearchService citySearchService, ICalificationService calificationService)
-            : base(repository)
+        private readonly IProfileAppService _profileAppService;
+        public DestinationAppService(
+            IRepository<Destination,Guid> repository, 
+            ICitySearchService citySearchService, 
+            ICalificationService calificationService, 
+            IProfileAppService profileAppService
+        ) : base(repository)
         {
             _citySearchService = citySearchService;
             _calificationService = calificationService;
+            _profileAppService = profileAppService;
         }
 
         public async Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix)
@@ -60,12 +67,27 @@ namespace TravelBuddy.Destinations
             return destinations;
         }
 
-        public async Task<List<CalificationDTO>> GetCalifications(DestinationDTO destDTO)
+        public async Task<List<CalificationResponseDTO>> GetCalifications(DestinationDTO destDTO)
         {
             try {
+                var result = new List<CalificationResponseDTO>();
+
                 var destination = await this.GetByApiIdAsync(destDTO.ApiId);
 
-                return await _calificationService.GetCalificationsByDestinationIdAsync(destination.Id);
+                var califications = await _calificationService.GetCalificationsByDestinationIdAsync(destination.Id);
+
+                foreach (var cal in califications)
+                {
+                    var user = await _profileAppService.GetProfileAsync(cal.UserId);
+                    var newCalReponse = new CalificationResponseDTO
+                    {
+                        Calification = cal,
+                        UserName = user.UserName,
+                    };
+                    result.Add(newCalReponse);
+                }
+
+                return result;
             } catch (Exception) {
                 await this.CreateAsync(
                     new CreateUpdateDestinationDTO
@@ -78,7 +100,7 @@ namespace TravelBuddy.Destinations
                         ApiId = destDTO.ApiId
                     }
                 );
-                return new List<CalificationDTO>();
+                return new List<CalificationResponseDTO>();
             }
 
         }

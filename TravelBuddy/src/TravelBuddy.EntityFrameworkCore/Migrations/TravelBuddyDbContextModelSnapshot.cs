@@ -58,10 +58,6 @@ namespace TravelBuddy.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("DestinationId");
@@ -2016,7 +2012,7 @@ namespace TravelBuddy.Migrations
 
                             b1.HasKey("DestinationId");
 
-                            b1.ToTable("AppDestinations");
+                            b1.ToTable("AppDestinations", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("DestinationId");

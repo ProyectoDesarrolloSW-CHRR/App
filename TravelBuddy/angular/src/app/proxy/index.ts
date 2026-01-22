@@ -1,2 +1,3 @@
 import * as Destinations from './destinations';
-export { Destinations };
+import * as Profiles from './profiles';
+export { Destinations, Profiles };

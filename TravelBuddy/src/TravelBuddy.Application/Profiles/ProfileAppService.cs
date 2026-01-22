@@ -11,11 +11,12 @@ using Volo.Abp.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Volo.Abp.Users;
 using Volo.Abp.Authorization;
+using TravelBuddy.Destinations;
 
 namespace TravelBuddy.Profiles;
 
 [Authorize] 
-public class ProfileAppService : ApplicationService
+public class ProfileAppService : ApplicationService, IProfileAppService
 {
     private readonly IIdentityUserRepository _userRepository;
     private readonly ICurrentUser _currentUser;
