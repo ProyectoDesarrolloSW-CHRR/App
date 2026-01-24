@@ -26,6 +26,7 @@ namespace TravelBuddy.Destinations
         private readonly IProfileAppService _profileAppService;
         private readonly IRepository<Destination, Guid> _repository;
         private readonly IUnitOfWorkManager _unitOfWorkManager;
+        private readonly IRepository<Calification, Guid> _calificationRepository;
 
         protected DestinationsAppService_Tests()
         {
@@ -33,6 +34,7 @@ namespace TravelBuddy.Destinations
             _repository = GetRequiredService<IRepository<Destination, Guid>>();
             _citySearchService = Substitute.For<ICitySearchService>();
             _calificationService = Substitute.For<ICalificationService>();
+            _calificationRepository = GetRequiredService<IRepository<Calification, Guid>>();
             _profileAppService = Substitute.For<IProfileAppService>();
             _destinationAppService = GetRequiredService<IDestinationAppService>();
         }
@@ -71,7 +73,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService,_calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService,_calificationService, _profileAppService, _calificationRepository);
 
             var result = await service.searchCitiesAsync(request);
 
@@ -92,7 +94,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
 
             var result = await service.searchCitiesAsync(request);
 
@@ -113,7 +115,7 @@ namespace TravelBuddy.Destinations
                 .When(x => x.SearchCities(request))
                 .Do(call => { throw new Exception("Failed to fetch city data."); });
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
 
             await Assert.ThrowsAsync<Exception>(async () => await service.searchCitiesAsync(request));
 
@@ -132,7 +134,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
 
             var result = await service.searchCitiesAsync(request);
 

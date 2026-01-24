@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Authorization;
+using Volo.Abp.BlobStoring;
 using Volo.Abp.Identity;
 using Volo.Abp.Modularity;
 using Volo.Abp.Users;
@@ -18,10 +19,12 @@ namespace TravelBuddy.Profiles
     {
         private readonly ICurrentUser _currentUser;
         private readonly IIdentityUserRepository _identityUserRepository;
+        private readonly IBlobContainer<ProfilePhotoResult> _blobContainer;
 
         protected ProfileAppService_Tests() {
             _currentUser = GetRequiredService<ICurrentUser>();
             _identityUserRepository = Substitute.For<IIdentityUserRepository>();
+            _blobContainer = GetRequiredService<IBlobContainer<ProfilePhotoResult>>();
         }
         
         [Fact]
@@ -39,7 +42,7 @@ namespace TravelBuddy.Profiles
 
             _identityUserRepository.GetAsync(user.Id).Returns(identityUser);
 
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser);
+            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer);
 
             var result = await profileService.GetProfileAsync(user.Id);
 
@@ -63,7 +66,7 @@ namespace TravelBuddy.Profiles
 
             _identityUserRepository.GetAsync(user.Id).Returns(identityUser);
 
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser);
+            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer);
 
             var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
             {
@@ -87,9 +90,9 @@ namespace TravelBuddy.Profiles
 
             var identityUser = new IdentityUser(user.Id, user.UserName, "test@email.com");
 
-            _identityUserRepository.FindByNormalizedUserNameAsync(user.UserName).Returns(identityUser);
+            _identityUserRepository.FindByNormalizedUserNameAsync(user.UserName.ToUpperInvariant()).Returns(identityUser);
 
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser);
+            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer);
 
             var result = await profileService.GetProfileByUserNameAsync(user.UserName);
 
@@ -131,7 +134,7 @@ namespace TravelBuddy.Profiles
             ).Returns(identityUsers);
 
 
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser);
+            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer);
 
             var result = await profileService.GetProfilesByUsernameAsync("Test",0);
 
@@ -161,7 +164,7 @@ namespace TravelBuddy.Profiles
             ).Returns(identityUsers);
 
 
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser);
+            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer);
 
             var result = await profileService.GetProfilesByUsernameAsync("Test", 0);
 
