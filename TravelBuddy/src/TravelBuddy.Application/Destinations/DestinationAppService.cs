@@ -102,6 +102,7 @@ namespace TravelBuddy.Destinations
                         Name = destDTO.Name,
                         Country = destDTO.Country,
                         Latitude = destDTO.Latitude,
+                        Population = destDTO.Population,
                         Longitude = destDTO.Longitude,
                         Image = destDTO.Image,
                         ApiId = destDTO.ApiId

@@ -2255,6 +2255,43 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
             },
+            "GetPopularDestinationsAsyncByMaxResultCount": {
+              "uniqueName": "GetPopularDestinationsAsyncByMaxResultCount",
+              "name": "GetPopularDestinationsAsync",
+              "httpMethod": "GET",
+              "url": "api/app/destination/popular-destinations",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "maxResultCount",
+                  "typeAsString": "System.Int32, System.Private.CoreLib",
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": true,
+                  "defaultValue": 5
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "maxResultCount",
+                  "name": "maxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
             "CreateAsyncByInput": {
               "uniqueName": "CreateAsyncByInput",
               "name": "CreateAsync",

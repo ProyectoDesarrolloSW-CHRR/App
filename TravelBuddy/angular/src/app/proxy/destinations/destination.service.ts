@@ -96,6 +96,15 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
+  getPopularDestinations = (maxResultCount: number = 5, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, DestinationDTO[]>({
+      method: 'GET',
+      url: '/api/app/destination/popular-destinations',
+      params: { maxResultCount },
+    },
+    { apiName: this.apiName,...config });
+  
+
   update = (id: string, input: CreateUpdateDestinationDTO, config?: Partial<Rest.Config>) =>
     this.restService.request<any, DestinationDTO>({
       method: 'PUT',
