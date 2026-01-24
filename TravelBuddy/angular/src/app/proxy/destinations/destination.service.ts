@@ -1,4 +1,4 @@
-import type { CalificationDTO, CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
+import type { CalificationResponseDTO, CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -63,7 +63,7 @@ export class DestinationService {
   
 
   getCalificationsByDestDTO = (destDTO: DestinationDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, CalificationDTO[]>({
+    this.restService.request<any, CalificationResponseDTO[]>({
       method: 'GET',
       url: '/api/app/destination/califications',
       params: { name: destDTO.name, country: destDTO.country, population: destDTO.population, latitude: destDTO.latitude, longitude: destDTO.longitude, image: destDTO.image, apiId: destDTO.apiId, avgCalification: destDTO.avgCalification, countCalifications: destDTO.countCalifications, lastModificationTime: destDTO.lastModificationTime, lastModifierId: destDTO.lastModifierId, creationTime: destDTO.creationTime, creatorId: destDTO.creatorId, id: destDTO.id },

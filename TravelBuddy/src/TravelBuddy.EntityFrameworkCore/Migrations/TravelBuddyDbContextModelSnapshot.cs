@@ -58,10 +58,6 @@ namespace TravelBuddy.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("DestinationId");
@@ -978,6 +974,7 @@ namespace TravelBuddy.Migrations
             modelBuilder.Entity("Volo.Abp.Identity.IdentityUser", b =>
                 {
                     b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("AccessFailedCount")
@@ -1082,6 +1079,12 @@ namespace TravelBuddy.Migrations
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("NormalizedUserName");
 
+                    b.Property<bool>("NotificationByMail")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("NotificationByScreen")
+                        .HasColumnType("bit");
+
                     b.Property<string>("PasswordHash")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
@@ -1097,6 +1100,10 @@ namespace TravelBuddy.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false)
                         .HasColumnName("PhoneNumberConfirmed");
+
+                    b.Property<string>("ProfilePhoto")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("SecurityStamp")
                         .IsRequired()
@@ -1127,6 +1134,9 @@ namespace TravelBuddy.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("UserName");
+
+                    b.Property<bool>("WeeklySummary")
+                        .HasColumnType("bit");
 
                     b.HasKey("Id");
 

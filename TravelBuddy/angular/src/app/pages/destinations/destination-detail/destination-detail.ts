@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { StarRatingComponent } from 'src/app/star-rating/star-rating';
-import { DestinationDTO, DestinationService, CalificationDTO, CalificationService } from 'src/app/proxy/destinations';
+import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO } from 'src/app/proxy/destinations';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService, ConfigStateService } from '@abp/ng.core';
@@ -26,13 +26,13 @@ import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
 })
 export class DestinationDetail implements OnInit {
   destination!: DestinationDTO;
-  califications: CalificationDTO[] = [];
+  califications: CalificationResponseDTO[] = [];
 
   comment = '';
   selectedRating = 0;
   
   user: any;
-  userCalification: CalificationDTO | null = null;
+  userCalification: CalificationResponseDTO | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -66,12 +66,13 @@ export class DestinationDetail implements OnInit {
     this.destinationService
       .getCalificationsByDestDTO(this.destination)
       .subscribe(async cals => {
+        console.log(cals)
         for (const cal of cals) {
-          const username = cal.creatorId === this.user.id ? `${cal.userName} (you)` : cal.userName
+          const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName
 
           cal.userName = username
 
-          if (cal.creatorId === this.user.id) {
+          if (cal.calification.userId === this.user.id) {
             this.userCalification = cal;
             this.califications.unshift(cal);
           } else {
@@ -101,15 +102,15 @@ export class DestinationDetail implements OnInit {
 
     if (this.userCalification) {
       this.calificationService
-        .update(this.userCalification.id, {
-          destinationId: this.userCalification.destinationId,
+        .update(this.userCalification.calification.id, {
+          destinationId: this.userCalification.calification.destinationId,
           rating: this.selectedRating,
           comment: this.comment
         })
         .subscribe(() => {
-          this.userCalification!.rating = this.selectedRating;
-          this.userCalification!.comment = this.comment;
-          this.userCalification!.lastModificationTime = new Date();
+          this.userCalification!.calification.rating = this.selectedRating;
+          this.userCalification!.calification.comment = this.comment;
+          this.userCalification!.calification.lastModificationTime = new Date();
 
           this.resetForm();
         });

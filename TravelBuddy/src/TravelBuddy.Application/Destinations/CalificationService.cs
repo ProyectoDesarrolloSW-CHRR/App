@@ -53,7 +53,6 @@ namespace TravelBuddy.Destinations
 
             var calification = ObjectMapper.Map<CreateUpdateCalificationDTO, Calification>(input);
             calification.UserId = _currentUser.Id.Value;
-            calification.UserName = _currentUser.UserName;
 
             await _repository.InsertAsync(calification);
 

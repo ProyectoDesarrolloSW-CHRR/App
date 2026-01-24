@@ -1,0 +1,91 @@
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.search-form button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background-color: #4338ca;
+}
+
+/* USERS LIST */
+.users-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* USER CARD */
+.user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user:hover {
+  background-color: #f9fafb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* AVATAR */
+.avatar img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+/* INFO */
+.info {
+    display: flex;
+}
+
+.info h3 {
+    padding-left: 8px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.info p {
+  padding-left: 8px;
+  margin: 2px 0 0;
+  color: #6b7280;
+}
+
+.view-details a {
+    text-decoration: none;
+    padding: 6px 12px;
+    background-color: #4338ca;
+    color: #e5e7eb;
+    border-radius: 6px;
+}
