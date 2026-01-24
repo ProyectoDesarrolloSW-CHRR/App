@@ -873,6 +873,91 @@
       "rootPath": "app",
       "remoteServiceName": "Default",
       "controllers": {
+        "TravelBuddy.Controllers.ProfileController": {
+          "controllerName": "Profile",
+          "controllerGroupName": null,
+          "isRemoteService": false,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Controllers.ProfileController",
+          "interfaces": [],
+          "actions": {
+            "UploadPhotoByFile": {
+              "uniqueName": "UploadPhotoByFile",
+              "name": "UploadPhoto",
+              "httpMethod": "POST",
+              "url": "api/profile/upload-photo",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "file",
+                  "typeAsString": "Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.Features",
+                  "type": "Microsoft.AspNetCore.Http.IFormFile",
+                  "typeSimple": "Microsoft.AspNetCore.Http.IFormFile",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "file",
+                  "name": "file",
+                  "jsonName": null,
+                  "type": "Microsoft.AspNetCore.Http.IFormFile",
+                  "typeSimple": "Microsoft.AspNetCore.Http.IFormFile",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "FormFile",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Controllers.ProfileController"
+            },
+            "GetProfilePhotoByUserId": {
+              "uniqueName": "GetProfilePhotoByUserId",
+              "name": "GetProfilePhoto",
+              "httpMethod": "GET",
+              "url": "api/profile/photo/{userId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "userId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "userId",
+                  "name": "userId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": true,
+              "implementFrom": "TravelBuddy.Controllers.ProfileController"
+            }
+          }
+        },
         "TravelBuddy.Destinations.CalificationService": {
           "controllerName": "Calification",
           "controllerGroupName": "Calification",
@@ -2672,7 +2757,7 @@
           "type": "TravelBuddy.Profiles.ProfileAppService",
           "interfaces": [
             {
-              "type": "TravelBuddy.Destinations.IProfileAppService",
+              "type": "TravelBuddy.Profiles.IProfileAppService",
               "name": "IProfileAppService",
               "methods": [
                 {
@@ -2733,6 +2818,56 @@
                     "type": "System.Collections.Generic.List<TravelBuddy.Profiles.PublicProfileDTO>",
                     "typeSimple": "[TravelBuddy.Profiles.PublicProfileDTO]"
                   }
+                },
+                {
+                  "name": "UploadProfilePhotoAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "content",
+                      "typeAsString": "System.Byte[], System.Private.CoreLib",
+                      "type": "System.Byte[]",
+                      "typeSimple": "[number]",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "fileName",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "contentType",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "GetProfilePhotoInternalAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "userId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Profiles.ProfilePhotoResult",
+                    "typeSimple": "TravelBuddy.Profiles.ProfilePhotoResult"
+                  }
                 }
               ]
             }
@@ -2773,7 +2908,7 @@
                 "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
               },
               "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Destinations.IProfileAppService"
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
             },
             "GetProfileByUserNameAsyncByUserName": {
               "uniqueName": "GetProfileByUserNameAsyncByUserName",
@@ -2810,7 +2945,7 @@
                 "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
               },
               "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Destinations.IProfileAppService"
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
             },
             "GetProfilesByUsernameAsyncByPartialUserNameAndSkipCount": {
               "uniqueName": "GetProfilesByUsernameAsyncByPartialUserNameAndSkipCount",
@@ -2867,7 +3002,7 @@
                 "typeSimple": "[TravelBuddy.Profiles.PublicProfileDTO]"
               },
               "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Destinations.IProfileAppService"
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
             }
           }
         }
@@ -5626,6 +5761,95 @@
     }
   },
   "types": {
+    "Microsoft.AspNetCore.Http.IFormFile": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "ContentType",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ContentDisposition",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Headers",
+          "jsonName": null,
+          "type": "{System.String:Microsoft.Extensions.Primitives.StringValues}",
+          "typeSimple": "{string:Microsoft.Extensions.Primitives.StringValues}",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Length",
+          "jsonName": null,
+          "type": "System.Int64",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "FileName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "Microsoft.AspNetCore.Mvc.IActionResult": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": []
+    },
     "TravelBuddy.Destinations.CalificationDTO": {
       "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
       "isEnum": false,
