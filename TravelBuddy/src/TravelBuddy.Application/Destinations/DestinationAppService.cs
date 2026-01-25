@@ -27,12 +27,14 @@ namespace TravelBuddy.Destinations
         private readonly IProfileAppService _profileAppService;
         private readonly IRepository<Destination, Guid> _repository;
         private readonly IRepository<Calification, Guid> _calificationRepository;
+        private readonly IFavDestinationService _favDestinationService;
         public DestinationAppService(
-            IRepository<Destination,Guid> repository, 
-            ICitySearchService citySearchService, 
-            ICalificationService calificationService, 
+            IRepository<Destination, Guid> repository,
+            ICitySearchService citySearchService,
+            ICalificationService calificationService,
             IProfileAppService profileAppService,
-            IRepository<Calification, Guid> calificationRepository
+            IRepository<Calification, Guid> calificationRepository,
+            IFavDestinationService favDestinationService
         ) : base(repository)
         {
             _repository = repository;
@@ -40,6 +42,7 @@ namespace TravelBuddy.Destinations
             _calificationService = calificationService;
             _profileAppService = profileAppService;
             _calificationRepository = calificationRepository;
+            _favDestinationService = favDestinationService;
         }
 
         public async Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix)
@@ -227,6 +230,30 @@ namespace TravelBuddy.Destinations
             return query
                 .Take(maxResultCount)
                 .ToList();
+        }
+   
+        public async Task<FavDestinationDTO> AddDestinationToFavList(CreateFavDestinationDTO createFavDestinationDTO)
+        {
+            var favDestination = await _favDestinationService.CreateAsync(createFavDestinationDTO);
+
+            var dest = await this.GetAsync(createFavDestinationDTO.DestinationId);
+
+            favDestination.Destination.Id = dest.Id;
+            favDestination.Destination.Name = dest.Name;
+            favDestination.Destination.ApiId = dest.ApiId;
+            favDestination.Destination.Latitude = dest.Latitude;
+            favDestination.Destination.Longitude = dest.Longitude;
+            favDestination.Destination.Population = dest.Population;
+            favDestination.Destination.CreatorId = dest.CreatorId;
+            favDestination.Destination.CreationTime = dest.CreationTime;
+            favDestination.Destination.LastModificationTime = dest.LastModificationTime;
+            favDestination.Destination.LastModifierId = dest.LastModifierId;
+            favDestination.Destination.Country = dest.Country;
+            favDestination.Destination.Image = dest.Image;
+            favDestination.Destination.AvgCalification = await this.GetAvgCalificationByDestinationId(createFavDestinationDTO.DestinationId);
+            favDestination.Destination.countCalifications = await this.GetCalificationsCountByDestinationId(createFavDestinationDTO.DestinationId);
+
+            return favDestination;
         }
     }
 }

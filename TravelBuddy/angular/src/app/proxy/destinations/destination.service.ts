@@ -1,4 +1,4 @@
-import type { CalificationResponseDTO, CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
+import type { CalificationResponseDTO, CountryResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, DestinationDTO, FavDestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -8,6 +8,15 @@ import { Injectable } from '@angular/core';
 })
 export class DestinationService {
   apiName = 'Default';
+  
+
+  addDestinationToFavListByCreateFavDestinationDTO = (createFavDestinationDTO: CreateFavDestinationDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
+      method: 'POST',
+      url: '/api/app/destination/destination-to-fav-list',
+      body: createFavDestinationDTO,
+    },
+    { apiName: this.apiName,...config });
   
 
   create = (input: CreateUpdateDestinationDTO, config?: Partial<Rest.Config>) =>

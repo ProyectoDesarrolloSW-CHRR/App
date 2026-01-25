@@ -32,6 +32,8 @@ public class TravelBuddyDbContext :
     public DbSet<Destination> Destinations { get; set; }
     public DbSet<Calification> Califications { get; set; }
 
+    public DbSet<FavDestination> FavDestinations { get; set; }
+
     #region Entities from the modules
 
     /* Notice: We only implemented IIdentityProDbContext and ISaasDbContext
@@ -116,6 +118,15 @@ public class TravelBuddyDbContext :
             c.Property(c => c.Comment).HasMaxLength(255);
             c.HasOne<Destination>().WithMany().HasForeignKey(c => c.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
             c.HasOne<IdentityUser>().WithMany().HasForeignKey(c => c.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+        });
+
+
+        builder.Entity<FavDestination>(f =>
+        {
+            f.ToTable(TravelBuddyConsts.DbTablePrefix + "FavDestinations", TravelBuddyConsts.DbSchema);
+            f.ConfigureByConvention();
+            f.HasOne<Destination>().WithMany().HasForeignKey(f => f.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+            f.HasOne<IdentityUser>().WithMany().HasForeignKey(f => f.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
