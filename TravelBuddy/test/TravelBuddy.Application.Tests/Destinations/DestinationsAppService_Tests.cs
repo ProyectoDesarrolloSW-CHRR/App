@@ -12,8 +12,10 @@ using Volo.Abp.Application.Dtos;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Modularity;
 using Volo.Abp.Uow;
+using Volo.Abp.Users;
 using Volo.Abp.Validation;
 using Xunit;
+using static OpenIddict.Abstractions.OpenIddictConstants;
 
 namespace TravelBuddy.Destinations
 {
@@ -26,13 +28,19 @@ namespace TravelBuddy.Destinations
         private readonly IProfileAppService _profileAppService;
         private readonly IRepository<Destination, Guid> _repository;
         private readonly IUnitOfWorkManager _unitOfWorkManager;
+        private readonly IRepository<Calification, Guid> _calificationRepository;
+        private readonly ICurrentUser _currentUser;
 
         protected DestinationsAppService_Tests()
         {
             _unitOfWorkManager = GetRequiredService<IUnitOfWorkManager>();
-            _repository = GetRequiredService<IRepository<Destination, Guid>>();
+            _repository = Substitute.For<IRepository<Destination, Guid>>();
             _citySearchService = Substitute.For<ICitySearchService>();
-            _calificationService = Substitute.For<ICalificationService>();
+            _calificationRepository = Substitute.For<IRepository<Calification, Guid>>();
+            _currentUser = Substitute.For<ICurrentUser>();
+            _currentUser.IsAuthenticated.Returns(true);
+            _calificationService = new CalificationService(_calificationRepository, _currentUser);
+
             _profileAppService = Substitute.For<IProfileAppService>();
             _destinationAppService = GetRequiredService<IDestinationAppService>();
         }
@@ -71,7 +79,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService,_calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService,_calificationService, _profileAppService, _calificationRepository);
 
             var result = await service.searchCitiesAsync(request);
 
@@ -92,7 +100,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
 
             var result = await service.searchCitiesAsync(request);
 
@@ -113,7 +121,7 @@ namespace TravelBuddy.Destinations
                 .When(x => x.SearchCities(request))
                 .Do(call => { throw new Exception("Failed to fetch city data."); });
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
 
             await Assert.ThrowsAsync<Exception>(async () => await service.searchCitiesAsync(request));
 
@@ -132,7 +140,7 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService);
+            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
 
             var result = await service.searchCitiesAsync(request);
 
@@ -236,7 +244,7 @@ namespace TravelBuddy.Destinations
                     {
                         Name = "Concepcion del Uruguay",
                         Country = "Argentina",
-                        Population = -2,
+                        Population = 100000,
                         Image = "Image",
                         Latitude = 200.23m,
                         Longitude = 58.93m
@@ -246,6 +254,55 @@ namespace TravelBuddy.Destinations
 
             exception.ValidationErrors
                 .ShouldContain(err => err.MemberNames.Any(mem => mem == "Image"));
+        }
+        [Fact]
+        public async Task Should_Return_A_List_Of_Most_Popular_Destinations()
+        {
+            var destination = new Destination
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "image.jpg",
+                Coordinates = new Coordinates(32.53m, 58.93m),
+                ApiId = 1408
+            };
+
+            var calification = new Calification
+            {
+                DestinationId = destination.Id,
+                Rating = 5,
+                Comment = "Test"
+            };
+
+            _calificationRepository.GetQueryableAsync()
+                .Returns(Task.FromResult(
+                    new List<Calification> { calification }.AsQueryable()
+                ));
+
+            _repository.GetQueryableAsync()
+                .Returns(Task.FromResult(
+                    new List<Destination> { destination }.AsQueryable()
+                ));
+
+            var service = new DestinationAppService(
+                _repository,
+                _citySearchService,
+                _calificationService,
+                _profileAppService,
+                _calificationRepository
+            );
+
+            var result = await service.GetPopularDestinationsAsync(5);
+
+            result.ShouldNotBeNull();
+            result.Count.ShouldBe(1);
+
+            var dto = result[0];
+            dto.Id.ShouldBe(destination.Id);
+            dto.Name.ShouldBe(destination.Name);
+            dto.countCalifications.ShouldBe(1);
+            dto.AvgCalification.ShouldBe(5);
         }
     }
 }

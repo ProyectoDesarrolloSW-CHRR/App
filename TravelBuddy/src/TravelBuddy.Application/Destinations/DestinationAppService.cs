@@ -25,16 +25,21 @@ namespace TravelBuddy.Destinations
         private readonly ICitySearchService _citySearchService;
         private readonly ICalificationService _calificationService;
         private readonly IProfileAppService _profileAppService;
+        private readonly IRepository<Destination, Guid> _repository;
+        private readonly IRepository<Calification, Guid> _calificationRepository;
         public DestinationAppService(
             IRepository<Destination,Guid> repository, 
             ICitySearchService citySearchService, 
             ICalificationService calificationService, 
-            IProfileAppService profileAppService
+            IProfileAppService profileAppService,
+            IRepository<Calification, Guid> calificationRepository
         ) : base(repository)
         {
+            _repository = repository;
             _citySearchService = citySearchService;
             _calificationService = calificationService;
             _profileAppService = profileAppService;
+            _calificationRepository = calificationRepository;
         }
 
         public async Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix)
@@ -97,6 +102,7 @@ namespace TravelBuddy.Destinations
                         Name = destDTO.Name,
                         Country = destDTO.Country,
                         Latitude = destDTO.Latitude,
+                        Population = destDTO.Population,
                         Longitude = destDTO.Longitude,
                         Image = destDTO.Image,
                         ApiId = destDTO.ApiId
@@ -117,7 +123,7 @@ namespace TravelBuddy.Destinations
 
                 if (destination == null) return result;
 
-                var existing = await Repository.FirstOrDefaultAsync(d =>
+                var existing = await _repository.FirstOrDefaultAsync(d =>
                         d.ApiId == destination.ApiId
                     );
                 if (existing != null)
@@ -166,7 +172,7 @@ namespace TravelBuddy.Destinations
 
         public async Task<DestinationDTO> GetByApiIdAsync(int apiId)
         {
-            var destination = await Repository.FirstOrDefaultAsync(d => d.ApiId == apiId);
+            var destination = await _repository.FirstOrDefaultAsync(d => d.ApiId == apiId);
             if (destination == null)
             {
                 throw new Exception("Destination not found");
@@ -182,6 +188,45 @@ namespace TravelBuddy.Destinations
         public async Task<int> GetCalificationsCountByDestinationId(Guid destinationId)
         {
             return await _calificationService.GetCalificationsCount(destinationId);
+        }
+
+        public async Task<List<DestinationDTO>> GetPopularDestinationsAsync(int maxResultCount = 5)
+        {
+            var califications = await _calificationRepository.GetQueryableAsync();
+            var destinations = await _repository.GetQueryableAsync();
+
+            var query =
+                from cal in califications
+                join dest in destinations on cal.DestinationId equals dest.Id
+                group cal by new
+                {
+                    dest.Id,
+                    dest.Name,
+                    dest.Country,
+                    dest.Coordinates,
+                    dest.Population,
+                    dest.Image,
+                    dest.ApiId
+                }
+                into g
+                orderby g.Count() descending
+                select new DestinationDTO
+                {
+                    Id = g.Key.Id,
+                    Name = g.Key.Name,
+                    Country = g.Key.Country,
+                    Latitude = g.Key.Coordinates.Latitude,
+                    Longitude = g.Key.Coordinates.Longitude,
+                    Population = g.Key.Population,
+                    Image = g.Key.Image,
+                    ApiId = g.Key.ApiId,
+                    countCalifications = g.Count(),
+                    AvgCalification = (float)g.Average(c => c.Rating)
+                };
+
+            return query
+                .Take(maxResultCount)
+                .ToList();
         }
     }
 }

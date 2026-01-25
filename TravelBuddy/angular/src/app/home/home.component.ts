@@ -25,6 +25,10 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     if (!this.hasLoggedIn) this.login();
+
+    this.destinationService.getPopularDestinations().subscribe(dest => {
+      this.destinationsList = dest;
+    })
   }
 
   onSearch(event: CitySearchFormModel) {
