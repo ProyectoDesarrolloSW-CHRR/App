@@ -15,5 +15,7 @@ namespace TravelBuddy.Destinations
             PagedAndSortedResultRequestDto,
             CreateFavDestinationDTO>
     {
+
+        public Task<List<FavDestinationDTO>> GetFavDestinationsForUser();
     }
 }

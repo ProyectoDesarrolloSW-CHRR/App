@@ -10,7 +10,6 @@ namespace TravelBuddy.Destinations
     public class FavDestinationDTO : AuditedEntityDto<Guid>
     {
         public DestinationDTO Destination { get; set; } = new DestinationDTO();
-
         public Guid UserId { get; set; }
     }
 }

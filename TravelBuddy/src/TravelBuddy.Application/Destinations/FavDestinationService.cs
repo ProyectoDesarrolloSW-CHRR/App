@@ -1,15 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Authorization;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.ObjectMapping;
+using Volo.Abp.Threading;
 using Volo.Abp.Users;
+using static OpenIddict.Abstractions.OpenIddictConstants;
 
 namespace TravelBuddy.Destinations
 {
@@ -49,6 +53,75 @@ namespace TravelBuddy.Destinations
             await Repository.InsertAsync(favDestination);
 
             return ObjectMapper.Map<FavDestination, FavDestinationDTO>(favDestination);
+        }
+    
+        public async override Task DeleteAsync(Guid id)
+        {
+            if (!CurrentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to remove a destination from your favourite list");
+            }
+
+            var existing = await Repository.GetAsync(id);
+
+            if (existing.CreatorId != _currentUser.Id)
+            {
+                throw new AbpAuthorizationException("You are not authorized to remove this destination from favourite list.");
+            }
+
+            await Repository.DeleteAsync(id);
+        }
+
+        public async override Task<FavDestinationDTO> GetAsync(Guid id)
+        {
+            if (!CurrentUser.IsAuthenticated) {
+                throw new AbpAuthorizationException("You must be logged in to see favourite destinations");
+            }
+
+            var favDest = await Repository.GetAsync(id);
+
+            return ObjectMapper.Map<FavDestination, FavDestinationDTO>(favDest);
+        }
+
+        public override async Task<PagedResultDto<FavDestinationDTO>> GetListAsync(PagedAndSortedResultRequestDto input)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to update a calification.");
+            }
+
+            var queryable = await Repository.GetQueryableAsync();
+            var totalCount = await AsyncExecuter.CountAsync(queryable);
+
+            queryable = ApplySorting(queryable, input);
+            queryable = ApplyPaging(queryable, input);
+
+            var items = await AsyncExecuter.ToListAsync(queryable);
+
+            var favDestinationDTOList = ObjectMapper.Map<List<FavDestination>, List<FavDestinationDTO>>(items);
+
+            return new PagedResultDto<FavDestinationDTO>(totalCount, favDestinationDTOList);
+        }
+
+        public async Task<List<FavDestinationDTO>> GetFavDestinationsForUser()
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to see your favourite destinations list");
+            }
+
+
+            var queryable = await Repository.GetQueryableAsync();
+            queryable = queryable.Where(f => f.UserId == _currentUser.Id);
+            var items = await AsyncExecuter.ToListAsync(queryable);
+            var favDestList = ObjectMapper.Map<List<FavDestination>, List<FavDestinationDTO>>(items);
+            return favDestList;
+        }
+
+        [RemoteService(false)]
+        public override async Task<FavDestinationDTO> UpdateAsync(Guid id, CreateFavDestinationDTO input)
+        {
+            return await base.UpdateAsync(id, input);
         }
     }
 }

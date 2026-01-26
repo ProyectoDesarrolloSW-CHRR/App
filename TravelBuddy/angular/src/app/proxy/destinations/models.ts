@@ -19,7 +19,6 @@ export interface CountryResponseDTO {
 
 export interface CreateFavDestinationDTO {
   destinationId: string;
-  userId: string;
 }
 
 export interface CreateUpdateCalificationDTO {

@@ -35,20 +35,19 @@ export class FavDestinationService {
     { apiName: this.apiName,...config });
   
 
+  getFavDestinationsForUser = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO[]>({
+      method: 'GET',
+      url: '/api/app/fav-destination/fav-destinations-for-user',
+    },
+    { apiName: this.apiName,...config });
+  
+
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<FavDestinationDTO>>({
       method: 'GET',
       url: '/api/app/fav-destination',
       params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
-    },
-    { apiName: this.apiName,...config });
-  
-
-  update = (id: string, input: CreateFavDestinationDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, FavDestinationDTO>({
-      method: 'PUT',
-      url: `/api/app/fav-destination/${id}`,
-      body: input,
     },
     { apiName: this.apiName,...config });
 

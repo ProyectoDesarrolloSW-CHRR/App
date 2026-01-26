@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { StarRatingComponent } from 'src/app/star-rating/star-rating';
-import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO } from 'src/app/proxy/destinations';
+import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, CreateUpdateCalificationDTO } from 'src/app/proxy/destinations';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService, ConfigStateService } from '@abp/ng.core';
@@ -9,6 +9,8 @@ import { LocationIcon } from 'src/app/shared/icons/location-icon/location-icon';
 import { PopulationIcon } from 'src/app/shared/icons/population-icon/population-icon';
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
+import { AddToFavListIcon } from 'src/app/shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';
+
 @Component({
   selector: 'app-destination-detail',
   imports: [
@@ -19,20 +21,24 @@ import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
     PopulationIcon,
     EditIcon,
     RouterModule,
-    DeleteIcon
+    DeleteIcon,
+    AddToFavListIcon
   ],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
 })
 export class DestinationDetail implements OnInit {
-  destination!: DestinationDTO;
-  califications: CalificationResponseDTO[] = [];
+  destination!: DestinationDTO
+  califications: CalificationResponseDTO[] = []
 
-  comment = '';
-  selectedRating = 0;
+  isFavourite: boolean = false
+  idFavList: string | null = null
+
+  comment = ''
+  selectedRating = 0
   
-  user: any;
-  userCalification: CalificationResponseDTO | null = null;
+  user: any
+  userCalification: CalificationResponseDTO | null = null
 
   constructor(
     private route: ActivatedRoute,
@@ -53,10 +59,29 @@ export class DestinationDetail implements OnInit {
       this.destinationService
         .getDestinationByApiIdFromApiByApiId(apiId)
         .subscribe(dest => {
-          this.destination = dest;
-          this.loadCalifications();
+          const { id, ...createUpdateDestDTO } = dest
+
+          this.destinationService.create(createUpdateDestDTO as CreateUpdateDestinationDTO).subscribe(d => {
+            this.destination = d
+            this.getAverage()
+            this.getCountCalifications()
+            this.loadCalifications()
+
+          })
         });
     });
+  }
+
+  getAverage() {
+    this.destinationService.getAvgCalificationByDestinationIdByDestinationId(this.destination.id).subscribe(avg => {
+      this.destination.avgCalification = avg
+    })
+  }
+
+  getCountCalifications() {
+    this.destinationService.getCalificationsCountByDestinationIdByDestinationId(this.destination.id).subscribe(count => {
+      this.destination.countCalifications = count
+    })
   }
 
   loadCalifications() {
@@ -64,9 +89,8 @@ export class DestinationDetail implements OnInit {
     this.userCalification = null;
 
     this.destinationService
-      .getCalificationsByDestDTO(this.destination)
+      .getCalificationsById(this.destination.id)
       .subscribe(async cals => {
-        console.log(cals)
         for (const cal of cals) {
           const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName
 
@@ -112,18 +136,22 @@ export class DestinationDetail implements OnInit {
           this.userCalification!.calification.comment = this.comment;
           this.userCalification!.calification.lastModificationTime = new Date();
 
-          this.resetForm();
+          this.resetForm()
+          this.getAverage()
+          this.getCountCalifications()
         });
 
       return;
     }
 
+    const createUpdateCalificationDTO : CreateUpdateCalificationDTO = {
+      destinationId: this.destination.id,
+      rating: this.selectedRating,
+      comment: this.comment
+    }
+
     this.destinationService
-      .createCalificationByDestDTOAndRatingAndComment(
-        this.destination,
-        this.selectedRating,
-        this.comment
-      )
+      .createCalificationByCreateUpdateCalificationDTO(createUpdateCalificationDTO)
       .subscribe(() => {
         this.resetForm();
         this.loadCalifications();
@@ -133,6 +161,8 @@ export class DestinationDetail implements OnInit {
   deleteCalification(id: string) {
     this.calificationService.delete(id).subscribe(() => {
       this.loadCalifications();
+      this.getAverage()
+      this.getCountCalifications()
     })
   }
 
@@ -143,6 +173,24 @@ export class DestinationDetail implements OnInit {
 
   hasUserCalification(): boolean {
     return !!this.userCalification;
+  }
+
+  addToFavouriteList() {
+    const createFavDest : CreateFavDestinationDTO = {
+      destinationId: this.destination.id,
+    }
+
+    this.destinationService.addDestinationToFavListByCreateFavDestinationDTO(createFavDest).subscribe(fav => {
+      this.isFavourite = true
+      this.idFavList = fav.id
+    })
+  }
+
+  deleteFromFavouriteList() {
+    this.destinationService.deleteDestinationFromFavouriteListByIdFavDest(this.idFavList).subscribe(_ => {
+      this.isFavourite = false
+      this.idFavList = null
+    })
   }
 }
 
