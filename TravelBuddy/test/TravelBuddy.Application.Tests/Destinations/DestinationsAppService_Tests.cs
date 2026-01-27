@@ -29,6 +29,8 @@ namespace TravelBuddy.Destinations
         private readonly IRepository<Destination, Guid> _repository;
         private readonly IUnitOfWorkManager _unitOfWorkManager;
         private readonly IRepository<Calification, Guid> _calificationRepository;
+        private readonly IFavDestinationService _favDestinationService;
+        private readonly IRepository<FavDestination, Guid> _favDestinationRepository;
         private readonly ICurrentUser _currentUser;
 
         protected DestinationsAppService_Tests()
@@ -40,7 +42,8 @@ namespace TravelBuddy.Destinations
             _currentUser = Substitute.For<ICurrentUser>();
             _currentUser.IsAuthenticated.Returns(true);
             _calificationService = new CalificationService(_calificationRepository, _currentUser);
-
+            _favDestinationRepository = Substitute.For<IRepository<FavDestination, Guid>>();
+            _favDestinationService = new FavDestinationService(_favDestinationRepository, _currentUser);
             _profileAppService = Substitute.For<IProfileAppService>();
             _destinationAppService = GetRequiredService<IDestinationAppService>();
         }
@@ -79,7 +82,14 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService,_calificationService, _profileAppService, _calificationRepository);
+            var service = new DestinationAppService(
+                _repository, 
+                _citySearchService,
+                _calificationService, 
+                _profileAppService, 
+                _calificationRepository,
+                _favDestinationService
+            );
 
             var result = await service.searchCitiesAsync(request);
 
@@ -100,7 +110,14 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
+            var service = new DestinationAppService(
+                _repository,
+                _citySearchService,
+                _calificationService,
+                _profileAppService,
+                _calificationRepository,
+                _favDestinationService
+            );
 
             var result = await service.searchCitiesAsync(request);
 
@@ -121,7 +138,14 @@ namespace TravelBuddy.Destinations
                 .When(x => x.SearchCities(request))
                 .Do(call => { throw new Exception("Failed to fetch city data."); });
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
+            var service = new DestinationAppService(
+                _repository,
+                _citySearchService,
+                _calificationService,
+                _profileAppService,
+                _calificationRepository,
+                _favDestinationService
+            );
 
             await Assert.ThrowsAsync<Exception>(async () => await service.searchCitiesAsync(request));
 
@@ -140,7 +164,14 @@ namespace TravelBuddy.Destinations
 
             _citySearchService.SearchCities(request).Returns(response);
 
-            var service = new DestinationAppService(_repository, _citySearchService, _calificationService, _profileAppService, _calificationRepository);
+            var service = new DestinationAppService(
+                _repository,
+                _citySearchService,
+                _calificationService,
+                _profileAppService,
+                _calificationRepository,
+                _favDestinationService
+            );
 
             var result = await service.searchCitiesAsync(request);
 
@@ -149,6 +180,57 @@ namespace TravelBuddy.Destinations
             _citySearchService.Received(1).SearchCities(request);
         }
 
+        [Fact]
+        public async Task Should_Return_A_List_Of_Most_Popular_Destinations_Mock()
+        {
+            var destination = new Destination
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "image.jpg",
+                Coordinates = new Coordinates(32.53m, 58.93m),
+                ApiId = 1408
+            };
+
+            var calification = new Calification
+            {
+                DestinationId = destination.Id,
+                Rating = 5,
+                Comment = "Test"
+            };
+
+            _calificationRepository.GetQueryableAsync()
+                .Returns(Task.FromResult(
+                    new List<Calification> { calification }.AsQueryable()
+                ));
+
+            _repository.GetQueryableAsync()
+                .Returns(Task.FromResult(
+                    new List<Destination> { destination }.AsQueryable()
+                ));
+
+            var service = new DestinationAppService(
+                _repository,
+                _citySearchService,
+                _calificationService,
+                _profileAppService,
+                _calificationRepository,
+                _favDestinationService
+            );
+
+            var result = await service.GetPopularDestinationsAsync(5);
+
+            result.ShouldNotBeNull();
+            result.Count.ShouldBe(1);
+
+            var dto = result[0];
+            dto.Id.ShouldBe(destination.Id);
+            dto.Name.ShouldBe(destination.Name);
+            dto.countCalifications.ShouldBe(1);
+            dto.AvgCalification.ShouldBe(5);
+        }
+        
         [Fact]
         public async Task Should_Create_A_Valid_Destination()
         {
@@ -254,55 +336,6 @@ namespace TravelBuddy.Destinations
 
             exception.ValidationErrors
                 .ShouldContain(err => err.MemberNames.Any(mem => mem == "Image"));
-        }
-        [Fact]
-        public async Task Should_Return_A_List_Of_Most_Popular_Destinations()
-        {
-            var destination = new Destination
-            {
-                Name = "Gilbert",
-                Country = "Argentina",
-                Population = 963,
-                Image = "image.jpg",
-                Coordinates = new Coordinates(32.53m, 58.93m),
-                ApiId = 1408
-            };
-
-            var calification = new Calification
-            {
-                DestinationId = destination.Id,
-                Rating = 5,
-                Comment = "Test"
-            };
-
-            _calificationRepository.GetQueryableAsync()
-                .Returns(Task.FromResult(
-                    new List<Calification> { calification }.AsQueryable()
-                ));
-
-            _repository.GetQueryableAsync()
-                .Returns(Task.FromResult(
-                    new List<Destination> { destination }.AsQueryable()
-                ));
-
-            var service = new DestinationAppService(
-                _repository,
-                _citySearchService,
-                _calificationService,
-                _profileAppService,
-                _calificationRepository
-            );
-
-            var result = await service.GetPopularDestinationsAsync(5);
-
-            result.ShouldNotBeNull();
-            result.Count.ShouldBe(1);
-
-            var dto = result[0];
-            dto.Id.ShouldBe(destination.Id);
-            dto.Name.ShouldBe(destination.Name);
-            dto.countCalifications.ShouldBe(1);
-            dto.AvgCalification.ShouldBe(5);
         }
     }
 }
