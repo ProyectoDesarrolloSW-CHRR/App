@@ -16,7 +16,8 @@ namespace TravelBuddy;
 
 [DependsOn(
     typeof(TravelBuddyApplicationModule),
-    typeof(TravelBuddyDomainTestModule)
+    typeof(TravelBuddyDomainTestModule),
+    typeof(AbpTestBaseModule)
 )]
 public class TravelBuddyApplicationTestModule : AbpModule
 {
