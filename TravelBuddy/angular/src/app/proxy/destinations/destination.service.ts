@@ -119,6 +119,15 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
+  getDestinationInFavouriteListByIdDestination = (idDestination: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
+      method: 'GET',
+      url: '/api/app/destination/destination-in-favourite-list',
+      params: { idDestination },
+    },
+    { apiName: this.apiName,...config });
+  
+
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<DestinationDTO>>({
       method: 'GET',

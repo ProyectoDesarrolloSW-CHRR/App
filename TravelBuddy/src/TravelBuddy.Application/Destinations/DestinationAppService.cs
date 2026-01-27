@@ -223,6 +223,19 @@ namespace TravelBuddy.Destinations
             return await this.MapDestinationToFavDestinationDTO(dest, favDest);
         }
       
+        public async Task<FavDestinationDTO> GetDestinationInFavouriteList(Guid idDestination)
+        {
+
+            var favDest = await _favDestinationService.GetDestinationInFavouriteList(idDestination);
+
+            if (favDest.Destination.Id != Guid.Empty)
+            {
+                var dest = await this.GetAsync(favDest.Destination.Id);
+                return await this.MapDestinationToFavDestinationDTO(dest, favDest);
+            }
+
+            return favDest;
+        }
         public async Task<List<FavDestinationDTO>> GetDestinationFavouriteList()
         {
             var favListResult = await _favDestinationService.GetFavDestinationsForUser();

@@ -35,6 +35,14 @@ export class FavDestinationService {
     { apiName: this.apiName,...config });
   
 
+  getDestinationInFavouriteListByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
+      method: 'GET',
+      url: `/api/app/fav-destination/destination-in-favourite-list/${destinationId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   getFavDestinationsForUser = (config?: Partial<Rest.Config>) =>
     this.restService.request<any, FavDestinationDTO[]>({
       method: 'GET',

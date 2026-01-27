@@ -17,5 +17,7 @@ namespace TravelBuddy.Destinations
     {
 
         public Task<List<FavDestinationDTO>> GetFavDestinationsForUser();
+
+        public Task<FavDestinationDTO> GetDestinationInFavouriteList(Guid destinationId);
     }
 }

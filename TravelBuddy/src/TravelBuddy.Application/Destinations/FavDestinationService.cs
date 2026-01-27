@@ -9,6 +9,7 @@ using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Authorization;
+using Volo.Abp.Domain.Entities;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.ObjectMapping;
 using Volo.Abp.Threading;
@@ -116,6 +117,23 @@ namespace TravelBuddy.Destinations
             var items = await AsyncExecuter.ToListAsync(queryable);
             var favDestList = ObjectMapper.Map<List<FavDestination>, List<FavDestinationDTO>>(items);
             return favDestList;
+        }
+
+        public async Task<FavDestinationDTO> GetDestinationInFavouriteList(Guid destinationId)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to see if a destination is in favourite list");
+            }
+
+            try
+            {
+                var result = await Repository.GetAsync(f => f.DestinationId == destinationId && f.UserId == _currentUser.Id);
+                return ObjectMapper.Map<FavDestination, FavDestinationDTO>(result);
+            } catch (EntityNotFoundException)
+            {
+                return new FavDestinationDTO();
+            }
         }
 
         [RemoteService(false)]

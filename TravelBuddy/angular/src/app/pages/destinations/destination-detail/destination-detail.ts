@@ -66,10 +66,17 @@ export class DestinationDetail implements OnInit {
             this.getAverage()
             this.getCountCalifications()
             this.loadCalifications()
-
+            this.isInFavouriteList()
           })
         });
     });
+  }
+
+  isInFavouriteList() {
+    this.destinationService.getDestinationInFavouriteListByIdDestination(this.destination.id).subscribe(favDest => {
+      this.isFavourite = favDest.destination.name !== null
+      this.idFavList = favDest.id
+    })
   }
 
   getAverage() {
