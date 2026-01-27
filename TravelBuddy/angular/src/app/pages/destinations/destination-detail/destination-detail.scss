@@ -37,6 +37,24 @@
   margin-bottom: 16px;
 }
 
+.destination-meta {
+  display: flex;
+}
+
+.destination-meta div:first-child {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 2;
+}
+
+.destination-meta div:nth-child(2) 
+{
+  display: flex;
+  align-self: end;
+  align-items: center;
+  justify-content: center;
+}
+
 .destination-meta p {
   margin: 4px 0;
   font-size: 14px;
@@ -49,6 +67,17 @@
 .destination-comments {
   overflow-y: scroll;
   max-height: 100%;
+}
+
+.destination-actions {
+  display: flex;
+  justify-self: end;
+}
+
+.add-to-favourite {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
 }
 
 .comment-card {

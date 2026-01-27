@@ -17,6 +17,10 @@ export interface CountryResponseDTO {
   name?: string;
 }
 
+export interface CreateFavDestinationDTO {
+  destinationId: string;
+}
+
 export interface CreateUpdateCalificationDTO {
   destinationId: string;
   rating: number;
@@ -43,6 +47,11 @@ export interface DestinationDTO extends AuditedEntityDto<string> {
   apiId: number;
   avgCalification?: number;
   countCalifications: number;
+}
+
+export interface FavDestinationDTO extends AuditedEntityDto<string> {
+  destination: DestinationDTO;
+  userId?: string;
 }
 
 export interface RegionResponseDTO {

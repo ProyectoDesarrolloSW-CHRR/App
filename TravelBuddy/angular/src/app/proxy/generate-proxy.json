@@ -1610,6 +1610,23 @@
                   }
                 },
                 {
+                  "name": "GetPopularDestinationsAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "maxResultCount",
+                      "typeAsString": "System.Int32, System.Private.CoreLib",
+                      "type": "System.Int32",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                  }
+                },
+                {
                   "name": "GetAsync",
                   "parametersOnMethod": [
                     {
@@ -1706,6 +1723,43 @@
             }
           ],
           "actions": {
+            "CreateAsyncByCreateUpdateDestinationDTO": {
+              "uniqueName": "CreateAsyncByCreateUpdateDestinationDTO",
+              "name": "CreateAsync",
+              "httpMethod": "POST",
+              "url": "api/app/destination",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "createUpdateDestinationDTO",
+                  "typeAsString": "TravelBuddy.Destinations.CreateUpdateDestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "createUpdateDestinationDTO",
+                  "name": "createUpdateDestinationDTO",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.DestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "Volo.Abp.Application.Services.ICreateAppService<TravelBuddy.Destinations.DestinationDTO,TravelBuddy.Destinations.CreateUpdateDestinationDTO>"
+            },
             "searchRegionsAsyncByCountryCodeAndRegionNamePrefix": {
               "uniqueName": "searchRegionsAsyncByCountryCodeAndRegionNamePrefix",
               "name": "searchRegionsAsync",
@@ -1837,190 +1891,34 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
-            "GetCalificationsByDestDTO": {
-              "uniqueName": "GetCalificationsByDestDTO",
+            "GetCalificationsById": {
+              "uniqueName": "GetCalificationsById",
               "name": "GetCalifications",
               "httpMethod": "GET",
-              "url": "api/app/destination/califications",
+              "url": "api/app/destination/{id}/califications",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "destDTO",
-                  "typeAsString": "TravelBuddy.Destinations.DestinationDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.DestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
                   "isOptional": false,
                   "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "destDTO",
-                  "name": "Name",
-                  "jsonName": null,
-                  "type": "System.String",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "Country",
-                  "jsonName": null,
-                  "type": "System.String",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "Population",
-                  "jsonName": null,
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "Latitude",
-                  "jsonName": null,
-                  "type": "System.Decimal",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "Longitude",
-                  "jsonName": null,
-                  "type": "System.Decimal",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "Image",
-                  "jsonName": null,
-                  "type": "System.String",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "ApiId",
-                  "jsonName": null,
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "AvgCalification",
-                  "jsonName": null,
-                  "type": "System.Single?",
-                  "typeSimple": "number?",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "countCalifications",
-                  "jsonName": null,
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "LastModificationTime",
-                  "jsonName": null,
-                  "type": "System.DateTime?",
-                  "typeSimple": "string?",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "LastModifierId",
-                  "jsonName": null,
-                  "type": "System.Guid?",
-                  "typeSimple": "string?",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "CreationTime",
-                  "jsonName": null,
-                  "type": "System.DateTime",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "CreatorId",
-                  "jsonName": null,
-                  "type": "System.Guid?",
-                  "typeSimple": "string?",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
-                },
-                {
-                  "nameOnMethod": "destDTO",
-                  "name": "Id",
+                  "nameOnMethod": "id",
+                  "name": "id",
                   "jsonName": null,
                   "type": "System.Guid",
                   "typeSimple": "string",
                   "isOptional": false,
                   "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "destDTO"
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
                 }
               ],
               "returnValue": {
@@ -2067,79 +1965,39 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
             },
-            "CreateCalificationByDestDTOAndRatingAndComment": {
-              "uniqueName": "CreateCalificationByDestDTOAndRatingAndComment",
+            "CreateCalificationByCreateUpdateCalificationDTO": {
+              "uniqueName": "CreateCalificationByCreateUpdateCalificationDTO",
               "name": "CreateCalification",
               "httpMethod": "POST",
               "url": "api/app/destination/calification",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "destDTO",
-                  "typeAsString": "TravelBuddy.Destinations.DestinationDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.DestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                },
-                {
-                  "name": "rating",
-                  "typeAsString": "System.Int32, System.Private.CoreLib",
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null
-                },
-                {
-                  "name": "comment",
-                  "typeAsString": "System.String, System.Private.CoreLib",
-                  "type": "System.String",
-                  "typeSimple": "string",
+                  "name": "createUpdateCalificationDTO",
+                  "typeAsString": "TravelBuddy.Destinations.CreateUpdateCalificationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.CreateUpdateCalificationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateUpdateCalificationDTO",
                   "isOptional": false,
                   "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "destDTO",
-                  "name": "destDTO",
+                  "nameOnMethod": "createUpdateCalificationDTO",
+                  "name": "createUpdateCalificationDTO",
                   "jsonName": null,
-                  "type": "TravelBuddy.Destinations.DestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "type": "TravelBuddy.Destinations.CreateUpdateCalificationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateUpdateCalificationDTO",
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "Body",
                   "descriptorName": ""
-                },
-                {
-                  "nameOnMethod": "rating",
-                  "name": "rating",
-                  "jsonName": null,
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": ""
-                },
-                {
-                  "nameOnMethod": "comment",
-                  "name": "comment",
-                  "jsonName": null,
-                  "type": "System.String",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": ""
                 }
               ],
               "returnValue": {
-                "type": "System.Guid",
-                "typeSimple": "string"
+                "type": "TravelBuddy.Destinations.CalificationDTO",
+                "typeSimple": "TravelBuddy.Destinations.CalificationDTO"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
@@ -2290,31 +2148,31 @@
                 "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
-            "CreateAsyncByInput": {
-              "uniqueName": "CreateAsyncByInput",
-              "name": "CreateAsync",
+            "AddDestinationToFavListByCreateFavDestinationDTO": {
+              "uniqueName": "AddDestinationToFavListByCreateFavDestinationDTO",
+              "name": "AddDestinationToFavList",
               "httpMethod": "POST",
-              "url": "api/app/destination",
+              "url": "api/app/destination/destination-to-fav-list",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "input",
-                  "typeAsString": "TravelBuddy.Destinations.CreateUpdateDestinationDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
+                  "name": "createFavDestinationDTO",
+                  "typeAsString": "TravelBuddy.Destinations.CreateFavDestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
                   "isOptional": false,
                   "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "input",
-                  "name": "input",
+                  "nameOnMethod": "createFavDestinationDTO",
+                  "name": "createFavDestinationDTO",
                   "jsonName": null,
-                  "type": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.CreateUpdateDestinationDTO",
+                  "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
@@ -2323,11 +2181,194 @@
                 }
               ],
               "returnValue": {
-                "type": "TravelBuddy.Destinations.DestinationDTO",
-                "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.ICreateAppService<TravelBuddy.Destinations.DestinationDTO,TravelBuddy.Destinations.CreateUpdateDestinationDTO>"
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetDestinationFromFavListByIdFavDest": {
+              "uniqueName": "GetDestinationFromFavListByIdFavDest",
+              "name": "GetDestinationFromFavList",
+              "httpMethod": "GET",
+              "url": "api/app/destination/destination-from-fav-list",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "idFavDest",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "idFavDest",
+                  "name": "idFavDest",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetDestinationInFavouriteListByIdDestination": {
+              "uniqueName": "GetDestinationInFavouriteListByIdDestination",
+              "name": "GetDestinationInFavouriteList",
+              "httpMethod": "GET",
+              "url": "api/app/destination/destination-in-favourite-list",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "idDestination",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "idDestination",
+                  "name": "idDestination",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "GetDestinationFavouriteList": {
+              "uniqueName": "GetDestinationFavouriteList",
+              "name": "GetDestinationFavouriteList",
+              "httpMethod": "GET",
+              "url": "api/app/destination/destination-favourite-list",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.FavDestinationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.FavDestinationDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "DeleteDestinationFromFavouriteListByIdFavDest": {
+              "uniqueName": "DeleteDestinationFromFavouriteListByIdFavDest",
+              "name": "DeleteDestinationFromFavouriteList",
+              "httpMethod": "DELETE",
+              "url": "api/app/destination/destination-from-favourite-list",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "idFavDest",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "idFavDest",
+                  "name": "idFavDest",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+            },
+            "MapDestinationToFavDestinationDTOByDestAndFavDestination": {
+              "uniqueName": "MapDestinationToFavDestinationDTOByDestAndFavDestination",
+              "name": "MapDestinationToFavDestinationDTO",
+              "httpMethod": "POST",
+              "url": "api/app/destination/map-destination-to-fav-destination-dTO",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "dest",
+                  "typeAsString": "TravelBuddy.Destinations.DestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.DestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "favDestination",
+                  "typeAsString": "TravelBuddy.Destinations.FavDestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "dest",
+                  "name": "dest",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Destinations.DestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "favDestination",
+                  "name": "favDestination",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
             },
             "UpdateAsyncByIdAndInput": {
               "uniqueName": "UpdateAsyncByIdAndInput",
@@ -2520,6 +2561,366 @@
               },
               "allowAnonymous": null,
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.DestinationDTO,TravelBuddy.Destinations.DestinationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+            }
+          }
+        },
+        "TravelBuddy.Destinations.FavDestinationService": {
+          "controllerName": "FavDestination",
+          "controllerGroupName": "FavDestination",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Destinations.FavDestinationService",
+          "interfaces": [
+            {
+              "type": "TravelBuddy.Destinations.IFavDestinationService",
+              "name": "IFavDestinationService",
+              "methods": [
+                {
+                  "name": "GetFavDestinationsForUser",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.FavDestinationDTO>",
+                    "typeSimple": "[TravelBuddy.Destinations.FavDestinationDTO]"
+                  }
+                },
+                {
+                  "name": "GetDestinationInFavouriteList",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "GetAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "GetListAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>"
+                  }
+                },
+                {
+                  "name": "CreateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Destinations.CreateFavDestinationDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                      "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "UpdateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Destinations.CreateFavDestinationDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                      "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "DeleteAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "CreateAsyncByInput": {
+              "uniqueName": "CreateAsyncByInput",
+              "name": "CreateAsync",
+              "httpMethod": "POST",
+              "url": "api/app/fav-destination",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Destinations.CreateFavDestinationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "Volo.Abp.Application.Services.ICreateAppService<TravelBuddy.Destinations.FavDestinationDTO,TravelBuddy.Destinations.CreateFavDestinationDTO>"
+            },
+            "DeleteAsyncById": {
+              "uniqueName": "DeleteAsyncById",
+              "name": "DeleteAsync",
+              "httpMethod": "DELETE",
+              "url": "api/app/fav-destination/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "Volo.Abp.Application.Services.IDeleteAppService<System.Guid>"
+            },
+            "GetAsyncById": {
+              "uniqueName": "GetAsyncById",
+              "name": "GetAsync",
+              "httpMethod": "GET",
+              "url": "api/app/fav-destination/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.FavDestinationDTO,TravelBuddy.Destinations.FavDestinationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+            },
+            "GetListAsyncByInput": {
+              "uniqueName": "GetListAsyncByInput",
+              "name": "GetListAsync",
+              "httpMethod": "GET",
+              "url": "api/app/fav-destination",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.FavDestinationDTO,TravelBuddy.Destinations.FavDestinationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+            },
+            "GetFavDestinationsForUser": {
+              "uniqueName": "GetFavDestinationsForUser",
+              "name": "GetFavDestinationsForUser",
+              "httpMethod": "GET",
+              "url": "api/app/fav-destination/fav-destinations-for-user",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.FavDestinationDTO>",
+                "typeSimple": "[TravelBuddy.Destinations.FavDestinationDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.IFavDestinationService"
+            },
+            "GetDestinationInFavouriteListByDestinationId": {
+              "uniqueName": "GetDestinationInFavouriteListByDestinationId",
+              "name": "GetDestinationInFavouriteList",
+              "httpMethod": "GET",
+              "url": "api/app/fav-destination/destination-in-favourite-list/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.IFavDestinationService"
             }
           }
         },
@@ -6010,6 +6411,27 @@
         }
       ]
     },
+    "TravelBuddy.Destinations.CreateFavDestinationDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "DestinationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "TravelBuddy.Destinations.CreateUpdateCalificationDTO": {
       "baseType": null,
       "isEnum": false,
@@ -6256,6 +6678,39 @@
           "jsonName": null,
           "type": "System.Int32",
           "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Destinations.FavDestinationDTO": {
+      "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Destination",
+          "jsonName": null,
+          "type": "TravelBuddy.Destinations.DestinationDTO",
+          "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "UserId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

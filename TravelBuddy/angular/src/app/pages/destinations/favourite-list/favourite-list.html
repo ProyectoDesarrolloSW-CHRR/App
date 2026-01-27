@@ -1,0 +1,7 @@
+<main class="fav-destination-list">
+    <h2>Your favourite destinations</h2>
+    <app-destination-card 
+        *ngFor="let dest of favList"
+        [city]="dest.destination"
+    />
+</main>

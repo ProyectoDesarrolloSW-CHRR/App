@@ -1,4 +1,4 @@
-import type { CalificationResponseDTO, CountryResponseDTO, CreateUpdateDestinationDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
+import type { CalificationDTO, CalificationResponseDTO, CountryResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CreateUpdateDestinationDTO, DestinationDTO, FavDestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -10,22 +10,29 @@ export class DestinationService {
   apiName = 'Default';
   
 
-  create = (input: CreateUpdateDestinationDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, DestinationDTO>({
+  addDestinationToFavListByCreateFavDestinationDTO = (createFavDestinationDTO: CreateFavDestinationDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
       method: 'POST',
-      url: '/api/app/destination',
-      body: input,
+      url: '/api/app/destination/destination-to-fav-list',
+      body: createFavDestinationDTO,
     },
     { apiName: this.apiName,...config });
   
 
-  createCalificationByDestDTOAndRatingAndComment = (destDTO: DestinationDTO, rating: number, comment: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, string>({
+  create = (createUpdateDestinationDTO: CreateUpdateDestinationDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, DestinationDTO>({
       method: 'POST',
-      responseType: 'text',
+      url: '/api/app/destination',
+      body: createUpdateDestinationDTO,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  createCalificationByCreateUpdateCalificationDTO = (createUpdateCalificationDTO: CreateUpdateCalificationDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CalificationDTO>({
+      method: 'POST',
       url: '/api/app/destination/calification',
-      params: { rating, comment },
-      body: destDTO,
+      body: createUpdateCalificationDTO,
     },
     { apiName: this.apiName,...config });
   
@@ -34,6 +41,15 @@ export class DestinationService {
     this.restService.request<any, void>({
       method: 'DELETE',
       url: `/api/app/destination/${id}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  deleteDestinationFromFavouriteListByIdFavDest = (idFavDest: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'DELETE',
+      url: '/api/app/destination/destination-from-favourite-list',
+      params: { idFavDest },
     },
     { apiName: this.apiName,...config });
   
@@ -62,11 +78,10 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
-  getCalificationsByDestDTO = (destDTO: DestinationDTO, config?: Partial<Rest.Config>) =>
+  getCalificationsById = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, CalificationResponseDTO[]>({
       method: 'GET',
-      url: '/api/app/destination/califications',
-      params: { name: destDTO.name, country: destDTO.country, population: destDTO.population, latitude: destDTO.latitude, longitude: destDTO.longitude, image: destDTO.image, apiId: destDTO.apiId, avgCalification: destDTO.avgCalification, countCalifications: destDTO.countCalifications, lastModificationTime: destDTO.lastModificationTime, lastModifierId: destDTO.lastModifierId, creationTime: destDTO.creationTime, creatorId: destDTO.creatorId, id: destDTO.id },
+      url: `/api/app/destination/${id}/califications`,
     },
     { apiName: this.apiName,...config });
   
@@ -87,6 +102,32 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
+  getDestinationFavouriteList = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO[]>({
+      method: 'GET',
+      url: '/api/app/destination/destination-favourite-list',
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getDestinationFromFavListByIdFavDest = (idFavDest: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
+      method: 'GET',
+      url: '/api/app/destination/destination-from-fav-list',
+      params: { idFavDest },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getDestinationInFavouriteListByIdDestination = (idDestination: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
+      method: 'GET',
+      url: '/api/app/destination/destination-in-favourite-list',
+      params: { idDestination },
+    },
+    { apiName: this.apiName,...config });
+  
+
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<DestinationDTO>>({
       method: 'GET',
@@ -101,6 +142,15 @@ export class DestinationService {
       method: 'GET',
       url: '/api/app/destination/popular-destinations',
       params: { maxResultCount },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  mapDestinationToFavDestinationDTOByDestAndFavDestination = (dest: DestinationDTO, favDestination: FavDestinationDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, FavDestinationDTO>({
+      method: 'POST',
+      url: '/api/app/destination/map-destination-to-fav-destination-dTO',
+      body: favDestination,
     },
     { apiName: this.apiName,...config });
   

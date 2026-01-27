@@ -18,23 +18,38 @@
     </div>
 
     <div class="destination-meta">
-      <p>
-        <app-population-icon
-          [size]="16"
-          [stroke]="'#1F3A59'"
-          [strokeWidth]="2"
-        />
-        {{ destination.population }}
-      </p>
-      <p>
-        <app-location-icon
-          [size]="16"
-          [stroke]="'#1F3A59'"
-          [strokeWidth]="2"
-        />
-        {{ destination.latitude }}, {{ destination.longitude }}
-      </p>
+      <div>
+
+        <p>
+          <app-population-icon
+            [size]="16"
+            [stroke]="'#1F3A59'"
+            [strokeWidth]="2"
+          />
+          {{ destination.population }}
+        </p>
+        <p>
+          <app-location-icon
+            [size]="16"
+            [stroke]="'#1F3A59'"
+            [strokeWidth]="2"
+          />
+          {{ destination.latitude }}, {{ destination.longitude }}
+        </p>
+      </div>
+      <div class="destination-actions">
+        <button (click)="isFavourite ? deleteFromFavouriteList() : addToFavouriteList()" class="add-to-favourite">
+          <app-add-to-fav-list-icon
+            [size]="20"
+            [color]="isFavourite ? '#1F3A59' : '#000'"
+            [strokeWidth]="1.5"
+            [fill]="isFavourite ? '#1F3A59' : '#fff'"
+          >
+          </app-add-to-fav-list-icon>
+        </button>
+      </div>
     </div>
+    
   </aside>
 
   <section class="destination-comments">
