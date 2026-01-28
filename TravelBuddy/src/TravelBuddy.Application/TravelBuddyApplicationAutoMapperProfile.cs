@@ -1,5 +1,6 @@
 using AutoMapper;
 using TravelBuddy.Destinations;
+using TravelBuddy.TravelExperiences;
 
 namespace TravelBuddy;
 
@@ -24,5 +25,13 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
                     Id = src.DestinationId
                 })
             );
+
+        CreateMap<TravelExperience, TravelExperienceDTO>();
+        CreateMap<TravelExperienceImage, TravelExperienceImageDTO>();
+        CreateMap<CreateUpdateTravelExperienceImageDTO, TravelExperienceImage>();
+
+        CreateMap<CreateUpdateTravelExperienceDTO, TravelExperience>()
+            .ForMember(dest => dest.Images, opt => opt.Ignore())
+            .ForMember(dest => dest.UserId, opt => opt.Ignore());
     }
 }

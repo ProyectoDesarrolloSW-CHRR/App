@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TravelBuddy.Destinations;
+using TravelBuddy.TravelExperiences;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.BlobStoring.Database.EntityFrameworkCore;
@@ -33,6 +34,11 @@ public class TravelBuddyDbContext :
     public DbSet<Calification> Califications { get; set; }
 
     public DbSet<FavDestination> FavDestinations { get; set; }
+
+    public DbSet<TravelExperience> TravelExperiences { get; set; }
+
+    public DbSet<TravelExperienceImage> TravelExperienceImages { get; set; }
+
 
     #region Entities from the modules
 
@@ -127,6 +133,26 @@ public class TravelBuddyDbContext :
             f.ConfigureByConvention();
             f.HasOne<Destination>().WithMany().HasForeignKey(f => f.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
             f.HasOne<IdentityUser>().WithMany().HasForeignKey(f => f.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<TravelExperience>(t =>
+        {
+            t.ToTable(TravelBuddyConsts.DbTablePrefix + "TravelExperiences", TravelBuddyConsts.DbSchema);
+            t.ConfigureByConvention();
+            t.Property(t => t.Comment).HasMaxLength(2200);
+            t.HasMany(x => x.Images)
+                .WithOne()
+                .HasForeignKey(x => x.TravelExperienceId)
+                .OnDelete(DeleteBehavior.Cascade);
+            t.HasOne<Destination>().WithMany().HasForeignKey(t => t.DestinationId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+            t.HasOne<IdentityUser>().WithMany().HasForeignKey(t => t.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<TravelExperienceImage>(t =>
+        {
+            t.ToTable(TravelBuddyConsts.DbTablePrefix + "TravelExperienceImages", TravelBuddyConsts.DbSchema);
+            t.ConfigureByConvention();
+            t.Property(t => t.ImageUrl).IsRequired();
         });
     }
 }
