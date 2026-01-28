@@ -8,6 +8,7 @@ using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Authorization;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.Guids;
 using Volo.Abp.Users;
 
 namespace TravelBuddy.TravelExperiences
@@ -22,32 +23,39 @@ namespace TravelBuddy.TravelExperiences
     {
         private readonly IRepository<TravelExperience, Guid> _repository;
         private readonly ICurrentUser _currentUser;
-        public TravelExperienceService(IRepository<TravelExperience, Guid> repository, ICurrentUser currentUser)
+        private readonly IGuidGenerator _guidGenerator;
+        public TravelExperienceService(IRepository<TravelExperience, Guid> repository, ICurrentUser currentUser, IGuidGenerator guidGenerator)
             : base(repository)
         {
             _repository = repository;
             _currentUser = currentUser;
+            _guidGenerator = guidGenerator;
         }
 
-        public override async Task<TravelExperienceDTO> CreateAsync(CreateUpdateTravelExperienceDTO createUpdateTravelExperienceDTO)
+        public override async Task<TravelExperienceDTO> CreateAsync(
+            CreateUpdateTravelExperienceDTO dto)
         {
             if (!_currentUser.IsAuthenticated)
             {
                 throw new AbpAuthorizationException("You must be logged in to create a travel experience");
             }
 
-            var travelExperience = ObjectMapper.Map<CreateUpdateTravelExperienceDTO, TravelExperience>(createUpdateTravelExperienceDTO);
-            travelExperience.UserId = _currentUser.Id.Value;
+            var experience = new TravelExperience(
+                _guidGenerator.Create(),
+                _currentUser.GetId(),
+                dto.DestinationId,
+                dto.Comment,
+                _guidGenerator
+            );
 
-            foreach (var createUpdateImage in createUpdateTravelExperienceDTO.Images)
+            foreach (var imageUrl in dto.Images ?? Enumerable.Empty<string>())
             {
-                var image = ObjectMapper.Map<CreateUpdateTravelExperienceImageDTO, TravelExperienceImage>(createUpdateImage);
-                travelExperience.AddImage(image);
+                experience.AddImage(imageUrl);
             }
 
-            await _repository.InsertAsync(travelExperience);
+            await Repository.InsertAsync(experience, autoSave: true);
 
-            return ObjectMapper.Map<TravelExperience, TravelExperienceDTO>(travelExperience);
+            return ObjectMapper.Map<TravelExperience, TravelExperienceDTO>(experience);
         }
     }
 }

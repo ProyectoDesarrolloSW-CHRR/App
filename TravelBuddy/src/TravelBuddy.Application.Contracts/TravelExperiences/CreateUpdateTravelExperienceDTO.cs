@@ -10,7 +10,7 @@ namespace TravelBuddy.TravelExperiences
     public class CreateUpdateTravelExperienceDTO
     {
         public string? Comment { get; set; }
-        public List<CreateUpdateTravelExperienceImageDTO> Images { get; set; } = new List<CreateUpdateTravelExperienceImageDTO>();
+        public List<string> Images { get; set; } = new List<string>();
 
         [Required]
         public Guid DestinationId { get; set; }

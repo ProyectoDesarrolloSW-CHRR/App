@@ -28,7 +28,6 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
 
         CreateMap<TravelExperience, TravelExperienceDTO>();
         CreateMap<TravelExperienceImage, TravelExperienceImageDTO>();
-        CreateMap<CreateUpdateTravelExperienceImageDTO, TravelExperienceImage>();
 
         CreateMap<CreateUpdateTravelExperienceDTO, TravelExperience>()
             .ForMember(dest => dest.Images, opt => opt.Ignore())

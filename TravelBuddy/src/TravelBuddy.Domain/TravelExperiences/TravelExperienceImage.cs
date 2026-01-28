@@ -8,5 +8,13 @@ namespace TravelBuddy.TravelExperiences
         public Guid TravelExperienceId { get; set; }
 
         public string ImageUrl { get; set; } = string.Empty;
+
+        protected TravelExperienceImage() { }
+        
+        internal TravelExperienceImage(Guid id, string imageUrl)
+            : base(id)
+        {
+            ImageUrl = imageUrl;
+        }
     }
 }

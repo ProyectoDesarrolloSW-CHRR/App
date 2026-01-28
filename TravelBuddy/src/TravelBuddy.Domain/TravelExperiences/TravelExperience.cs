@@ -6,11 +6,15 @@ using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp;
 using Volo.Abp.Domain.Entities.Auditing;
+using Volo.Abp.Guids;
+
 
 namespace TravelBuddy.TravelExperiences
 {
     public class TravelExperience : AuditedAggregateRoot<Guid>
     {
+        private readonly IGuidGenerator _guidGenerator;
+
         public string? Comment { get; set; }
 
         public Guid UserId { get; set; }
@@ -19,12 +23,36 @@ namespace TravelBuddy.TravelExperiences
 
         public ICollection<TravelExperienceImage> Images { get; set; } = new List<TravelExperienceImage>();
 
-        public void AddImage(TravelExperienceImage imageUrl)
+        protected TravelExperience() { }
+
+        public TravelExperience(
+            Guid id,
+            Guid userId,
+            Guid destinationId,
+            string comment,
+            IGuidGenerator guidGenerator
+        ) : base(id)
+        {
+            _guidGenerator = guidGenerator;
+
+            UserId = userId;
+            DestinationId = destinationId;
+            Comment = comment;
+
+            Images = new List<TravelExperienceImage>();
+        }
+
+        public void AddImage(string imageUrl)
         {
             if (Images.Count == 5) throw new BusinessException("TravelBuddy:MaxImagesExceeded")
                                         .WithData("message", "You cannot add more than 5 images to your travel experience");
 
-            Images.Add(imageUrl);
+            Images.Add(
+            new TravelExperienceImage(
+                _guidGenerator.Create(),
+                imageUrl
+            )
+        );
         }
     }
 }
