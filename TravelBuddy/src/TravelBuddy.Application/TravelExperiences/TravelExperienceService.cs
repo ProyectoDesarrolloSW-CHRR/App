@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
+using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Authorization;
@@ -45,6 +46,12 @@ namespace TravelBuddy.TravelExperiences
             if (!_currentUser.IsAuthenticated)
             {
                 throw new AbpAuthorizationException("You must be logged in to create a travel experience");
+            }
+
+            if (dto.Comment == string.Empty && dto.Images.Count == 0)
+            {
+                throw new BusinessException("TravelBuddy:MissedInformation")
+                                .WithData("message", "You must provide at least a comment or an image for your travel experience");
             }
 
             var experience = new TravelExperience (

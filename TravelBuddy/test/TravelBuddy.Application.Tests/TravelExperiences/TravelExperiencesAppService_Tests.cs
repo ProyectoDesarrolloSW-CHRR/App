@@ -10,6 +10,9 @@ using Volo.Abp.MultiTenancy;
 using System.Security.Claims;
 using TravelBuddy.Destinations;
 using TravelBuddy.TravelExperiences;
+using Volo.Abp;
+using Volo.Abp.Authorization;
+using Volo.Abp.Users;
 
 namespace TravelBuddy.TravelExperiences;
 
@@ -22,8 +25,7 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
     private readonly IIdentityUserRepository _userRepository;
     private readonly IdentityDataSeeder _identityDataSeeder;
     private readonly ICurrentPrincipalAccessor _currentPrincipalAccessor;
-    private readonly ICurrentTenant _currentTenant;
-
+    private readonly ICurrentUser _currentUser;
     protected TravelExperiencesAppService_Tests()
     {
         _travelExperiencesService = GetRequiredService<ITravelExperienceService>();
@@ -31,7 +33,6 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
         _userRepository = GetRequiredService<IIdentityUserRepository>();
         _identityDataSeeder = GetRequiredService<IdentityDataSeeder>();
         _currentPrincipalAccessor = GetRequiredService<ICurrentPrincipalAccessor>();
-        _currentTenant = GetRequiredService<ICurrentTenant>();
     }
 
     private IDisposable LoginAs(IdentityUser user)
@@ -63,7 +64,6 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
         var admin = await _userRepository.FindByNormalizedUserNameAsync("ADMIN");
         admin.ShouldNotBeNull();
 
-        using (_currentTenant.Change(null))
         using (LoginAs(admin))
         {
             var destination = await _destinationService.CreateAsync(
@@ -92,4 +92,47 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
             result.Comment.ShouldBe("Test Comment");
         }
     }
+
+    [Fact]
+    public async Task Should_Throw_When_TravelExperience_Has_Invalid_Input()
+    {
+        await _identityDataSeeder.SeedAsync(
+            adminEmail: "admin@abp.io",
+            adminPassword: "1q2w3E*",
+            tenantId: null,
+            adminUserName: "admin"
+        );
+
+        var admin = await _userRepository.FindByNormalizedUserNameAsync("ADMIN");
+        admin.ShouldNotBeNull();
+
+        using (LoginAs(admin))
+        {
+            var destination = await _destinationService.CreateAsync(
+                new CreateUpdateDestinationDTO
+                {
+                    Name = "Gilbert",
+                    Country = "Argentina",
+                    Population = 963,
+                    Image = "https://example.com/gilbert.jpg",
+                    Latitude = 32.53m,
+                    Longitude = 58.93m
+                });
+
+            var exception = await Assert.ThrowsAsync<BusinessException>(async () =>
+            {
+                await _travelExperiencesService.CreateAsync(
+                    new CreateUpdateTravelExperienceDTO
+                    {
+                        DestinationId = destination.Id,
+                        Comment = "",
+                        Images = new List<string>()
+                    });
+            });
+
+            exception.Code.ShouldBe("TravelBuddy:MissedInformation");
+        }
+    }
+
+
 }

@@ -161,6 +161,8 @@ export class DestinationDetail implements OnInit {
       .createCalificationByCreateUpdateCalificationDTO(createUpdateCalificationDTO)
       .subscribe(() => {
         this.resetForm();
+        this.getAverage()
+        this.getCountCalifications()
         this.loadCalifications();
       });
   }
