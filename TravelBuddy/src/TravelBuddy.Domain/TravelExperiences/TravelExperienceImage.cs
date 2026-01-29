@@ -11,7 +11,7 @@ namespace TravelBuddy.TravelExperiences
 
         protected TravelExperienceImage() { }
         
-        internal TravelExperienceImage(Guid id, Guid travelExperienceId, string imageUrl)
+        public TravelExperienceImage(Guid id, Guid travelExperienceId, string imageUrl)
             : base(id)
         {
             TravelExperienceId = travelExperienceId;

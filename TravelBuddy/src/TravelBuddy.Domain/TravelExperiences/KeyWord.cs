@@ -14,7 +14,7 @@ namespace TravelBuddy.TravelExperiences
 
         protected KeyWord() { }
 
-        internal KeyWord(Guid id, Guid travelExperienceId, string keyWord)
+        public KeyWord(Guid id, Guid travelExperienceId, string keyWord)
             : base(id)
         {
             TravelExperienceId = travelExperienceId;

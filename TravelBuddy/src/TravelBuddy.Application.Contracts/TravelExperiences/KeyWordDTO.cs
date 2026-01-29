@@ -9,6 +9,6 @@ namespace TravelBuddy.TravelExperiences
 {
     public class KeyWordDTO : AuditedEntityDto<Guid>
     {
-        public string keyWord { get; set; } = string.Empty;
+        public string word { get; set; } = string.Empty;
     }
 }
