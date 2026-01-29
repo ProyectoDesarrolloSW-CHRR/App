@@ -169,6 +169,36 @@ namespace TravelBuddy.TravelExperiences
             return ObjectMapper.Map<TravelExperience, TravelExperienceDTO>(travelExperience);
         }
         
+        public async Task<List<TravelExperienceDTO>> GetTravelExperiencesByDestinationId(Guid destinationId)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to see travel experiences");
+            }
+
+            var queryable = await _repository.GetQueryableAsync();
+            var travelExperiences = queryable.Where(t => t.DestinationId == destinationId);
+
+            var items = await AsyncExecuter.ToListAsync(travelExperiences);
+
+            var travelExperienceDTOList = ObjectMapper.Map<List<TravelExperience>, List<TravelExperienceDTO>>(items);
+
+            foreach (var travelExperience in travelExperienceDTOList)
+            {
+
+                var imagesQueryable = await _imageRepository.GetQueryableAsync();
+                var images = imagesQueryable.Where(i => i.TravelExperienceId == travelExperience.Id);
+
+                foreach (var image in images ?? Enumerable.Empty<TravelExperienceImage>())
+                {
+                    var imageDTO = ObjectMapper.Map<TravelExperienceImage, TravelExperienceImageDTO>(image);
+                    travelExperience?.Images?.Add(imageDTO);
+                }
+            }
+
+            return travelExperienceDTOList;
+        }
+        
         public async Task<List<TravelExperienceDTO>> GetListForUser(Guid userId)
         {
             if (!_currentUser.IsAuthenticated)

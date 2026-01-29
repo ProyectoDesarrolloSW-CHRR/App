@@ -13,6 +13,7 @@ namespace TravelBuddy.TravelExperiences
         public Guid DestinationId { get; set; }
         public List<TravelExperienceImageDTO> Images { get; set; } = new List<TravelExperienceImageDTO>();
 
+        public List<KeyWordDTO> KeyWords { get; set; } = new List<KeyWordDTO>();
         public string? Comment { get; set; }
     }
 }

@@ -25,6 +25,7 @@ namespace TravelBuddy.TravelExperiences
 
         public ICollection<TravelExperienceImage> Images { get; set; } = new List<TravelExperienceImage>();
 
+        public ICollection<KeyWord> KeyWords { get; set; } = new List<KeyWord>();
         protected TravelExperience() { }
 
         public TravelExperience(
@@ -42,20 +43,35 @@ namespace TravelBuddy.TravelExperiences
             Comment = comment;
 
             Images = new List<TravelExperienceImage>();
+            KeyWords = new List<KeyWord>();
         }
 
-        public void AddImage(string imageUrl)
+        public void AddImage (string imageUrl)
         {
             if (Images.Count == 5) throw new BusinessException("TravelBuddy:MaxImagesExceeded")
                                         .WithData("message", "You cannot add more than 5 images to your travel experience");
 
             Images.Add(
-            new TravelExperienceImage(
-                _guidGenerator.Create(),
-                Id,
-                imageUrl
-            )
-        );
+                new TravelExperienceImage(
+                    _guidGenerator.Create(),
+                    Id,
+                    imageUrl
+                )
+            );
+        }
+
+        public void AddKeyWord(string keyWord)
+        {
+            if (KeyWords.Count == 5) throw new BusinessException("TravelBuddy:MaxKeywordsExceeded")
+                                        .WithData("message", "You cannot add more than 5 keywords to your travel experience");
+
+            KeyWords.Add(
+                new KeyWord (
+                    _guidGenerator.Create(),
+                    Id,
+                    keyWord.Normalize()
+                )
+            );
         }
     }
 }
