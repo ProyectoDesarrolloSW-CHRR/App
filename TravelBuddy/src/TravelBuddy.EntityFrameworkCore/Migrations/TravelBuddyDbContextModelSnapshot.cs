@@ -62,8 +62,6 @@ namespace TravelBuddy.Migrations
 
                     b.HasIndex("DestinationId");
 
-                    b.HasIndex("UserId");
-
                     b.ToTable("AppCalifications", (string)null);
                 });
 
@@ -154,8 +152,6 @@ namespace TravelBuddy.Migrations
 
                     b.HasIndex("DestinationId");
 
-                    b.HasIndex("UserId");
-
                     b.ToTable("AppFavDestinations", (string)null);
                 });
 
@@ -205,8 +201,6 @@ namespace TravelBuddy.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("DestinationId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("AppTravelExperiences", (string)null);
                 });
@@ -2123,12 +2117,6 @@ namespace TravelBuddy.Migrations
                         .HasForeignKey("DestinationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Volo.Abp.Identity.IdentityUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("TravelBuddy.Destinations.Destination", b =>
@@ -2165,12 +2153,6 @@ namespace TravelBuddy.Migrations
                         .HasForeignKey("DestinationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("Volo.Abp.Identity.IdentityUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("TravelBuddy.TravelExperiences.TravelExperience", b =>
@@ -2178,12 +2160,6 @@ namespace TravelBuddy.Migrations
                     b.HasOne("TravelBuddy.Destinations.Destination", null)
                         .WithMany()
                         .HasForeignKey("DestinationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Volo.Abp.Identity.IdentityUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

@@ -6,11 +6,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp;
 using Volo.Abp.Domain.Entities.Auditing;
+using Volo.Abp.Domain.Entities;
 using Volo.Abp.Guids;
-
+using Volo.Abp.Auditing;
 
 namespace TravelBuddy.TravelExperiences
 {
+    [DisableAuditing]
     public class TravelExperience : AuditedAggregateRoot<Guid>
     {
         private readonly IGuidGenerator _guidGenerator;
@@ -50,6 +52,7 @@ namespace TravelBuddy.TravelExperiences
             Images.Add(
             new TravelExperienceImage(
                 _guidGenerator.Create(),
+                Id,
                 imageUrl
             )
         );
