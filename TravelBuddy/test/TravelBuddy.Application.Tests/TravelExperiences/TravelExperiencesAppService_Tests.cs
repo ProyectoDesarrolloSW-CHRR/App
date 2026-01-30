@@ -13,6 +13,8 @@ using TravelBuddy.TravelExperiences;
 using Volo.Abp;
 using Volo.Abp.Authorization;
 using Volo.Abp.Users;
+using Volo.Abp.Application.Dtos;
+
 
 namespace TravelBuddy.TravelExperiences;
 
@@ -35,8 +37,7 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
         _currentPrincipalAccessor = GetRequiredService<ICurrentPrincipalAccessor>();
     }
 
-    private IDisposable LoginAs(IdentityUser user)
-    {
+    private IDisposable LoginAs(IdentityUser user){
         var identity = new ClaimsIdentity(
             new[]
             {
@@ -52,86 +53,193 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
     }
 
     [Fact]
-    public async Task Should_Create_A_Valid_TravelExperience()
-    {
-        await _identityDataSeeder.SeedAsync(
-            adminEmail: "admin@abp.io",
-            adminPassword: "1q2w3E*",
-            tenantId: null,
-            adminUserName: "admin"
-        );
+    public async Task Should_Create_A_Valid_TravelExperience(){
+        var destination = await _destinationService.CreateAsync(
+            new CreateUpdateDestinationDTO
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "https://example.com/gilbert.jpg",
+                Latitude = 32.53m,
+                Longitude = 58.93m
+            });
 
-        var admin = await _userRepository.FindByNormalizedUserNameAsync("ADMIN");
-        admin.ShouldNotBeNull();
-
-        using (LoginAs(admin))
-        {
-            var destination = await _destinationService.CreateAsync(
-                new CreateUpdateDestinationDTO
+        var result = await _travelExperiencesService.CreateAsync(
+            new CreateUpdateTravelExperienceDTO
+            {
+                DestinationId = destination.Id,
+                Comment = "Test Comment",
+                Images = new List<string>
                 {
-                    Name = "Gilbert",
-                    Country = "Argentina",
-                    Population = 963,
-                    Image = "https://example.com/gilbert.jpg",
-                    Latitude = 32.53m,
-                    Longitude = 58.93m
-                });
-
-            var result = await _travelExperiencesService.CreateAsync(
-                new CreateUpdateTravelExperienceDTO
+                    "https://example.com/image.jpg"
+                },
+                KeyWords = new List<string>
                 {
-                    DestinationId = destination.Id,
-                    Comment = "Test Comment",
-                    Images = new List<string>
-                    {
-                        "https://example.com/image.jpg"
-                    }
-                });
+                    "Test"
+                }
+            });
 
-            result.ShouldNotBeNull();
-            result.Comment.ShouldBe("Test Comment");
-        }
+        result.ShouldNotBeNull();
+        result.Comment.ShouldBe("Test Comment");
+        result.Images[0].ImageUrl.ShouldBe("https://example.com/image.jpg");
+        result.DestinationId.ShouldBe(destination.Id);
+
+        result.KeyWords[0].word.ShouldBe("Test");
     }
 
     [Fact]
-    public async Task Should_Throw_When_TravelExperience_Has_Invalid_Input()
-    {
-        await _identityDataSeeder.SeedAsync(
-            adminEmail: "admin@abp.io",
-            adminPassword: "1q2w3E*",
-            tenantId: null,
-            adminUserName: "admin"
-        );
+    public async Task Should_Throw_When_TravelExperience_Has_Invalid_Input(){
+        var destination = await _destinationService.CreateAsync(
+            new CreateUpdateDestinationDTO
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "https://example.com/gilbert.jpg",
+                Latitude = 32.53m,
+                Longitude = 58.93m
+            });
 
-        var admin = await _userRepository.FindByNormalizedUserNameAsync("ADMIN");
-        admin.ShouldNotBeNull();
-
-        using (LoginAs(admin))
+        var exception = await Assert.ThrowsAsync<BusinessException>(async () =>
         {
-            var destination = await _destinationService.CreateAsync(
+            await _travelExperiencesService.CreateAsync(
+                new CreateUpdateTravelExperienceDTO
+                {
+                    DestinationId = destination.Id,
+                    Comment = "",
+                    Images = new List<string>(),
+                    KeyWords = new List<string>()
+                });
+        });
+
+        exception.Code.ShouldBe("TravelBuddy:MissedInformation");
+    }
+
+    [Fact]
+    public async Task Should_Get_List_Of_TravelExperiences(){
+
+        var destination1 = await _destinationService.CreateAsync(
+            new CreateUpdateDestinationDTO
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "https://example.com/gilbert.jpg",
+                Latitude = 32.53m,
+                Longitude = 58.93m
+            });
+
+        var destination2 = await _destinationService.CreateAsync(
                 new CreateUpdateDestinationDTO
                 {
-                    Name = "Gilbert",
+                    Name = "Concepcion del Uruguay",
                     Country = "Argentina",
                     Population = 963,
-                    Image = "https://example.com/gilbert.jpg",
+                    Image = "https://example.com/concepcion.jpg",
                     Latitude = 32.53m,
                     Longitude = 58.93m
                 });
 
-            var exception = await Assert.ThrowsAsync<BusinessException>(async () =>
+        await _travelExperiencesService.CreateAsync(
+            new CreateUpdateTravelExperienceDTO
             {
-                await _travelExperiencesService.CreateAsync(
-                    new CreateUpdateTravelExperienceDTO
-                    {
-                        DestinationId = destination.Id,
-                        Comment = "",
-                        Images = new List<string>()
-                    });
+                DestinationId = destination1.Id,
+                Comment = "Test Comment",
+                Images = new List<string>
+                {
+                    "https://example.com/image.jpg"
+                },
+                KeyWords = new List<string>
+                {
+                    "Test"
+                }
             });
 
-            exception.Code.ShouldBe("TravelBuddy:MissedInformation");
-        }
+        await _travelExperiencesService.CreateAsync(
+            new CreateUpdateTravelExperienceDTO
+            {
+                DestinationId = destination2.Id,
+                Comment = "Test Comment",
+                Images = new List<string>
+                {
+                    "https://example.com/image.jpg"
+                },
+                KeyWords = new List<string>
+                {
+                    "Test"
+                }
+            });
+
+        var result = await _travelExperiencesService.GetListAsync(new PagedAndSortedResultRequestDto());
+
+        result.ShouldNotBeNull();
+        result.TotalCount.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Should_Get_TravelExperience_List_By_Destination(){
+        var destination = await _destinationService.CreateAsync(
+            new CreateUpdateDestinationDTO
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "https://example.com/gilbert.jpg",
+                Latitude = 32.53m,
+                Longitude = 58.93m
+            });
+
+        var travelExperience = await _travelExperiencesService.CreateAsync(
+            new CreateUpdateTravelExperienceDTO
+            {
+                DestinationId = destination.Id,
+                Comment = "Test Comment",
+                Images = new List<string>
+                {
+                    "https://example.com/image.jpg"
+                },
+                KeyWords = new List<string>
+                {
+                    "Test"
+                }
+            });
+
+        var result = await _travelExperiencesService.GetListAsync(new PagedAndSortedResultRequestDto());
+
+        result.ShouldNotBeNull();
+        result.TotalCount.ShouldBe(1);
+        result.Items[0].Id.ShouldBe(travelExperience.Id);
+    }
+
+    [Fact]
+    public async Task Should_Get_TravelExperience_By_Id(){
+        var destination = await _destinationService.CreateAsync(
+            new CreateUpdateDestinationDTO
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "https://example.com/gilbert.jpg",
+                Latitude = 32.53m,
+                Longitude = 58.93m
+            });
+
+        var travelExperience = await _travelExperiencesService.CreateAsync(
+            new CreateUpdateTravelExperienceDTO
+            {
+                DestinationId = destination.Id,
+                Comment = "Test Comment",
+                Images = new List<string>
+                {
+                    "https://example.com/image.jpg"
+                }
+            });
+
+        var result = await _travelExperiencesService.GetAsync(travelExperience.Id);
+
+        result.ShouldNotBeNull();
+        result.Id.ShouldBe(travelExperience.Id);
     }
 
 
