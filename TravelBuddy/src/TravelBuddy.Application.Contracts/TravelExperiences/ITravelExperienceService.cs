@@ -15,5 +15,10 @@ namespace TravelBuddy.TravelExperiences
             CreateUpdateTravelExperienceDTO
     >
     {
+        public Task<List<TravelExperienceDTO>> FilterTravelExperiencesByKeyword(string keyWord);
+        public Task<List<TravelExperienceDTO>> GetTravelExperiencesByDestinationId(Guid destinationId);
+        public Task<List<TravelExperienceDTO>> GetListForUser(Guid userId);
+
+        public Task<List<TravelExperienceDTO>> FilterTravelExperiencesByAppreciation(Appreciation appreciation);
     }
 }

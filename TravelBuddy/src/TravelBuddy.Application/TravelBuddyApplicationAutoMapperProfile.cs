@@ -26,8 +26,9 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
                 })
             );
 
-        CreateMap<TravelExperience, TravelExperienceDTO>();
+        CreateMap<TravelExperience, TravelExperienceDTO>().ForMember(d => d.AppreciationText, o => o.MapFrom(s => s.Appreciation.ToString())); ;
         CreateMap<TravelExperienceImage, TravelExperienceImageDTO>();
+        
         CreateMap<KeyWord, KeyWordDTO>();
 
         CreateMap<CreateUpdateTravelExperienceDTO, TravelExperience>()

@@ -195,6 +195,9 @@ namespace TravelBuddy.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Appreciation")
+                        .HasColumnType("int");
+
                     b.Property<string>("Comment")
                         .HasMaxLength(2200)
                         .HasColumnType("nvarchar(2200)");

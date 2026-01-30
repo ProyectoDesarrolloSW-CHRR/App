@@ -120,6 +120,8 @@ public class TravelBuddyDbContext :
 
         t.Property(t => t.Comment)
             .HasMaxLength(2200);
+        t.Property(t => t.Appreciation)
+            .IsRequired();
 
         t.HasOne<Destination>()
             .WithMany()

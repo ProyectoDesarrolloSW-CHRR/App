@@ -12,11 +12,8 @@ using Volo.Abp.Auditing;
 
 namespace TravelBuddy.TravelExperiences
 {
-    [DisableAuditing]
     public class TravelExperience : AuditedAggregateRoot<Guid>
     {
-        private readonly IGuidGenerator _guidGenerator;
-
         public string? Comment { get; set; }
 
         public Guid UserId { get; set; }
@@ -26,6 +23,8 @@ namespace TravelBuddy.TravelExperiences
         public ICollection<TravelExperienceImage> Images { get; set; } = new List<TravelExperienceImage>();
 
         public ICollection<KeyWord> KeyWords { get; set; } = new List<KeyWord>();
+
+        public Appreciation Appreciation { get; set; }
         protected TravelExperience() { }
 
         public TravelExperience(
@@ -33,41 +32,40 @@ namespace TravelBuddy.TravelExperiences
             Guid userId,
             Guid destinationId,
             string comment,
-            IGuidGenerator guidGenerator
+            Appreciation appreciation
         ) : base(id)
         {
-            _guidGenerator = guidGenerator;
-
             UserId = userId;
             DestinationId = destinationId;
             Comment = comment;
+            Appreciation = appreciation;
 
             Images = new List<TravelExperienceImage>();
             KeyWords = new List<KeyWord>();
         }
 
-        public void AddImage (string imageUrl)
+        public void AddImage (Guid idImage, string imageUrl)
         {
             if (Images.Count == 5) throw new BusinessException("TravelBuddy:MaxImagesExceeded")
                                         .WithData("message", "You cannot add more than 5 images to your travel experience");
 
             Images.Add(
                 new TravelExperienceImage(
-                    _guidGenerator.Create(),
+                    idImage,
                     Id,
                     imageUrl
                 )
             );
         }
 
-        public void AddKeyWord(string keyWord)
+        public void AddKeyWord(Guid idKeyword, string keyWord)
         {
             if (KeyWords.Count == 5) throw new BusinessException("TravelBuddy:MaxKeywordsExceeded")
                                         .WithData("message", "You cannot add more than 5 keywords to your travel experience");
 
             KeyWords.Add(
                 new KeyWord (
-                    _guidGenerator.Create(),
+                    idKeyword,
                     Id,
                     keyWord.Normalize()
                 )
