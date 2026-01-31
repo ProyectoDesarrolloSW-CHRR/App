@@ -11,8 +11,11 @@ namespace TravelBuddy.TravelExperiences
     {
         public Guid UserId { get; set; }
         public Guid DestinationId { get; set; }
+
+        public string AppreciationText { get; set; } = string.Empty;
         public List<TravelExperienceImageDTO> Images { get; set; } = new List<TravelExperienceImageDTO>();
 
+        public List<KeyWordDTO> KeyWords { get; set; } = new List<KeyWordDTO>();
         public string? Comment { get; set; }
     }
 }

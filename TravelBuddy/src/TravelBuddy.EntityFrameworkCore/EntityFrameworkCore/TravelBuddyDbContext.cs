@@ -39,6 +39,7 @@ public class TravelBuddyDbContext :
 
     public DbSet<TravelExperienceImage> TravelExperienceImages { get; set; }
 
+    public DbSet<KeyWord> KeyWords { get; set; }
 
     #region Entities from the modules
 
@@ -119,6 +120,8 @@ public class TravelBuddyDbContext :
 
         t.Property(t => t.Comment)
             .HasMaxLength(2200);
+        t.Property(t => t.Appreciation)
+            .IsRequired();
 
         t.HasOne<Destination>()
             .WithMany()
@@ -131,6 +134,12 @@ public class TravelBuddyDbContext :
             .HasForeignKey(i => i.TravelExperienceId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
+
+        t.HasMany(t => t.KeyWords)
+            .WithOne()
+            .HasForeignKey(i => i.TravelExperienceId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
     });
 
     builder.Entity<TravelExperienceImage>(i =>
@@ -139,6 +148,15 @@ public class TravelBuddyDbContext :
         i.ConfigureByConvention();
 
         i.Property(i => i.ImageUrl)
+            .IsRequired();
+    });
+
+    builder.Entity<KeyWord>(k =>
+    {
+        k.ToTable(TravelBuddyConsts.DbTablePrefix + "KeyWords", TravelBuddyConsts.DbSchema);
+        k.ConfigureByConvention();
+
+        k.Property(k => k.word)
             .IsRequired();
     });
 

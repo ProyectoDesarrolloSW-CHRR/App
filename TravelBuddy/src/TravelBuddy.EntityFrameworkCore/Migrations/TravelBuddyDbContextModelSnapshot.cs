@@ -155,10 +155,48 @@ namespace TravelBuddy.Migrations
                     b.ToTable("AppFavDestinations", (string)null);
                 });
 
+            modelBuilder.Entity("TravelBuddy.TravelExperiences.KeyWord", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreationTime");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("CreatorId");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("LastModificationTime");
+
+                    b.Property<Guid?>("LastModifierId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("LastModifierId");
+
+                    b.Property<Guid>("TravelExperienceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("word")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TravelExperienceId");
+
+                    b.ToTable("AppKeyWords", (string)null);
+                });
+
             modelBuilder.Entity("TravelBuddy.TravelExperiences.TravelExperience", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Appreciation")
+                        .HasColumnType("int");
 
                     b.Property<string>("Comment")
                         .HasMaxLength(2200)
@@ -2155,6 +2193,15 @@ namespace TravelBuddy.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TravelBuddy.TravelExperiences.KeyWord", b =>
+                {
+                    b.HasOne("TravelBuddy.TravelExperiences.TravelExperience", null)
+                        .WithMany("KeyWords")
+                        .HasForeignKey("TravelExperienceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("TravelBuddy.TravelExperiences.TravelExperience", b =>
                 {
                     b.HasOne("TravelBuddy.Destinations.Destination", null)
@@ -2327,6 +2374,8 @@ namespace TravelBuddy.Migrations
             modelBuilder.Entity("TravelBuddy.TravelExperiences.TravelExperience", b =>
                 {
                     b.Navigation("Images");
+
+                    b.Navigation("KeyWords");
                 });
 
             modelBuilder.Entity("Volo.Abp.AuditLogging.AuditLog", b =>
