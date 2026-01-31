@@ -155,6 +155,64 @@ namespace TravelBuddy.Migrations
                     b.ToTable("AppFavDestinations", (string)null);
                 });
 
+            modelBuilder.Entity("TravelBuddy.Notifications.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreationTime");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("CreatorId");
+
+                    b.Property<Guid>("DestinationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("LastModificationTime");
+
+                    b.Property<Guid?>("LastModifierId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("LastModifierId");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationId");
+
+                    b.ToTable("AppNotifications", (string)null);
+                });
+
+            modelBuilder.Entity("TravelBuddy.Notifications.NotificationUser", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("NotificationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.HasKey("UserId", "NotificationId");
+
+                    b.HasIndex("NotificationId");
+
+                    b.ToTable("AppNotificationUsers", (string)null);
+                });
+
             modelBuilder.Entity("TravelBuddy.TravelExperiences.KeyWord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2193,6 +2251,24 @@ namespace TravelBuddy.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TravelBuddy.Notifications.Notification", b =>
+                {
+                    b.HasOne("TravelBuddy.Destinations.Destination", null)
+                        .WithMany()
+                        .HasForeignKey("DestinationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TravelBuddy.Notifications.NotificationUser", b =>
+                {
+                    b.HasOne("TravelBuddy.Notifications.Notification", null)
+                        .WithMany("NotificationUsers")
+                        .HasForeignKey("NotificationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("TravelBuddy.TravelExperiences.KeyWord", b =>
                 {
                     b.HasOne("TravelBuddy.TravelExperiences.TravelExperience", null)
@@ -2369,6 +2445,11 @@ namespace TravelBuddy.Migrations
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("TravelBuddy.Notifications.Notification", b =>
+                {
+                    b.Navigation("NotificationUsers");
                 });
 
             modelBuilder.Entity("TravelBuddy.TravelExperiences.TravelExperience", b =>
