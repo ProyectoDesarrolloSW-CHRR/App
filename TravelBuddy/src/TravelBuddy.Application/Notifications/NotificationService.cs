@@ -18,7 +18,6 @@ using Volo.Abp.Users;
 
 namespace TravelBuddy.Notifications
 {
-    [Authorize(Roles = "admin")]
     public class NotificationService : CrudAppService<
             Notification,
             NotificationDTO,
@@ -29,6 +28,7 @@ namespace TravelBuddy.Notifications
     {
 
         private readonly IRepository<Notification, Guid> _repository;
+        private readonly IRepository<NotificationUser> _notificationUserRepository;
         private readonly IGuidGenerator _guidGenerator;
         private readonly ICurrentUser _currentUser;
         private readonly IRepository<FavDestination, Guid> _favDestinationRepository;
@@ -36,6 +36,7 @@ namespace TravelBuddy.Notifications
         private readonly IProfileAppService _profileAppService;
         public NotificationService(
             IRepository<Notification, Guid> repository,
+            IRepository<NotificationUser> notificationUserRepository,
             IGuidGenerator guidGenerator,
             ICurrentUser currentUser,
             IRepository<FavDestination, Guid> favDestinationRepository,
@@ -44,12 +45,14 @@ namespace TravelBuddy.Notifications
         ) : base(repository)
         {
             _repository = repository;
+            _notificationUserRepository = notificationUserRepository;
             _guidGenerator = guidGenerator;
             _currentUser = currentUser;
             _favDestinationRepository = favDestinationRepository;
             _emailSender = emailSender;
             _profileAppService = profileAppService;  
         }
+        [Authorize(Roles = "admin")]
         public override async Task<NotificationDTO> CreateAsync(CreateUpdateNotificationDTO input)
         {
             if (!_currentUser.IsAuthenticated)
@@ -92,7 +95,128 @@ namespace TravelBuddy.Notifications
 
             return notificationDTO;
         }
+        [Authorize(Roles = "admin")]
+        public override async Task<NotificationDTO> GetAsync(Guid id)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to create notifications");
+            }
 
+            if (!_currentUser.IsInRole("admin"))
+            {
+                throw new AbpAuthorizationException("You do not have permission to create notifications");
+            }
+
+            var notificationUser = await _notificationUserRepository.GetListAsync(nu => nu.NotificationId == id);
+
+            var notification = await _repository.GetAsync(id);
+
+            foreach (var nu in notificationUser ?? Enumerable.Empty<NotificationUser>())
+            {
+                notification.AddNotificationUser(nu.UserId);
+            }
+
+            return ObjectMapper.Map<Notification, NotificationDTO>(notification);
+        }
+        [Authorize(Roles = "admin")]
+        public override async Task<PagedResultDto<NotificationDTO>> GetListAsync(PagedAndSortedResultRequestDto input)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to create notifications");
+            }
+            if (!_currentUser.IsInRole("admin"))
+            {
+                throw new AbpAuthorizationException("You do not have permission to create notifications");
+            }
+
+            var notifications = await _repository.GetListAsync();
+            var countNotifications = notifications.Count;
+
+
+            foreach (var not in notifications)
+            {
+                var notificationUser = await _notificationUserRepository.GetListAsync(nu => nu.NotificationId == not.Id);
+
+
+                foreach (var nu in notificationUser)
+                {
+                    not.AddNotificationUser(nu.UserId);
+                }
+            }
+
+            return new PagedResultDto<NotificationDTO>(
+                countNotifications,
+                ObjectMapper.Map<List<Notification>, List<NotificationDTO>>(notifications)
+            );
+        }
+        [Authorize(Roles = "admin")]
+        public override async Task DeleteAsync(Guid id)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to delete notifications");
+            }
+            if (!_currentUser.IsInRole("admin"))
+            {
+                throw new AbpAuthorizationException("You do not have permission to delete notifications");
+            }
+
+            await base.DeleteAsync(id);
+        }
+        [Authorize(Roles = "admin")]
+        public override async Task<NotificationDTO> UpdateAsync(Guid id, CreateUpdateNotificationDTO input)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to update notifications");
+            }
+            if (!_currentUser.IsInRole("admin"))
+            {
+                throw new AbpAuthorizationException("You do not have permission to update notifications");
+            }
+            return await base.UpdateAsync(id, input);
+        }
+      
+        public async Task<List<NotificationDTO>> GetNotificationsForUserAsync(Guid userId)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to view notifications");
+            }
+
+            var notificationUsers = await _notificationUserRepository.GetListAsync(nu => nu.UserId == userId);
+            var notifications = new List<Notification>();
+            
+            foreach (var nu in notificationUsers)
+            {
+                var notification = await _repository.GetAsync(nu.NotificationId);
+                notifications.Add(notification);
+            }
+
+            return ObjectMapper.Map<List<Notification>, List<NotificationDTO>>(notifications);
+        }
+
+        [Authorize]
+        public async Task<NotificationUser> MarkNotificationAsRead(Guid notificationId)
+        {
+            if (!_currentUser.IsAuthenticated)
+            {
+                throw new AbpAuthorizationException("You must be logged in to mark notifications as read");
+            }
+
+            var notificationUser = await _notificationUserRepository.FirstOrDefaultAsync(
+                nu => nu.UserId == _currentUser.GetId() && nu.NotificationId == notificationId
+            );
+
+            notificationUser.IsRead = true;
+
+            return notificationUser;
+        }
+
+
+        [Authorize(Roles = "admin")]
         public async Task SendNotificationTo(Guid userId, NotificationDTO notification)
         {
             var user = await _profileAppService.GetProfileAsync(userId);
