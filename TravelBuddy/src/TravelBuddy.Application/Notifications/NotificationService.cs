@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic.Core;
 using System.Text;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
@@ -15,6 +16,7 @@ using Volo.Abp.Emailing;
 using Volo.Abp.Guids;
 using Volo.Abp.Identity;
 using Volo.Abp.Users;
+using Volo.Abp.Domain.Entities;
 
 namespace TravelBuddy.Notifications
 {
@@ -108,17 +110,20 @@ namespace TravelBuddy.Notifications
                 throw new AbpAuthorizationException("You do not have permission to create notifications");
             }
 
-            var notificationUser = await _notificationUserRepository.GetListAsync(nu => nu.NotificationId == id);
+            var queryable = await _repository.WithDetailsAsync(n => n.NotificationUsers);
 
-            var notification = await _repository.GetAsync(id);
+            var notification = await AsyncExecuter.FirstOrDefaultAsync(
+                queryable.Where(n => n.Id == id)
+            );
 
-            foreach (var nu in notificationUser ?? Enumerable.Empty<NotificationUser>())
+            if (notification == null)
             {
-                notification.AddNotificationUser(nu.UserId);
+                throw new EntityNotFoundException(typeof(Notification), id);
             }
 
             return ObjectMapper.Map<Notification, NotificationDTO>(notification);
         }
+        
         [Authorize(Roles = "admin")]
         public override async Task<PagedResultDto<NotificationDTO>> GetListAsync(PagedAndSortedResultRequestDto input)
         {
@@ -130,27 +135,22 @@ namespace TravelBuddy.Notifications
             {
                 throw new AbpAuthorizationException("You do not have permission to create notifications");
             }
+            var queryable = await _repository.WithDetailsAsync(n => n.NotificationUsers);
 
-            var notifications = await _repository.GetListAsync();
-            var countNotifications = notifications.Count;
+            var notifications = await AsyncExecuter.ToListAsync(
+                queryable
+                    .OrderBy(input.Sorting.IsNullOrWhiteSpace() ? nameof(Notification.CreationTime) : input.Sorting)
+                    .PageBy(input)
+            );
 
-
-            foreach (var not in notifications)
-            {
-                var notificationUser = await _notificationUserRepository.GetListAsync(nu => nu.NotificationId == not.Id);
-
-
-                foreach (var nu in notificationUser)
-                {
-                    not.AddNotificationUser(nu.UserId);
-                }
-            }
+            var totalCount = await _repository.GetCountAsync();
 
             return new PagedResultDto<NotificationDTO>(
-                countNotifications,
+                totalCount,
                 ObjectMapper.Map<List<Notification>, List<NotificationDTO>>(notifications)
             );
         }
+
         [Authorize(Roles = "admin")]
         public override async Task DeleteAsync(Guid id)
         {
