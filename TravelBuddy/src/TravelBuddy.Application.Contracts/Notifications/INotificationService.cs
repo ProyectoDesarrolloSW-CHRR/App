@@ -16,5 +16,6 @@ namespace TravelBuddy.Notifications
             CreateUpdateNotificationDTO
     >
     {
+        public Task<List<NotificationDTO>> GetNotificationsForUserAsync(Guid userId);
     }
 }
