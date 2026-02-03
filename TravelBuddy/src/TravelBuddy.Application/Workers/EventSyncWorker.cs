@@ -29,62 +29,16 @@ public class EventSyncWorker : AsyncPeriodicBackgroundWorkerBase
 
         using var scope = workerContext.ServiceProvider.CreateScope();
 
-        var favRepository = scope.ServiceProvider
-            .GetRequiredService<IRepository<FavDestination, Guid>>();
-
-        var destinationRepository = scope.ServiceProvider
-            .GetRequiredService<IRepository<Destination, Guid>>();
-
-        var eventService = scope.ServiceProvider.GetRequiredService<IEventSearchService>();
+        var destinationService = scope.ServiceProvider
+            .GetRequiredService<IDestinationAppService>();
 
         try
         {
-            var favs = await favRepository.GetListAsync();
-
-            var destinationIds = favs
-                .Select(f => f.DestinationId)
-                .Distinct()
-                .ToList();
-
-            if (!destinationIds.Any())
-            {
-                logger.LogInformation("No hay destinos favoritos.");
-                return;
-            }
-
-            var destinations = await destinationRepository.GetListAsync(
-                d => destinationIds.Contains(d.Id)
-            );
-
-            foreach (var dest in destinations)
-            {
-                try
-                {
-                    logger.LogInformation(
-                        $"Consultando eventos para {dest.Name} ({dest.Coordinates.Latitude}, {dest.Coordinates.Longitude})"
-                    );
-
-                    var events = await eventService.SearchEventsAsync(
-                        dest.Coordinates.Latitude,
-                        dest.Coordinates.Longitude
-                    );
-
-                    logger.LogInformation(
-                        $"Se encontraron {events.Count} eventos para {dest.Name}"
-                    );
-
-                }
-                catch (Exception ex)
-                {
-                    logger.LogError(
-                        $"Error al consultar eventos para {dest.Name}: {ex.Message}"
-                    );
-                }
-            }
+            await destinationService.SendNotificationsByEmailForEvents();
         }
         catch (Exception ex)
         {
-            logger.LogError($"Error general en EventSyncWorker: {ex.Message}");
+            logger.LogError($"Error at EventSyncWorker: {ex.Message}");
         }
     }
 }

@@ -17,6 +17,7 @@ using Volo.Abp.Guids;
 using Volo.Abp.Identity;
 using Volo.Abp.Users;
 using Volo.Abp.Domain.Entities;
+using Microsoft.Extensions.Logging;
 
 namespace TravelBuddy.Notifications
 {
@@ -178,7 +179,8 @@ namespace TravelBuddy.Notifications
             }
             return await base.UpdateAsync(id, input);
         }
-      
+
+        [Authorize]
         public async Task<List<NotificationDTO>> GetNotificationsForUserAsync(Guid userId)
         {
             if (!_currentUser.IsAuthenticated)
@@ -223,11 +225,18 @@ namespace TravelBuddy.Notifications
 
             if (user.ByMail) 
             {
-                await _emailSender.SendAsync(
-                    user.Email,
-                    notification.Title,
-                    notification.Message
-                );
+                try
+                {
+                    await _emailSender.SendAsync(
+                        user.Email,
+                        notification.Title,
+                        notification.Message
+                    );
+
+                } catch (Exception ex)
+                {
+                    Logger.LogError($"Failed to send notification email to user {userId}: {ex.Message}");
+                }
             }
         }
     }

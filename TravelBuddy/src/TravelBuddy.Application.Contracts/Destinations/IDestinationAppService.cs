@@ -20,6 +20,8 @@ namespace TravelBuddy.Destinations
         public Task<List<DestinationDTO>> searchCitiesAsync(SearchRequestDTO request);
 
         public Task<List<DestinationDTO>> GetPopularDestinationsAsync(int maxResultCount);
-        public Task <FavDestinationDTO> AddDestinationToFavList(CreateFavDestinationDTO createFavDestinationDTO);
+        public Task<FavDestinationDTO> AddDestinationToFavList(CreateFavDestinationDTO createFavDestinationDTO);
+
+        public Task SendNotificationsByEmailForEvents();
     }
 }

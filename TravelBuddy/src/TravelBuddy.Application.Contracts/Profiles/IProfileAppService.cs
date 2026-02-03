@@ -13,6 +13,8 @@ namespace TravelBuddy.Profiles
 
         public Task<List<PublicProfileDTO>> GetProfilesByUsernameAsync(string partialUserName, int skipCount);
 
+        public Task UpdatePreferences(bool byMail, bool byScreen, bool weekly);
+
         public Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType);
 
         public Task<ProfilePhotoResult> GetProfilePhotoInternalAsync(Guid userId);

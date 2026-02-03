@@ -42,7 +42,19 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             throw new AbpAuthorizationException("You must be logged in to see other profiles");
         }
         var user = await _userRepository.GetAsync(id);
+
         return MapToDto(user);
+    }
+
+    public async Task UpdatePreferences(bool byMail, bool byScreen, bool weekly)
+    {
+        var user = await _userRepository.GetAsync(_currentUser.GetId());
+
+        user.SetProperty("NotificationByMail", byMail);
+        user.SetProperty("NotificationByScreen", byScreen);
+        user.SetProperty("WeeklySummary", weekly);
+
+        await _userRepository.UpdateAsync(user);
     }
 
     public async Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName)
