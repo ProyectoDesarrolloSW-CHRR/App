@@ -1291,12 +1291,6 @@ namespace TravelBuddy.Migrations
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("NormalizedUserName");
 
-                    b.Property<bool>("NotificationByMail")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("NotificationByScreen")
-                        .HasColumnType("bit");
-
                     b.Property<string>("PasswordHash")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
@@ -1312,10 +1306,6 @@ namespace TravelBuddy.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false)
                         .HasColumnName("PhoneNumberConfirmed");
-
-                    b.Property<string>("ProfilePhoto")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("SecurityStamp")
                         .IsRequired()
@@ -1346,9 +1336,6 @@ namespace TravelBuddy.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("UserName");
-
-                    b.Property<bool>("WeeklySummary")
-                        .HasColumnType("bit");
 
                     b.HasKey("Id");
 
