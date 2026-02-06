@@ -8,14 +8,25 @@ namespace TravelBuddy.Profiles
 {
     public interface IProfileAppService
     {
+        public Task<PublicProfileDTO> CreateAsync(CreateProfileDTO input);
         public Task<PublicProfileDTO> GetProfileAsync(Guid id);
         public Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName);
 
+        public Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input);
         public Task<List<PublicProfileDTO>> GetProfilesByUsernameAsync(string partialUserName, int skipCount);
 
+        public Task<PublicProfileDTO> AdminUpdateUserAsync(
+            Guid userId,
+            AdminUpdateProfileDTO input);
         public Task UpdatePreferences(bool byMail, bool byScreen, bool weekly);
 
         public Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType);
+
+        public Task UploadPhotoForUserAsync(
+            Guid userId,
+            byte[] content,
+            string fileName,
+            string contentType);
 
         public Task<ProfilePhotoResult> GetProfilePhotoInternalAsync(Guid userId);
     }
