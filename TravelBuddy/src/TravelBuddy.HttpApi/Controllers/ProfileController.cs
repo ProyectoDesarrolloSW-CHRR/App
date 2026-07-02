@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration.UserSecrets;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -50,13 +51,38 @@ namespace TravelBuddy.Controllers
             return NoContent();
         }
 
+        [HttpPost("upload-photo/{userId}")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UploadPhotoForUser(IFormFile file, Guid userId)
+        {
+            if (file == null || file.Length == 0)
+            {
+                return BadRequest("File is required");
+            }
+
+            byte[] content;
+            using (var ms = new MemoryStream())
+            {
+                await file.CopyToAsync(ms);
+                content = ms.ToArray();
+            }
+
+            await _profileAppService.UploadPhotoForUserAsync(
+                userId,
+                content,
+                file.FileName,
+                file.ContentType
+            );
+
+            return NoContent();
+        }
         [AllowAnonymous]
         [HttpGet("photo/{userId}")]
         public async Task<IActionResult> GetProfilePhoto(Guid userId)
         {
             var result = await _profileAppService.GetProfilePhotoInternalAsync(userId);
 
-            Response.Headers["Cache-Control"] = "public,max-age=3600";
+            Response.Headers["Cache-Control"] = "no-store, no-cache";
 
             return File(result.Content, result.ContentType);
         }

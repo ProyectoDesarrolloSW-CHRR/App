@@ -29,13 +29,13 @@ public class TravelBuddyApplicationTestModule : AbpModule
         var calificationServiceMock = Substitute.For<ICalificationService>();
         context.Services.AddSingleton(calificationServiceMock);
 
-        var userId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+        //var userId = Guid.Parse("11111111-1111-1111-1111-111111111111");
 
-        var currentUser = Substitute.For<ICurrentUser>();
-        currentUser.IsAuthenticated.Returns(true);
-        currentUser.Id.Returns(userId);
+        //var currentUser = Substitute.For<ICurrentUser>();
+        //currentUser.IsAuthenticated.Returns(true);
+        //currentUser.Id.Returns(userId);
 
-        context.Services.AddSingleton<ICurrentUser>(currentUser);
+        //context.Services.AddSingleton<ICurrentUser>(currentUser);
     }
 }
 

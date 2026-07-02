@@ -17,35 +17,6 @@ public static class TravelBuddyEfCoreEntityExtensionMappings
         OneTimeRunner.Run(() =>
         {
 
-            ObjectExtensionManager.Instance
-                .MapEfCoreProperty<IdentityUser, string>(
-                    "ProfilePhoto",
-                     (entityBuilder, propertyBuilder) =>
-                     {
-                         propertyBuilder.HasMaxLength(255);
-                     }
-                )
-                .MapEfCoreProperty<IdentityUser, bool>(
-                    "NotificationByMail",
-                    (entityBuilder, propertyBuilder) =>
-                    {
-                        propertyBuilder.IsRequired();
-                    }
-                )
-                .MapEfCoreProperty<IdentityUser, bool>(
-                    "NotificationByScreen",
-                    (entityBuilder, propertyBuilder) =>
-                    {
-                        propertyBuilder.IsRequired();
-                    }
-                )
-                .MapEfCoreProperty<IdentityUser, bool>(
-                    "WeeklySummary",
-                    (entityBuilder, propertyBuilder) =>
-                    {
-                        propertyBuilder.IsRequired();
-                    }
-                );
             /* You can configure extra properties for the
              * entities defined in the modules used by your application.
              *
