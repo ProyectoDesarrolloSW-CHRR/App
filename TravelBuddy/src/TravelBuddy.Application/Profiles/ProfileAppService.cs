@@ -82,21 +82,20 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         if (!_currentUser.IsAuthenticated)
             throw new AbpAuthorizationException("User must be logged in");
 
-        if (input == null || (string.IsNullOrEmpty(input.Surname)
-            && string.IsNullOrEmpty(input.Name)
-            && string.IsNullOrEmpty(input.Email)))
-            throw new Exception("At least name, surname or email must not be empty to update user");
+        if (input == null)
+            throw new Exception("Input must not be null");
 
         var user = await _userRepository.GetAsync(_currentUser.GetId());
 
         if (!string.IsNullOrEmpty(input.Name)) user.Name = input.Name;
         if (!string.IsNullOrEmpty(input.Surname)) user.Surname = input.Surname;
+        if (!string.IsNullOrEmpty(input.Email)) await _userManager.SetEmailAsync(user, input.Email);
 
-        user.SetProperty("NotificationByMail", input?.ByMail ?? false);
-        user.SetProperty("NotificationByScreen", input?.ByScreen ?? false);
-        user.SetProperty("WeeklySummary", input?.WeeklySummary ?? false);
+        user.SetProperty("NotificationByMail", input.ByMail);
+        user.SetProperty("NotificationByScreen", input.ByScreen);
+        user.SetProperty("WeeklySummary", input.WeeklySummary);
 
-        var result = await _userManager.UpdateAsync(user);
+        await _userManager.UpdateAsync(user);
 
         return MapToDto(user);
     }
