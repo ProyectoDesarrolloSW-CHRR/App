@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TravelBuddy.Destinations;
 using TravelBuddy.Notifications;
+using TravelBuddy.Metricas;
 using TravelBuddy.TravelExperiences;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
@@ -45,6 +46,8 @@ public class TravelBuddyDbContext :
     public DbSet<Notification> Notifications { get; set; }
 
     public DbSet<NotificationUser> NotificationUsers { get; set; }
+
+    public DbSet<DestinationApiSearchMetrica> DestinationApiSearchMetricas { get; set; }
 
     #region Entities from the modules
 
@@ -232,6 +235,15 @@ public class TravelBuddyDbContext :
                 .HasForeignKey(x => x.NotificationId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<DestinationApiSearchMetrica>(m =>
+        {
+            m.ToTable(TravelBuddyConsts.DbTablePrefix + "DestinationApiSearchMetricas", TravelBuddyConsts.DbSchema);
+            m.ConfigureByConvention();
+
+            m.Property(m => m.ResponseTimeMs).IsRequired();
+            m.Property(m => m.IsSuccess).IsRequired();
         });
     }
 }

@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
+using TravelBuddy.Metricas;
 using Volo.Abp.Application.Services;
 
 namespace TravelBuddy.Events
@@ -18,13 +19,16 @@ namespace TravelBuddy.Events
         private static readonly string ApiKey = "ywckX5mJQVKYXTK6zuMIDH003kOUy9ye";
         private const string BaseUrl = "https://app.ticketmaster.com/discovery/v2/events.json?size=1";
         private readonly HttpClient _httpClient;
+        private readonly IDestinationApiSearchMetricaService _destinationApiSearchMetricaService;
 
-        public TicketMasterEventSearchService(HttpClient httpClient)
+        public TicketMasterEventSearchService(HttpClient httpClient, IDestinationApiSearchMetricaService destinationApiSearchMetricaService)
         {
             _httpClient = httpClient;
+            _destinationApiSearchMetricaService = destinationApiSearchMetricaService;
         }
         public async Task<List<EventDTO>> SearchEventsAsync(decimal latitude, decimal longitude)
         {
+            var startTime = DateTime.UtcNow;
             var result = new List<EventDTO>();
 
             if (latitude < -90 || latitude > 90
@@ -41,7 +45,10 @@ namespace TravelBuddy.Events
                 var response = await _httpClient.GetAsync(url);
 
                 if (!response.IsSuccessStatusCode)
+                {
+                    await CreateMetricaRecord(startTime, false);
                     return result;
+                }
 
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
@@ -70,11 +77,28 @@ namespace TravelBuddy.Events
                     result.Add(eventDTO);
                 }
 
+                await CreateMetricaRecord(startTime, true);
                 return result;
             } catch (Exception)
             {
+                await CreateMetricaRecord(startTime, false);
                 return new List<EventDTO>();
             }
+        }
+
+        private double CalculateResponseTime(DateTime startTime)
+        {
+            return (DateTime.UtcNow - startTime).TotalMilliseconds;
+        }
+
+        private async Task CreateMetricaRecord(DateTime startTime, bool isSuccess)
+        {
+            var metrica = new CreateDestinationApiSearchMetricaDTO
+            {
+                ResponseTimeMs = CalculateResponseTime(startTime),
+                IsSuccess = isSuccess
+            };
+            await _destinationApiSearchMetricaService.CreateAsync(metrica);
         }
     }
 }
