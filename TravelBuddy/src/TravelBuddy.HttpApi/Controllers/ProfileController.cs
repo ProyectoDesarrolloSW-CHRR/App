@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration.UserSecrets;
@@ -14,6 +14,7 @@ using Volo.Abp.AspNetCore.Mvc;
 
 namespace TravelBuddy.Controllers
 {
+    [Authorize]
     [RemoteService(false)]
     [Route("api/profile")]
     public class ProfileController : AbpController
