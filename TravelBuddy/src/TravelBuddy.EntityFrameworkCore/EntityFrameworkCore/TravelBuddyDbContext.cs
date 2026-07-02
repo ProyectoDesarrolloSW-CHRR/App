@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TravelBuddy.Destinations;
+using TravelBuddy.Notifications;
 using TravelBuddy.Metricas;
 using TravelBuddy.TravelExperiences;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
@@ -41,6 +42,10 @@ public class TravelBuddyDbContext :
     public DbSet<TravelExperienceImage> TravelExperienceImages { get; set; }
 
     public DbSet<KeyWord> KeyWords { get; set; }
+
+    public DbSet<Notification> Notifications { get; set; }
+
+    public DbSet<NotificationUser> NotificationUsers { get; set; }
 
     public DbSet<DestinationApiSearchMetrica> DestinationApiSearchMetricas { get; set; }
 
@@ -186,6 +191,48 @@ public class TravelBuddyDbContext :
             f.HasOne<Destination>()
                 .WithMany()
                 .HasForeignKey(f => f.DestinationId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Notification>(n =>
+        {
+            n.ToTable(TravelBuddyConsts.DbTablePrefix + "Notifications", TravelBuddyConsts.DbSchema);
+            n.ConfigureByConvention();
+
+            n.Property(x => x.Title)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            n.Property(x => x.Message)
+                .IsRequired();
+
+            n.HasMany(n => n.NotificationUsers)
+                .WithOne()
+                .HasForeignKey(n => n.NotificationId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+
+            n.HasOne<Destination>()
+                .WithMany()
+                .HasForeignKey(n => n.DestinationId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<NotificationUser>(b =>
+        {
+            b.ToTable(TravelBuddyConsts.DbTablePrefix + "NotificationUsers", TravelBuddyConsts.DbSchema);
+            b.ConfigureByConvention();
+
+            b.HasKey(x => new { x.UserId, x.NotificationId });
+
+            b.Property(x => x.IsRead)
+                .IsRequired();
+
+            b.HasOne<Notification>()
+                .WithMany(n => n.NotificationUsers)
+                .HasForeignKey(x => x.NotificationId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
         });

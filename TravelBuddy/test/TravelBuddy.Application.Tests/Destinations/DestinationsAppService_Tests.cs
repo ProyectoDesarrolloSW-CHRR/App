@@ -6,6 +6,8 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using TravelBuddy.Events;
+using TravelBuddy.Notifications;
 using TravelBuddy.Profiles;
 using Volo.Abp;
 using Volo.Abp.Application.Dtos;
@@ -31,6 +33,8 @@ namespace TravelBuddy.Destinations
         private readonly IRepository<Calification, Guid> _calificationRepository;
         private readonly IFavDestinationService _favDestinationService;
         private readonly IRepository<FavDestination, Guid> _favDestinationRepository;
+        private readonly IEventSearchService _eventSearchService;
+        private readonly INotificationService _notificationService;
         private readonly ICurrentUser _currentUser;
 
         protected DestinationsAppService_Tests()
@@ -46,6 +50,8 @@ namespace TravelBuddy.Destinations
             _favDestinationService = new FavDestinationService(_favDestinationRepository, _currentUser);
             _profileAppService = Substitute.For<IProfileAppService>();
             _destinationAppService = GetRequiredService<IDestinationAppService>();
+            _eventSearchService = GetRequiredService<IEventSearchService>();
+            _notificationService = GetRequiredService<INotificationService>();
         }
 
 
@@ -88,7 +94,9 @@ namespace TravelBuddy.Destinations
                 _calificationService, 
                 _profileAppService, 
                 _calificationRepository,
-                _favDestinationService
+                _favDestinationService,
+                _eventSearchService,
+                _notificationService
             );
 
             var result = await service.searchCitiesAsync(request);
@@ -116,7 +124,9 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService
+                _favDestinationService,
+                _eventSearchService,
+                _notificationService
             );
 
             var result = await service.searchCitiesAsync(request);
@@ -144,7 +154,9 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService
+                _favDestinationService,
+                _eventSearchService,
+                _notificationService
             );
 
             await Assert.ThrowsAsync<Exception>(async () => await service.searchCitiesAsync(request));
@@ -170,7 +182,9 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService
+                _favDestinationService,
+                _eventSearchService,
+                _notificationService
             );
 
             var result = await service.searchCitiesAsync(request);
@@ -216,7 +230,9 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService
+                _favDestinationService,
+                _eventSearchService,
+                _notificationService
             );
 
             var result = await service.GetPopularDestinationsAsync(5);

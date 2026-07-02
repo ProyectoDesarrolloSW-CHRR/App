@@ -1,8 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using System;
 using TravelBuddy.Destinations;
+using TravelBuddy.Events;
+using TravelBuddy.Workers;
+using Volo.Abp;
 using Volo.Abp.Account;
 using Volo.Abp.AutoMapper;
+using Volo.Abp.BackgroundWorkers;
 using Volo.Abp.FeatureManagement;
 using Volo.Abp.Identity;
 using Volo.Abp.Modularity;
@@ -31,5 +35,13 @@ public class TravelBuddyApplicationModule : AbpModule
             options.AddMaps<TravelBuddyApplicationModule>();
         });
         context.Services.AddTransient<ICitySearchService, GeoDBCitiesSearchService>();
+
+        context.Services.AddTransient<IEventSearchService, TicketMasterEventSearchService>();
+    }
+
+    public override void OnApplicationInitialization(ApplicationInitializationContext context)
+    {
+        var workerManager = context.ServiceProvider.GetRequiredService<IBackgroundWorkerManager>();
+        workerManager.AddAsync(context.ServiceProvider.GetRequiredService<EventSyncWorker>());
     }
 }

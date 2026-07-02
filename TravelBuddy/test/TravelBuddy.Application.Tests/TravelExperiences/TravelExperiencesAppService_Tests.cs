@@ -37,7 +37,7 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
         _currentPrincipalAccessor = GetRequiredService<ICurrentPrincipalAccessor>();
     }
 
-    private IDisposable LoginAs(IdentityUser user){
+    private IDisposable LoginAsAdmin(IdentityUser user){
         var identity = new ClaimsIdentity(
             new[]
             {

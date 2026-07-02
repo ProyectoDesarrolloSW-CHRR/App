@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TravelBuddy.Events;
+using TravelBuddy.Notifications;
 using TravelBuddy.Profiles;
 using Volo.Abp.Account;
 using Volo.Abp.Application.Dtos;
@@ -28,13 +30,17 @@ namespace TravelBuddy.Destinations
         private readonly IRepository<Destination, Guid> _repository;
         private readonly IRepository<Calification, Guid> _calificationRepository;
         private readonly IFavDestinationService _favDestinationService;
+        private readonly IEventSearchService _eventSearchService;
+        private readonly INotificationService _notificationService;
         public DestinationAppService(
             IRepository<Destination, Guid> repository,
             ICitySearchService citySearchService,
             ICalificationService calificationService,
             IProfileAppService profileAppService,
             IRepository<Calification, Guid> calificationRepository,
-            IFavDestinationService favDestinationService
+            IFavDestinationService favDestinationService,
+            IEventSearchService eventSearchService,
+            INotificationService notificationService
         ) : base(repository)
         {
             _repository = repository;
@@ -43,6 +49,8 @@ namespace TravelBuddy.Destinations
             _profileAppService = profileAppService;
             _calificationRepository = calificationRepository;
             _favDestinationService = favDestinationService;
+            _eventSearchService = eventSearchService;
+            _notificationService = notificationService;
         }
 
         public override async Task<DestinationDTO> CreateAsync(CreateUpdateDestinationDTO createUpdateDestinationDTO)
@@ -273,6 +281,35 @@ namespace TravelBuddy.Destinations
             favDestination.Destination.countCalifications = await this.GetCalificationsCountByDestinationId(dest.Id);
 
             return favDestination;
+        }
+    
+        public async Task SendNotificationsByEmailForEvents()
+        {
+            var favDestinations = await _favDestinationService.GetListAsync(new PagedAndSortedResultRequestDto());
+
+            foreach (var favDest in favDestinations.Items)
+            {
+                var destination = await this.GetAsync(favDest.Destination.Id);
+
+                var events = await _eventSearchService.SearchEventsAsync(
+                    destination.Latitude,
+                    destination.Longitude
+                );
+
+                foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
+                {
+                    var localDate = ev.dateTime.ToLocalTime();
+
+                    var notificationDTO = new CreateUpdateNotificationDTO
+                    {
+                        Title = destination.Name,
+                        Message = $"{ev.name} on {localDate:dddd, MMMM dd} at {localDate:HH:mm}",
+                        DestinationId = destination.Id
+                    };
+
+                    await _notificationService.CreateAsync(notificationDTO);
+                }
+            }
         }
     }
 }
