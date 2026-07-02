@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using TravelBuddy.Metricas;
 using Volo.Abp.Application.Services;
 using static System.Net.WebRequestMethods;
 
@@ -16,14 +17,16 @@ namespace TravelBuddy.Destinations
         private const string BaseUrl = "https://wft-geo-db.p.rapidapi.com/v1/geo";
         private const string Host = "wft-geo-db.p.rapidapi.com";
         private readonly HttpClient _httpClient;
-
-        public GeoDBCitiesSearchService(HttpClient httpClient)
+        private readonly IDestinationApiSearchMetricaService _destinationApiSearchMetricaService;
+        public GeoDBCitiesSearchService(HttpClient httpClient, IDestinationApiSearchMetricaService destinationApiSearchMetricaService)
         {
             _httpClient = httpClient;
+            _destinationApiSearchMetricaService = destinationApiSearchMetricaService;
         }
 
         public async Task<List<CountryResponseDTO>> searchCountries(string countryNamePrefix)
         {
+            var startTime = DateTime.UtcNow;
             var result = new List<CountryResponseDTO>();
 
             if (string.IsNullOrWhiteSpace(countryNamePrefix))
@@ -38,8 +41,10 @@ namespace TravelBuddy.Destinations
             {
                 var response = await _httpClient.SendAsync(httpRequest);
 
-                if (!response.IsSuccessStatusCode)
+                if (!response.IsSuccessStatusCode) { 
+                    await CreateMetricaRecord(startTime, false);
                     return result;
+                }
 
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
@@ -49,16 +54,19 @@ namespace TravelBuddy.Destinations
 
                 if (dataArray != null) result = dataArray;
 
+                await CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
+                await CreateMetricaRecord(startTime, false);
                 return new List<CountryResponseDTO>();
             }
         }
 
         public async Task<List<RegionResponseDTO>> searchRegions(string countryCode, string? regionNamePrefix)
         {
+            var startTime = DateTime.UtcNow;
             var result = new List<RegionResponseDTO>();
             if (string.IsNullOrWhiteSpace(countryCode))
                 return result;
@@ -86,7 +94,10 @@ namespace TravelBuddy.Destinations
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode)
+                {
+                    await CreateMetricaRecord(startTime, false);
                     return result;
+                }
 
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
@@ -96,16 +107,19 @@ namespace TravelBuddy.Destinations
 
                 if (dataArray != null) result = dataArray;
 
+                await CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
+                await CreateMetricaRecord(startTime, false);
                 return new List<RegionResponseDTO>();
             }
         }
 
         public async Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request)
         {
+            var startTime = DateTime.UtcNow;
             var result = new List<DestinationDTO>();
             string url;
 
@@ -167,7 +181,10 @@ namespace TravelBuddy.Destinations
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode)
+                {
+                    await CreateMetricaRecord(startTime, false);
                     return result;
+                }
 
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
@@ -195,16 +212,19 @@ namespace TravelBuddy.Destinations
                     }
                 }
 
+                await CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
+                await CreateMetricaRecord(startTime, false);
                 return new List<DestinationDTO>();
             }
         }
 
         public async Task<DestinationDTO> searchCityByApiId(int apiId)
         {
+            var startTime = DateTime.UtcNow;
             var result = new DestinationDTO();
 
             if (apiId <= 0)
@@ -221,7 +241,10 @@ namespace TravelBuddy.Destinations
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode)
+                {
+                    await CreateMetricaRecord(startTime, false);
                     return result;
+                }
 
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
@@ -246,10 +269,13 @@ namespace TravelBuddy.Destinations
                         ApiId = apiId
                     };
                 }
+
+                await CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
+                await CreateMetricaRecord(startTime, false);
                 return new DestinationDTO();
             }
         }
@@ -306,6 +332,21 @@ namespace TravelBuddy.Destinations
             {
                 return null;
             }
+        }
+    
+        private double CalculateResponseTime(DateTime startTime)
+        {
+            return (DateTime.UtcNow - startTime).TotalMilliseconds;
+        }
+    
+        private async Task CreateMetricaRecord(DateTime startTime, bool isSuccess)
+        {
+            var metrica = new CreateDestinationApiSearchMetricaDTO
+            {
+                ResponseTimeMs = CalculateResponseTime(startTime),
+                IsSuccess = isSuccess
+            };
+            await _destinationApiSearchMetricaService.CreateAsync(metrica);
         }
     }
 }

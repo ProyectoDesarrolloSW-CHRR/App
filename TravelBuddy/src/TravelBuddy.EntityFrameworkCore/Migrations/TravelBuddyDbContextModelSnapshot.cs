@@ -155,6 +155,38 @@ namespace TravelBuddy.Migrations
                     b.ToTable("AppFavDestinations", (string)null);
                 });
 
+            modelBuilder.Entity("TravelBuddy.Metricas.DestinationApiSearchMetrica", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreationTime");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("CreatorId");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("LastModificationTime");
+
+                    b.Property<Guid?>("LastModifierId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("LastModifierId");
+
+                    b.Property<double>("ResponseTimeMs")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AppDestinationApiSearchMetricas", (string)null);
+                });
+
             modelBuilder.Entity("TravelBuddy.TravelExperiences.KeyWord", b =>
                 {
                     b.Property<Guid>("Id")

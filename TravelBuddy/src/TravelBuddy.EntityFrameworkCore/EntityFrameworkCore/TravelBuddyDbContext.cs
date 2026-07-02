@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TravelBuddy.Destinations;
+using TravelBuddy.Metricas;
 using TravelBuddy.TravelExperiences;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
@@ -41,6 +42,8 @@ public class TravelBuddyDbContext :
 
     public DbSet<KeyWord> KeyWords { get; set; }
 
+    public DbSet<DestinationApiSearchMetrica> DestinationApiSearchMetricas { get; set; }
+
     #region Entities from the modules
 
     /* Notice: We only implemented IIdentityProDbContext and ISaasDbContext
@@ -77,114 +80,123 @@ public class TravelBuddyDbContext :
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
-{
-    base.OnModelCreating(builder);
-
-    builder.ConfigurePermissionManagement();
-    builder.ConfigureSettingManagement();
-    builder.ConfigureBackgroundJobs();
-    builder.ConfigureAuditLogging();
-    builder.ConfigureFeatureManagement();
-    builder.ConfigureIdentity();
-    builder.ConfigureOpenIddict();
-    builder.ConfigureTenantManagement();
-    builder.ConfigureBlobStoring();
-
-    builder.Entity<Destination>(d =>
     {
-        d.ToTable(TravelBuddyConsts.DbTablePrefix + "Destinations", TravelBuddyConsts.DbSchema);
-        d.ConfigureByConvention();
+        base.OnModelCreating(builder);
 
-        d.Property(d => d.Name).IsRequired();
-        d.Property(d => d.Population).IsRequired();
-        d.Property(d => d.Country).IsRequired();
-        d.Property(d => d.Image).IsRequired();
-        d.Property(d => d.ApiId).IsRequired();
+        builder.ConfigurePermissionManagement();
+        builder.ConfigureSettingManagement();
+        builder.ConfigureBackgroundJobs();
+        builder.ConfigureAuditLogging();
+        builder.ConfigureFeatureManagement();
+        builder.ConfigureIdentity();
+        builder.ConfigureOpenIddict();
+        builder.ConfigureTenantManagement();
+        builder.ConfigureBlobStoring();
 
-        d.OwnsOne(d => d.Coordinates, coord =>
+        builder.Entity<Destination>(d =>
         {
-            coord.Property(c => c.Latitude)
-                .HasColumnName("Latitude")
+            d.ToTable(TravelBuddyConsts.DbTablePrefix + "Destinations", TravelBuddyConsts.DbSchema);
+            d.ConfigureByConvention();
+
+            d.Property(d => d.Name).IsRequired();
+            d.Property(d => d.Population).IsRequired();
+            d.Property(d => d.Country).IsRequired();
+            d.Property(d => d.Image).IsRequired();
+            d.Property(d => d.ApiId).IsRequired();
+
+            d.OwnsOne(d => d.Coordinates, coord =>
+            {
+                coord.Property(c => c.Latitude)
+                    .HasColumnName("Latitude")
+                    .IsRequired();
+
+                coord.Property(c => c.Longitude)
+                    .HasColumnName("Longitude")
+                    .IsRequired();
+            });
+        });
+
+        builder.Entity<TravelExperience>(t =>
+        {
+            t.ToTable(TravelBuddyConsts.DbTablePrefix + "TravelExperiences", TravelBuddyConsts.DbSchema);
+            t.ConfigureByConvention();
+
+            t.Property(t => t.Comment)
+                .HasMaxLength(2200);
+            t.Property(t => t.Appreciation)
                 .IsRequired();
 
-            coord.Property(c => c.Longitude)
-                .HasColumnName("Longitude")
+            t.HasOne<Destination>()
+                .WithMany()
+                .HasForeignKey(t => t.DestinationId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+
+            t.HasMany(t => t.Images)
+                .WithOne()
+                .HasForeignKey(i => i.TravelExperienceId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+
+            t.HasMany(t => t.KeyWords)
+                .WithOne()
+                .HasForeignKey(i => i.TravelExperienceId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<TravelExperienceImage>(i =>
+        {
+            i.ToTable(TravelBuddyConsts.DbTablePrefix + "TravelExperienceImages", TravelBuddyConsts.DbSchema);
+            i.ConfigureByConvention();
+
+            i.Property(i => i.ImageUrl)
                 .IsRequired();
         });
-    });
 
-    builder.Entity<TravelExperience>(t =>
-    {
-        t.ToTable(TravelBuddyConsts.DbTablePrefix + "TravelExperiences", TravelBuddyConsts.DbSchema);
-        t.ConfigureByConvention();
+        builder.Entity<KeyWord>(k =>
+        {
+            k.ToTable(TravelBuddyConsts.DbTablePrefix + "KeyWords", TravelBuddyConsts.DbSchema);
+            k.ConfigureByConvention();
 
-        t.Property(t => t.Comment)
-            .HasMaxLength(2200);
-        t.Property(t => t.Appreciation)
-            .IsRequired();
+            k.Property(k => k.word)
+                .IsRequired();
+        });
 
-        t.HasOne<Destination>()
-            .WithMany()
-            .HasForeignKey(t => t.DestinationId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<Calification>(c =>
+        {
+            c.ToTable(TravelBuddyConsts.DbTablePrefix + "Califications", TravelBuddyConsts.DbSchema);
+            c.ConfigureByConvention();
 
-        t.HasMany(t => t.Images)
-            .WithOne()
-            .HasForeignKey(i => i.TravelExperienceId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
+            c.Property(c => c.Rating).IsRequired();
+            c.Property(c => c.Comment).HasMaxLength(255);
 
-        t.HasMany(t => t.KeyWords)
-            .WithOne()
-            .HasForeignKey(i => i.TravelExperienceId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
-    });
+            c.HasOne<Destination>()
+                .WithMany()
+                .HasForeignKey(c => c.DestinationId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
-    builder.Entity<TravelExperienceImage>(i =>
-    {
-        i.ToTable(TravelBuddyConsts.DbTablePrefix + "TravelExperienceImages", TravelBuddyConsts.DbSchema);
-        i.ConfigureByConvention();
+        builder.Entity<FavDestination>(f =>
+        {
+            f.ToTable(TravelBuddyConsts.DbTablePrefix + "FavDestinations", TravelBuddyConsts.DbSchema);
+            f.ConfigureByConvention();
 
-        i.Property(i => i.ImageUrl)
-            .IsRequired();
-    });
+            f.HasOne<Destination>()
+                .WithMany()
+                .HasForeignKey(f => f.DestinationId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
-    builder.Entity<KeyWord>(k =>
-    {
-        k.ToTable(TravelBuddyConsts.DbTablePrefix + "KeyWords", TravelBuddyConsts.DbSchema);
-        k.ConfigureByConvention();
+        builder.Entity<DestinationApiSearchMetrica>(m =>
+        {
+            m.ToTable(TravelBuddyConsts.DbTablePrefix + "DestinationApiSearchMetricas", TravelBuddyConsts.DbSchema);
+            m.ConfigureByConvention();
 
-        k.Property(k => k.word)
-            .IsRequired();
-    });
-
-    builder.Entity<Calification>(c =>
-    {
-        c.ToTable(TravelBuddyConsts.DbTablePrefix + "Califications", TravelBuddyConsts.DbSchema);
-        c.ConfigureByConvention();
-
-        c.Property(c => c.Rating).IsRequired();
-        c.Property(c => c.Comment).HasMaxLength(255);
-
-        c.HasOne<Destination>()
-            .WithMany()
-            .HasForeignKey(c => c.DestinationId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
-    });
-
-    builder.Entity<FavDestination>(f =>
-    {
-        f.ToTable(TravelBuddyConsts.DbTablePrefix + "FavDestinations", TravelBuddyConsts.DbSchema);
-        f.ConfigureByConvention();
-
-        f.HasOne<Destination>()
-            .WithMany()
-            .HasForeignKey(f => f.DestinationId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
-    });
-}
+            m.Property(m => m.ResponseTimeMs).IsRequired();
+            m.Property(m => m.IsSuccess).IsRequired();
+        });
+    }
 }
