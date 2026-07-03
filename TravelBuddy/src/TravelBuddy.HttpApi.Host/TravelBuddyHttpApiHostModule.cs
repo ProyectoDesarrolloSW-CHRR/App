@@ -125,6 +125,18 @@ public class TravelBuddyHttpApiHostModule : AbpModule
         ConfigureSwagger(context, configuration);
         ConfigureVirtualFileSystem(context);
         ConfigureCors(context, configuration);
+        ConfigureIdentityOptions(context);
+    }
+
+    private void ConfigureIdentityOptions(ServiceConfigurationContext context)
+    {
+        context.Services.Configure<Microsoft.AspNetCore.Identity.IdentityOptions>(options =>
+        {
+            options.Password.RequireNonAlphanumeric = false;
+            options.Password.RequireLowercase = false;
+            options.Password.RequireUppercase = false;
+            options.Password.RequireDigit = false;
+        });
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)

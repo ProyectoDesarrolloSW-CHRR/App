@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,6 +19,8 @@ namespace TravelBuddy.Profiles
             Guid userId,
             AdminUpdateProfileDTO input);
         public Task UpdatePreferences(bool byMail, bool byScreen, bool weekly);
+
+        public Task ChangePasswordAsync(ChangePasswordDTO input);
 
         public Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType);
 
