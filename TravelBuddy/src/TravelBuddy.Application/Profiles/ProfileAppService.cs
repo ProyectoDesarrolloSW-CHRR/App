@@ -133,6 +133,22 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         }
     }
 
+    public async Task DeleteAccountAsync()
+    {
+        if (!_currentUser.IsAuthenticated)
+            throw new AbpAuthorizationException("User must be logged in");
+
+        var user = await _userManager.GetByIdAsync(_currentUser.GetId());
+
+        var result = await _userManager.DeleteAsync(user);
+
+        if (!result.Succeeded)
+        {
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            throw new UserFriendlyException(errors);
+        }
+    }
+
     [Authorize(Roles = "admin")]
     public async Task<PublicProfileDTO> AdminUpdateUserAsync(
         Guid userId,

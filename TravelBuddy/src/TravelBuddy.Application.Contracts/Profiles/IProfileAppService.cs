@@ -22,6 +22,8 @@ namespace TravelBuddy.Profiles
 
         public Task ChangePasswordAsync(ChangePasswordDTO input);
 
+        public Task DeleteAccountAsync();
+
         public Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType);
 
         public Task UploadPhotoForUserAsync(
