@@ -110,6 +110,29 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         await _userRepository.UpdateAsync(user);
     }
 
+    public async Task ChangePasswordAsync(ChangePasswordDTO input)
+    {
+        if (!_currentUser.IsAuthenticated)
+            throw new AbpAuthorizationException("User must be logged in");
+
+        if (input == null)
+            throw new ArgumentNullException(nameof(input));
+
+        var user = await _userManager.GetByIdAsync(_currentUser.GetId());
+
+        var result = await _userManager.ChangePasswordAsync(
+            user,
+            input.CurrentPassword,
+            input.NewPassword
+        );
+
+        if (!result.Succeeded)
+        {
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            throw new UserFriendlyException(errors);
+        }
+    }
+
     [Authorize(Roles = "admin")]
     public async Task<PublicProfileDTO> AdminUpdateUserAsync(
         Guid userId,

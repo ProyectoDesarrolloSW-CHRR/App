@@ -77,6 +77,13 @@ namespace TravelBuddy.Controllers
 
             return NoContent();
         }
+        [HttpPut("change-password")]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDTO input)
+        {
+            await _profileAppService.ChangePasswordAsync(input);
+            return NoContent();
+        }
+
         [AllowAnonymous]
         [HttpGet("photo/{userId}")]
         public async Task<IActionResult> GetProfilePhoto(Guid userId)

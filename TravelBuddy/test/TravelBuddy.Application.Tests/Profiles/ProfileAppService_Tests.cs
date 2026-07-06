@@ -200,5 +200,96 @@ namespace TravelBuddy.Profiles
             result.ByMail.ShouldBeTrue();
             result.WeeklySummary.ShouldBeTrue();
         }
+
+        [Fact]
+        public async Task ChangePassword_Should_Throw_When_Not_Authenticated()
+        {
+            _currentUser.IsAuthenticated.Returns(false);
+
+            var profileService = new ProfileAppService(
+                _identityUserRepository, _currentUser, _blobContainer, _userManager);
+
+            var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+            {
+                await profileService.ChangePasswordAsync(new ChangePasswordDTO
+                {
+                    CurrentPassword  = "OldPass1",
+                    NewPassword      = "NewPass1",
+                    ConfirmNewPassword = "NewPass1"
+                });
+            });
+
+            exception.ShouldNotBeNull();
+            exception.Message.ShouldBe("User must be logged in");
+        }
+
+        [Fact]
+        public async Task ChangePassword_Should_Succeed_With_Correct_Current_Password()
+        {
+            var userId  = Guid.NewGuid();
+            var initialPassword = "InitialPassword";
+            var newPassword     = "NewPassword";
+
+            var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
+            await _userManager.CreateAsync(identityUser, initialPassword);
+
+            _currentUser.IsAuthenticated.Returns(true);
+            _currentUser.GetId().Returns(userId);
+
+            var profileService = new ProfileAppService(
+                _identityUserRepository, _currentUser, _blobContainer, _userManager);
+
+            await profileService.ChangePasswordAsync(new ChangePasswordDTO
+            {
+                CurrentPassword   = initialPassword,
+                NewPassword       = newPassword,
+                ConfirmNewPassword = newPassword
+            });
+
+            var passwordValid = await _userManager.CheckPasswordAsync(identityUser, newPassword);
+            passwordValid.ShouldBeTrue();
+        }
+
+        [Fact]
+        public async Task ChangePassword_Should_Throw_UserFriendlyException_When_Current_Password_Is_Wrong()
+        {
+            var userId = Guid.NewGuid();
+            var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
+            await _userManager.CreateAsync(identityUser, "CorrectPassword");
+
+            _currentUser.IsAuthenticated.Returns(true);
+            _currentUser.GetId().Returns(userId);
+
+            var profileService = new ProfileAppService(
+                _identityUserRepository, _currentUser, _blobContainer, _userManager);
+
+            var exception = await Assert.ThrowsAsync<Volo.Abp.UserFriendlyException>(async () =>
+            {
+                await profileService.ChangePasswordAsync(new ChangePasswordDTO
+                {
+                    CurrentPassword    = "WrongPassword",
+                    NewPassword        = "NewPassword",
+                    ConfirmNewPassword = "NewPassword"
+                });
+            });
+
+            exception.ShouldNotBeNull();
+            exception.Message.ShouldNotBeNullOrEmpty();
+        }
+
+        [Fact]
+        public async Task ChangePassword_Should_Throw_When_Input_Is_Null()
+        {
+            _currentUser.IsAuthenticated.Returns(true);
+            _currentUser.GetId().Returns(Guid.NewGuid());
+
+            var profileService = new ProfileAppService(
+                _identityUserRepository, _currentUser, _blobContainer, _userManager);
+
+            await Assert.ThrowsAsync<ArgumentNullException>(async () =>
+            {
+                await profileService.ChangePasswordAsync(null!);
+            });
+        }
     }
 }
