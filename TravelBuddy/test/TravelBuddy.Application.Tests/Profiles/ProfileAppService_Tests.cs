@@ -291,5 +291,41 @@ namespace TravelBuddy.Profiles
                 await profileService.ChangePasswordAsync(null!);
             });
         }
+
+        [Fact]
+        public async Task DeleteAccount_Should_Throw_When_Not_Authenticated()
+        {
+            _currentUser.IsAuthenticated.Returns(false);
+
+            var profileService = new ProfileAppService(
+                _identityUserRepository, _currentUser, _blobContainer, _userManager);
+
+            var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+            {
+                await profileService.DeleteAccountAsync();
+            });
+
+            exception.ShouldNotBeNull();
+            exception.Message.ShouldBe("User must be logged in");
+        }
+
+        [Fact]
+        public async Task DeleteAccount_Should_Soft_Delete_Authenticated_User()
+        {
+            var userId = Guid.NewGuid();
+            var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
+            await _userManager.CreateAsync(identityUser, "Password123!");
+
+            _currentUser.IsAuthenticated.Returns(true);
+            _currentUser.GetId().Returns(userId);
+
+            var profileService = new ProfileAppService(
+                _identityUserRepository, _currentUser, _blobContainer, _userManager);
+
+            await profileService.DeleteAccountAsync();
+
+            var deletedUser = await _userManager.FindByIdAsync(userId.ToString());
+            deletedUser.ShouldBeNull();
+        }
     }
 }

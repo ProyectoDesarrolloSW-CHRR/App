@@ -84,6 +84,13 @@ namespace TravelBuddy.Controllers
             return NoContent();
         }
 
+        [HttpDelete("account")]
+        public async Task<IActionResult> DeleteAccount()
+        {
+            await _profileAppService.DeleteAccountAsync();
+            return NoContent();
+        }
+
         [AllowAnonymous]
         [HttpGet("photo/{userId}")]
         public async Task<IActionResult> GetProfilePhoto(Guid userId)
