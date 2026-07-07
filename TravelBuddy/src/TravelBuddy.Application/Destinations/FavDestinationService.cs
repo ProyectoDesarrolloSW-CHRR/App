@@ -104,7 +104,7 @@ namespace TravelBuddy.Destinations
             return new PagedResultDto<FavDestinationDTO>(totalCount, favDestinationDTOList);
         }
 
-        public async Task<List<FavDestinationDTO>> GetFavDestinationsForUser()
+        public async Task<PagedResultDto<FavDestinationDTO>> GetFavDestinationsForUser(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto)
         {
             if (!_currentUser.IsAuthenticated)
             {
@@ -114,9 +114,21 @@ namespace TravelBuddy.Destinations
 
             var queryable = await Repository.GetQueryableAsync();
             queryable = queryable.Where(f => f.UserId == _currentUser.Id);
-            var items = await AsyncExecuter.ToListAsync(queryable);
-            var favDestList = ObjectMapper.Map<List<FavDestination>, List<FavDestinationDTO>>(items);
-            return favDestList;
+
+            var totalCount = await AsyncExecuter.CountAsync(queryable);
+
+            queryable = ApplySorting(queryable, pagedAndSortedResultRequestDto);
+            queryable = ApplyPaging(queryable, pagedAndSortedResultRequestDto);
+
+            var favDestList = await AsyncExecuter.ToListAsync(queryable);
+
+            var favDestDTOList = ObjectMapper.Map<List<FavDestination>, List<FavDestinationDTO>>(favDestList);
+
+            return new PagedResultDto<FavDestinationDTO>
+            {
+                TotalCount = totalCount,
+                Items = favDestDTOList
+            };
         }
 
         public async Task<FavDestinationDTO> GetDestinationInFavouriteList(Guid destinationId)
@@ -128,8 +140,13 @@ namespace TravelBuddy.Destinations
 
             try
             {
-                var result = await Repository.GetAsync(f => f.DestinationId == destinationId && f.UserId == _currentUser.Id);
-                return ObjectMapper.Map<FavDestination, FavDestinationDTO>(result);
+                var favDest = await Repository.FirstOrDefaultAsync(f => f.UserId == _currentUser.Id && f.DestinationId == destinationId);
+                if (favDest == null)
+                {
+                    return new FavDestinationDTO();
+                }
+
+                return ObjectMapper.Map<FavDestination, FavDestinationDTO>(favDest);
             } catch (EntityNotFoundException)
             {
                 return new FavDestinationDTO();

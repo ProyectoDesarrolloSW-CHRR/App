@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using TravelBuddy.Metricas;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using static System.Net.WebRequestMethods;
 
@@ -117,14 +118,18 @@ namespace TravelBuddy.Destinations
             }
         }
 
-        public async Task<List<DestinationDTO>> SearchCities(SearchRequestDTO request)
+        public async Task<PagedResultDto<DestinationDTO>> SearchCities(SearchRequestDTO request)
         {
             var startTime = DateTime.UtcNow;
-            var result = new List<DestinationDTO>();
+            var result = new PagedResultDto<DestinationDTO>
+            {
+                TotalCount = 0,
+                Items = new List<DestinationDTO>()
+            };
+
             string url;
 
-            if (request == null)
-                return result;
+            if (request == null) return result;
 
             var queryParams = new List<string>();
 
@@ -153,7 +158,8 @@ namespace TravelBuddy.Destinations
                 }
             }
 
-            queryParams.Add("limit=5");
+            queryParams.Add($"limit={request.PagingAndSorting.MaxResultCount}");
+            queryParams.Add($"offset={request.PagingAndSorting.SkipCount}");
             queryParams.Add("sort=-population");
 
             if (!string.IsNullOrWhiteSpace(region) && !string.IsNullOrWhiteSpace(country))
@@ -189,15 +195,20 @@ namespace TravelBuddy.Destinations
                 var json = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(json);
 
+                var totalResults = doc.RootElement.GetProperty("metadata").GetProperty("totalCount").GetInt32();
+                result.TotalCount = totalResults;
+
                 var data = doc.RootElement.GetProperty("data");
                 var dataArray = JsonSerializer.Deserialize<List<CityDTO>>(data.GetRawText());
 
+                var destList = new List<DestinationDTO>();
+                
                 if (dataArray != null)
-                {
+                {   
                     foreach (var city in dataArray)
                     {
                         var imageUrl = await GetCityImageAsync(city.wikiDataId);
-                        result.Add(new DestinationDTO
+                        destList.Add(new DestinationDTO
                         {
                             Name = city.name,
                             Country = city.country,
@@ -213,12 +224,20 @@ namespace TravelBuddy.Destinations
                 }
 
                 await CreateMetricaRecord(startTime, true);
-                return result;
+                return new PagedResultDto<DestinationDTO>
+                {
+                    TotalCount = result.TotalCount,
+                    Items = destList
+                };
             }
             catch (Exception)
             {
                 await CreateMetricaRecord(startTime, false);
-                return new List<DestinationDTO>();
+                return new PagedResultDto<DestinationDTO>
+                {
+                    TotalCount = 0,
+                    Items = new List<DestinationDTO>()
+                };
             }
         }
 
