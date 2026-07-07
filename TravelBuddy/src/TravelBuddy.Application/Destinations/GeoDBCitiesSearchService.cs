@@ -43,7 +43,7 @@ namespace TravelBuddy.Destinations
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode) { 
-                    await CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                     return result;
                 }
 
@@ -55,12 +55,12 @@ namespace TravelBuddy.Destinations
 
                 if (dataArray != null) result = dataArray;
 
-                await CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
-                await CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                 return new List<CountryResponseDTO>();
             }
         }
@@ -96,7 +96,7 @@ namespace TravelBuddy.Destinations
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                     return result;
                 }
 
@@ -108,12 +108,12 @@ namespace TravelBuddy.Destinations
 
                 if (dataArray != null) result = dataArray;
 
-                await CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
-                await CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                 return new List<RegionResponseDTO>();
             }
         }
@@ -188,7 +188,7 @@ namespace TravelBuddy.Destinations
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                     return result;
                 }
 
@@ -223,7 +223,7 @@ namespace TravelBuddy.Destinations
                     }
                 }
 
-                await CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
                 return new PagedResultDto<DestinationDTO>
                 {
                     TotalCount = result.TotalCount,
@@ -232,7 +232,7 @@ namespace TravelBuddy.Destinations
             }
             catch (Exception)
             {
-                await CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                 return new PagedResultDto<DestinationDTO>
                 {
                     TotalCount = 0,
@@ -261,7 +261,7 @@ namespace TravelBuddy.Destinations
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                     return result;
                 }
 
@@ -289,12 +289,12 @@ namespace TravelBuddy.Destinations
                     };
                 }
 
-                await CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
                 return result;
             }
             catch (Exception)
             {
-                await CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                 return new DestinationDTO();
             }
         }
@@ -351,21 +351,6 @@ namespace TravelBuddy.Destinations
             {
                 return null;
             }
-        }
-    
-        private double CalculateResponseTime(DateTime startTime)
-        {
-            return (DateTime.UtcNow - startTime).TotalMilliseconds;
-        }
-    
-        private async Task CreateMetricaRecord(DateTime startTime, bool isSuccess)
-        {
-            var metrica = new CreateDestinationApiSearchMetricaDTO
-            {
-                ResponseTimeMs = CalculateResponseTime(startTime),
-                IsSuccess = isSuccess
-            };
-            await _destinationApiSearchMetricaService.CreateAsync(metrica);
         }
     }
 }

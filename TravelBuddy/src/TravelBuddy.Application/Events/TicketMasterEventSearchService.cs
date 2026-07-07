@@ -46,7 +46,7 @@ namespace TravelBuddy.Events
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                     return result;
                 }
 
@@ -77,28 +77,13 @@ namespace TravelBuddy.Events
                     result.Add(eventDTO);
                 }
 
-                await CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
                 return result;
             } catch (Exception)
             {
-                await CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
                 return new List<EventDTO>();
             }
-        }
-
-        private double CalculateResponseTime(DateTime startTime)
-        {
-            return (DateTime.UtcNow - startTime).TotalMilliseconds;
-        }
-
-        private async Task CreateMetricaRecord(DateTime startTime, bool isSuccess)
-        {
-            var metrica = new CreateDestinationApiSearchMetricaDTO
-            {
-                ResponseTimeMs = CalculateResponseTime(startTime),
-                IsSuccess = isSuccess
-            };
-            await _destinationApiSearchMetricaService.CreateAsync(metrica);
         }
     }
 }

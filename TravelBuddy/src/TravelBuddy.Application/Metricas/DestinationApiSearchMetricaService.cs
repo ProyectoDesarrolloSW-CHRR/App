@@ -39,5 +39,20 @@ namespace TravelBuddy.Metricas
                 FailedSearches = failedSearches
             };
         }
+
+        public double CalculateResponseTime(DateTime startTime)
+        {
+            return (DateTime.UtcNow - startTime).TotalMilliseconds;
+        }
+
+        public async Task CreateMetricaRecord(DateTime startTime, bool isSuccess)
+        {
+            var metrica = new CreateDestinationApiSearchMetricaDTO
+            {
+                ResponseTimeMs = CalculateResponseTime(startTime),
+                IsSuccess = isSuccess
+            };
+            await this.CreateAsync(metrica);
+        }
     }
 }
