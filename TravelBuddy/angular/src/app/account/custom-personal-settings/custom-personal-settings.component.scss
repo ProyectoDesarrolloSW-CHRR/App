@@ -1,0 +1,69 @@
+.tb-personal-settings {
+  padding: 0.5rem 0;
+}
+
+.tb-photo-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.tb-photo-wrapper {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--lpx-border-color, #dee2e6);
+  background: var(--lpx-content-bg, #f8f9fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-photo-icon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.tb-photo-actions {
+  flex: 1;
+}
+
+.tb-photo-label {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tb-photo-hint {
+  font-size: 0.78rem;
+}
+
+.tb-preferences-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.tb-pref-item {
+  min-width: 200px;
+}
+
+.tb-save-btn {
+  min-width: 160px;
+}
