@@ -1,0 +1,101 @@
+<div class="tb-personal-settings">
+  <div class="tb-photo-section">
+    <div class="tb-photo-wrapper">
+      @if (profilePhotoUrl) {
+      <img [src]="profilePhotoUrl" alt="Foto de perfil" class="tb-photo-img" id="profile-photo-preview" />
+      } @else {
+      <div class="tb-photo-placeholder" id="profile-photo-placeholder">
+        <span class="tb-photo-icon">👤</span>
+      </div>
+      }
+    </div>
+
+    <div class="tb-photo-actions">
+      <label for="profile-photo-input" class="btn btn-outline-secondary btn-sm tb-photo-label">
+        <i class="fa fa-camera me-1"></i>
+        {{ selectedFile ? selectedFile.name : 'Cambiar foto' }}
+      </label>
+      <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/jpg" class="d-none"
+        (change)="onFileSelected($event)" />
+      @if (selectedFile) {
+      <button type="button" class="btn btn-link btn-sm text-danger ms-2" (click)="clearSelectedFile()"
+        title="Cancelar selección">
+        ✕ Cancelar
+      </button>
+      }
+      <small class="tb-photo-hint d-block mt-1 text-muted">
+        Formatos aceptados: PNG, JPG. Máx. 5 MB.
+      </small>
+    </div>
+  </div>
+
+  <hr />
+
+  <form [formGroup]="form" (ngSubmit)="onSave()" id="personal-settings-form" novalidate>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="input-name" class="form-label">Nombre</label>
+        <input type="text" id="input-name" class="form-control" formControlName="name" placeholder="Tu nombre" />
+      </div>
+      <div class="col-md-6">
+        <label for="input-surname" class="form-label">Apellido</label>
+        <input type="text" id="input-surname" class="form-control" formControlName="surname"
+          placeholder="Tu apellido" />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="input-email" class="form-label">
+        Dirección de e-mail <span class="text-danger">*</span>
+      </label>
+      <input type="email" id="input-email" class="form-control" formControlName="email" placeholder="tu@email.com" />
+      @if (form.get('email')?.invalid && form.get('email')?.touched) {
+      <div class="text-danger small mt-1">
+        Ingresá un e-mail válido.
+      </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Preferencias de notificaciones</label>
+      <div class="tb-preferences-grid">
+        <div class="form-check tb-pref-item">
+          <input type="checkbox" id="check-by-mail" class="form-check-input" formControlName="byMail" />
+          <label for="check-by-mail" class="form-check-label">
+            <i class="fa fa-envelope me-1 text-muted"></i>
+            Notificaciones por correo
+          </label>
+        </div>
+        <div class="form-check tb-pref-item">
+          <input type="checkbox" id="check-by-screen" class="form-check-input" formControlName="byScreen" />
+          <label for="check-by-screen" class="form-check-label">
+            <i class="fa fa-bell me-1 text-muted"></i>
+            Notificaciones en pantalla
+          </label>
+        </div>
+        <div class="form-check tb-pref-item">
+          <input type="checkbox" id="check-weekly" class="form-check-input" formControlName="weeklySummary" />
+          <label for="check-weekly" class="form-check-label">
+            <i class="fa fa-calendar-week me-1 text-muted"></i>
+            Resumen semanal
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <button type="submit" id="btn-save-profile" class="btn btn-primary tb-save-btn"
+        [disabled]="isSaving || isUploadingPhoto || form.invalid">
+        @if (isSaving || isUploadingPhoto) {
+        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+        Guardando…
+        } @else {
+        <i class="fa fa-save me-2"></i>
+        Guardar cambios
+        }
+      </button>
+    </div>
+
+  </form>
+</div>

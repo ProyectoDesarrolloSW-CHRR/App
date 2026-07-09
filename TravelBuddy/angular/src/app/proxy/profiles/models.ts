@@ -10,3 +10,12 @@ export interface PublicProfileDTO extends EntityDto<string> {
   byScreen: boolean;
   weeklySummary: boolean;
 }
+
+export interface UpdateProfileDTO {
+  name?: string;
+  surname?: string;
+  email?: string;
+  byMail: boolean;
+  byScreen: boolean;
+  weeklySummary: boolean;
+}
