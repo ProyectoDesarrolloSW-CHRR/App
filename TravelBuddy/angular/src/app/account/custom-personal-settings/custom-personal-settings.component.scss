@@ -46,11 +46,56 @@
 }
 
 .tb-photo-label {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.2rem;
+  color: #6c757d;
+  background-color: transparent;
+  border: 1px solid #6c757d;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  text-align: center;
+  vertical-align: middle;
+
+  &:hover {
+    color: #fff;
+    background-color: #6c757d;
+    border-color: #6c757d;
+  }
+}
+
+.tb-icon-margin {
+  margin-right: 0.25rem;
+}
+
+.tb-hidden-input {
+  display: none !important;
+}
+
+.tb-cancel-btn {
+  display: inline-block;
+  background-color: white;
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.2rem;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #dc3545;
+    color: white;
+  }
 }
 
 .tb-photo-hint {
+  display: block;
+  margin-top: 0.25rem;
+  color: #6c757d;
   font-size: 0.78rem;
 }
 

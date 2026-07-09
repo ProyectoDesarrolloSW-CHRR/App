@@ -2,7 +2,8 @@ import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ProfileService, PublicProfileDTO } from 'src/app/proxy/profiles';
+import { MAX_RESULT_COUNTS } from 'src/app/constants';
+import { ProfileService, PublicProfileDTO, SearchProfileDTO } from 'src/app/proxy/profiles';
 import { SearchIcon } from 'src/app/shared/icons/search-icon/search-icon';
 import { environment } from 'src/environments/environment';
 
@@ -29,8 +30,17 @@ export class ProfileSearch implements OnInit {
   }
 
   onSearch() {
-    this.profileService.getProfilesByUsername(this.userName, 0)
-      .subscribe(users => {
+    const searchProfileDTO: SearchProfileDTO = {
+      pagingAndSorting: {
+        skipCount: 0,
+        maxResultCount: MAX_RESULT_COUNTS
+      },
+      partialUserName: this.userName
+    }
+
+    this.profileService.getProfilesByUsername(searchProfileDTO)
+      .subscribe(usersResponse => {
+        const users = usersResponse?.items ?? []
 
         users.forEach(user => {
           user.profilePhoto =

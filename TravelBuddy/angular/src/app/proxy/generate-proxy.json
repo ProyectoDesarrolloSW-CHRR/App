@@ -916,7 +916,116 @@
                 "type": "Microsoft.AspNetCore.Mvc.IActionResult",
                 "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
               },
-              "allowAnonymous": null,
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Controllers.ProfileController"
+            },
+            "UploadPhotoForUserByFileAndUserId": {
+              "uniqueName": "UploadPhotoForUserByFileAndUserId",
+              "name": "UploadPhotoForUser",
+              "httpMethod": "POST",
+              "url": "api/profile/upload-photo/{userId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "file",
+                  "typeAsString": "Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.Features",
+                  "type": "Microsoft.AspNetCore.Http.IFormFile",
+                  "typeSimple": "Microsoft.AspNetCore.Http.IFormFile",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "userId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "file",
+                  "name": "file",
+                  "jsonName": null,
+                  "type": "Microsoft.AspNetCore.Http.IFormFile",
+                  "typeSimple": "Microsoft.AspNetCore.Http.IFormFile",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "FormFile",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "userId",
+                  "name": "userId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Controllers.ProfileController"
+            },
+            "ChangePasswordByInput": {
+              "uniqueName": "ChangePasswordByInput",
+              "name": "ChangePassword",
+              "httpMethod": "PUT",
+              "url": "api/profile/change-password",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Profiles.ChangePasswordDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Controllers.ProfileController"
+            },
+            "DeleteAccount": {
+              "uniqueName": "DeleteAccount",
+              "name": "DeleteAccount",
+              "httpMethod": "DELETE",
+              "url": "api/profile/account",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Controllers.ProfileController"
             },
             "GetProfilePhotoByUserId": {
@@ -991,17 +1100,17 @@
                   "name": "GetCalificationsByDestinationIdAsync",
                   "parametersOnMethod": [
                     {
-                      "name": "destinationId",
-                      "typeAsString": "System.Guid, System.Private.CoreLib",
-                      "type": "System.Guid",
-                      "typeSimple": "string",
+                      "name": "calificationsRequestDTO",
+                      "typeAsString": "TravelBuddy.Destinations.CalificationsRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.CalificationsRequestDTO",
+                      "typeSimple": "TravelBuddy.Destinations.CalificationsRequestDTO",
                       "isOptional": false,
                       "defaultValue": null
                     }
                   ],
                   "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationDTO>",
-                    "typeSimple": "[TravelBuddy.Destinations.CalificationDTO]"
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationDTO>"
                   }
                 },
                 {
@@ -1290,39 +1399,75 @@
               "allowAnonymous": false,
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.CalificationDTO,TravelBuddy.Destinations.CalificationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
             },
-            "GetCalificationsByDestinationIdAsyncByDestinationId": {
-              "uniqueName": "GetCalificationsByDestinationIdAsyncByDestinationId",
+            "GetCalificationsByDestinationIdAsyncByCalificationsRequestDTO": {
+              "uniqueName": "GetCalificationsByDestinationIdAsyncByCalificationsRequestDTO",
               "name": "GetCalificationsByDestinationIdAsync",
               "httpMethod": "GET",
-              "url": "api/app/calification/califications-by-destination-id/{destinationId}",
+              "url": "api/app/calification/califications-by-destination-id",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "destinationId",
-                  "typeAsString": "System.Guid, System.Private.CoreLib",
-                  "type": "System.Guid",
-                  "typeSimple": "string",
+                  "name": "calificationsRequestDTO",
+                  "typeAsString": "TravelBuddy.Destinations.CalificationsRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.CalificationsRequestDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CalificationsRequestDTO",
                   "isOptional": false,
                   "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "destinationId",
-                  "name": "destinationId",
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "PagingAndSorting.Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "PagingAndSorting.SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "PagingAndSorting.MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "DestinationId",
                   "jsonName": null,
                   "type": "System.Guid",
                   "typeSimple": "string",
                   "isOptional": false,
                   "defaultValue": null,
-                  "constraintTypes": [],
-                  "bindingSourceId": "Path",
-                  "descriptorName": ""
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.CalificationDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationDTO>"
               },
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Destinations.ICalificationService"
@@ -1605,15 +1750,49 @@
                     }
                   ],
                   "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
-                    "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>"
                   }
                 },
                 {
-                  "name": "GetPopularDestinationsAsync",
+                  "name": "GetCalifications",
                   "parametersOnMethod": [
                     {
-                      "name": "maxResultCount",
+                      "name": "calificationsRequestDTO",
+                      "typeAsString": "TravelBuddy.Destinations.CalificationsRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.CalificationsRequestDTO",
+                      "typeSimple": "TravelBuddy.Destinations.CalificationsRequestDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>"
+                  }
+                },
+                {
+                  "name": "GetListForUserAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>"
+                  }
+                },
+                {
+                  "name": "GetDestinationByApiIdFromApi",
+                  "parametersOnMethod": [
+                    {
+                      "name": "apiId",
                       "typeAsString": "System.Int32, System.Private.CoreLib",
                       "type": "System.Int32",
                       "typeSimple": "number",
@@ -1622,8 +1801,186 @@
                     }
                   ],
                   "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
-                    "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                    "type": "TravelBuddy.Destinations.DestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+                  }
+                },
+                {
+                  "name": "CreateCalification",
+                  "parametersOnMethod": [
+                    {
+                      "name": "createUpdateCalificationDTO",
+                      "typeAsString": "TravelBuddy.Destinations.CreateUpdateCalificationDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.CreateUpdateCalificationDTO",
+                      "typeSimple": "TravelBuddy.Destinations.CreateUpdateCalificationDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.CalificationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.CalificationDTO"
+                  }
+                },
+                {
+                  "name": "GetByApiIdAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "apiId",
+                      "typeAsString": "System.Int32, System.Private.CoreLib",
+                      "type": "System.Int32",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.DestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
+                  }
+                },
+                {
+                  "name": "GetAvgCalificationByDestinationId",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Single",
+                    "typeSimple": "number"
+                  }
+                },
+                {
+                  "name": "GetCalificationsCountByDestinationId",
+                  "parametersOnMethod": [
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Int32",
+                    "typeSimple": "number"
+                  }
+                },
+                {
+                  "name": "GetPopularDestinationsAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>"
+                  }
+                },
+                {
+                  "name": "AddDestinationToFavList",
+                  "parametersOnMethod": [
+                    {
+                      "name": "createFavDestinationDTO",
+                      "typeAsString": "TravelBuddy.Destinations.CreateFavDestinationDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                      "typeSimple": "TravelBuddy.Destinations.CreateFavDestinationDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "GetDestinationFromFavList",
+                  "parametersOnMethod": [
+                    {
+                      "name": "idFavDest",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "GetDestinationInFavouriteList",
+                  "parametersOnMethod": [
+                    {
+                      "name": "idDestination",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Destinations.FavDestinationDTO",
+                    "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                  }
+                },
+                {
+                  "name": "GetDestinationFavouriteList",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>"
+                  }
+                },
+                {
+                  "name": "DeleteDestinationFromFavouriteList",
+                  "parametersOnMethod": [
+                    {
+                      "name": "idFavDest",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "SendNotificationsByEmailForEvents",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
                   }
                 },
                 {
@@ -1885,48 +2242,145 @@
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
-            "GetCalificationsById": {
-              "uniqueName": "GetCalificationsById",
+            "GetCalificationsByCalificationsRequestDTO": {
+              "uniqueName": "GetCalificationsByCalificationsRequestDTO",
               "name": "GetCalifications",
               "httpMethod": "GET",
-              "url": "api/app/destination/{id}/califications",
+              "url": "api/app/destination/califications",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "id",
-                  "typeAsString": "System.Guid, System.Private.CoreLib",
-                  "type": "System.Guid",
-                  "typeSimple": "string",
+                  "name": "calificationsRequestDTO",
+                  "typeAsString": "TravelBuddy.Destinations.CalificationsRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Destinations.CalificationsRequestDTO",
+                  "typeSimple": "TravelBuddy.Destinations.CalificationsRequestDTO",
                   "isOptional": false,
                   "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "id",
-                  "name": "id",
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "PagingAndSorting.Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "PagingAndSorting.SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "PagingAndSorting.MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "calificationsRequestDTO",
+                  "name": "DestinationId",
                   "jsonName": null,
                   "type": "System.Guid",
                   "typeSimple": "string",
                   "isOptional": false,
                   "defaultValue": null,
-                  "constraintTypes": [],
-                  "bindingSourceId": "Path",
-                  "descriptorName": ""
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "calificationsRequestDTO"
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.CalificationResponseDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.CalificationResponseDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
+            },
+            "GetListForUserAsyncByInput": {
+              "uniqueName": "GetListForUserAsyncByInput",
+              "name": "GetListForUserAsync",
+              "httpMethod": "GET",
+              "url": "api/app/destination/for-user",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.CalificationResponseDTO>"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "GetDestinationByApiIdFromApiByApiId": {
               "uniqueName": "GetDestinationByApiIdFromApiByApiId",
@@ -1963,7 +2417,7 @@
                 "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "CreateCalificationByCreateUpdateCalificationDTO": {
               "uniqueName": "CreateCalificationByCreateUpdateCalificationDTO",
@@ -2000,7 +2454,7 @@
                 "typeSimple": "TravelBuddy.Destinations.CalificationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "GetByApiIdAsyncByApiId": {
               "uniqueName": "GetByApiIdAsyncByApiId",
@@ -2037,7 +2491,7 @@
                 "typeSimple": "TravelBuddy.Destinations.DestinationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "GetAvgCalificationByDestinationIdByDestinationId": {
               "uniqueName": "GetAvgCalificationByDestinationIdByDestinationId",
@@ -2074,7 +2528,7 @@
                 "typeSimple": "number"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "GetCalificationsCountByDestinationIdByDestinationId": {
               "uniqueName": "GetCalificationsCountByDestinationIdByDestinationId",
@@ -2111,28 +2565,40 @@
                 "typeSimple": "number"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
-            "GetPopularDestinationsAsyncByMaxResultCount": {
-              "uniqueName": "GetPopularDestinationsAsyncByMaxResultCount",
+            "GetPopularDestinationsAsyncByPagedAndSortedResultRequestDto": {
+              "uniqueName": "GetPopularDestinationsAsyncByPagedAndSortedResultRequestDto",
               "name": "GetPopularDestinationsAsync",
               "httpMethod": "GET",
               "url": "api/app/destination/popular-destinations",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "maxResultCount",
-                  "typeAsString": "System.Int32, System.Private.CoreLib",
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": true,
-                  "defaultValue": 5
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "maxResultCount",
-                  "name": "maxResultCount",
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "SkipCount",
                   "jsonName": null,
                   "type": "System.Int32",
                   "typeSimple": "number",
@@ -2140,12 +2606,24 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": ""
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
@@ -2185,7 +2663,7 @@
                 "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "GetDestinationFromFavListByIdFavDest": {
               "uniqueName": "GetDestinationFromFavListByIdFavDest",
@@ -2222,7 +2700,7 @@
                 "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "GetDestinationInFavouriteListByIdDestination": {
               "uniqueName": "GetDestinationInFavouriteListByIdDestination",
@@ -2259,22 +2737,68 @@
                 "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
-            "GetDestinationFavouriteList": {
-              "uniqueName": "GetDestinationFavouriteList",
+            "GetDestinationFavouriteListByPagedAndSortedResultRequestDto": {
+              "uniqueName": "GetDestinationFavouriteListByPagedAndSortedResultRequestDto",
               "name": "GetDestinationFavouriteList",
               "httpMethod": "GET",
               "url": "api/app/destination/destination-favourite-list",
               "supportedVersions": [],
-              "parametersOnMethod": [],
-              "parameters": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                }
+              ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.FavDestinationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.FavDestinationDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "DeleteDestinationFromFavouriteListByIdFavDest": {
               "uniqueName": "DeleteDestinationFromFavouriteListByIdFavDest",
@@ -2311,64 +2835,22 @@
                 "typeSimple": "System.Void"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
-            "MapDestinationToFavDestinationDTOByDestAndFavDestination": {
-              "uniqueName": "MapDestinationToFavDestinationDTOByDestAndFavDestination",
-              "name": "MapDestinationToFavDestinationDTO",
+            "SendNotificationsByEmailForEvents": {
+              "uniqueName": "SendNotificationsByEmailForEvents",
+              "name": "SendNotificationsByEmailForEvents",
               "httpMethod": "POST",
-              "url": "api/app/destination/map-destination-to-fav-destination-dTO",
+              "url": "api/app/destination/send-notifications-by-email-for-events",
               "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "dest",
-                  "typeAsString": "TravelBuddy.Destinations.DestinationDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.DestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                },
-                {
-                  "name": "favDestination",
-                  "typeAsString": "TravelBuddy.Destinations.FavDestinationDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Destinations.FavDestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "dest",
-                  "name": "dest",
-                  "jsonName": null,
-                  "type": "TravelBuddy.Destinations.DestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.DestinationDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                },
-                {
-                  "nameOnMethod": "favDestination",
-                  "name": "favDestination",
-                  "jsonName": null,
-                  "type": "TravelBuddy.Destinations.FavDestinationDTO",
-                  "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
+              "parametersOnMethod": [],
+              "parameters": [],
               "returnValue": {
-                "type": "TravelBuddy.Destinations.FavDestinationDTO",
-                "typeSimple": "TravelBuddy.Destinations.FavDestinationDTO"
+                "type": "System.Void",
+                "typeSimple": "System.Void"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.DestinationAppService"
+              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
             },
             "UpdateAsyncByIdAndInput": {
               "uniqueName": "UpdateAsyncByIdAndInput",
@@ -2578,10 +3060,19 @@
               "methods": [
                 {
                   "name": "GetFavDestinationsForUser",
-                  "parametersOnMethod": [],
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
                   "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.FavDestinationDTO>",
-                    "typeSimple": "[TravelBuddy.Destinations.FavDestinationDTO]"
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>"
                   }
                 },
                 {
@@ -2870,17 +3361,63 @@
               "allowAnonymous": null,
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Destinations.FavDestinationDTO,TravelBuddy.Destinations.FavDestinationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
             },
-            "GetFavDestinationsForUser": {
-              "uniqueName": "GetFavDestinationsForUser",
+            "GetFavDestinationsForUserByPagedAndSortedResultRequestDto": {
+              "uniqueName": "GetFavDestinationsForUserByPagedAndSortedResultRequestDto",
               "name": "GetFavDestinationsForUser",
               "httpMethod": "GET",
               "url": "api/app/fav-destination/fav-destinations-for-user",
               "supportedVersions": [],
-              "parametersOnMethod": [],
-              "parameters": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                }
+              ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.FavDestinationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.FavDestinationDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.FavDestinationDTO>"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.IFavDestinationService"
@@ -2991,8 +3528,8 @@
                     }
                   ],
                   "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
-                    "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>"
                   }
                 },
                 {
@@ -3141,8 +3678,8 @@
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Destinations.DestinationDTO>",
-                "typeSimple": "[TravelBuddy.Destinations.DestinationDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Destinations.DestinationDTO>"
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Destinations.ICitySearchService"
@@ -3186,6 +3723,861 @@
             }
           }
         },
+        "TravelBuddy.Events.TicketMasterEventSearchService": {
+          "controllerName": "TicketMasterEventSearch",
+          "controllerGroupName": "TicketMasterEventSearch",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Events.TicketMasterEventSearchService",
+          "interfaces": [
+            {
+              "type": "TravelBuddy.Events.IEventSearchService",
+              "name": "IEventSearchService",
+              "methods": [
+                {
+                  "name": "SearchEventsAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "latitude",
+                      "typeAsString": "System.Decimal, System.Private.CoreLib",
+                      "type": "System.Decimal",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "longitude",
+                      "typeAsString": "System.Decimal, System.Private.CoreLib",
+                      "type": "System.Decimal",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Events.EventDTO>",
+                    "typeSimple": "[TravelBuddy.Events.EventDTO]"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "SearchEventsAsyncByLatitudeAndLongitude": {
+              "uniqueName": "SearchEventsAsyncByLatitudeAndLongitude",
+              "name": "SearchEventsAsync",
+              "httpMethod": "POST",
+              "url": "api/app/ticket-master-event-search/search-events",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "latitude",
+                  "typeAsString": "System.Decimal, System.Private.CoreLib",
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "longitude",
+                  "typeAsString": "System.Decimal, System.Private.CoreLib",
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "latitude",
+                  "name": "latitude",
+                  "jsonName": null,
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "longitude",
+                  "name": "longitude",
+                  "jsonName": null,
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Events.EventDTO>",
+                "typeSimple": "[TravelBuddy.Events.EventDTO]"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Events.IEventSearchService"
+            }
+          }
+        },
+        "TravelBuddy.Metricas.DestinationApiSearchMetricaService": {
+          "controllerName": "DestinationApiSearchMetrica",
+          "controllerGroupName": "DestinationApiSearchMetrica",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Metricas.DestinationApiSearchMetricaService",
+          "interfaces": [
+            {
+              "type": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService",
+              "name": "IDestinationApiSearchMetricaService",
+              "methods": [
+                {
+                  "name": "CreateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "createDestinationApiSearchMetricaDTO",
+                      "typeAsString": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO",
+                      "typeSimple": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "GetMetricasSummary",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO",
+                    "typeSimple": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO"
+                  }
+                },
+                {
+                  "name": "CalculateResponseTime",
+                  "parametersOnMethod": [
+                    {
+                      "name": "startTime",
+                      "typeAsString": "System.DateTime, System.Private.CoreLib",
+                      "type": "System.DateTime",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Double",
+                    "typeSimple": "number"
+                  }
+                },
+                {
+                  "name": "CreateMetricaRecord",
+                  "parametersOnMethod": [
+                    {
+                      "name": "startTime",
+                      "typeAsString": "System.DateTime, System.Private.CoreLib",
+                      "type": "System.DateTime",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "isSuccess",
+                      "typeAsString": "System.Boolean, System.Private.CoreLib",
+                      "type": "System.Boolean",
+                      "typeSimple": "boolean",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "CreateAsyncByCreateDestinationApiSearchMetricaDTO": {
+              "uniqueName": "CreateAsyncByCreateDestinationApiSearchMetricaDTO",
+              "name": "CreateAsync",
+              "httpMethod": "POST",
+              "url": "api/app/destination-api-search-metrica",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "createDestinationApiSearchMetricaDTO",
+                  "typeAsString": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO",
+                  "typeSimple": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "createDestinationApiSearchMetricaDTO",
+                  "name": "createDestinationApiSearchMetricaDTO",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO",
+                  "typeSimple": "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
+            },
+            "GetMetricasSummary": {
+              "uniqueName": "GetMetricasSummary",
+              "name": "GetMetricasSummary",
+              "httpMethod": "GET",
+              "url": "api/app/destination-api-search-metrica/metricas-summary",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO",
+                "typeSimple": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
+            },
+            "CalculateResponseTimeByStartTime": {
+              "uniqueName": "CalculateResponseTimeByStartTime",
+              "name": "CalculateResponseTime",
+              "httpMethod": "POST",
+              "url": "api/app/destination-api-search-metrica/calculate-response-time",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "startTime",
+                  "typeAsString": "System.DateTime, System.Private.CoreLib",
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "startTime",
+                  "name": "startTime",
+                  "jsonName": null,
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Double",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
+            },
+            "CreateMetricaRecordByStartTimeAndIsSuccess": {
+              "uniqueName": "CreateMetricaRecordByStartTimeAndIsSuccess",
+              "name": "CreateMetricaRecord",
+              "httpMethod": "POST",
+              "url": "api/app/destination-api-search-metrica/metrica-record",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "startTime",
+                  "typeAsString": "System.DateTime, System.Private.CoreLib",
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "isSuccess",
+                  "typeAsString": "System.Boolean, System.Private.CoreLib",
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "startTime",
+                  "name": "startTime",
+                  "jsonName": null,
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "isSuccess",
+                  "name": "isSuccess",
+                  "jsonName": null,
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
+            }
+          }
+        },
+        "TravelBuddy.Notifications.NotificationService": {
+          "controllerName": "Notification",
+          "controllerGroupName": "Notification",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Notifications.NotificationService",
+          "interfaces": [
+            {
+              "type": "TravelBuddy.Notifications.INotificationService",
+              "name": "INotificationService",
+              "methods": [
+                {
+                  "name": "GetNotificationsForUserAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "searchNotificationsRequestDTO",
+                      "typeAsString": "TravelBuddy.Notifications.SearchNotificationsRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
+                      "typeSimple": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>"
+                  }
+                },
+                {
+                  "name": "GetAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Notifications.NotificationDTO",
+                    "typeSimple": "TravelBuddy.Notifications.NotificationDTO"
+                  }
+                },
+                {
+                  "name": "GetListAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>"
+                  }
+                },
+                {
+                  "name": "CreateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Notifications.CreateUpdateNotificationDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                      "typeSimple": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Notifications.NotificationDTO",
+                    "typeSimple": "TravelBuddy.Notifications.NotificationDTO"
+                  }
+                },
+                {
+                  "name": "UpdateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Notifications.CreateUpdateNotificationDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                      "typeSimple": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Notifications.NotificationDTO",
+                    "typeSimple": "TravelBuddy.Notifications.NotificationDTO"
+                  }
+                },
+                {
+                  "name": "DeleteAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "id",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "CreateAsyncByInput": {
+              "uniqueName": "CreateAsyncByInput",
+              "name": "CreateAsync",
+              "httpMethod": "POST",
+              "url": "api/app/notification",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Notifications.CreateUpdateNotificationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "typeSimple": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "typeSimple": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Notifications.NotificationDTO",
+                "typeSimple": "TravelBuddy.Notifications.NotificationDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "Volo.Abp.Application.Services.ICreateAppService<TravelBuddy.Notifications.NotificationDTO,TravelBuddy.Notifications.CreateUpdateNotificationDTO>"
+            },
+            "GetAsyncById": {
+              "uniqueName": "GetAsyncById",
+              "name": "GetAsync",
+              "httpMethod": "GET",
+              "url": "api/app/notification/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Notifications.NotificationDTO",
+                "typeSimple": "TravelBuddy.Notifications.NotificationDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Notifications.NotificationDTO,TravelBuddy.Notifications.NotificationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+            },
+            "GetListAsyncByInput": {
+              "uniqueName": "GetListAsyncByInput",
+              "name": "GetListAsync",
+              "httpMethod": "GET",
+              "url": "api/app/notification",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "input"
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.Notifications.NotificationDTO,TravelBuddy.Notifications.NotificationDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+            },
+            "DeleteAsyncById": {
+              "uniqueName": "DeleteAsyncById",
+              "name": "DeleteAsync",
+              "httpMethod": "DELETE",
+              "url": "api/app/notification/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "Volo.Abp.Application.Services.IDeleteAppService<System.Guid>"
+            },
+            "UpdateAsyncByIdAndInput": {
+              "uniqueName": "UpdateAsyncByIdAndInput",
+              "name": "UpdateAsync",
+              "httpMethod": "PUT",
+              "url": "api/app/notification/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Notifications.CreateUpdateNotificationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "typeSimple": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "typeSimple": "TravelBuddy.Notifications.CreateUpdateNotificationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Notifications.NotificationDTO",
+                "typeSimple": "TravelBuddy.Notifications.NotificationDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<TravelBuddy.Notifications.NotificationDTO,System.Guid,TravelBuddy.Notifications.CreateUpdateNotificationDTO>"
+            },
+            "GetNotificationsForUserAsyncBySearchNotificationsRequestDTO": {
+              "uniqueName": "GetNotificationsForUserAsyncBySearchNotificationsRequestDTO",
+              "name": "GetNotificationsForUserAsync",
+              "httpMethod": "GET",
+              "url": "api/app/notification/notifications-for-user",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "searchNotificationsRequestDTO",
+                  "typeAsString": "TravelBuddy.Notifications.SearchNotificationsRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
+                  "typeSimple": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "searchNotificationsRequestDTO",
+                  "name": "PagingAndSorting.Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "searchNotificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "searchNotificationsRequestDTO",
+                  "name": "PagingAndSorting.SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "searchNotificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "searchNotificationsRequestDTO",
+                  "name": "PagingAndSorting.MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "searchNotificationsRequestDTO"
+                },
+                {
+                  "nameOnMethod": "searchNotificationsRequestDTO",
+                  "name": "UserId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "searchNotificationsRequestDTO"
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Notifications.INotificationService"
+            },
+            "MarkNotificationAsReadByNotificationId": {
+              "uniqueName": "MarkNotificationAsReadByNotificationId",
+              "name": "MarkNotificationAsRead",
+              "httpMethod": "POST",
+              "url": "api/app/notification/mark-notification-as-read/{notificationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "notificationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "notificationId",
+                  "name": "notificationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Notifications.NotificationUser",
+                "typeSimple": "TravelBuddy.Notifications.NotificationUser"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Notifications.NotificationService"
+            },
+            "SendNotificationToByUserIdAndNotification": {
+              "uniqueName": "SendNotificationToByUserIdAndNotification",
+              "name": "SendNotificationTo",
+              "httpMethod": "POST",
+              "url": "api/app/notification/send-notification-to/{userId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "userId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "notification",
+                  "typeAsString": "TravelBuddy.Notifications.NotificationDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Notifications.NotificationDTO",
+                  "typeSimple": "TravelBuddy.Notifications.NotificationDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "userId",
+                  "name": "userId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "notification",
+                  "name": "notification",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Notifications.NotificationDTO",
+                  "typeSimple": "TravelBuddy.Notifications.NotificationDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Notifications.NotificationService"
+            }
+          }
+        },
         "TravelBuddy.Profiles.ProfileAppService": {
           "controllerName": "Profile",
           "controllerGroupName": "Profile",
@@ -3198,6 +4590,23 @@
               "type": "TravelBuddy.Profiles.IProfileAppService",
               "name": "IProfileAppService",
               "methods": [
+                {
+                  "name": "CreateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Profiles.CreateProfileDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Profiles.CreateProfileDTO",
+                      "typeSimple": "TravelBuddy.Profiles.CreateProfileDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                    "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+                  }
+                },
                 {
                   "name": "GetProfileAsync",
                   "parametersOnMethod": [
@@ -3233,10 +4642,135 @@
                   }
                 },
                 {
+                  "name": "UpdateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Profiles.UpdateProfileDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Profiles.UpdateProfileDTO",
+                      "typeSimple": "TravelBuddy.Profiles.UpdateProfileDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                    "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+                  }
+                },
+                {
                   "name": "GetProfilesByUsernameAsync",
                   "parametersOnMethod": [
                     {
-                      "name": "partialUserName",
+                      "name": "searchProfileDTO",
+                      "typeAsString": "TravelBuddy.Profiles.SearchProfileDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Profiles.SearchProfileDTO",
+                      "typeSimple": "TravelBuddy.Profiles.SearchProfileDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Profiles.PublicProfileDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Profiles.PublicProfileDTO>"
+                  }
+                },
+                {
+                  "name": "AdminUpdateUserAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "userId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Profiles.AdminUpdateProfileDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Profiles.AdminUpdateProfileDTO",
+                      "typeSimple": "TravelBuddy.Profiles.AdminUpdateProfileDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                    "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+                  }
+                },
+                {
+                  "name": "UpdatePreferences",
+                  "parametersOnMethod": [
+                    {
+                      "name": "byMail",
+                      "typeAsString": "System.Boolean, System.Private.CoreLib",
+                      "type": "System.Boolean",
+                      "typeSimple": "boolean",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "byScreen",
+                      "typeAsString": "System.Boolean, System.Private.CoreLib",
+                      "type": "System.Boolean",
+                      "typeSimple": "boolean",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "weekly",
+                      "typeAsString": "System.Boolean, System.Private.CoreLib",
+                      "type": "System.Boolean",
+                      "typeSimple": "boolean",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "ChangePasswordAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "input",
+                      "typeAsString": "TravelBuddy.Profiles.ChangePasswordDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Profiles.ChangePasswordDTO",
+                      "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "DeleteAccountAsync",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "UploadProfilePhotoAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "content",
+                      "typeAsString": "System.Byte[], System.Private.CoreLib",
+                      "type": "System.Byte[]",
+                      "typeSimple": "[number]",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "fileName",
                       "typeAsString": "System.String, System.Private.CoreLib",
                       "type": "System.String",
                       "typeSimple": "string",
@@ -3244,22 +4778,30 @@
                       "defaultValue": null
                     },
                     {
-                      "name": "skipCount",
-                      "typeAsString": "System.Int32, System.Private.CoreLib",
-                      "type": "System.Int32",
-                      "typeSimple": "number",
+                      "name": "contentType",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
                       "isOptional": false,
                       "defaultValue": null
                     }
                   ],
                   "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Profiles.PublicProfileDTO>",
-                    "typeSimple": "[TravelBuddy.Profiles.PublicProfileDTO]"
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
                   }
                 },
                 {
-                  "name": "UploadProfilePhotoAsync",
+                  "name": "UploadPhotoForUserAsync",
                   "parametersOnMethod": [
+                    {
+                      "name": "userId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
                     {
                       "name": "content",
                       "typeAsString": "System.Byte[], System.Private.CoreLib",
@@ -3311,6 +4853,43 @@
             }
           ],
           "actions": {
+            "CreateAsyncByInput": {
+              "uniqueName": "CreateAsyncByInput",
+              "name": "CreateAsync",
+              "httpMethod": "POST",
+              "url": "api/app/profile",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Profiles.CreateProfileDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.CreateProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.CreateProfileDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Profiles.CreateProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.CreateProfileDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
+            },
             "GetProfileAsyncById": {
               "uniqueName": "GetProfileAsyncById",
               "name": "GetProfileAsync",
@@ -3338,6 +4917,229 @@
                   "defaultValue": null,
                   "constraintTypes": [],
                   "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
+            },
+            "UpdateAsyncByInput": {
+              "uniqueName": "UpdateAsyncByInput",
+              "name": "UpdateAsync",
+              "httpMethod": "PUT",
+              "url": "api/app/profile",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Profiles.UpdateProfileDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.UpdateProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.UpdateProfileDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Profiles.UpdateProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.UpdateProfileDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
+            },
+            "UpdatePreferencesByByMailAndByScreenAndWeekly": {
+              "uniqueName": "UpdatePreferencesByByMailAndByScreenAndWeekly",
+              "name": "UpdatePreferences",
+              "httpMethod": "PUT",
+              "url": "api/app/profile/preferences",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "byMail",
+                  "typeAsString": "System.Boolean, System.Private.CoreLib",
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "byScreen",
+                  "typeAsString": "System.Boolean, System.Private.CoreLib",
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "weekly",
+                  "typeAsString": "System.Boolean, System.Private.CoreLib",
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "byMail",
+                  "name": "byMail",
+                  "jsonName": null,
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "byScreen",
+                  "name": "byScreen",
+                  "jsonName": null,
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "weekly",
+                  "name": "weekly",
+                  "jsonName": null,
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
+            },
+            "ChangePasswordAsyncByInput": {
+              "uniqueName": "ChangePasswordAsyncByInput",
+              "name": "ChangePasswordAsync",
+              "httpMethod": "POST",
+              "url": "api/app/profile/change-password",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Profiles.ChangePasswordDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
+            },
+            "DeleteAccountAsync": {
+              "uniqueName": "DeleteAccountAsync",
+              "name": "DeleteAccountAsync",
+              "httpMethod": "DELETE",
+              "url": "api/app/profile/account",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
+            },
+            "AdminUpdateUserAsyncByUserIdAndInput": {
+              "uniqueName": "AdminUpdateUserAsyncByUserIdAndInput",
+              "name": "AdminUpdateUserAsync",
+              "httpMethod": "POST",
+              "url": "api/app/profile/admin-update-user/{userId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "userId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "input",
+                  "typeAsString": "TravelBuddy.Profiles.AdminUpdateProfileDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.AdminUpdateProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.AdminUpdateProfileDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "userId",
+                  "name": "userId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Profiles.AdminUpdateProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.AdminUpdateProfileDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
                   "descriptorName": ""
                 }
               ],
@@ -3385,34 +5187,26 @@
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
             },
-            "GetProfilesByUsernameAsyncByPartialUserNameAndSkipCount": {
-              "uniqueName": "GetProfilesByUsernameAsyncByPartialUserNameAndSkipCount",
+            "GetProfilesByUsernameAsyncBySearchProfileDTO": {
+              "uniqueName": "GetProfilesByUsernameAsyncBySearchProfileDTO",
               "name": "GetProfilesByUsernameAsync",
               "httpMethod": "GET",
               "url": "api/app/profile/profiles-by-username",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "partialUserName",
-                  "typeAsString": "System.String, System.Private.CoreLib",
-                  "type": "System.String",
-                  "typeSimple": "string",
+                  "name": "searchProfileDTO",
+                  "typeAsString": "TravelBuddy.Profiles.SearchProfileDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.SearchProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.SearchProfileDTO",
                   "isOptional": false,
                   "defaultValue": null
-                },
-                {
-                  "name": "skipCount",
-                  "typeAsString": "System.Int32, System.Private.CoreLib",
-                  "type": "System.Int32",
-                  "typeSimple": "number",
-                  "isOptional": true,
-                  "defaultValue": 0
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "partialUserName",
-                  "name": "partialUserName",
+                  "nameOnMethod": "searchProfileDTO",
+                  "name": "PagingAndSorting.Sorting",
                   "jsonName": null,
                   "type": "System.String",
                   "typeSimple": "string",
@@ -3420,11 +5214,11 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": ""
+                  "descriptorName": "searchProfileDTO"
                 },
                 {
-                  "nameOnMethod": "skipCount",
-                  "name": "skipCount",
+                  "nameOnMethod": "searchProfileDTO",
+                  "name": "PagingAndSorting.SkipCount",
                   "jsonName": null,
                   "type": "System.Int32",
                   "typeSimple": "number",
@@ -3432,12 +5226,36 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": ""
+                  "descriptorName": "searchProfileDTO"
+                },
+                {
+                  "nameOnMethod": "searchProfileDTO",
+                  "name": "PagingAndSorting.MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "searchProfileDTO"
+                },
+                {
+                  "nameOnMethod": "searchProfileDTO",
+                  "name": "PartialUserName",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "searchProfileDTO"
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Profiles.PublicProfileDTO>",
-                "typeSimple": "[TravelBuddy.Profiles.PublicProfileDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Profiles.PublicProfileDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Profiles.PublicProfileDTO>"
               },
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
@@ -3456,6 +5274,106 @@
               "type": "TravelBuddy.TravelExperiences.ITravelExperienceService",
               "name": "ITravelExperienceService",
               "methods": [
+                {
+                  "name": "FilterTravelExperiencesByKeyword",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "keyWord",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+                  }
+                },
+                {
+                  "name": "GetTravelExperiencesByDestinationId",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "destinationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+                  }
+                },
+                {
+                  "name": "GetListForUser",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "userId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+                  }
+                },
+                {
+                  "name": "FilterTravelExperiencesByAppreciation",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSortedResultRequestDto",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "appreciation",
+                      "typeAsString": "TravelBuddy.TravelExperiences.Appreciation, TravelBuddy.Domain.Shared",
+                      "type": "TravelBuddy.TravelExperiences.Appreciation",
+                      "typeSimple": "enum",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+                  }
+                },
                 {
                   "name": "GetAsync",
                   "parametersOnMethod": [
@@ -3782,13 +5700,159 @@
               "allowAnonymous": null,
               "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<TravelBuddy.TravelExperiences.TravelExperienceDTO,System.Guid,TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO>"
             },
-            "GetListForUserByUserId": {
-              "uniqueName": "GetListForUserByUserId",
+            "FilterTravelExperiencesByKeywordByPagedAndSortedResultRequestDtoAndKeyWord": {
+              "uniqueName": "FilterTravelExperiencesByKeywordByPagedAndSortedResultRequestDtoAndKeyWord",
+              "name": "FilterTravelExperiencesByKeyword",
+              "httpMethod": "POST",
+              "url": "api/app/travel-experience/filter-travel-experiences-by-keyword",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "keyWord",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "pagedAndSortedResultRequestDto",
+                  "jsonName": null,
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "keyWord",
+                  "name": "keyWord",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
+            },
+            "GetTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId": {
+              "uniqueName": "GetTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId",
+              "name": "GetTravelExperiencesByDestinationId",
+              "httpMethod": "GET",
+              "url": "api/app/travel-experience/travel-experiences-by-destination-id/{destinationId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "destinationId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "destinationId",
+                  "name": "destinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
+            },
+            "GetListForUserByPagedAndSortedResultRequestDtoAndUserId": {
+              "uniqueName": "GetListForUserByPagedAndSortedResultRequestDtoAndUserId",
               "name": "GetListForUser",
               "httpMethod": "GET",
               "url": "api/app/travel-experience/for-user/{userId}",
               "supportedVersions": [],
               "parametersOnMethod": [
+                {
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
                 {
                   "name": "userId",
                   "typeAsString": "System.Guid, System.Private.CoreLib",
@@ -3799,6 +5863,42 @@
                 }
               ],
               "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSortedResultRequestDto"
+                },
                 {
                   "nameOnMethod": "userId",
                   "name": "userId",
@@ -3813,11 +5913,68 @@
                 }
               ],
               "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
-                "typeSimple": "[TravelBuddy.TravelExperiences.TravelExperienceDTO]"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
               },
               "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.TravelExperiences.TravelExperienceService"
+              "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
+            },
+            "FilterTravelExperiencesByAppreciationByPagedAndSortedResultRequestDtoAndAppreciation": {
+              "uniqueName": "FilterTravelExperiencesByAppreciationByPagedAndSortedResultRequestDtoAndAppreciation",
+              "name": "FilterTravelExperiencesByAppreciation",
+              "httpMethod": "POST",
+              "url": "api/app/travel-experience/filter-travel-experiences-by-appreciation",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSortedResultRequestDto",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "appreciation",
+                  "typeAsString": "TravelBuddy.TravelExperiences.Appreciation, TravelBuddy.Domain.Shared",
+                  "type": "TravelBuddy.TravelExperiences.Appreciation",
+                  "typeSimple": "enum",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "name": "pagedAndSortedResultRequestDto",
+                  "jsonName": null,
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "appreciation",
+                  "name": "appreciation",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
             }
           }
         }
@@ -6755,6 +8912,39 @@
         }
       ]
     },
+    "TravelBuddy.Destinations.CalificationsRequestDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "PagingAndSorting",
+          "jsonName": null,
+          "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "DestinationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "TravelBuddy.Destinations.CountryResponseDTO": {
       "baseType": null,
       "isEnum": false,
@@ -7138,6 +9328,18 @@
       "genericArguments": null,
       "properties": [
         {
+          "name": "PagingAndSorting",
+          "jsonName": null,
+          "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "PartialCityName",
           "jsonName": null,
           "type": "System.String",
@@ -7183,6 +9385,525 @@
           "maxLength": null,
           "minimum": "0",
           "maximum": "2147483647",
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Events.EventDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "dateTime",
+          "jsonName": null,
+          "type": "System.DateTime",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.CreateDestinationApiSearchMetricaDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "ResponseTimeMs",
+          "jsonName": null,
+          "type": "System.Double",
+          "typeSimple": "number",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsSuccess",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "AverageResponseTimeMs",
+          "jsonName": null,
+          "type": "System.Double",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "TotalSearches",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "FailedSearches",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Notifications.CreateUpdateNotificationDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Title",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Message",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "DestinationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Notifications.NotificationDTO": {
+      "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Title",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Message",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "DestinationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "NotificationUsers",
+          "jsonName": null,
+          "type": "[TravelBuddy.Notifications.NotificationUserDTO]",
+          "typeSimple": "[TravelBuddy.Notifications.NotificationUserDTO]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Notifications.NotificationUser": {
+      "baseType": "Volo.Abp.Domain.Entities.Entity",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "NotificationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "UserId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsRead",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Notifications.NotificationUserDTO": {
+      "baseType": "Volo.Abp.Application.Dtos.EntityDto",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "NotificationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "UserId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsRead",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Notifications.SearchNotificationsRequestDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "PagingAndSorting",
+          "jsonName": null,
+          "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "UserId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Profiles.AdminUpdateProfileDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Surname",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Email",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Role",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Profiles.ChangePasswordDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "CurrentPassword",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "NewPassword",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": 6,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ConfirmNewPassword",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Profiles.CreateProfileDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "UserName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Email",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Password",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Surname",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Role",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
           "regex": null
         }
       ]
@@ -7292,6 +10013,136 @@
         }
       ]
     },
+    "TravelBuddy.Profiles.SearchProfileDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "PagingAndSorting",
+          "jsonName": null,
+          "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "PartialUserName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Profiles.UpdateProfileDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Surname",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Email",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ByMail",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ByScreen",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "WeeklySummary",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.TravelExperiences.Appreciation": {
+      "baseType": "System.Enum",
+      "isEnum": true,
+      "enumNames": [
+        "Negative",
+        "Neutral",
+        "Positive"
+      ],
+      "enumValues": [
+        1,
+        2,
+        3
+      ],
+      "genericArguments": null,
+      "properties": null
+    },
     "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO": {
       "baseType": null,
       "isEnum": false,
@@ -7312,7 +10163,31 @@
           "regex": null
         },
         {
+          "name": "Appreciation",
+          "jsonName": null,
+          "type": "TravelBuddy.TravelExperiences.Appreciation",
+          "typeSimple": "enum",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "Images",
+          "jsonName": null,
+          "type": "[System.String]",
+          "typeSimple": "[string]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "KeyWords",
           "jsonName": null,
           "type": "[System.String]",
           "typeSimple": "[string]",
@@ -7329,6 +10204,27 @@
           "type": "System.Guid",
           "typeSimple": "string",
           "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.TravelExperiences.KeyWordDTO": {
+      "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "word",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -7369,10 +10265,34 @@
           "regex": null
         },
         {
+          "name": "AppreciationText",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "Images",
           "jsonName": null,
           "type": "[TravelBuddy.TravelExperiences.TravelExperienceImageDTO]",
           "typeSimple": "[TravelBuddy.TravelExperiences.TravelExperienceImageDTO]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "KeyWords",
+          "jsonName": null,
+          "type": "[TravelBuddy.TravelExperiences.KeyWordDTO]",
+          "typeSimple": "[TravelBuddy.TravelExperiences.KeyWordDTO]",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,
@@ -10225,6 +13145,14 @@
           "regex": null
         }
       ]
+    },
+    "Volo.Abp.Domain.Entities.Entity": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": []
     },
     "Volo.Abp.FeatureManagement.FeatureDto": {
       "baseType": null,

@@ -19,5 +19,5 @@ import { SearchIcon } from '../shared/icons/search-icon/search-icon';
   styleUrl: './destination-card.scss'
 })
 export class DestinationCard {
-  @Input() city: DestinationDTO
+  @Input() city!: DestinationDTO
 }

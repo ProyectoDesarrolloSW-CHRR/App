@@ -1,0 +1,1 @@
+export const MAX_RESULT_COUNTS: number = 5

@@ -43,10 +43,11 @@ export class FavDestinationService {
     { apiName: this.apiName,...config });
   
 
-  getFavDestinationsForUser = (config?: Partial<Rest.Config>) =>
-    this.restService.request<any, FavDestinationDTO[]>({
+  getFavDestinationsForUserByPagedAndSortedResultRequestDto = (pagedAndSortedResultRequestDto: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<FavDestinationDTO>>({
       method: 'GET',
       url: '/api/app/fav-destination/fav-destinations-for-user',
+      params: { sorting: pagedAndSortedResultRequestDto.sorting, skipCount: pagedAndSortedResultRequestDto.skipCount, maxResultCount: pagedAndSortedResultRequestDto.maxResultCount },
     },
     { apiName: this.apiName,...config });
   

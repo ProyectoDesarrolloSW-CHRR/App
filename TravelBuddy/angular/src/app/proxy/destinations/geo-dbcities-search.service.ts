@@ -1,5 +1,6 @@
 import type { CountryResponseDTO, DestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
+import type { PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -10,7 +11,7 @@ export class GeoDBCitiesSearchService {
   
 
   searchCitiesByRequest = (request: SearchRequestDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, DestinationDTO[]>({
+    this.restService.request<any, PagedResultDto<DestinationDTO>>({
       method: 'POST',
       url: '/api/app/geo-dBCities-search/search-cities',
       body: request,

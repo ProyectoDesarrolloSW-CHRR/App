@@ -1,6 +1,7 @@
-import { AuthService, ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationCard } from 'src/app/destination-card/destination-card';
 import { DestinationService, FavDestinationDTO } from 'src/app/proxy/destinations';
 
@@ -13,7 +14,7 @@ import { DestinationService, FavDestinationDTO } from 'src/app/proxy/destination
 
 export class FavouriteList implements OnInit {
   user: any
-  favList: FavDestinationDTO[]
+  favList: FavDestinationDTO[] = []
 
   constructor(
     private destinationService: DestinationService,
@@ -26,8 +27,13 @@ export class FavouriteList implements OnInit {
 
     if (!this.user) this.authService.navigateToLogin()
 
-    this.destinationService.getDestinationFavouriteList().subscribe(favList => {
-      this.favList = favList
+    const pagedRequest: PagedAndSortedResultRequestDto = {
+      skipCount: 0,
+      maxResultCount: MAX_RESULT_COUNTS
+    }
+
+    this.destinationService.getDestinationFavouriteListByPagedAndSortedResultRequestDto(pagedRequest).subscribe(favList => {
+      this.favList = favList?.items ?? []
     })
   }
 }
