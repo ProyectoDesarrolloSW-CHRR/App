@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { StarRatingComponent } from 'src/app/star-rating/star-rating';
-import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, CreateUpdateCalificationDTO } from 'src/app/proxy/destinations';
+import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO } from 'src/app/proxy/destinations';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AuthService, ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { LocationIcon } from 'src/app/shared/icons/location-icon/location-icon';
 import { PopulationIcon } from 'src/app/shared/icons/population-icon/population-icon';
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
 import { AddToFavListIcon } from 'src/app/shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';
+import { MAX_RESULT_COUNTS } from 'src/app/constants';
 
 @Component({
   selector: 'app-destination-detail',
@@ -73,20 +74,20 @@ export class DestinationDetail implements OnInit {
   }
 
   isInFavouriteList() {
-    this.destinationService.getDestinationInFavouriteListByIdDestination(this.destination.id).subscribe(favDest => {
+    this.destinationService.getDestinationInFavouriteListByIdDestination(this.destination?.id ?? '').subscribe(favDest => {
       this.isFavourite = favDest.destination.name !== null
-      this.idFavList = favDest.id
+      this.idFavList = favDest?.id ?? ''
     })
   }
 
   getAverage() {
-    this.destinationService.getAvgCalificationByDestinationIdByDestinationId(this.destination.id).subscribe(avg => {
+    this.destinationService.getAvgCalificationByDestinationIdByDestinationId(this.destination?.id ?? '').subscribe(avg => {
       this.destination.avgCalification = avg
     })
   }
 
   getCountCalifications() {
-    this.destinationService.getCalificationsCountByDestinationIdByDestinationId(this.destination.id).subscribe(count => {
+    this.destinationService.getCalificationsCountByDestinationIdByDestinationId(this.destination?.id ?? '').subscribe(count => {
       this.destination.countCalifications = count
     })
   }
@@ -95,10 +96,18 @@ export class DestinationDetail implements OnInit {
     this.califications = [];
     this.userCalification = null;
 
+    const calificationRequest: CalificationsRequestDTO = {
+      pagingAndSorting: {
+        skipCount: 0,
+        maxResultCount: MAX_RESULT_COUNTS
+      },
+      destinationId: this.destination.id
+    }
+
     this.destinationService
-      .getCalificationsById(this.destination.id)
+      .getCalificationsByCalificationsRequestDTO(calificationRequest)
       .subscribe(async cals => {
-        for (const cal of cals) {
+        for (const cal of cals?.items ?? []) {
           const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName
 
           cal.userName = username
@@ -119,7 +128,7 @@ export class DestinationDetail implements OnInit {
 
   onEdit(cal: CalificationDTO) {
     this.selectedRating = cal.rating;
-    this.comment = cal.comment;
+    this.comment = cal?.comment ?? '';
 
     setTimeout(() => {
       document
@@ -131,10 +140,13 @@ export class DestinationDetail implements OnInit {
   createUpdateCalification() {
     if (!this.selectedRating || !this.comment.trim()) return;
 
+    const cal = this.userCalification?.calification;
+    const destinationId = cal?.destinationId ?? ''
+
     if (this.userCalification) {
       this.calificationService
-        .update(this.userCalification.calification.id, {
-          destinationId: this.userCalification.calification.destinationId,
+        .update(cal?.id ?? '', {
+          destinationId,
           rating: this.selectedRating,
           comment: this.comment
         })
@@ -152,7 +164,7 @@ export class DestinationDetail implements OnInit {
     }
 
     const createUpdateCalificationDTO : CreateUpdateCalificationDTO = {
-      destinationId: this.destination.id,
+      destinationId: this.destination?.id ?? '',
       rating: this.selectedRating,
       comment: this.comment
     }
@@ -186,17 +198,17 @@ export class DestinationDetail implements OnInit {
 
   addToFavouriteList() {
     const createFavDest : CreateFavDestinationDTO = {
-      destinationId: this.destination.id,
+      destinationId: this.destination?.id ?? '',
     }
 
     this.destinationService.addDestinationToFavListByCreateFavDestinationDTO(createFavDest).subscribe(fav => {
       this.isFavourite = true
-      this.idFavList = fav.id
+      this.idFavList = fav?.id ?? ''
     })
   }
 
   deleteFromFavouriteList() {
-    this.destinationService.deleteDestinationFromFavouriteListByIdFavDest(this.idFavList).subscribe(_ => {
+    this.destinationService.deleteDestinationFromFavouriteListByIdFavDest(this?.idFavList ?? '').subscribe(_ => {
       this.isFavourite = false
       this.idFavList = null
     })

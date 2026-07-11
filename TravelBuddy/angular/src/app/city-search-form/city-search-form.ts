@@ -39,12 +39,12 @@ export class CitySearchForm {
 
   @Output() startLoadingCountries = new EventEmitter<void>();
   @Output() startLoadingRegions = new EventEmitter<void>();
-  @Output() search = new EventEmitter<CitySearchFormModel>();
+  @Output() citySearch = new EventEmitter<CitySearchFormModel>();
   @Output() getCountries = new EventEmitter<string>();
   @Output() getRegions = new EventEmitter<RegionRequestModel>();
 
   searchCities() {
-    this.search.emit({
+    this.citySearch.emit({
       namePrefix: this.namePrefix,
       country: this.countryCode,
       region: this.regionCode,
@@ -100,7 +100,7 @@ export class CitySearchForm {
 
   selectCountry(country: CountryResponseDTO) {
     this.countryInput = `${country.name} (${country.code})`;
-    this.countryCode = country.code;
+    this.countryCode = country.code ?? '';
     this.countriesList = [];
 
     this.regionInput = '';
@@ -112,7 +112,7 @@ export class CitySearchForm {
 
   selectRegion(region: RegionResponseDTO) {
     this.regionInput = `${region.name} (${region.isoCode})`;
-    this.regionCode = region.isoCode;
+    this.regionCode = region.isoCode ?? '';
     this.regionsList = [];
   }
 

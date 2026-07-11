@@ -1,4 +1,4 @@
-import type { CalificationDTO, CalificationResponseDTO, CountryResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CreateUpdateDestinationDTO, DestinationDTO, FavDestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
+import type { CalificationDTO, CalificationResponseDTO, CalificationsRequestDTO, CountryResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CreateUpdateDestinationDTO, DestinationDTO, FavDestinationDTO, RegionResponseDTO, SearchRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -78,10 +78,11 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
-  getCalificationsById = (id: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, CalificationResponseDTO[]>({
+  getCalificationsByCalificationsRequestDTO = (calificationsRequestDTO: CalificationsRequestDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<CalificationResponseDTO>>({
       method: 'GET',
-      url: `/api/app/destination/${id}/califications`,
+      url: '/api/app/destination/califications',
+      params: { ["PagingAndSorting.Sorting"]: calificationsRequestDTO.pagingAndSorting.sorting, ["PagingAndSorting.SkipCount"]: calificationsRequestDTO.pagingAndSorting.skipCount, ["PagingAndSorting.MaxResultCount"]: calificationsRequestDTO.pagingAndSorting.maxResultCount, destinationId: calificationsRequestDTO.destinationId },
     },
     { apiName: this.apiName,...config });
   
@@ -102,10 +103,11 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
-  getDestinationFavouriteList = (config?: Partial<Rest.Config>) =>
-    this.restService.request<any, FavDestinationDTO[]>({
+  getDestinationFavouriteListByPagedAndSortedResultRequestDto = (pagedAndSortedResultRequestDto: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<FavDestinationDTO>>({
       method: 'GET',
       url: '/api/app/destination/destination-favourite-list',
+      params: { sorting: pagedAndSortedResultRequestDto.sorting, skipCount: pagedAndSortedResultRequestDto.skipCount, maxResultCount: pagedAndSortedResultRequestDto.maxResultCount },
     },
     { apiName: this.apiName,...config });
   
@@ -137,20 +139,28 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
-  getPopularDestinations = (maxResultCount: number = 5, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, DestinationDTO[]>({
+  getListForUser = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<CalificationResponseDTO>>({
       method: 'GET',
-      url: '/api/app/destination/popular-destinations',
-      params: { maxResultCount },
+      url: '/api/app/destination/for-user',
+      params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
     },
     { apiName: this.apiName,...config });
   
 
-  mapDestinationToFavDestinationDTOByDestAndFavDestination = (dest: DestinationDTO, favDestination: FavDestinationDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, FavDestinationDTO>({
+  getPopularDestinations = (pagedAndSortedResultRequestDto: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<DestinationDTO>>({
+      method: 'GET',
+      url: '/api/app/destination/popular-destinations',
+      params: { sorting: pagedAndSortedResultRequestDto.sorting, skipCount: pagedAndSortedResultRequestDto.skipCount, maxResultCount: pagedAndSortedResultRequestDto.maxResultCount },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  sendNotificationsByEmailForEvents = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
       method: 'POST',
-      url: '/api/app/destination/map-destination-to-fav-destination-dTO',
-      body: favDestination,
+      url: '/api/app/destination/send-notifications-by-email-for-events',
     },
     { apiName: this.apiName,...config });
   
@@ -165,7 +175,7 @@ export class DestinationService {
   
 
   searchCities = (request: SearchRequestDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, DestinationDTO[]>({
+    this.restService.request<any, PagedResultDto<DestinationDTO>>({
       method: 'POST',
       url: '/api/app/destination/search-cities',
       body: request,

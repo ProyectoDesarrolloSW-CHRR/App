@@ -43,7 +43,7 @@ namespace TravelBuddy.Notifications
             IGuidGenerator guidGenerator,
             ICurrentUser currentUser,
             IRepository<FavDestination, Guid> favDestinationRepository,
-            IEmailSender emailSender, 
+            IEmailSender emailSender,
             IProfileAppService profileAppService
         ) : base(repository)
         {
@@ -53,7 +53,7 @@ namespace TravelBuddy.Notifications
             _currentUser = currentUser;
             _favDestinationRepository = favDestinationRepository;
             _emailSender = emailSender;
-            _profileAppService = profileAppService;  
+            _profileAppService = profileAppService;
         }
         [Authorize(Roles = "admin")]
         public override async Task<NotificationDTO> CreateAsync(CreateUpdateNotificationDTO input)
@@ -124,7 +124,7 @@ namespace TravelBuddy.Notifications
 
             return ObjectMapper.Map<Notification, NotificationDTO>(notification);
         }
-        
+
         [Authorize(Roles = "admin")]
         public override async Task<PagedResultDto<NotificationDTO>> GetListAsync(PagedAndSortedResultRequestDto input)
         {
@@ -181,23 +181,35 @@ namespace TravelBuddy.Notifications
         }
 
         [Authorize]
-        public async Task<List<NotificationDTO>> GetNotificationsForUserAsync(Guid userId)
+        public async Task<PagedResultDto<NotificationDTO>> GetNotificationsForUserAsync(SearchNotificationsRequestDTO searchNotificationsRequestDTO)
         {
             if (!_currentUser.IsAuthenticated)
             {
                 throw new AbpAuthorizationException("You must be logged in to view notifications");
             }
 
-            var notificationUsers = await _notificationUserRepository.GetListAsync(nu => nu.UserId == userId);
+            var queryable = await _notificationUserRepository.GetQueryableAsync();
+            queryable = queryable.Where(nu => nu.UserId == searchNotificationsRequestDTO.UserId);
+
+            var totalCount = queryable.Count();
+
+            queryable = queryable
+                            .Skip(searchNotificationsRequestDTO.PagingAndSorting.SkipCount)
+                            .Take(searchNotificationsRequestDTO.PagingAndSorting.MaxResultCount);
+
             var notifications = new List<Notification>();
-            
-            foreach (var nu in notificationUsers)
+
+            foreach (var nu in queryable.ToList())
             {
                 var notification = await _repository.GetAsync(nu.NotificationId);
                 notifications.Add(notification);
             }
 
-            return ObjectMapper.Map<List<Notification>, List<NotificationDTO>>(notifications);
+            return new PagedResultDto<NotificationDTO>
+            {
+                TotalCount = totalCount,
+                Items = ObjectMapper.Map<List<Notification>, List<NotificationDTO>>(notifications)
+            };
         }
 
         [Authorize]
@@ -211,6 +223,15 @@ namespace TravelBuddy.Notifications
             var notificationUser = await _notificationUserRepository.FirstOrDefaultAsync(
                 nu => nu.UserId == _currentUser.GetId() && nu.NotificationId == notificationId
             );
+
+            if (notificationUser == null)
+            {
+                throw new EntityNotFoundException("Notification not found");
+            }
+
+            if (notificationUser.UserId != _currentUser.GetId()) {
+                throw new AbpAuthorizationException("You are not authorized to read this notification");
+            }
 
             notificationUser.IsRead = true;
 

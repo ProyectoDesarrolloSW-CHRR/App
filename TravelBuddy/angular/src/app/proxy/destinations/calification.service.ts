@@ -1,4 +1,4 @@
-import type { CalificationDTO, CreateUpdateCalificationDTO } from './models';
+import type { CalificationDTO, CalificationsRequestDTO, CreateUpdateCalificationDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -43,10 +43,11 @@ export class CalificationService {
     { apiName: this.apiName,...config });
   
 
-  getCalificationsByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, CalificationDTO[]>({
+  getCalificationsByDestinationId = (calificationsRequestDTO: CalificationsRequestDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<CalificationDTO>>({
       method: 'GET',
-      url: `/api/app/calification/califications-by-destination-id/${destinationId}`,
+      url: '/api/app/calification/califications-by-destination-id',
+      params: { ["PagingAndSorting.Sorting"]: calificationsRequestDTO.pagingAndSorting.sorting, ["PagingAndSorting.SkipCount"]: calificationsRequestDTO.pagingAndSorting.skipCount, ["PagingAndSorting.MaxResultCount"]: calificationsRequestDTO.pagingAndSorting.maxResultCount, destinationId: calificationsRequestDTO.destinationId },
     },
     { apiName: this.apiName,...config });
   

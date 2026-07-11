@@ -1,42 +1,50 @@
-<article class="profile-container" *ngIf="user">
-
-  <header class="profile-header">
-    <img
-      class="profile-photo"
-      [src]="photoUrl"
-      alt="Profile photo"
-    />
-
-    <label *ngIf="user.id === currentUser.id" class="upload-btn">
-      Cambiar foto
-      <input
-        type="file"
-        accept="image/png,image/jpeg"
-        hidden
-        (change)="onFileSelected($event)"
+@if (user) {
+  <article class="profile-container">
+  
+    <header class="profile-header">
+      <img
+        class="profile-photo"
+        [src]="photoUrl"
+        alt="Profile photo"
       />
-    </label>
-  </header>
-
-  <aside class="profile-info">
-    <h2>{{ user.userName }}</h2>
-    <p>Name: {{ user.name ?? "-" }}</p>
-    <p>Surname: {{ user.surname ?? "-" }}</p>
-    <p>Email: {{ user.email ?? "-" }}</p>
-
-    <div class="preferences">
-      <span>📧Receive Notifications by Email: {{ user.byMail ? 'Yes' : 'No' }}</span>
-      <span>🖥 Receive Notifications by Screen: {{ user.byScreen ? 'Yes' : 'No' }}</span>
-      <span>🗓 Get a Weekly Summary: {{ user.weeklySummary ? 'Yes' : 'No' }}</span>
-    </div>
-  </aside>
-
-  <div class="loading" *ngIf="uploading">
-    Uploading image...
-  </div>
-
-  <div class="error" *ngIf="error">
-    {{ error }}
-  </div>
-
-</article>
+  
+      @if (user.id === currentUser.id) {
+        <label class="upload-btn">
+          Cambiar foto
+          <input
+            type="file"
+            accept="image/png,image/jpeg"
+            hidden
+            (change)="onFileSelected($event)"
+          />
+        </label>
+      }
+    </header>
+  
+    <aside class="profile-info">
+      <h2>{{ user.userName }}</h2>
+      <p>Name: {{ user.name ?? "-" }}</p>
+      <p>Surname: {{ user.surname ?? "-" }}</p>
+      <p>Email: {{ user.email ?? "-" }}</p>
+  
+      <div class="preferences">
+        <span>📧Receive Notifications by Email: {{ user.byMail ? 'Yes' : 'No' }}</span>
+        <span>🖥 Receive Notifications by Screen: {{ user.byScreen ? 'Yes' : 'No' }}</span>
+        <span>🗓 Get a Weekly Summary: {{ user.weeklySummary ? 'Yes' : 'No' }}</span>
+      </div>
+    </aside>
+  
+    @if (uploading) {
+      <div class="loading">
+        Uploading image...
+      </div>
+    }
+  
+    @if (error) {
+      <div class="error">
+        {{ error }}
+      </div>
+    
+    }
+  </article>
+}

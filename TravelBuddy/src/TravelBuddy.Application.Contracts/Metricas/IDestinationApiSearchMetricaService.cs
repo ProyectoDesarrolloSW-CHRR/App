@@ -12,5 +12,7 @@ namespace TravelBuddy.Metricas
         Task CreateAsync(CreateDestinationApiSearchMetricaDTO createDestinationApiSearchMetricaDTO);
 
         Task<DestinationApiSearchMetricaSummaryDTO> GetMetricasSummary();
+        double CalculateResponseTime(DateTime startTime);
+        Task CreateMetricaRecord(DateTime startTime, bool isSuccess);
     }
 }

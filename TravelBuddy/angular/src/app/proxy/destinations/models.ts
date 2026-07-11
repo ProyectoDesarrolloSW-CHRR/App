@@ -1,4 +1,4 @@
-import type { AuditedEntityDto } from '@abp/ng.core';
+import type { AuditedEntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 
 export interface CalificationDTO extends AuditedEntityDto<string> {
   destinationId?: string;
@@ -10,6 +10,11 @@ export interface CalificationDTO extends AuditedEntityDto<string> {
 export interface CalificationResponseDTO {
   calification: CalificationDTO;
   userName?: string;
+}
+
+export interface CalificationsRequestDTO {
+  pagingAndSorting: PagedAndSortedResultRequestDto;
+  destinationId?: string;
 }
 
 export interface CountryResponseDTO {
@@ -60,6 +65,7 @@ export interface RegionResponseDTO {
 }
 
 export interface SearchRequestDTO {
+  pagingAndSorting: PagedAndSortedResultRequestDto;
   partialCityName?: string;
   country?: string;
   region?: string;

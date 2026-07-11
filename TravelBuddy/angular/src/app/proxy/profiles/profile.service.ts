@@ -1,21 +1,57 @@
-import type { PublicProfileDTO, UpdateProfileDTO } from './models';
-import { RestService, Rest, EnvironmentService } from '@abp/ng.core';
-import { HttpClient } from '@angular/common/http';
+import type { AdminUpdateProfileDTO, ChangePasswordDTO, CreateProfileDTO, PublicProfileDTO, SearchProfileDTO, UpdateProfileDTO } from './models';
+import { RestService, Rest } from '@abp/ng.core';
+import type { PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProfileService {
   apiName = 'Default';
+  
+
+  adminUpdateUser = (userId: string, input: AdminUpdateProfileDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PublicProfileDTO>({
+      method: 'POST',
+      url: `/api/app/profile/admin-update-user/${userId}`,
+      body: input,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  changePassword = (input: ChangePasswordDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'POST',
+      url: '/api/app/profile/change-password',
+      body: input,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  create = (input: CreateProfileDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PublicProfileDTO>({
+      method: 'POST',
+      url: '/api/app/profile',
+      body: input,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  deleteAccount = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'DELETE',
+      url: '/api/app/profile/account',
+    },
+    { apiName: this.apiName,...config });
+  
 
   getProfile = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PublicProfileDTO>({
       method: 'GET',
       url: `/api/app/profile/${id}/profile`,
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
   getProfileByUserName = (userName: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PublicProfileDTO>({
@@ -23,34 +59,34 @@ export class ProfileService {
       url: '/api/app/profile/profile-by-user-name',
       params: { userName },
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
-  getProfilesByUsername = (partialUserName: string, skipCount?: number, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, PublicProfileDTO[]>({
+  getProfilesByUsername = (searchProfileDTO: SearchProfileDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<PublicProfileDTO>>({
       method: 'GET',
       url: '/api/app/profile/profiles-by-username',
-      params: { partialUserName, skipCount },
+      params: { ["PagingAndSorting.Sorting"]: searchProfileDTO.pagingAndSorting.sorting, ["PagingAndSorting.SkipCount"]: searchProfileDTO.pagingAndSorting.skipCount, ["PagingAndSorting.MaxResultCount"]: searchProfileDTO.pagingAndSorting.maxResultCount, partialUserName: searchProfileDTO.partialUserName },
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
-  updateProfile = (input: UpdateProfileDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<UpdateProfileDTO, PublicProfileDTO>({
+  update = (input: UpdateProfileDTO, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PublicProfileDTO>({
       method: 'PUT',
       url: '/api/app/profile',
       body: input,
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
-  uploadProfilePhoto(file: File): Observable<void> {
-    const apiUrl = this.environmentService.getApiUrl('Default');
-    const formData = new FormData();
-    formData.append('file', file, file.name);
-    return this.http.post<void>(`${apiUrl}/api/profile/upload-photo`, formData);
-  }
+  updatePreferencesByByMailAndByScreenAndWeekly = (byMail: boolean, byScreen: boolean, weekly: boolean, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'PUT',
+      url: '/api/app/profile/preferences',
+      params: { byMail, byScreen, weekly },
+    },
+    { apiName: this.apiName,...config });
 
-  constructor(
-    private restService: RestService,
-    private http: HttpClient,
-    private environmentService: EnvironmentService,
-  ) { }
+  constructor(private restService: RestService) {}
 }

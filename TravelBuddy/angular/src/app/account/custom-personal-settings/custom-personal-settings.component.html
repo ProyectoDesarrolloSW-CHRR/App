@@ -1,30 +1,45 @@
 <div class="tb-personal-settings">
   <div class="tb-photo-section">
     <div class="tb-photo-wrapper">
-      @if (profilePhotoUrl) {
-      <img [src]="profilePhotoUrl" alt="Foto de perfil" class="tb-photo-img" id="profile-photo-preview" />
-      } @else {
-      <div class="tb-photo-placeholder" id="profile-photo-placeholder">
-        <span class="tb-photo-icon">👤</span>
-      </div>
-      }
+      <img 
+      [src]="getProfilePhotoUrl()" 
+      alt="Profile photo" 
+      class="tb-photo-img" 
+      id="profile-photo-preview" />
     </div>
 
     <div class="tb-photo-actions">
-      <label for="profile-photo-input" class="btn btn-outline-secondary btn-sm tb-photo-label">
-        <i class="fa fa-camera me-1"></i>
-        {{ selectedFile ? selectedFile.name : 'Cambiar foto' }}
+      <label for="profile-photo-input" class="tb-photo-label">
+        <app-camera-icon 
+          [size]="16" 
+          [color]="'currentColor'" 
+          class="tb-icon-margin tb-custom-icon"></app-camera-icon>
+        {{ selectedFile ? selectedFile.name : 'Change photo' }}
       </label>
-      <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/jpg" class="d-none"
+      <input
+        type="file" 
+        #fileInput 
+        id="profile-photo-input" 
+        accept="image/png,image/jpeg,image/jpg" 
+        class="tb-hidden-input"
         (change)="onFileSelected($event)" />
+      
       @if (selectedFile) {
-      <button type="button" class="btn btn-link btn-sm text-danger ms-2" (click)="clearSelectedFile()"
-        title="Cancelar selección">
-        ✕ Cancelar
-      </button>
+        <button
+          type="button" 
+          class="tb-cancel-btn" 
+          title="Cancel selection"
+          (click)="clearSelectedFile()"
+          >
+            <app-close-icon 
+              [size]="16" 
+              [color]="'currentColor'" 
+              class="tb-icon-margin tb-custom-icon"></app-close-icon> 
+            Cancel
+        </button>
       }
-      <small class="tb-photo-hint d-block mt-1 text-muted">
-        Formatos aceptados: PNG, JPG. Máx. 5 MB.
+      <small class="tb-photo-hint">
+        Accepted formats: PNG, JPG. Max. 5 MB.
       </small>
     </div>
   </div>
@@ -33,67 +48,100 @@
 
   <form [formGroup]="form" (ngSubmit)="onSave()" id="personal-settings-form" novalidate>
 
-    <div class="row mb-3">
-      <div class="col-md-6">
-        <label for="input-name" class="form-label">Nombre</label>
-        <input type="text" id="input-name" class="form-control" formControlName="name" placeholder="Tu nombre" />
+    <div class="tb-form-row">
+      <div class="tb-col-half">
+        <label for="input-name" class="form-label">Name</label>
+        <input 
+          type="text" 
+          id="input-name" 
+          class="form-control" 
+          formControlName="name" 
+          placeholder="Your name" />
       </div>
-      <div class="col-md-6">
-        <label for="input-surname" class="form-label">Apellido</label>
+      <div class="tb-col-half">
+        <label for="input-surname" class="form-label">Surname</label>
         <input type="text" id="input-surname" class="form-control" formControlName="surname"
-          placeholder="Tu apellido" />
+          placeholder="Your surname" />
       </div>
     </div>
 
-    <div class="mb-3">
+    <div class="tb-form-group">
       <label for="input-email" class="form-label">
-        Dirección de e-mail <span class="text-danger">*</span>
+        Email <span class="tb-text-danger">*</span>
       </label>
-      <input type="email" id="input-email" class="form-control" formControlName="email" placeholder="tu@email.com" />
+      <input type="email" id="input-email" class="form-control" formControlName="email" placeholder="you@email.com" />
       @if (form.get('email')?.invalid && form.get('email')?.touched) {
-      <div class="text-danger small mt-1">
-        Ingresá un e-mail válido.
-      </div>
+        <div class="tb-error-text">
+            Complete with a valid email.
+        </div>
       }
     </div>
 
-    <div class="mb-3">
-      <label class="form-label fw-semibold">Preferencias de notificaciones</label>
+    <div class="tb-form-group">
+      <label class="form-label tb-label-semibold">Notifications preferences</label>
       <div class="tb-preferences-grid">
         <div class="form-check tb-pref-item">
-          <input type="checkbox" id="check-by-mail" class="form-check-input" formControlName="byMail" />
+          <input 
+            type="checkbox" 
+            id="check-by-mail" 
+            class="form-check-input" 
+            formControlName="byMail" />
           <label for="check-by-mail" class="form-check-label">
-            <i class="fa fa-envelope me-1 text-muted"></i>
-            Notificaciones por correo
+            <app-email-icon
+              [color]="'#6c757d'"
+              [size]="16"
+              class="tb-me-1 tb-text-muted tb-custom-icon"></app-email-icon>
+            Email notifications
           </label>
         </div>
         <div class="form-check tb-pref-item">
-          <input type="checkbox" id="check-by-screen" class="form-check-input" formControlName="byScreen" />
+          <input 
+            type="checkbox" 
+            id="check-by-screen" 
+            class="form-check-input" 
+            formControlName="byScreen" />
           <label for="check-by-screen" class="form-check-label">
-            <i class="fa fa-bell me-1 text-muted"></i>
-            Notificaciones en pantalla
+            <app-bell-icon
+              [color]="'#6c757d'"
+              [size]="16"
+              class="tb-me-1 tb-text-muted tb-custom-icon"></app-bell-icon>
+            On window notifications
           </label>
         </div>
         <div class="form-check tb-pref-item">
-          <input type="checkbox" id="check-weekly" class="form-check-input" formControlName="weeklySummary" />
+          <input 
+            type="checkbox" 
+            id="check-weekly" 
+            class="form-check-input" 
+            formControlName="weeklySummary" />
           <label for="check-weekly" class="form-check-label">
-            <i class="fa fa-calendar-week me-1 text-muted"></i>
-            Resumen semanal
+            <app-calendar-icon
+              [color]="'#6c757d'"
+              [size]="16"
+              class="tb-me-1 tb-text-muted tb-custom-icon"></app-calendar-icon>
+            Weekly summary
           </label>
         </div>
       </div>
     </div>
 
     <div class="d-flex justify-content-end mt-4">
-      <button type="submit" id="btn-save-profile" class="btn btn-primary tb-save-btn"
-        [disabled]="isSaving || isUploadingPhoto || form.invalid">
-        @if (isSaving || isUploadingPhoto) {
-        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-        Guardando…
-        } @else {
-        <i class="fa fa-save me-2"></i>
-        Guardar cambios
-        }
+      <button 
+        type="submit" 
+        id="btn-save-profile" 
+        class="btn btn-primary tb-save-btn"
+        [disabled]="isSaving || isUploadingPhoto || form.invalid"
+          >
+            @if (isSaving || isUploadingPhoto) {
+              <span class="tb-btn-spinner" role="status"></span>
+              Saving…
+            } @else {
+              <app-save-icon 
+                [size]="18" 
+                [color]="'currentColor'" 
+                class="me-2 tb-custom-icon"></app-save-icon>
+              Save Changes
+            }
       </button>
     </div>
 

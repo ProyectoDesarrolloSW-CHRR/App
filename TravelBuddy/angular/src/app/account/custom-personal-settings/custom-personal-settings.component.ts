@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -7,24 +7,31 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { ToasterService } from '@abp/ng.theme.shared';
-import { ProfileService as AbpProfileService } from '@abp/ng.account.core/proxy';
+import { ProfileService as ProfileController } from '../../proxy/controllers/profile.service';
 import { ProfileService } from '../../proxy/profiles/profile.service';
-import { EnvironmentService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, EnvironmentService } from '@abp/ng.core';
 import { finalize } from 'rxjs/operators';
+import { PublicProfileDTO } from 'src/app/proxy/profiles';
+import { EmailIcon } from 'src/app/shared/icons/email-icon/email-icon';
+import { BellIcon } from 'src/app/shared/icons/bell-icon/bell-icon';
+import { CalendarIcon } from 'src/app/shared/icons/calendar-icon/calendar-icon';
+import { CameraIcon } from 'src/app/shared/icons/camera-icon/camera-icon';
+import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
+import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
+
 
 @Component({
   selector: 'app-custom-personal-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, EmailIcon, BellIcon, CalendarIcon, CameraIcon, CloseIcon, SaveIcon],
   templateUrl: './custom-personal-settings.component.html',
   styleUrls: ['./custom-personal-settings.component.scss'],
 })
 export class CustomPersonalSettingsComponent implements OnInit {
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   form!: FormGroup;
 
-  currentUserId: string | null = null;
-
-  currentUserName: string | null = null;
+  user: any;
 
   isSaving = false;
   isUploadingPhoto = false;
@@ -37,73 +44,57 @@ export class CustomPersonalSettingsComponent implements OnInit {
 
   photoTimestamp = Date.now();
 
-  get profilePhotoUrl(): string | null {
+  getProfilePhotoUrl(): string | null {
     if (this.previewUrl) return this.previewUrl;
-    if (this.currentPhotoBlob && this.currentUserId) {
+    if (this.currentPhotoBlob && this.user.id) {
       const apiUrl = this.environmentService.getApiUrl('Default');
-      return `${apiUrl}/api/profile/photo/${this.currentUserId}?t=${this.photoTimestamp}`;
+      return `${apiUrl}/api/profile/photo/${this.user.id}?t=${this.photoTimestamp}`;
     }
-    return null;
+    return 'assets/images/default-avatar.png';
   }
 
   constructor(
     private fb: FormBuilder,
-    private abpProfileService: AbpProfileService,
+    private profileController: ProfileController,
+    private config: ConfigStateService,
+    private authService: AuthService,
     private profileService: ProfileService,
     private toasterService: ToasterService,
     private environmentService: EnvironmentService
   ) { }
 
   ngOnInit(): void {
+    this.user = this.config.getOne('currentUser');
+    if (!this.user) this.authService.navigateToLogin();
     this.buildForm();
-    this.loadProfile();
   }
 
   private buildForm(): void {
+    const user = this.user;
+
     this.form = this.fb.group({
-      name: [''],
-      surname: [''],
-      email: ['', [Validators.email]],
+      name: [user.name ?? ''],
+      surname: [user.surName ?? ''],
+      email: [user.email ?? '', [Validators.email]],
       byMail: [false],
       byScreen: [false],
       weeklySummary: [false],
     });
-  }
 
-  private loadProfile(): void {
-    this.abpProfileService.get().subscribe({
-      next: (abpProfile) => {
-        this.currentUserName = abpProfile.userName ?? null;
-
-        this.form.patchValue({
-          name: abpProfile.name ?? '',
-          surname: abpProfile.surname ?? '',
-          email: abpProfile.email ?? '',
-        });
-
-        if (this.currentUserName) {
-          this.profileService
-            .getProfileByUserName(this.currentUserName)
-            .subscribe({
-              next: (customProfile) => {
-                this.currentUserId = customProfile.id;
-                this.currentPhotoBlob = customProfile.profilePhoto ?? null;
-
-                this.form.patchValue({
-                  byMail: customProfile.byMail,
-                  byScreen: customProfile.byScreen,
-                  weeklySummary: customProfile.weeklySummary,
-                });
-              },
-              error: () => {
-              },
-            });
-        }
-      },
-      error: () => {
-        this.toasterService.error('Error al cargar los datos del perfil');
-      },
-    });
+    this.profileService
+      .getProfile(this.user?.id ?? '')
+      .subscribe({
+        next: (requestForUser: PublicProfileDTO) => {
+          this.currentPhotoBlob = requestForUser.profilePhoto ?? null;
+          this.form.patchValue({
+            byMail: requestForUser.byMail,
+            byScreen: requestForUser.byScreen,
+            weeklySummary: requestForUser.weeklySummary,
+          });
+        },
+        error: (_err) => {
+        },
+      });
   }
 
   onFileSelected(event: Event): void {
@@ -114,13 +105,13 @@ export class CustomPersonalSettingsComponent implements OnInit {
 
     const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
     if (!allowedTypes.includes(file.type)) {
-      this.toasterService.error('Solo se permiten imágenes PNG o JPG');
+      this.toasterService.error('Only JPG or PNG images are supported');
       input.value = '';
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      this.toasterService.error('La imagen no puede superar los 5 MB');
+      this.toasterService.error('Image cannot exceed 5 MB');
       input.value = '';
       return;
     }
@@ -137,6 +128,9 @@ export class CustomPersonalSettingsComponent implements OnInit {
   clearSelectedFile(): void {
     this.selectedFile = null;
     this.previewUrl = null;
+    if (this.fileInput?.nativeElement) {
+      this.fileInput.nativeElement.value = '';
+    }
   }
 
   onSave(): void {
@@ -146,7 +140,7 @@ export class CustomPersonalSettingsComponent implements OnInit {
     this.isSaving = true;
 
     this.profileService
-      .updateProfile({
+      .update({
         name: value.name,
         surname: value.surname,
         email: value.email,
@@ -156,9 +150,8 @@ export class CustomPersonalSettingsComponent implements OnInit {
       })
       .pipe(finalize(() => (this.isSaving = false)))
       .subscribe({
-        next: (updatedProfile) => {
-          this.currentUserId = updatedProfile.id;
-          this.toasterService.success('Perfil actualizado correctamente');
+        next: () => {
+          this.toasterService.success('Profile updated successfully');
 
           if (this.selectedFile) {
             this.uploadPhoto();
@@ -168,7 +161,7 @@ export class CustomPersonalSettingsComponent implements OnInit {
           const msg =
             err?.error?.error?.message ||
             err?.error?.message ||
-            'Error al actualizar el perfil';
+            'Error updating profile';
           this.toasterService.error(msg);
         },
       });
@@ -179,22 +172,23 @@ export class CustomPersonalSettingsComponent implements OnInit {
 
     this.isUploadingPhoto = true;
 
-    this.profileService
-      .uploadProfilePhoto(this.selectedFile)
+    const formData = new FormData();
+    formData.append('file', this.selectedFile);
+
+    this.profileController
+      .uploadPhotoByFile(formData as any)
       .pipe(finalize(() => (this.isUploadingPhoto = false)))
       .subscribe({
         next: () => {
-          this.toasterService.success('Foto de perfil actualizada');
-          this.currentPhotoBlob = `${this.currentUserId}`;
+          this.toasterService.success('Profile photo updated successfully');
           this.photoTimestamp = Date.now();
-          this.selectedFile = null;
-          this.previewUrl = null;
+          this.currentPhotoBlob = 'uploaded';
+          this.clearSelectedFile();
         },
         error: (err) => {
           const msg =
-            err?.error?.error?.message ||
-            err?.error?.message ||
-            'Error al subir la foto de perfil';
+            err?.message ||
+            'Error uploading profile photo';
           this.toasterService.error(msg);
         },
       });

@@ -1,4 +1,26 @@
-import type { EntityDto } from '@abp/ng.core';
+import type { EntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+
+export interface ChangePasswordDTO {
+  currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
+export interface AdminUpdateProfileDTO {
+  name?: string;
+  surname?: string;
+  email?: string;
+  role?: string;
+}
+
+export interface CreateProfileDTO {
+  userName: string;
+  email: string;
+  password: string;
+  name: string;
+  surname: string;
+  role: string;
+}
 
 export interface PublicProfileDTO extends EntityDto<string> {
   userName?: string;
@@ -9,6 +31,11 @@ export interface PublicProfileDTO extends EntityDto<string> {
   byMail: boolean;
   byScreen: boolean;
   weeklySummary: boolean;
+}
+
+export interface SearchProfileDTO {
+  pagingAndSorting: PagedAndSortedResultRequestDto;
+  partialUserName?: string;
 }
 
 export interface UpdateProfileDTO {

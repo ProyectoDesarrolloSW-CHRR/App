@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Volo.Abp.Application.Dtos;
 
 namespace TravelBuddy.Profiles
 {
@@ -13,7 +14,7 @@ namespace TravelBuddy.Profiles
         public Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName);
 
         public Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input);
-        public Task<List<PublicProfileDTO>> GetProfilesByUsernameAsync(string partialUserName, int skipCount);
+        public Task<PagedResultDto<PublicProfileDTO>> GetProfilesByUsernameAsync(SearchProfileDTO searchProfileDTO);
 
         public Task<PublicProfileDTO> AdminUpdateUserAsync(
             Guid userId,

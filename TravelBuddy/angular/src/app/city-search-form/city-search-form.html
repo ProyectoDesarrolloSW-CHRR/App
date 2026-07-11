@@ -18,32 +18,28 @@
       [(ngModel)]="countryInput"
       (input)="fetchCountries()"
     />
-
-    <ul *ngIf="countryInput.trim() !== '' && !countryCode" class="suggestions-list">
-      <li
-        *ngFor="let country of countriesList"
-        class="suggestion-item"
-        (click)="selectCountry(country)"
-      >
-        {{ country.name }} ({{ country.code }})
-      </li>
-      <li
-        *ngIf="isLoadingCountries"
-        class="suggestion-item loading"
-      >
-        Loading...
-      </li>
-      <li
-        *ngIf="
-          !isLoadingCountries &&
-          countriesList.length === 0 &&
-          countryInput.trim() !== ''
-        "
-        class="suggestion-item no-results"
-      >
-        No results
-      </li>
-    </ul>
+    @if (countryInput.trim() !== '' && !countryCode) {
+      <ul class="suggestions-list">
+        @for (country of countriesList; track $index) {
+          <li
+            class="suggestion-item"
+            (click)="selectCountry(country)"
+          >
+            {{ country.name }} ({{ country.code }})
+          </li>
+        }
+        @if (isLoadingCountries) {
+          <li class="suggestion-item loading">
+            Loading...
+          </li>
+        }
+        @if (!isLoadingCountries && countriesList.length === 0 && countryInput.trim() !== '') {
+            <li class="suggestion-item no-results">
+              No results
+            </li>
+          }
+      </ul>
+    }
   </div>
   <div 
     class="input-container autocomplete"   
@@ -60,32 +56,30 @@
       (input)="fetchRegions()"
     />
 
-   <ul *ngIf="!regionCode && countryCode" class="suggestions-list">
-    <li
-      *ngFor="let region of regionsList"
-      class="suggestion-item"
-      (click)="selectRegion(region)"
-    >
-      {{ region.name }} ({{ region.isoCode }})
-    </li>
+    @if (!regionCode && countryCode) {
+      <ul class="suggestions-list">
+        @for (region of regionsList; track $index) {
+          <li
+            class="suggestion-item"
+            (click)="selectRegion(region)"
+          >
+            {{ region.name }} ({{ region.isoCode }})
+          </li>
+        }
 
-    <li
-      *ngIf="isLoadingRegions"
-      class="suggestion-item loading"
-    >
-      Loading...
-    </li>
-
-    <li
-      *ngIf="
-        !isLoadingRegions &&
-        regionsList.length === 0
-      "
-      class="suggestion-item no-results"
-    >
-      No results
-    </li>
-  </ul>
+        @if (isLoadingRegions) {
+          <li class="suggestion-item loading">
+            Loading...
+          </li>
+        }
+    
+        @if (!isLoadingRegions && regionsList.length === 0) {
+          <li class="suggestion-item no-results">
+            No results
+          </li>
+        } 
+      </ul>
+    }
   </div>
   <div class="input-container">
       <label for="minPopulation">Min Population</label>

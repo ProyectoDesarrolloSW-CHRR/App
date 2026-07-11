@@ -99,7 +99,7 @@ namespace TravelBuddy.Destinations
             return new PagedResultDto<CalificationDTO>(totalCount, calificationsDTOList);
         }
 
-        public async Task<List<CalificationDTO>> GetCalificationsByDestinationIdAsync(Guid destinationId)
+        public async Task<PagedResultDto<CalificationDTO>> GetCalificationsByDestinationIdAsync(CalificationsRequestDTO calificationsRequestDTO)
         {
             if (!_currentUser.IsAuthenticated)
             {
@@ -107,10 +107,22 @@ namespace TravelBuddy.Destinations
             }
 
             var queryable = await _repository.GetQueryableAsync();
-            queryable = queryable.Where(c => c.DestinationId == destinationId);
+
+            queryable = queryable.Where(c => c.DestinationId == calificationsRequestDTO.DestinationId);
+            var totalCount = await AsyncExecuter.CountAsync(queryable);
+            
+            queryable = ApplySorting(queryable, calificationsRequestDTO.PagingAndSorting);
+            queryable = ApplyPaging(queryable, calificationsRequestDTO.PagingAndSorting);
+
             var items = await AsyncExecuter.ToListAsync(queryable);
+
             var calificationsDTOList = ObjectMapper.Map<List<Calification>, List<CalificationDTO>>(items);
-            return calificationsDTOList;
+            
+            return new PagedResultDto<CalificationDTO>
+            {
+                TotalCount = totalCount,
+                Items = calificationsDTOList
+            };
         }
         public override async Task<CalificationDTO> GetAsync(Guid id)
         {
@@ -177,7 +189,10 @@ namespace TravelBuddy.Destinations
             var items = await AsyncExecuter.ToListAsync(queryable);
             var calificationsDTOList = ObjectMapper.Map<List<Calification>, List<CalificationDTO>>(items);
 
-            return new PagedResultDto<CalificationDTO>(totalCount, calificationsDTOList);
+            return new PagedResultDto<CalificationDTO> {
+                TotalCount = totalCount, 
+                Items = calificationsDTOList
+            };
         }
     }
 }

@@ -17,21 +17,23 @@
 </form>
 
 <main class="users-container">
-  <article *ngFor="let user of users" class="user">
-      <header class="info">
-          <div class="avatar">
-              <img [src]="user.profilePhoto || 'assets/images/default-avatar.png'" />
+  @for (user of users; track $index) {
+    <article class="user">
+        <header class="info">
+            <div class="avatar">
+                <img [src]="user.profilePhoto || 'assets/images/default-avatar.png'" />
+            </div>
+          <div>
+              <h3>{{ user.userName }}</h3>
+              <p>{{ user.name }} {{ user.surname }}</p>
           </div>
-        <div>
-            <h3>{{ user.userName }}</h3>
-            <p>{{ user.name }} {{ user.surname }}</p>
-        </div>
-    </header>
-
-    <aside class="view-details">
-        <a href="/profiles/{{user.userName}}">View Details</a>
-    </aside>
-  </article>
+      </header>
+  
+      <aside class="view-details">
+          <a href="/profiles/{{user.userName}}">View Details</a>
+      </aside>
+    </article>
+  }
 
 
 </main>

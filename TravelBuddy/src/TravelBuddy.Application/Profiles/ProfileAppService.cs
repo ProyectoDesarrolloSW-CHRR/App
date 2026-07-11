@@ -191,20 +191,28 @@ public class ProfileAppService : ApplicationService, IProfileAppService
 
         return MapToDto(user);
     }
-    public async Task<List<PublicProfileDTO>> GetProfilesByUsernameAsync(string partialUserName, int skipCount = 0)
+    public async Task<PagedResultDto<PublicProfileDTO>> GetProfilesByUsernameAsync(SearchProfileDTO searchProfileDTO)
     {
         if (!_currentUser.IsAuthenticated)
         {
             throw new AbpAuthorizationException("You must be logged in to see other profiles");
         }
-        var users = await _userRepository.GetListAsync(
-            sorting: "UserName", 
-            filter: partialUserName, 
-            maxResultCount: 10,
-            skipCount: skipCount
-        );
+        var usersList = await _userRepository.GetListAsync();
+        var totalCount = usersList.Count;
 
-        return users.Select(user => MapToDto(user)).ToList();
+        usersList = searchProfileDTO.PartialUserName != null       
+            ? usersList
+                .Where(u => u.UserName.Contains(searchProfileDTO.PartialUserName, StringComparison.OrdinalIgnoreCase))
+                .Skip(searchProfileDTO.PagingAndSorting.SkipCount)
+                .Take(searchProfileDTO.PagingAndSorting.MaxResultCount)
+                .ToList() 
+            : usersList;
+
+        return new PagedResultDto<PublicProfileDTO>
+        {
+            TotalCount = totalCount,
+            Items = usersList.Select(MapToDto).ToList()
+        };
     }
 
     [RemoteService(false)]
