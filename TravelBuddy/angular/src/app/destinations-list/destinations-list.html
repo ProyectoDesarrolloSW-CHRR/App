@@ -1,7 +1,18 @@
 <main class="destinations-container">
-  @for (city of destinations; track $index) {
-    <app-destination-card
-      [city]="city"
-    />
+  <div class="destinations-grid">
+    @for (city of destinations; track $index) {
+      <app-destination-card
+        [city]="city"
+      />
+    }
+  </div>
+
+  @if (totalCount > itemsPerPage) {
+    <app-pagination
+      [totalItems]="totalCount"
+      [itemsPerPage]="itemsPerPage"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
   }
 </main>

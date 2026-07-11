@@ -1,0 +1,64 @@
+.destination-info {
+  border-right: 1px solid #e0e0e0;
+  padding-right: 24px;
+}
+
+.destination-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.destination-name {
+  margin: 0;
+  font-size: 22px;
+}
+
+.destination-rating {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.destination-rating p {
+  margin: 0;
+}
+
+.destination-country {
+  color: #777;
+  margin-bottom: 16px;
+}
+
+.destination-meta {
+  display: flex;
+}
+
+.destination-meta div:first-child {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 2;
+}
+
+.destination-meta div:nth-child(2) {
+  display: flex;
+  align-self: end;
+  align-items: center;
+  justify-content: center;
+}
+
+.destination-meta p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.destination-actions {
+  display: flex;
+  justify-self: end;
+}
+
+.add-to-favourite {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}

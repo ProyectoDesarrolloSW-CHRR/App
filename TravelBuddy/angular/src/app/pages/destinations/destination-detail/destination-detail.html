@@ -1,152 +1,37 @@
 <div class="destination-page">
 
-  <aside class="destination-info">
-    <img
-      class="destination-image"
-      [src]="destination.image"
-      alt="Imagen del destino"
-    />
+  <app-destination-info
+    [destination]="destination"
+    [isFavourite]="isFavourite"
+    (toggleFavourite)="onToggleFavourite()">
+  </app-destination-info>
 
-    <h2 class="destination-name">{{ destination.name }}</h2>
-    <p class="destination-country">{{ destination.country }}</p>
+  <div class="destination-comments-section-container">
+    <app-destination-comments
+      [califications]="califications"
+      [userId]="user?.id"
+      [destinationApiId]="destination?.apiId"
+      (editCalification)="onEdit($event)"
+      (deleteCalification)="deleteCalification($event)">
+    </app-destination-comments>
 
-    <div class="destination-rating">
-      <app-star-rating
-        [rating]="destination?.avgCalification ?? 0">
-      </app-star-rating>
-      <p>({{ destination.countCalifications }})</p>
-    </div>
-
-    <div class="destination-meta">
-      <div>
-
-        <p>
-          <app-population-icon
-            [size]="16"
-            [stroke]="'#1F3A59'"
-            [strokeWidth]="2"
-          />
-          {{ destination.population }}
-        </p>
-        <p>
-          <app-location-icon
-            [size]="16"
-            [stroke]="'#1F3A59'"
-            [strokeWidth]="2"
-          />
-          {{ destination.latitude }}, {{ destination.longitude }}
-        </p>
-      </div>
-      <div class="destination-actions">
-        <button (click)="isFavourite ? deleteFromFavouriteList() : addToFavouriteList()" class="add-to-favourite">
-          <app-add-to-fav-list-icon
-            [size]="20"
-            [color]="isFavourite ? '#1F3A59' : '#000'"
-            [strokeWidth]="1.5"
-            [fill]="isFavourite ? '#1F3A59' : '#fff'"
-          >
-          </app-add-to-fav-list-icon>
-        </button>
-      </div>
-    </div>
-    
-  </aside>
-
-  <section class="destination-comments">
-    <h3>Comments</h3>
-    @for (cal of califications; track $index) {
-      <article
-        class="comment-card">
-          <header class="comment-header">
-            <div class="comment-author-section">
-              <span class="comment-author">{{ cal.userName }}</span>
-              @if (cal.calification.lastModificationTime) {
-                <span class="comment-edited">
-                  (edited)
-                </span>
-              }
-            </div>
-            <p class="comment-date">
-              {{
-                cal.calification.lastModificationTime 
-                  ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm') 
-                  : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm') 
-              }}
-            </p>
-          </header>
-          <aside>
-            <app-star-rating
-              [rating]="cal.calification.rating">
-            </app-star-rating>
-      
-            <p class="comment-text">{{ cal.calification.comment }}</p>
-      
-            <div class="comment-actions">
-              @if (cal.calification.userId === user.id) {
-                <a
-                  [routerLink]="['/destinations/by-apiId', destination.apiId]"
-                  fragment="comment-section"
-                  type="button"
-                  class="edit-btn"
-                  (click)="onEdit(cal.calification)">
-          
-                  <app-edit-icon
-                    [size]="20"
-                    [color]="'#1F2937'"
-                    [strokeWidth]="2"
-                  />
-                  Edit
-                </a>
-              }
-              @if (cal.calification.userId === user.id) {
-                <button 
-                  class="delete-btn"
-                  (click)="deleteCalification(cal.calification?.id ?? '')"
-                  >
-                    <app-delete-icon
-                      [size]="20"
-                      [color]="'#1f2937'"
-                      [strokeWidth]="2"
-                    >
-                    </app-delete-icon>
-                  Delete
-                </button>
-              }
-            </div>
-          </aside>
-      </article>
+    @if (totalCount > itemsPerPage) {
+      <app-pagination
+        [totalItems]="totalCount"
+        [currentPage]="currentPage"
+        [itemsPerPage]="itemsPerPage"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
     }
-  </section>
+  </div>
+
 </div>
 
-<section class="add-comment-section" id="comment-section">
-  <h3>
-    {{ hasUserCalification() ? 'Edit Your Comment' : 'Add Your Comment' }}
-  </h3>
-
-  <form
-    class="calification-form"
-    (ngSubmit)="createUpdateCalification()">
-
-    <app-star-rating
-      [rating]="selectedRating"
-      [selectable]="true"
-      (ratingChange)="onRatingSelected($event)">
-    </app-star-rating>
-
-    <textarea
-      class="comment-input"
-      name="comment"
-      [(ngModel)]="comment"
-      placeholder="Write your comment...">
-    </textarea>
-
-    <button
-      class="submit-btn"
-      type="submit"
-      [disabled]="selectedRating === 0 || comment.trim() === ''">
-      {{ hasUserCalification() ? 'Update' : 'Submit' }}
-    </button>
-  </form>
-</section>
-
+<app-add-comment-section
+  [selectedRating]="selectedRating"
+  [comment]="comment"
+  [hasUserCalification]="hasUserCalification()"
+  (ratingChange)="onRatingSelected($event)"
+  (commentChange)="onCommentChange($event)"
+  (submitCalification)="createUpdateCalification()">
+</app-add-comment-section>

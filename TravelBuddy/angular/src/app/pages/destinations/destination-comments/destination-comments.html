@@ -1,0 +1,61 @@
+<section class="destination-comments">
+  <h3>Comments</h3>
+  @for (cal of califications; track $index) {
+    <article class="comment-card">
+      <header class="comment-header">
+        <div class="comment-author-section">
+          <span class="comment-author">{{ cal.userName }}</span>
+          @if (cal.calification.lastModificationTime) {
+            <span class="comment-edited">
+              (edited)
+            </span>
+          }
+        </div>
+        <p class="comment-date">
+          {{
+            cal.calification.lastModificationTime
+              ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm')
+              : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm')
+          }}
+        </p>
+      </header>
+      <aside>
+        <app-star-rating
+          [rating]="cal.calification.rating">
+        </app-star-rating>
+
+        <p class="comment-text">{{ cal.calification.comment }}</p>
+
+        <div class="comment-actions">
+          @if (cal.calification.userId === userId) {
+            <a
+              [routerLink]="['/destinations/by-apiId', destinationApiId]"
+              fragment="comment-section"
+              type="button"
+              class="edit-btn"
+              (click)="onEdit(cal.calification)">
+              <app-edit-icon
+                [size]="20"
+                [color]="'#1F2937'"
+                [strokeWidth]="2"
+              />
+              Edit
+            </a>
+          }
+          @if (cal.calification.userId === userId) {
+            <button
+              class="delete-btn"
+              (click)="onDelete(cal.calification?.id ?? '')">
+              <app-delete-icon
+                [size]="20"
+                [color]="'#1f2937'"
+                [strokeWidth]="2">
+              </app-delete-icon>
+              Delete
+            </button>
+          }
+        </div>
+      </aside>
+    </article>
+  }
+</section>

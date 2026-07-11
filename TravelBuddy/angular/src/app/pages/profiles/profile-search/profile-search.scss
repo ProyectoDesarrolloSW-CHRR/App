@@ -28,15 +28,14 @@
   background-color: #406a9d;
 }
 
-/* USERS LIST */
 .users-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: 100%;
+  height: 70vh;
 }
 
-/* USER CARD */
 .user {
   display: flex;
   align-items: center;

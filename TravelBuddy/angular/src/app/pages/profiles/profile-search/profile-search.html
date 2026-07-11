@@ -1,4 +1,4 @@
-<form class="search-form" (submit)="onSearch()">
+<form class="search-form" (submit)="searchUsers()">
   <input
     type="text"
     name="userName"
@@ -37,3 +37,12 @@
 
 
 </main>
+
+@if (totalCount > itemsPerPage) {
+  <app-pagination
+      [totalItems]="totalCount"
+      [itemsPerPage]="itemsPerPage"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+  ></app-pagination>
+}
