@@ -1,6 +1,7 @@
 <main class="destinations-container">
-  <app-destination-card 
-    *ngFor="let city of destinations"
-    [city]="city"
-  />
+  @for (city of destinations; track $index) {
+    <app-destination-card
+      [city]="city"
+    />
+  }
 </main>

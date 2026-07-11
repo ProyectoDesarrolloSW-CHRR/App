@@ -11,13 +11,19 @@ import { ProfileService as ProfileController } from '../../proxy/controllers/pro
 import { ProfileService } from '../../proxy/profiles/profile.service';
 import { AuthService, ConfigStateService, EnvironmentService } from '@abp/ng.core';
 import { finalize } from 'rxjs/operators';
-import { IFormFile } from 'src/app/proxy/microsoft/asp-net-core/http';
 import { PublicProfileDTO } from 'src/app/proxy/profiles';
+import { EmailIcon } from 'src/app/shared/icons/email-icon/email-icon';
+import { BellIcon } from 'src/app/shared/icons/bell-icon/bell-icon';
+import { CalendarIcon } from 'src/app/shared/icons/calendar-icon/calendar-icon';
+import { CameraIcon } from 'src/app/shared/icons/camera-icon/camera-icon';
+import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
+import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
+
 
 @Component({
   selector: 'app-custom-personal-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, EmailIcon, BellIcon, CalendarIcon, CameraIcon, CloseIcon, SaveIcon],
   templateUrl: './custom-personal-settings.component.html',
   styleUrls: ['./custom-personal-settings.component.scss'],
 })
@@ -60,9 +66,6 @@ export class CustomPersonalSettingsComponent implements OnInit {
   ngOnInit(): void {
     this.user = this.config.getOne('currentUser');
     if (!this.user) this.authService.navigateToLogin();
-
-    console.log(this.getProfilePhotoUrl())
-
     this.buildForm();
   }
 
