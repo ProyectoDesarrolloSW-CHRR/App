@@ -180,5 +180,30 @@
 .tb-custom-icon {
   display: inline-block;
   vertical-align: 1px;
+  margin-right: 6px;
   line-height: 1;
+}
+
+.tb-save-btn:disabled {
+  background-color: #6c93b5;
+}
+
+.tb-save-btn {
+  min-width: 160px;
+  border-radius: 10px;
+  padding: 10px;
+  border: none;
+  background-color: #2d79bb;
+  color: #fff;
+}
+
+.tb-save-btn:enabled:hover {
+  background-color: #24659e;
+  cursor: pointer;
+}
+
+.tb-submit-form {
+  display: flex;
+  justify-content: end;
+  margin-top: .5rem;
 }

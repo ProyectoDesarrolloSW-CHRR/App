@@ -17,13 +17,18 @@ import { environment } from '../environments/environment';
 import { APP_ROUTES } from './app.routes';
 import { APP_ROUTE_PROVIDER } from './route.provider';
 import { CustomPersonalSettingsComponent } from './account/custom-personal-settings/custom-personal-settings.component';
+import { CustomChangePasswordComponent } from './account/custom-change-password/custom-change-password.component';
 
-function replacePersonalSettings() {
+function replaceAccountComponents() {
   return () => {
     const replaceableComponents = inject(ReplaceableComponentsService);
     replaceableComponents.add({
       key: 'Account.PersonalSettingsComponent',
       component: CustomPersonalSettingsComponent,
+    });
+    replaceableComponents.add({
+      key: 'Account.ChangePasswordComponent',
+      component: CustomChangePasswordComponent,
     });
   };
 }
@@ -51,7 +56,7 @@ export const appConfig: ApplicationConfig = {
     provideAbpThemeShared(),
     {
       provide: APP_INITIALIZER,
-      useFactory: replacePersonalSettings,
+      useFactory: replaceAccountComponents,
       multi: true,
     },
   ]
