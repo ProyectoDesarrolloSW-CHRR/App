@@ -198,15 +198,17 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             throw new AbpAuthorizationException("You must be logged in to see other profiles");
         }
         var usersList = await _userRepository.GetListAsync();
+
+        usersList = searchProfileDTO.PartialUserName != null
+            ? usersList.Where(u => u.UserName.Contains(searchProfileDTO.PartialUserName, StringComparison.OrdinalIgnoreCase)).ToList()
+            : usersList;
+
         var totalCount = usersList.Count;
 
-        usersList = searchProfileDTO.PartialUserName != null       
-            ? usersList
-                .Where(u => u.UserName.Contains(searchProfileDTO.PartialUserName, StringComparison.OrdinalIgnoreCase))
+        usersList = usersList
                 .Skip(searchProfileDTO.PagingAndSorting.SkipCount)
                 .Take(searchProfileDTO.PagingAndSorting.MaxResultCount)
-                .ToList() 
-            : usersList;
+                .ToList();
 
         return new PagedResultDto<PublicProfileDTO>
         {

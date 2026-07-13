@@ -1,30 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { StarRatingComponent } from 'src/app/star-rating/star-rating';
+import { ActivatedRoute } from '@angular/router';
 import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO } from 'src/app/proxy/destinations';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
-import { LocationIcon } from 'src/app/shared/icons/location-icon/location-icon';
-import { PopulationIcon } from 'src/app/shared/icons/population-icon/population-icon';
-import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
-import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
-import { AddToFavListIcon } from 'src/app/shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';
+import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
+import { DestinationInfo } from '../destination-info/destination-info';
+import { DestinationComments } from '../destination-comments/destination-comments';
+import { AddCommentSection } from '../add-comment-section/add-comment-section';
+import { Pagination } from 'src/app/shared/components/pagination/pagination';
 
 @Component({
   selector: 'app-destination-detail',
-  imports: [
-    StarRatingComponent,
-    CommonModule,
-    FormsModule,
-    LocationIcon,
-    PopulationIcon,
-    EditIcon,
-    RouterModule,
-    DeleteIcon,
-    AddToFavListIcon
-  ],
+  imports: [DestinationInfo, DestinationComments, AddCommentSection, Pagination],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
 })
@@ -40,6 +26,10 @@ export class DestinationDetail implements OnInit {
   
   user: any
   userCalification: CalificationResponseDTO | null = null
+
+  totalCount: number = 0;
+  currentPage: number = 1;
+  itemsPerPage: number = MAX_RESULT_COUNTS;
 
   constructor(
     private route: ActivatedRoute,
@@ -93,13 +83,18 @@ export class DestinationDetail implements OnInit {
   }
 
   loadCalifications() {
+    this.currentPage = 1;
+    this.performLoadCalifications();
+  }
+
+  performLoadCalifications() {
     this.califications = [];
     this.userCalification = null;
 
     const calificationRequest: CalificationsRequestDTO = {
       pagingAndSorting: {
-        skipCount: 0,
-        maxResultCount: MAX_RESULT_COUNTS
+        skipCount: (this.currentPage - 1) * this.itemsPerPage,
+        maxResultCount: this.itemsPerPage
       },
       destinationId: this.destination.id
     }
@@ -107,6 +102,7 @@ export class DestinationDetail implements OnInit {
     this.destinationService
       .getCalificationsByCalificationsRequestDTO(calificationRequest)
       .subscribe(async cals => {
+        this.totalCount = cals?.totalCount ?? 0;
         for (const cal of cals?.items ?? []) {
           const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName
 
@@ -122,8 +118,17 @@ export class DestinationDetail implements OnInit {
       });
   }
 
+  onPageChange(page: number) {
+    this.currentPage = page;
+    this.performLoadCalifications();
+  }
+
   onRatingSelected(rating: number) {
     this.selectedRating = rating;
+  }
+
+  onCommentChange(value: string) {
+    this.comment = value;
   }
 
   onEdit(cal: CalificationDTO) {
@@ -163,7 +168,7 @@ export class DestinationDetail implements OnInit {
       return;
     }
 
-    const createUpdateCalificationDTO : CreateUpdateCalificationDTO = {
+    const createUpdateCalificationDTO: CreateUpdateCalificationDTO = {
       destinationId: this.destination?.id ?? '',
       rating: this.selectedRating,
       comment: this.comment
@@ -197,7 +202,7 @@ export class DestinationDetail implements OnInit {
   }
 
   addToFavouriteList() {
-    const createFavDest : CreateFavDestinationDTO = {
+    const createFavDest: CreateFavDestinationDTO = {
       destinationId: this.destination?.id ?? '',
     }
 
@@ -213,5 +218,12 @@ export class DestinationDetail implements OnInit {
       this.idFavList = null
     })
   }
-}
 
+  onToggleFavourite() {
+    if (this.isFavourite) {
+      this.deleteFromFavouriteList();
+    } else {
+      this.addToFavouriteList();
+    }
+  }
+}

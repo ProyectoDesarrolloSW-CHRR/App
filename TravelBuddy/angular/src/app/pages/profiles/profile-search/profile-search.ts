@@ -4,18 +4,24 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { ProfileService, PublicProfileDTO, SearchProfileDTO } from 'src/app/proxy/profiles';
+import { Pagination } from 'src/app/shared/components/pagination/pagination';
 import { SearchIcon } from 'src/app/shared/icons/search-icon/search-icon';
 import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-profile-search',
-  imports: [CommonModule, FormsModule, SearchIcon],
+  imports: [CommonModule, FormsModule, Pagination, SearchIcon],
   templateUrl: './profile-search.html',
   styleUrl: './profile-search.scss'
 })
 export class ProfileSearch implements OnInit {
   userName: string = ''
   users: PublicProfileDTO[] = []
+  totalCount: number = 0;
+  currentPage: number = 1;
+  itemsPerPage: number = MAX_RESULT_COUNTS;
+
+  lastSearch: string | null = null
 
   constructor(
     private authService: AuthService,
@@ -29,17 +35,26 @@ export class ProfileSearch implements OnInit {
     if (!user) this.authService.navigateToLogin()
   }
 
-  onSearch() {
+  searchUsers() {
+    if (this.lastSearch && this.lastSearch === this.userName) return
+    
+    this.currentPage = 1
+    this.lastSearch = this.userName
+    this.performSearch()
+  }
+
+  performSearch() {
     const searchProfileDTO: SearchProfileDTO = {
       pagingAndSorting: {
-        skipCount: 0,
-        maxResultCount: MAX_RESULT_COUNTS
+        skipCount: (this.currentPage - 1) * this.itemsPerPage,
+        maxResultCount: this.itemsPerPage
       },
       partialUserName: this.userName
     }
 
     this.profileService.getProfilesByUsername(searchProfileDTO)
       .subscribe(usersResponse => {
+        this.totalCount = usersResponse?.totalCount ?? 0
         const users = usersResponse?.items ?? []
 
         users.forEach(user => {
@@ -50,7 +65,11 @@ export class ProfileSearch implements OnInit {
         })
 
         this.users = users
-        console.log(users)
       })
+  }
+
+  onPageChange(page: number) {
+    this.currentPage = page;
+    this.performSearch()
   }
 }

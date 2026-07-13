@@ -4,10 +4,11 @@ import { Component, OnInit } from '@angular/core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationCard } from 'src/app/destination-card/destination-card';
 import { DestinationService, FavDestinationDTO } from 'src/app/proxy/destinations';
+import { Pagination } from 'src/app/shared/components/pagination/pagination';
 
 @Component({
   selector: 'app-favourite-list',
-  imports: [CommonModule, DestinationCard],
+  imports: [CommonModule, DestinationCard, Pagination],
   templateUrl: './favourite-list.html',
   styleUrl: './favourite-list.scss'
 })
@@ -15,6 +16,9 @@ import { DestinationService, FavDestinationDTO } from 'src/app/proxy/destination
 export class FavouriteList implements OnInit {
   user: any
   favList: FavDestinationDTO[] = []
+  totalCount: number = 0;
+  currentPage: number = 1;
+  itemsPerPage: number = MAX_RESULT_COUNTS;
 
   constructor(
     private destinationService: DestinationService,
@@ -27,13 +31,23 @@ export class FavouriteList implements OnInit {
 
     if (!this.user) this.authService.navigateToLogin()
 
+    this.loadFavList();
+  }
+
+  loadFavList() {
     const pagedRequest: PagedAndSortedResultRequestDto = {
-      skipCount: 0,
-      maxResultCount: MAX_RESULT_COUNTS
+      skipCount: (this.currentPage - 1) * this.itemsPerPage,
+      maxResultCount: this.itemsPerPage
     }
 
     this.destinationService.getDestinationFavouriteListByPagedAndSortedResultRequestDto(pagedRequest).subscribe(favList => {
       this.favList = favList?.items ?? []
+      this.totalCount = favList?.totalCount ?? 0;
     })
+  }
+
+  onPageChange(page: number) {
+    this.currentPage = page;
+    this.loadFavList();
   }
 }

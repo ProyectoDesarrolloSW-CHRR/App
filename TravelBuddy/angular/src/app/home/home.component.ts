@@ -19,6 +19,11 @@ export class HomeComponent implements OnInit {
   isLoadingRegions: boolean = false;
   isLoadingCountries: boolean = false;
 
+  totalCount: number = 0;
+  currentPage: number = 1;
+  itemsPerPage: number = MAX_RESULT_COUNTS;
+  lastSearchParams: CitySearchFormModel | null = null;
+
   constructor(
     private destinationService: DestinationService
   ) 
@@ -26,28 +31,51 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     if (!this.hasLoggedIn) this.login();
+    this.loadPopularDestinations();
+  }
 
+  private loadPopularDestinations() {
+    this.isLoading = true;
     const pagedRequest : PagedAndSortedResultRequestDto = {
-      skipCount: 0,
-      maxResultCount: MAX_RESULT_COUNTS
+      skipCount: (this.currentPage - 1) * this.itemsPerPage,
+      maxResultCount: this.itemsPerPage
     }
 
     this.destinationService.getPopularDestinations(pagedRequest).subscribe(dest => {
-      this.destinationsList = dest?.items ?? []
-    })
+      this.destinationsList = dest?.items ?? [];
+      this.totalCount = dest?.totalCount ?? 0;
+    }).add(() => {
+      this.isLoading = false;
+    });
   }
 
   onCitySearch(event: CitySearchFormModel) {
-    if (this.isLoading) return;
+    if (event === this.lastSearchParams) return
 
+    this.lastSearchParams = event;
+    this.currentPage = 1;
+    this.performSearch();
+  }
 
-    const { namePrefix, region, country, minPopulation } = event;
+  onPageChange(page: number) {
+    this.currentPage = page;
+    if (this.lastSearchParams) {
+      this.performSearch();
+    } else {
+      this.loadPopularDestinations();
+    }
+  }
+
+  private performSearch() {
+    if (this.isLoading || !this.lastSearchParams) return;
+
+    const { namePrefix, region, country, minPopulation } = this.lastSearchParams;
     this.isLoading = true;
 
     this.destinationService.searchCities({
       pagingAndSorting: {
-        maxResultCount: MAX_RESULT_COUNTS,
-        skipCount: 0
+        maxResultCount: this.itemsPerPage,
+        skipCount: (this.currentPage - 1) * this.itemsPerPage
       },
       partialCityName: namePrefix,
       region,
@@ -55,6 +83,7 @@ export class HomeComponent implements OnInit {
       minPopulation,
     }).subscribe((result) => {
       this.destinationsList = result?.items ?? [];
+      this.totalCount = result?.totalCount ?? 0;
     }).add(() => {
       this.isLoading = false;
     });

@@ -1,0 +1,26 @@
+<ul class="tb-pagination">
+  <!-- Previous button -->
+  <li class="page-item" [class.disabled]="currentPage === 1">
+    <a class="page-link" (click)="previousPage()">
+      <i class="bi bi-chevron-left"></i>
+    </a>
+  </li>
+
+  <!-- Pages -->
+  @for (page of pages; track $index) {
+    <li class="page-item" 
+        [class.active]="page === currentPage" 
+        [class.dots]="page === '...'">
+      <a class="page-link" (click)="goToPage(page)">
+        {{ page }}
+      </a>
+    </li>
+  }
+
+  <!-- Next button -->
+  <li class="page-item" [class.disabled]="currentPage === totalPages">
+    <a class="page-link" (click)="nextPage()">
+      <i class="bi bi-chevron-right"></i>
+    </a>
+  </li>
+</ul>

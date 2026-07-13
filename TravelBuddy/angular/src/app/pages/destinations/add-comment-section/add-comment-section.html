@@ -1,0 +1,31 @@
+<section class="add-comment-section" id="comment-section">
+  <h3>
+    {{ hasUserCalification ? 'Edit Your Comment' : 'Add Your Comment' }}
+  </h3>
+
+  <form
+    class="calification-form"
+    (ngSubmit)="onSubmit()">
+
+    <app-star-rating
+      [rating]="selectedRating"
+      [selectable]="true"
+      (ratingChange)="onRatingSelected($event)">
+    </app-star-rating>
+
+    <textarea
+      class="comment-input"
+      name="comment"
+      [ngModel]="comment"
+      (ngModelChange)="onCommentChange($event)"
+      placeholder="Write your comment...">
+    </textarea>
+
+    <button
+      class="submit-btn"
+      type="submit"
+      [disabled]="selectedRating === 0 || comment.trim() === ''">
+      {{ hasUserCalification ? 'Update' : 'Submit' }}
+    </button>
+  </form>
+</section>

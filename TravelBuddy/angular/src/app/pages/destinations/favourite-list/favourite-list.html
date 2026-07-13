@@ -1,8 +1,19 @@
 <main class="fav-destination-list">
-    <h2>Your favourite destinations</h2>
+  <h2>Your favourite destinations</h2>
+  <div class="fav-grid">
     @for (dest of favList; track $index) {
-        <app-destination-card
-            [city]="dest.destination"
-        />
+      <app-destination-card
+        [city]="dest.destination"
+      />
     }
+  </div>
+
+  @if (totalCount > itemsPerPage) {
+    <app-pagination
+      [totalItems]="totalCount"
+      [itemsPerPage]="itemsPerPage"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  }
 </main>

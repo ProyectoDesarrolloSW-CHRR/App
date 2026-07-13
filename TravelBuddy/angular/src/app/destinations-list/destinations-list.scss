@@ -1,8 +1,13 @@
 .destinations-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 5px;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
   width: 80%;
   margin: 0 auto;
+  padding: 20px;
+
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 5px;
+  }
 }
