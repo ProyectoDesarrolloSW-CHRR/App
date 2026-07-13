@@ -18,6 +18,7 @@ import { APP_ROUTES } from './app.routes';
 import { APP_ROUTE_PROVIDER } from './route.provider';
 import { CustomPersonalSettingsComponent } from './account/custom-personal-settings/custom-personal-settings.component';
 import { CustomChangePasswordComponent } from './account/custom-change-password/custom-change-password.component';
+import { CustomManageProfileComponent } from './account/custom-manage-profile/custom-manage-profile.component';
 
 function replaceAccountComponents() {
   return () => {
@@ -29,6 +30,10 @@ function replaceAccountComponents() {
     replaceableComponents.add({
       key: 'Account.ChangePasswordComponent',
       component: CustomChangePasswordComponent,
+    });
+    replaceableComponents.add({
+      key: 'Account.ManageProfileComponent',
+      component: CustomManageProfileComponent,
     });
   };
 }

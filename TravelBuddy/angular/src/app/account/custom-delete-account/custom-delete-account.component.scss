@@ -1,0 +1,235 @@
+:root {
+  --bs-danger: #dc3545;
+  --bs-danger-hover: #b91c1c;
+  --bs-secondary: #6c757d;
+  --bs-gutter-x: 1.5rem;
+}
+
+.tb-delete-account {
+  padding: 0.5rem 0;
+}
+
+/* ── Danger zone card ── */
+.tb-danger-zone {
+  border: 1px solid #fca5a5;
+  border-radius: 0.5rem;
+  background-color: #fff5f5;
+  padding: 1.25rem 1.5rem;
+}
+
+.tb-danger-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tb-danger-icon {
+  flex-shrink: 0;
+}
+
+.tb-danger-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin: 0;
+}
+
+.tb-danger-description {
+  color: #374151;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+}
+
+.tb-danger-action {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ── Delete button ── */
+.tb-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  border: 1.5px solid #dc3545;
+  color: #dc3545;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #dc3545;
+    color: #fff;
+  }
+}
+
+/* ── Modal backdrop ── */
+.tb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+  animation: tb-fade-in 0.15s ease;
+}
+
+/* ── Modal panel ── */
+.tb-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  width: min(480px, calc(100vw - 2rem));
+  background: #fff;
+  border-radius: 0.6rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: tb-slide-in 0.2s ease;
+}
+
+.tb-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #fee2e2;
+  background-color: #fff5f5;
+}
+
+.tb-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin: 0;
+}
+
+.tb-modal-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.tb-modal-warning {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.tb-modal-instruction {
+  font-size: 0.875rem;
+  color: #374151;
+  margin-bottom: 1rem;
+}
+
+.tb-confirm-word {
+  color: #b91c1c;
+}
+
+/* ── Confirm input ── */
+.tb-confirm-input {
+  &:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.2);
+    outline: none;
+  }
+}
+
+/* ── Modal footer ── */
+.tb-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ── Cancel button ── */
+.tb-cancel-btn {
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--bs-secondary, #6c757d);
+  color: var(--bs-secondary, #6c757d);
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover:not(:disabled) {
+    background-color: var(--bs-secondary, #6c757d);
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+}
+
+/* ── Confirm delete button ── */
+.tb-delete-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 140px;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  border: none;
+  background-color: #dc3545;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover:not(:disabled) {
+    background-color: #b91c1c;
+  }
+
+  &:disabled {
+    background-color: #f4a5ae;
+    cursor: default;
+  }
+}
+
+/* ── Spinner ── */
+.tb-btn-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: -0.125em;
+  border: 0.2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+/* ── Form helpers ── */
+.tb-form-group {
+  margin-bottom: 0.25rem;
+}
+
+.tb-error-text {
+  color: #dc3545;
+  font-size: 0.875em;
+  margin-top: 0.25rem;
+}
+
+.tb-custom-icon {
+  display: inline-block;
+  vertical-align: 1px;
+  line-height: 1;
+}
+
+/* ── Animations ── */
+@keyframes tb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes tb-slide-in {
+  from { opacity: 0; transform: translate(-50%, -54%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}

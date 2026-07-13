@@ -1,0 +1,22 @@
+.tb-manage-profile-card {
+  min-height: 400px;
+}
+
+/* ── Nav link danger variant (Delete Account tab) ── */
+.tb-nav .tb-nav-link-danger {
+  color: #dc3545;
+
+  &:hover {
+    color: #b91c1c;
+    background-color: #fff5f5;
+  }
+
+  &.active {
+    color: #fff;
+    background-color: #dc3545;
+
+    &:hover {
+      background-color: #b91c1c;
+    }
+  }
+}

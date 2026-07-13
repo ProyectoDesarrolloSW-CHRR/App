@@ -1,0 +1,83 @@
+<div id="AbpContentToolbar"></div>
+
+<div class="card border-0 shadow-sm tb-manage-profile-card">
+  <div class="card-body">
+    <div class="row">
+
+      <!-- Sidebar nav -->
+      <div class="col-12 col-md-3">
+        <ul class="nav flex-column nav-pills tb-nav" id="nav-tab" role="tablist">
+
+          @if (!hideChangePasswordTab) {
+            <li class="nav-item" (click)="selectedTab = 0">
+              <a
+                class="nav-link"
+                id="tab-change-password"
+                [class.active]="selectedTab === 0"
+                role="tab"
+                href="javascript:void(0)">
+                Change Password
+              </a>
+            </li>
+          }
+
+          <li class="nav-item" (click)="selectedTab = 1">
+            <a
+              class="nav-link"
+              id="tab-personal-settings"
+              [class.active]="selectedTab === 1"
+              role="tab"
+              href="javascript:void(0)">
+              Personal Settings
+            </a>
+          </li>
+
+          <li class="nav-item" (click)="selectedTab = 2">
+            <a
+              class="nav-link tb-nav-link-danger"
+              id="tab-delete-account"
+              [class.active]="selectedTab === 2"
+              role="tab"
+              href="javascript:void(0)">
+              Delete Account
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- Tab panels -->
+      <div class="col-12 col-md-9">
+
+        @if (selectedTab === 0 && !hideChangePasswordTab) {
+          <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+              <h4>Change Password<hr /></h4>
+              <app-custom-change-password></app-custom-change-password>
+            </div>
+          </div>
+        }
+
+        @if (selectedTab === 1) {
+          <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+              <h4>Personal Settings<hr /></h4>
+              <app-custom-personal-settings></app-custom-personal-settings>
+            </div>
+          </div>
+        }
+
+        @if (selectedTab === 2) {
+          <div class="tab-content">
+            <div class="tab-pane active" role="tabpanel">
+              <h4>Delete Account<hr /></h4>
+              <app-custom-delete-account></app-custom-delete-account>
+            </div>
+          </div>
+        }
+
+      </div>
+
+    </div>
+  </div>
+</div>
