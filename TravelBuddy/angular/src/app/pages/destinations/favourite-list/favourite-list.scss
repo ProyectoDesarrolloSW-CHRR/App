@@ -1,7 +1,17 @@
+.fav-destination-list-title {
+  text-align: center;
+}
+
+.fav-destination-msg {
+  text-align: center;
+  color: #666;
+}
+
 .fav-destination-list {
   padding: 20px;
   width: 80%;
   margin: 0 auto;
+  min-height: calc(100vh - 70px);
 }
 
 .fav-grid {

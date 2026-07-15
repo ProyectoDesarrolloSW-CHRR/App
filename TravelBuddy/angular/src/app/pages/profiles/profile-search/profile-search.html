@@ -1,48 +1,51 @@
-<form class="search-form" (submit)="searchUsers()">
-  <input
-    type="text"
-    name="userName"
-    [(ngModel)]="userName"
-    placeholder="Search username..."
-  />
+<div class="profile-search-page">
 
-  <button type="submit">
-    <app-search-icon
-      [size]="18"
-      [stroke]="'#fff'"
-      [strokeWidth]="1.5"
-    ></app-search-icon>
-    Search
-  </button>
-</form>
-
-<main class="users-container">
-  @for (user of users; track $index) {
-    <article class="user">
-        <header class="info">
-            <div class="avatar">
-                <img [src]="user.profilePhoto || 'assets/images/default-avatar.png'" />
-            </div>
-          <div>
-              <h3>{{ user.userName }}</h3>
-              <p>{{ user.name }} {{ user.surname }}</p>
-          </div>
-      </header>
+  <form class="search-form" (submit)="searchUsers()">
+    <input
+      type="text"
+      name="userName"
+      [(ngModel)]="userName"
+      placeholder="Search username..."
+    />
   
-      <aside class="view-details">
-          <a href="/profiles/{{user.userName}}">View Details</a>
-      </aside>
-    </article>
+    <button type="submit">
+      <app-search-icon
+        [size]="18"
+        [stroke]="'#fff'"
+        [strokeWidth]="1.5"
+      ></app-search-icon>
+      Search
+    </button>
+  </form>
+  
+  <main class="users-container">
+    @for (user of users; track $index) {
+      <article class="user">
+          <header class="info">
+              <div class="avatar">
+                  <img [src]="user.profilePhoto || 'assets/images/default-avatar.png'" />
+              </div>
+            <div>
+                <h3>{{ user.userName }}</h3>
+                <p>{{ user.name }} {{ user.surname }}</p>
+            </div>
+        </header>
+    
+        <aside class="view-details">
+            <a href="/profiles/{{user.userName}}">View Details</a>
+        </aside>
+      </article>
+    }
+  
+  
+  </main>
+  
+  @if (totalCount > itemsPerPage) {
+    <app-pagination
+        [totalItems]="totalCount"
+        [itemsPerPage]="itemsPerPage"
+        [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+    ></app-pagination>
   }
-
-
-</main>
-
-@if (totalCount > itemsPerPage) {
-  <app-pagination
-      [totalItems]="totalCount"
-      [itemsPerPage]="itemsPerPage"
-      [currentPage]="currentPage"
-      (pageChange)="onPageChange($event)">
-  ></app-pagination>
-}
+</div>

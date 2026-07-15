@@ -1,0 +1,25 @@
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/profiles">Profiles</a></li>
+        <li><a href="/destinations/favourite-list">Favourite List</a></li>
+        <li><a href="/account/manage">Account</a></li>
+    </ul>
+    <button
+        class="menu-btn"
+        (click)="toggleMenu()"
+        aria-label="Open menu">
+        <app-nav-menu-icon
+            [size]="30"
+            [color]="'#fff'"
+        ></app-nav-menu-icon>
+    </button>
+    <div class="mobile-menu" [class.show]="mobileMenuOpen">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/profiles">Profiles</a></li>
+            <li><a href="/destinations/favourite-list">Favourite List</a></li>
+            <li><a href="/account/manage">Account</a></li>
+        </ul>
+    </div>
+</nav>

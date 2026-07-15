@@ -7,7 +7,7 @@ import { provideIdentityConfig } from '@abp/ng.identity/config';
 import { provideAccountConfig } from '@abp/ng.account/config';
 import { provideTenantManagementConfig } from '@abp/ng.tenant-management/config';
 import { registerLocale } from '@abp/ng.core/locale';
-import { provideThemeLeptonX } from '@abp/ng.theme.lepton-x';
+import { eThemeLeptonXComponents, provideThemeLeptonX } from '@abp/ng.theme.lepton-x';
 import { provideSideMenuLayout } from '@abp/ng.theme.lepton-x/layouts';
 import { provideLogo, withEnvironmentOptions } from "@volo/ngx-lepton-x.core";
 import { APP_INITIALIZER, ApplicationConfig, inject } from '@angular/core';
@@ -18,6 +18,7 @@ import { APP_ROUTES } from './app.routes';
 import { APP_ROUTE_PROVIDER } from './route.provider';
 import { CustomPersonalSettingsComponent } from './account/custom-personal-settings/custom-personal-settings.component';
 import { CustomChangePasswordComponent } from './account/custom-change-password/custom-change-password.component';
+import { CustomLayout } from './custom-layout/custom-layout';
 
 function replaceAccountComponents() {
   return () => {
@@ -29,6 +30,10 @@ function replaceAccountComponents() {
     replaceableComponents.add({
       key: 'Account.ChangePasswordComponent',
       component: CustomChangePasswordComponent,
+    });
+    replaceableComponents.add({
+      key: eThemeLeptonXComponents.ApplicationLayout,
+      component: CustomLayout,
     });
   };
 }
