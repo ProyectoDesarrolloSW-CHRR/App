@@ -15,6 +15,7 @@ import { Pagination } from 'src/app/shared/components/pagination/pagination';
 
 export class FavouriteList implements OnInit {
   user: any
+  isLoading: boolean = false
   favList: FavDestinationDTO[] = []
   totalCount: number = 0;
   currentPage: number = 1;
@@ -35,15 +36,19 @@ export class FavouriteList implements OnInit {
   }
 
   loadFavList() {
+    this.isLoading = true
+
     const pagedRequest: PagedAndSortedResultRequestDto = {
       skipCount: (this.currentPage - 1) * this.itemsPerPage,
       maxResultCount: this.itemsPerPage
     }
 
-    this.destinationService.getDestinationFavouriteListByPagedAndSortedResultRequestDto(pagedRequest).subscribe(favList => {
-      this.favList = favList?.items ?? []
-      this.totalCount = favList?.totalCount ?? 0;
-    })
+    this.destinationService.getDestinationFavouriteListByPagedAndSortedResultRequestDto(pagedRequest)
+      .subscribe(favList => {
+          this.favList = favList?.items ?? []
+          this.totalCount = favList?.totalCount ?? 0;
+        }
+      ).add(() => this.isLoading = false)
   }
 
   onPageChange(page: number) {
