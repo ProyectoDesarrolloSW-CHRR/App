@@ -44,7 +44,7 @@ export class ProfileDetails implements OnInit {
             ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
             : 'assets/images/default-avatar.png';
         },
-        error: () => this.error = 'No se pudo cargar el perfil'
+        error: () => this.error = 'profile cannot be loaded'
       });
     });
   }

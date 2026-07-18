@@ -1,25 +1,97 @@
 <nav class="navbar">
-    <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/profiles">Profiles</a></li>
-        <li><a href="/destinations/favourite-list">Favourite List</a></li>
-        <li><a href="/account/manage">Account</a></li>
-    </ul>
-    <button
-        class="menu-btn"
-        (click)="toggleMenu()"
-        aria-label="Open menu">
-        <app-nav-menu-icon
-            [size]="30"
-            [color]="'#fff'"
-        ></app-nav-menu-icon>
-    </button>
-    <div class="mobile-menu" [class.show]="mobileMenuOpen">
+    <div class="navbar-left">
+        <button
+            class="menu-btn"
+            (click)="toggleMenu()">
+            <app-nav-menu-icon
+                [size]="30"
+                [color]="'#fff'">
+            </app-nav-menu-icon>
+        </button>
+        <ul class="nav-links">
+            <li>
+                <app-home-icon
+                    [size]="16"
+                    [fill]="'#fff'">
+                </app-home-icon>
+                <a href="/">Home</a>
+            </li>
+            <li>
+                <app-search-icon
+                    [size]="16"
+                    [stroke]="'#fff'"
+                    [strokeWidth]="2">
+                </app-search-icon>
+                <a href="/profiles">Profiles</a>
+            </li>
+            <li>
+                <app-add-to-fav-list-icon
+                    [size]="16"
+                    [color]="'#fff'"
+                    [strokeWidth]="2"
+                    [fill]="'#fff'">
+                </app-add-to-fav-list-icon>
+                <a href="/destinations/favourite-list">
+                    Favourite List
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="navbar-right">
+        <button
+            class="nav-division-link"
+            (click)="toggleAccountDropdown()">
+            <img [src]="profileImage" [alt]="username"/>
+            <span>{{username}}</span>
+        </button>
+        <div
+            class="account-dropdown"
+            [class.show]="accountDropdown">
+            <ul>
+                <li>
+                    <a href="/account/manage">
+                        Account
+                    </a>
+                </li>
+                <li>
+                    <button
+                    (click)="logout()">
+                        Log out
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div
+        class="mobile-menu"
+        [class.show]="mobileMenuOpen">
         <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/profiles">Profiles</a></li>
-            <li><a href="/destinations/favourite-list">Favourite List</a></li>
-            <li><a href="/account/manage">Account</a></li>
+            <li>
+                <app-home-icon
+                    [size]="16"
+                    [fill]="'#fff'">
+                </app-home-icon>
+                <a href="/">Home</a>
+            </li>
+            <li>
+                <app-search-icon
+                    [size]="16"
+                    [stroke]="'#fff'"
+                    [strokeWidth]="2">
+                </app-search-icon>
+                <a href="/profiles">Profiles</a>
+            </li>
+            <li>
+                <app-add-to-fav-list-icon
+                    [size]="16"
+                    [color]="'#fff'"
+                    [strokeWidth]="2"
+                    [fill]="'#fff'">
+                </app-add-to-fav-list-icon>
+                <a href="/destinations/favourite-list">
+                    Favourite List
+                </a>
+            </li>
         </ul>
     </div>
 </nav>
