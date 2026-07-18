@@ -107,17 +107,30 @@ namespace TravelBuddy.Destinations
             }
 
             var queryable = await _repository.GetQueryableAsync();
-
             queryable = queryable.Where(c => c.DestinationId == calificationsRequestDTO.DestinationId);
+
             var totalCount = await AsyncExecuter.CountAsync(queryable);
-            
-            queryable = ApplySorting(queryable, calificationsRequestDTO.PagingAndSorting);
-            queryable = ApplyPaging(queryable, calificationsRequestDTO.PagingAndSorting);
 
-            var items = await AsyncExecuter.ToListAsync(queryable);
+            var userCalification = await AsyncExecuter.FirstOrDefaultAsync(queryable.Where(c => c.UserId == _currentUser.Id.Value));
+            var effectiveQueryable = userCalification != null
+                ? queryable.Where(c => c.Id != userCalification.Id)
+                : queryable;
 
+            calificationsRequestDTO.PagingAndSorting.MaxResultCount = userCalification != null
+                ? Math.Max(0, calificationsRequestDTO.PagingAndSorting.MaxResultCount - 1)
+                : calificationsRequestDTO.PagingAndSorting.MaxResultCount;
+
+            effectiveQueryable = ApplySorting(effectiveQueryable, calificationsRequestDTO.PagingAndSorting);
+            effectiveQueryable = ApplyPaging(effectiveQueryable, calificationsRequestDTO.PagingAndSorting);
+
+            var items = await AsyncExecuter.ToListAsync(effectiveQueryable);
             var calificationsDTOList = ObjectMapper.Map<List<Calification>, List<CalificationDTO>>(items);
-            
+
+            if (userCalification != null)
+            {
+                calificationsDTOList.Insert(0, ObjectMapper.Map<Calification, CalificationDTO>(userCalification));
+            }
+
             return new PagedResultDto<CalificationDTO>
             {
                 TotalCount = totalCount,
