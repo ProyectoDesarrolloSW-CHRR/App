@@ -61,10 +61,12 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         user.SetProperty("WeeklySummary", false);
 
         var result = await _userManager.CreateAsync(user, input.Password);
+        result.CheckErrors();
 
-        if (input.Role == "admin") await _userManager.AddToRoleAsync(user, input.Role);
+        var targetRole = input.Role == "admin" ? "admin" : "user";
+        (await _userManager.AddToRoleAsync(user, targetRole)).CheckErrors();
 
-        return MapToDto(user);
+        return await MapToDtoAsync(user);
     }
     public async Task<PublicProfileDTO> GetProfileAsync(Guid id)
     {
@@ -74,7 +76,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         }
         var user = await _userRepository.GetAsync(id);
 
-        return MapToDto(user);
+        return await MapToDtoAsync(user);
     }
 
     public async Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input)
@@ -97,7 +99,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
 
         await _userManager.UpdateAsync(user);
 
-        return MapToDto(user);
+        return await MapToDtoAsync(user);
     }
     public async Task UpdatePreferences(bool byMail, bool byScreen, bool weekly)
     {
@@ -170,12 +172,12 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         var result = await _userManager.UpdateAsync(user);
 
         var roles = await _userManager.GetRolesAsync(user);
-        await _userManager.RemoveFromRolesAsync(user, roles);
+        (await _userManager.RemoveFromRolesAsync(user, roles)).CheckErrors();
 
-        if (input?.Role == "admin")
-            await _userManager.AddToRoleAsync(user, input.Role);
+        var newRole = input?.Role == "admin" ? "admin" : "user";
+        (await _userManager.AddToRoleAsync(user, newRole)).CheckErrors();
 
-        return MapToDto(user);
+        return await MapToDtoAsync(user);
     }
     public async Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName)
     {
@@ -189,7 +191,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         if (user == null)
             throw new EntityNotFoundException(typeof(IdentityUser), userName);
 
-        return MapToDto(user);
+        return await MapToDtoAsync(user);
     }
     public async Task<PagedResultDto<PublicProfileDTO>> GetProfilesByUsernameAsync(SearchProfileDTO searchProfileDTO)
     {
@@ -210,10 +212,14 @@ public class ProfileAppService : ApplicationService, IProfileAppService
                 .Take(searchProfileDTO.PagingAndSorting.MaxResultCount)
                 .ToList();
 
+        var items = new List<PublicProfileDTO>();
+        foreach (var u in usersList)
+            items.Add(await MapToDtoAsync(u));
+
         return new PagedResultDto<PublicProfileDTO>
         {
             TotalCount = totalCount,
-            Items = usersList.Select(MapToDto).ToList()
+            Items = items
         };
     }
 
@@ -294,8 +300,9 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         };
     }
 
-    private static PublicProfileDTO MapToDto(IdentityUser user)
+    private async Task<PublicProfileDTO> MapToDtoAsync(IdentityUser user)
     {
+        var roles = await _userManager.GetRolesAsync(user);
         return new PublicProfileDTO
         {
             Id = user.Id,
@@ -307,6 +314,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             ByMail = user.GetProperty<bool>("NotificationByMail"),
             ByScreen = user.GetProperty<bool>("NotificationByScreen"),
             WeeklySummary = user.GetProperty<bool>("WeeklySummary"),
+            Role = roles.Contains("admin") ? "admin" : "user",
         };
     }
 }
