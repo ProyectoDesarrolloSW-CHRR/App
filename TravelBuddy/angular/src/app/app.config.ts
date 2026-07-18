@@ -35,6 +35,8 @@ function replaceAccountComponents() {
     replaceableComponents.add({
       key: 'Account.ManageProfileComponent',
       component: CustomManageProfileComponent,
+    });
+    replaceableComponents.add({
       key: eThemeLeptonXComponents.ApplicationLayout,
       component: CustomLayout,
     });
