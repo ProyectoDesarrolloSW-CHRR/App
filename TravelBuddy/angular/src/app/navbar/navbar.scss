@@ -72,6 +72,17 @@
     height: 18px;
 }
 
+.nav-link-admin a {
+    text-decoration: none;
+    color: #ffd97d;
+    height: 18px;
+    font-weight: 600;
+}
+
+.nav-link-admin:hover {
+    background: rgba(255, 217, 125, 0.15) !important;
+}
+
 .menu-btn {
     display: flex;
     align-items: center;

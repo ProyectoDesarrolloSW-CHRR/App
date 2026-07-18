@@ -35,6 +35,11 @@
                     Favourite List
                 </a>
             </li>
+            @if (isAdmin) {
+              <li class="nav-link-admin">
+                <a routerLink="/admin">⚙ Admin Panel</a>
+              </li>
+            }
         </ul>
     </div>
     <div class="navbar-right">
@@ -92,6 +97,11 @@
                     Favourite List
                 </a>
             </li>
+            @if (isAdmin) {
+              <li>
+                <a routerLink="/admin">⚙ Admin Panel</a>
+              </li>
+            }
         </ul>
     </div>
 </nav>

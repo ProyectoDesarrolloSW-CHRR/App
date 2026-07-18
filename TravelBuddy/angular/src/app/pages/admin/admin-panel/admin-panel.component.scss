@@ -1,0 +1,21 @@
+.tb-admin-panel-wrapper {
+  padding: 1.5rem;
+  min-height: calc(100vh - 70px); /* 70px = navbar */
+  display: flex;
+  flex-direction: column;
+
+  > .row {
+    flex: 1;
+    align-items: stretch;
+  }
+}
+
+.tb-admin-sidebar {
+  border-right: 1px solid #dee2e6;
+  padding-right: 1.5rem;
+}
+
+.tb-admin-content {
+  padding-left: 2rem;
+}
+

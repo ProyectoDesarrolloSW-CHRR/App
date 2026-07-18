@@ -34,7 +34,15 @@ export const APP_ROUTES: Routes = [
   {
     path: 'profiles',
     loadChildren: () => import('./pages/profiles/profiles.routes').then(c => c.PROFILES_ROUTES),
-  }
+  },
+  {
+    path: 'admin',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/admin/admin-panel/admin-panel.component').then(
+        c => c.AdminPanelComponent
+      ),
+  },
 ];
 
 export const appConfig: ApplicationConfig = {

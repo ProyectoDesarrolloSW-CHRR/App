@@ -41,3 +41,10 @@
 .card.min-h-400 {
     margin-bottom: 0 !important;
 }
+
+/* Override ABP/LeptonX body background */
+html,
+body {
+    background-color: #fff !important;
+    min-height: 100%;
+}
