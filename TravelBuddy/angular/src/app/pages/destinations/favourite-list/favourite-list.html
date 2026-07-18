@@ -1,5 +1,9 @@
 <main class="fav-destination-list">
-  <h2>Your favourite destinations</h2>
+  <h2 class="fav-destination-list-title">Your favourite destinations</h2>
+  @if (favList.length === 0 && !isLoading) {
+    <p class="fav-destination-msg">You have not any destination in your favourite list</p>
+  }
+
   <div class="fav-grid">
     @for (dest of favList; track $index) {
       <app-destination-card

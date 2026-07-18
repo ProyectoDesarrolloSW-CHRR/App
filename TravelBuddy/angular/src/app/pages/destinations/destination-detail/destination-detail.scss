@@ -4,3 +4,16 @@
   gap: 24px;
   padding: 24px;
 }
+
+.destination-comments-section-container {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .destination-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}
