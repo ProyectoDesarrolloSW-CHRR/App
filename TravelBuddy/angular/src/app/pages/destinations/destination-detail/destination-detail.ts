@@ -1,16 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO } from 'src/app/proxy/destinations';
-import { AuthService, ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationInfo } from '../destination-info/destination-info';
 import { DestinationComments } from '../destination-comments/destination-comments';
 import { AddCommentSection } from '../add-comment-section/add-comment-section';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
+import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
+import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 
 @Component({
   selector: 'app-destination-detail',
-  imports: [DestinationInfo, DestinationComments, AddCommentSection, Pagination],
+  imports: [DestinationInfo, DestinationComments, AddCommentSection, TravelExperiencesList ,Pagination],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
 })
@@ -27,16 +29,25 @@ export class DestinationDetail implements OnInit {
   user: any
   userCalification: CalificationResponseDTO | null = null
 
+  travelExperienceList: TravelExperienceDTO[] = [];
+  isLoadingTravelExperiences: boolean = false;
+  isLoadingComments: boolean = false;
+
   totalCount: number = 0;
   currentPage: number = 1;
   itemsPerPage: number = MAX_RESULT_COUNTS;
+
+  totalCountTE: number = 0;
+  currentPageTE: number = 1;
+  itemsPerPageTE: number = MAX_RESULT_COUNTS;
 
   constructor(
     private route: ActivatedRoute,
     private destinationService: DestinationService,
     private config: ConfigStateService,
     private authService: AuthService,
-    private calificationService: CalificationService
+    private calificationService: CalificationService,
+    private travelExperienceService: TravelExperienceService
   ) {}
 
   ngOnInit() {
@@ -59,8 +70,30 @@ export class DestinationDetail implements OnInit {
             this.loadCalifications()
             this.isInFavouriteList()
           })
+
+          this.getTravelExperiences(dest?.id ?? '');
         });
     });
+  }
+
+  getTravelExperiences(id: string): void {
+    const pagedRequest: PagedAndSortedResultRequestDto = {
+      skipCount: (this.currentPageTE - 1) * this.itemsPerPageTE,
+      maxResultCount: this.itemsPerPageTE
+    };
+
+    this.isLoadingTravelExperiences = true;
+    this.travelExperienceService
+      .getTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId(pagedRequest, id)
+      .subscribe(teList => {
+        this.travelExperienceList = teList?.items ?? [];
+        this.totalCountTE = teList?.totalCount ?? 0;
+      })
+      .add(() => this.isLoadingTravelExperiences = false);
+  }
+
+  onTravelExperiencePageChange(page: number) {
+    this.currentPageTE = page;
   }
 
   isInFavouriteList() {
@@ -88,6 +121,7 @@ export class DestinationDetail implements OnInit {
   }
 
   performLoadCalifications() {
+    this.isLoadingComments = true;
     this.califications = [];
     this.userCalification = null;
 
@@ -97,17 +131,15 @@ export class DestinationDetail implements OnInit {
         maxResultCount: this.itemsPerPage
       },
       destinationId: this.destination.id
-    }
+    };
 
     this.destinationService
       .getCalificationsByCalificationsRequestDTO(calificationRequest)
       .subscribe(async cals => {
         this.totalCount = cals?.totalCount ?? 0;
         for (const cal of cals?.items ?? []) {
-          const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName
-
-          cal.userName = username
-
+          const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName;
+          cal.userName = username;
           if (cal.calification.userId === this.user.id) {
             this.userCalification = cal;
             this.califications.unshift(cal);
@@ -115,7 +147,8 @@ export class DestinationDetail implements OnInit {
             this.califications.push(cal);
           }
         }
-      });
+      })
+      .add(() => this.isLoadingComments = false);
   }
 
   onPageChange(page: number) {

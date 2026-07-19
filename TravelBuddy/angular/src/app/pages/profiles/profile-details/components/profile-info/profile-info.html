@@ -1,0 +1,45 @@
+@if (user) {
+  <article class="profile-container">
+    <header class="profile-header">
+      <label
+        class="image-container"
+        [class.uploading]="uploading">
+        <img
+          class="profile-photo"
+          [src]="photoUrl"
+          [alt]="user.userName"
+        />
+        @if (user.id === currentUser?.id && !uploading) {
+          <div class="image-overlay">
+            <app-camera-icon
+              [size]="34"
+              [color]="'#fff'"
+              ></app-camera-icon>
+          </div>
+          <input
+            type="file"
+            accept="image/png,image/jpeg"
+            hidden
+            (change)="onFileSelected($event)"
+          />
+        }
+      </label>
+      <div class="profile-info-username-container">
+        <h2 class="profile-info-username">
+          {{"@" + user.userName }}
+        </h2>
+      </div>
+    </header>
+    <aside class="profile-info">
+      <div class="profile-info-name-container">
+        <p class="profile-info-name">{{user.name ?? "-" }} {{user.surname ?? '-'}}</p>
+      </div>
+      <p class="profile-info-email">{{ user.email ?? "-" }}</p>
+    </aside>
+    @if (error) {
+      <div class="error">
+        {{ error }}
+      </div>
+    }
+  </article>
+}

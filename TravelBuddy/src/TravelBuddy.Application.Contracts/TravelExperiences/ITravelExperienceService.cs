@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,10 +15,10 @@ namespace TravelBuddy.TravelExperiences
             CreateUpdateTravelExperienceDTO
     >
     {
-        public Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiencesByKeyword(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto,string keyWord);
+        public Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiences(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto, string? keyWord, Appreciation? appreciation);
         public Task<PagedResultDto<TravelExperienceDTO>> GetTravelExperiencesByDestinationId(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto,Guid destinationId);
         public Task<PagedResultDto<TravelExperienceDTO>> GetListForUser(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto, Guid userId);
 
-        public Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiencesByAppreciation(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto, Appreciation appreciation);
+
     }
 }

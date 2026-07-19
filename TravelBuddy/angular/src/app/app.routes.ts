@@ -34,6 +34,10 @@ export const APP_ROUTES: Routes = [
   {
     path: 'profiles',
     loadChildren: () => import('./pages/profiles/profiles.routes').then(c => c.PROFILES_ROUTES),
+  },
+  {
+    path: 'travel-experiences',
+    loadComponent: () => import('./pages/travel-experiences/travel-experiences').then(c => c.TravelExperiencesPage),
   }
 ];
 

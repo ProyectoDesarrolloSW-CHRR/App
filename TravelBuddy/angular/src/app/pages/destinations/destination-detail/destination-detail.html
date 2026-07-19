@@ -1,37 +1,55 @@
 <div class="destination-page">
 
-  <app-destination-info
-    [destination]="destination"
-    [isFavourite]="isFavourite"
-    (toggleFavourite)="onToggleFavourite()">
-  </app-destination-info>
-
-  <div class="destination-comments-section-container">
-    <app-destination-comments
-      [califications]="califications"
-      [userId]="user?.id"
-      [destinationApiId]="destination?.apiId"
-      (editCalification)="onEdit($event)"
-      (deleteCalification)="deleteCalification($event)">
-    </app-destination-comments>
-
-    @if (totalCount > itemsPerPage) {
-      <app-pagination
-        [totalItems]="totalCount"
-        [currentPage]="currentPage"
-        [itemsPerPage]="itemsPerPage"
-        (pageChange)="onPageChange($event)"
-      ></app-pagination>
-    }
+  <div class="destination-page-info">
+    <app-destination-info
+      [destination]="destination"
+      [isFavourite]="isFavourite"
+      (toggleFavourite)="onToggleFavourite()">
+    </app-destination-info>
+  
+    <div class="destination-comments-section-container">
+      <app-destination-comments
+        [califications]="califications"
+        [userId]="user?.id"
+        [destinationApiId]="destination?.apiId"
+        [isLoading]="isLoadingComments"
+        (editCalification)="onEdit($event)"
+        (deleteCalification)="deleteCalification($event)"
+      ></app-destination-comments>
+      @if (!isLoadingComments && totalCount > itemsPerPage) {
+        <app-pagination
+          [totalItems]="totalCount"
+          [currentPage]="currentPage"
+          [itemsPerPage]="itemsPerPage"
+          (pageChange)="onPageChange($event)"
+        ></app-pagination>
+      }
+    </div>
   </div>
 
-</div>
+  
+  <app-add-comment-section
+    [selectedRating]="selectedRating"
+    [comment]="comment"
+    [hasUserCalification]="hasUserCalification()"
+    (ratingChange)="onRatingSelected($event)"
+    (commentChange)="onCommentChange($event)"
+    (submitCalification)="createUpdateCalification()">
+  </app-add-comment-section>
 
-<app-add-comment-section
-  [selectedRating]="selectedRating"
-  [comment]="comment"
-  [hasUserCalification]="hasUserCalification()"
-  (ratingChange)="onRatingSelected($event)"
-  (commentChange)="onCommentChange($event)"
-  (submitCalification)="createUpdateCalification()">
-</app-add-comment-section>
+
+
+  <h2 class="travel-experiences-title">Travel Experiences</h2>
+    @if (isLoadingTravelExperiences) {
+      <span class="loader"></span>
+    } @else {
+      <app-travel-experiences-list
+        [travelExperienceList]="travelExperienceList"
+        [totalCount]="totalCountTE"
+        [currentPage]="currentPageTE"
+        [itemsPerPage]="itemsPerPageTE"
+        (pageChange)="onTravelExperiencePageChange($event)"
+      ></app-travel-experiences-list>
+    }
+
+</div>

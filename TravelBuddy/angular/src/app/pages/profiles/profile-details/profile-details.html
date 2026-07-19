@@ -1,52 +1,18 @@
 <div class="profile-details-page">
-  @if (user) {
-    <article class="profile-container">
-    
-      <header class="profile-header">
-        <img
-          class="profile-photo"
-          [src]="photoUrl"
-          alt="Profile photo"
-        />
-    
-        @if (user.id === currentUser.id) {
-          <label class="upload-btn">
-            Cambiar foto
-            <input
-              type="file"
-              accept="image/png,image/jpeg"
-              hidden
-              (change)="onFileSelected($event)"
-            />
-          </label>
-        }
-      </header>
-    
-      <aside class="profile-info">
-        <h2>{{ user.userName }}</h2>
-        <p>Name: {{ user.name ?? "-" }}</p>
-        <p>Surname: {{ user.surname ?? "-" }}</p>
-        <p>Email: {{ user.email ?? "-" }}</p>
-    
-        <div class="preferences">
-          <span>📧Receive Notifications by Email: {{ user.byMail ? 'Yes' : 'No' }}</span>
-          <span>🖥 Receive Notifications by Screen: {{ user.byScreen ? 'Yes' : 'No' }}</span>
-          <span>🗓 Get a Weekly Summary: {{ user.weeklySummary ? 'Yes' : 'No' }}</span>
-        </div>
-      </aside>
-    
-      @if (uploading) {
-        <div class="loading">
-          Uploading image...
-        </div>
-      }
-    
-      @if (error) {
-        <div class="error">
-          {{ error }}
-        </div>
-      
-      }
-    </article>
-  }
+  <app-profile-info
+    [user]="user"
+    [photoUrl]="photoUrl"
+    [uploading]="uploading"
+    [error]="error"
+    [currentUser]="currentUser"
+    (fileSelected)="onFileSelected($event)"
+  ></app-profile-info>
+
+  <app-travel-experiences-list
+    [travelExperienceList]="travelExperienceList"
+    [totalCount]="totalCount"
+    [currentPage]="currentPage"
+    [itemsPerPage]="itemsPerPage"
+    (pageChange)="onPageChange($event)"
+  ></app-travel-experiences-list>
 </div>

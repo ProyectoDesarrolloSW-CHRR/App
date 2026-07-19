@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { NavMenuIcon } from '../shared/icons/nav-menu-icon/nav-menu-icon';
-import { ProfileIcon } from '../shared/icons/profile-icon/profile-icon';
 import { AddToFavListIcon } from '../shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';
 import { SearchIcon } from '../shared/icons/search-icon/search-icon';
 import { HomeIcon } from '../shared/icons/home-icon/home-icon';
@@ -10,7 +9,7 @@ import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-navbar',
-  imports: [NavMenuIcon, HomeIcon, SearchIcon, ProfileIcon, AddToFavListIcon],
+  imports: [NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })

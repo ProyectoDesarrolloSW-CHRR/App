@@ -1,14 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { ProfileService, PublicProfileDTO } from 'src/app/proxy/profiles';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { environment } from 'src/environments/environment';
-import { AuthService, ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
+import { ProfileInfo } from './components/profile-info/profile-info';
+import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
 
 @Component({
   selector: 'app-profile-details',
-  imports: [CommonModule],
+  imports: [CommonModule, ProfileInfo, TravelExperiencesList],
   templateUrl: './profile-details.html',
   styleUrls: ['./profile-details.scss'],
 })
@@ -19,34 +21,59 @@ export class ProfileDetails implements OnInit {
   uploading = false;
   error?: string;
 
+  travelExperienceList: TravelExperienceDTO[] = [];
+
+  currentPage: number = 1;
+  itemsPerPage: number = 5;
+  totalCount: number = 0;
+
   currentUser: any;
 
   constructor(
     private config: ConfigStateService,
     private authService: AuthService,
-    private route: ActivatedRoute,
     private profileService: ProfileService,
+    private travelExperienceService: TravelExperienceService,
     private http: HttpClient
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.currentUser = this.config.getOne("currentUser")
 
     if (!this.currentUser) this.authService.navigateToLogin()
 
-    this.route.params.subscribe(params => {
-      const userName = params['userName'];
+    this.getProfile();
+    this.getTravelExperiences();
+  }
 
-      this.profileService.getProfileByUserName(userName).subscribe({
-        next: user => {
-          this.user = user;
-          this.photoUrl = user.profilePhoto
-            ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
-            : 'assets/images/default-avatar.png';
-        },
-        error: () => this.error = 'profile cannot be loaded'
-      });
+  getProfile(): void {
+    this.profileService.getProfileByUserName(this?.currentUser.userName ?? '').subscribe({
+      next: user => {
+        this.user = user;
+        this.photoUrl = user.profilePhoto
+          ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
+          : 'assets/images/default-avatar.png';
+      },
+      error: () => this.error = 'profile cannot be loaded'
     });
+  }
+
+  getTravelExperiences(): void {
+    const pagedRequest: PagedAndSortedResultRequestDto = {
+      skipCount: (this.currentPage - 1) * this.itemsPerPage,
+      maxResultCount: this.itemsPerPage
+    }
+
+    this.travelExperienceService
+      .getListForUserByPagedAndSortedResultRequestDtoAndUserId(pagedRequest, this.currentUser.id).subscribe(teList => {
+        this.travelExperienceList = teList?.items ?? [];
+        this.totalCount = teList?.totalCount ?? 0
+      });
+  }
+
+  onPageChange(page: number) {
+    this.currentPage = page;
+    this.getTravelExperiences();
   }
 
   onFileSelected(event: Event): void {
