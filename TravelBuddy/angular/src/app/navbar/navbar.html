@@ -57,14 +57,33 @@
             [class.show]="accountDropdown">
             <ul>
                 <li>
+                    <a href="profiles/{{username}}">
+                        <app-profile-icon
+                            [size]="18"
+                            [color]="'#444'"
+                            [strokeWidth]="2"
+                        ></app-profile-icon>
+                            <span>Profile</span>
+                    </a>
+                </li>
+                <li>
                     <a href="/account/manage">
-                        Account
+                        <app-settings-icon
+                            [size]="18"
+                            [color]="'#444'"
+                        ></app-settings-icon>
+                            <span>Account</span>
                     </a>
                 </li>
                 <li>
                     <button
                     (click)="logout()">
-                        Log out
+                        <app-logout-icon
+                            [size]="18"
+                            [stroke]="'#f00'"
+                            [strokeWidth]="2"
+                        ></app-logout-icon>
+                            <span>Log out</span>
                     </button>
                 </li>
             </ul>

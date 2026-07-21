@@ -158,31 +158,51 @@
     padding: 0;
 }
 
-.account-dropdown li {
-    width: 100%;
-}
-
-.account-dropdown a,
-.account-dropdown button {
+.account-dropdown li a, .account-dropdown li button {
     width: 100%;
     padding: .5rem .7rem;
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
     border: none;
     background: #f4f4f4;
     color: #444;
-    text-align: left;
-    text-decoration: none;
-    text-align: center;
     cursor: pointer;
     transition: .2s;
 }
 
-.account-dropdown a:hover,
-.account-dropdown button:hover {
+.account-dropdown li a {
+    text-decoration: none;
+}
+
+.account-dropdown li span, .account-dropdown li button {
+    flex: 1;
+    text-align: center;
+    color: #444;
+}
+
+.account-dropdown li a:hover, .account-dropdown li button:hover {
     background: #e4e4e4;
 }
 
-@media (min-width:768px) {
+.account-dropdown li button span {
+    color: #f00;
+}
+
+.account-dropdown li:last-child:hover button {
+    background-color: #f00;
+}
+
+.account-dropdown li:last-child:hover button span {
+    color: #fff;
+}
+
+.account-dropdown li:last-child:hover button ::ng-deep app-logout-icon svg {
+    stroke: #fff;
+}
+
+@media (min-width: 900px) {
     .navbar {
         padding: 0 4rem;
     }

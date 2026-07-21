@@ -6,10 +6,13 @@ import { HomeIcon } from '../shared/icons/home-icon/home-icon';
 import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { ProfileService } from '../proxy/profiles';
 import { environment } from 'src/environments/environment';
+import { ProfileIcon } from '../shared/icons/profile-icon/profile-icon';
+import { SettingsIcon } from '../shared/icons/settings-icon/settings-icon';
+import { LogoutIcon } from '../shared/icons/logout-icon/logout-icon';
 
 @Component({
   selector: 'app-navbar',
-  imports: [NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon],
+  imports: [NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
