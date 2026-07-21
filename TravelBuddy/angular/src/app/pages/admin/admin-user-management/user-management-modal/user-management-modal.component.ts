@@ -1,0 +1,76 @@
+import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { ToasterService } from '@abp/ng.theme.shared';
+import { ProfileService } from 'src/app/proxy/profiles/profile.service';
+import { finalize } from 'rxjs/operators';
+import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
+
+@Component({
+  selector: 'app-user-management-modal',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, CloseIcon],
+  templateUrl: './user-management-modal.component.html',
+  styleUrls: ['./user-management-modal.component.scss']
+})
+export class UserManagementModalComponent {
+  @Input() showModal = false;
+  @Output() closeModalEvent = new EventEmitter<void>();
+  @Output() userCreated = new EventEmitter<void>();
+
+  createForm: FormGroup;
+  isCreating = false;
+
+  constructor(
+    private profileService: ProfileService,
+    private fb: FormBuilder,
+    private toasterService: ToasterService
+  ) {
+    this.createForm = this.fb.group({
+      userName: ['', [Validators.required, Validators.minLength(3)]],
+      name: ['', Validators.required],
+      surname: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      role: ['user', Validators.required],
+    });
+  }
+
+  closeModal(): void {
+    this.closeModalEvent.emit();
+  }
+
+  onSubmitCreate(): void {
+    if (this.createForm.invalid) return;
+    this.isCreating = true;
+
+    const value = this.createForm.value;
+    this.profileService
+      .create({
+        userName: value.userName,
+        name: value.name,
+        surname: value.surname,
+        email: value.email,
+        password: value.password,
+        role: value.role,
+      })
+      .pipe(finalize(() => (this.isCreating = false)))
+      .subscribe({
+        next: (created) => {
+          this.toasterService.success(
+            `User "${created.userName}" created successfully`
+          );
+          this.userCreated.emit();
+          this.closeModal();
+          this.createForm.reset({ role: 'user' });
+        },
+        error: (err) => {
+          const msg =
+            err?.error?.error?.message ||
+            err?.error?.message ||
+            'Error creating user';
+          this.toasterService.error(msg);
+        },
+      });
+  }
+}

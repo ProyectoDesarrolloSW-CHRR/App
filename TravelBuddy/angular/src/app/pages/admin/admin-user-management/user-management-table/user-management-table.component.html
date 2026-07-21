@@ -1,0 +1,72 @@
+<div class="tb-user-management">
+  <div class="tb-um-toolbar">
+    <button
+      type="button"
+      id="btn-new-user"
+      class="tb-btn-primary"
+      (click)="openModal()">
+        <app-plus-icon
+          [size]="16"
+          [stroke]="'#fff'"
+          [strokeWidth]="2"
+        ></app-plus-icon>
+        New User
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="tb-loading-state">
+      <span class="tb-spinner" role="status"></span>
+      <span>Loading users…</span>
+    </div>
+  } @else if (users.length === 0) {
+    <p class="tb-empty-state">No users found.</p>
+  } @else {
+    <div class="tb-table-wrapper">
+      <table class="tb-table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr>
+              <td>{{ user.userName }}</td>
+              <td>{{ user.name }} {{ user.surname }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span
+                  class="tb-role-badge"
+                  [class.tb-role-admin]="user.role === 'admin'"
+                  [class.tb-role-user]="user.role !== 'admin'">
+                  {{ user.role ?? 'user' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (totalCount > itemsPerPage) {
+      <div class="tb-pagination-container">
+        <app-pagination
+          [totalItems]="totalCount"
+          [itemsPerPage]="itemsPerPage"
+          [currentPage]="currentPage"
+          (pageChange)="onPageChange($event)">
+        </app-pagination>
+      </div>
+    }
+  }
+</div>
+
+<app-user-management-modal
+  [showModal]="showModal"
+  (closeModalEvent)="showModal = false"
+  (userCreated)="loadUsers()">
+</app-user-management-modal>

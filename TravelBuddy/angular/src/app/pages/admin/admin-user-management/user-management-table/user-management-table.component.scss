@@ -1,0 +1,128 @@
+$primary: #2d79bb;
+$primary-hover: #24659e;
+$primary-disabled: #6c93b5;
+$secondary: #6c757d;
+$border-color: #dee2e6;
+$bg-light: #f8f9fa;
+$text-muted: #6c757d;
+
+.tb-um-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.tb-btn-primary {
+  min-width: 120px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background-color: $primary;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s;
+
+  app-plus-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    background-color: $primary-disabled;
+    cursor: not-allowed;
+  }
+}
+
+.tb-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 0.2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: tb-spin 0.6s linear infinite;
+}
+
+@keyframes tb-spin {
+  to { transform: rotate(360deg); }
+}
+
+.tb-loading-state {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $text-muted;
+  padding: 2rem 0;
+}
+
+.tb-empty-state {
+  color: $text-muted;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.tb-table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid $border-color;
+}
+
+.tb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  thead {
+    background-color: $bg-light;
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #495057;
+      border-bottom: 2px solid $border-color;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background-color 0.15s;
+      &:hover { background-color: #f1f6fb; }
+      &:not(:last-child) td { border-bottom: 1px solid $border-color; }
+    }
+    td {
+      padding: 0.7rem 1rem;
+      color: #343a40;
+      vertical-align: middle;
+    }
+  }
+}
+
+.tb-role-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tb-role-admin { background-color: #fff3cd; color: #856404; }
+.tb-role-user { background-color: #d1e7dd; color: #0a3622; }
+.tb-user-management { padding: 0.5rem 0; }
+
+.tb-pagination-container {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
