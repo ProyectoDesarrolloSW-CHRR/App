@@ -26,7 +26,6 @@ export interface DetailedTravelExperienceList {
 export class TravelExperiencesList implements OnChanges {
   @Input() travelExperienceList: TravelExperienceDTO[] = [];
   @Input() totalCount: number = 0;
-  @Input() isLoading: boolean = false;
   @Input() currentPage: number = 1;
   @Input() itemsPerPage: number = 5;
 
@@ -42,7 +41,6 @@ export class TravelExperiencesList implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['travelExperienceList']) {
       this.detailedTravelExperienceList = [];
-      this.isLoading = true;
       this.travelExperienceList.forEach(te => {
         forkJoin({
           dest: this.destinationService.get(te?.destinationId ?? ''),
@@ -59,7 +57,7 @@ export class TravelExperiencesList implements OnChanges {
             photoUrl: photoUrl,
             currentImagePage: 1
           });
-        }).add(() => this.isLoading = false)
+        })
       })
     }
   }

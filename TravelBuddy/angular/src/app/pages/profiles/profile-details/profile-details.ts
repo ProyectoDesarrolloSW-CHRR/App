@@ -7,6 +7,7 @@ import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from 
 import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 import { ProfileInfo } from './components/profile-info/profile-info';
 import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-profile-details',
@@ -22,6 +23,7 @@ export class ProfileDetails implements OnInit {
   error?: string;
 
   travelExperienceList: TravelExperienceDTO[] = [];
+  isLoadingTravelExperiences: boolean = false;
 
   currentPage: number = 1;
   itemsPerPage: number = 5;
@@ -34,6 +36,7 @@ export class ProfileDetails implements OnInit {
     private authService: AuthService,
     private profileService: ProfileService,
     private travelExperienceService: TravelExperienceService,
+    private route: ActivatedRoute,
     private http: HttpClient
   ) { }
 
@@ -42,12 +45,15 @@ export class ProfileDetails implements OnInit {
 
     if (!this.currentUser) this.authService.navigateToLogin()
 
-    this.getProfile();
-    this.getTravelExperiences();
+    this.route.paramMap.subscribe(params => {
+      const userName = params.get('userName') ?? '';
+
+      this.getUserInformation(userName);
+    });
   }
 
-  getProfile(): void {
-    this.profileService.getProfileByUserName(this?.currentUser.userName ?? '').subscribe({
+  getUserInformation(username: string): void {
+    this.profileService.getProfileByUserName(username).subscribe({
       next: user => {
         this.user = user;
         this.photoUrl = user.profilePhoto
@@ -55,7 +61,7 @@ export class ProfileDetails implements OnInit {
           : 'assets/images/default-avatar.png';
       },
       error: () => this.error = 'profile cannot be loaded'
-    });
+    }).add(() => this.getTravelExperiences());
   }
 
   getTravelExperiences(): void {
@@ -63,12 +69,14 @@ export class ProfileDetails implements OnInit {
       skipCount: (this.currentPage - 1) * this.itemsPerPage,
       maxResultCount: this.itemsPerPage
     }
+    
+    this.isLoadingTravelExperiences = true;
 
     this.travelExperienceService
-      .getListForUserByPagedAndSortedResultRequestDtoAndUserId(pagedRequest, this.currentUser.id).subscribe(teList => {
+      .getListForUserByPagedAndSortedResultRequestDtoAndUserId(pagedRequest, this.user?.id ?? '').subscribe(teList => {
         this.travelExperienceList = teList?.items ?? [];
         this.totalCount = teList?.totalCount ?? 0
-      });
+      }).add(() => this.isLoadingTravelExperiences = false);
   }
 
   onPageChange(page: number) {

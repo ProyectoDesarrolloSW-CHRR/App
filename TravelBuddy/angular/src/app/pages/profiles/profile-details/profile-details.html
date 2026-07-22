@@ -8,11 +8,21 @@
     (fileSelected)="onFileSelected($event)"
   ></app-profile-info>
 
-  <app-travel-experiences-list
-    [travelExperienceList]="travelExperienceList"
-    [totalCount]="totalCount"
-    [currentPage]="currentPage"
-    [itemsPerPage]="itemsPerPage"
-    (pageChange)="onPageChange($event)"
-  ></app-travel-experiences-list>
+  @if (isLoadingTravelExperiences) {
+    <span class="loader"></span>
+  }
+
+  @if (travelExperienceList.length > 0) {
+    <app-travel-experiences-list
+      [travelExperienceList]="travelExperienceList"
+      [totalCount]="totalCount"
+      [currentPage]="currentPage"
+      [itemsPerPage]="itemsPerPage"
+      (pageChange)="onPageChange($event)"
+    ></app-travel-experiences-list>
+  }
+
+  @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
+    <p class="no-travel-experiences-message">This user doesn't have any travel experiences yet.</p>
+  }
 </div>
