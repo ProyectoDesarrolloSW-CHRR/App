@@ -16,6 +16,7 @@ export class DestinationComments {
   @Input() califications: CalificationResponseDTO[] = [];
   @Input() userId: string = '';
   @Input() destinationApiId!: number;
+  @Input() isLoading: boolean = false;
 
   @Output() editCalification = new EventEmitter<any>();
   @Output() deleteCalification = new EventEmitter<string>();

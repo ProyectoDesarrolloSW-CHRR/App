@@ -1,6 +1,9 @@
 <h3>Comments</h3>
 <section class="destination-comments">
-  @if (califications.length === 0) {
+  @if (isLoading) {
+    <span class="loader"></span>
+  }
+  @if (!isLoading && califications.length === 0) {
     <p class="destination-comments-msg">There are not califications for this destination</p>
   }
   @for (cal of califications; track $index) {

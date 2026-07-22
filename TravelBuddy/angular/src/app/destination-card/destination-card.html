@@ -8,7 +8,7 @@
       <h2>{{ city.name }}</h2>
       <h3>{{ city.country }}</h3>
       <div class="destination-rating">
-        <app-star-rating [rating]="city.avgCalification"></app-star-rating>
+        <app-star-rating [rating]="city.avgCalification ?? 0"></app-star-rating>
         <p>({{ city.countCalifications }})</p>
       </div>
       <p>

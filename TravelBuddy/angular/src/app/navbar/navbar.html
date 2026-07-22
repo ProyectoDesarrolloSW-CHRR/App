@@ -10,28 +10,46 @@
         </button>
         <ul class="nav-links">
             <li>
-                <app-home-icon
-                    [size]="16"
-                    [fill]="'#fff'">
-                </app-home-icon>
-                <a href="/">Home</a>
+                <a href="/">
+                    <app-home-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [fill]="'#fff'">
+                    </app-home-icon>
+                    Home
+                </a>
             </li>
             <li>
-                <app-search-icon
-                    [size]="16"
-                    [stroke]="'#fff'"
-                    [strokeWidth]="2">
-                </app-search-icon>
-                <a href="/profiles">Profiles</a>
+                <a href="/profiles">
+                    <app-search-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [stroke]="'#fff'"
+                        [strokeWidth]="2">
+                    </app-search-icon>
+                    Profiles
+                </a>
             </li>
             <li>
-                <app-add-to-fav-list-icon
-                    [size]="16"
-                    [color]="'#fff'"
-                    [strokeWidth]="2"
-                    [fill]="'#fff'">
-                </app-add-to-fav-list-icon>
+                <a href="/travel-experiences">
+                    <app-search-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [stroke]="'#fff'"
+                        [strokeWidth]="2">
+                    </app-search-icon>
+                    Travel Experiences
+                </a>
+            </li>
+            <li>
                 <a href="/destinations/favourite-list">
+                    <app-add-to-fav-list-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [color]="'#fff'"
+                        [strokeWidth]="2"
+                        [fill]="'#fff'">
+                    </app-add-to-fav-list-icon>
                     Favourite List
                 </a>
             </li>
@@ -49,14 +67,33 @@
             [class.show]="accountDropdown">
             <ul>
                 <li>
+                    <a href="profiles/{{username}}">
+                        <app-profile-icon
+                            [size]="18"
+                            [color]="'#444'"
+                            [strokeWidth]="2"
+                        ></app-profile-icon>
+                            <span>Profile</span>
+                    </a>
+                </li>
+                <li>
                     <a href="/account/manage">
-                        Account
+                        <app-settings-icon
+                            [size]="18"
+                            [color]="'#444'"
+                        ></app-settings-icon>
+                            <span>Account</span>
                     </a>
                 </li>
                 <li>
                     <button
                     (click)="logout()">
-                        Log out
+                        <app-logout-icon
+                            [size]="18"
+                            [stroke]="'#f00'"
+                            [strokeWidth]="2"
+                        ></app-logout-icon>
+                            <span>Log out</span>
                     </button>
                 </li>
             </ul>
@@ -67,28 +104,46 @@
         [class.show]="mobileMenuOpen">
         <ul>
             <li>
-                <app-home-icon
-                    [size]="16"
-                    [fill]="'#fff'">
-                </app-home-icon>
-                <a href="/">Home</a>
+                <a href="/">
+                    <app-home-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [fill]="'#fff'">
+                    </app-home-icon>
+                    Home
+                </a>
             </li>
             <li>
-                <app-search-icon
-                    [size]="16"
-                    [stroke]="'#fff'"
-                    [strokeWidth]="2">
-                </app-search-icon>
-                <a href="/profiles">Profiles</a>
+                <a href="/profiles">
+                    <app-search-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [stroke]="'#fff'"
+                        [strokeWidth]="2">
+                    </app-search-icon>
+                    Profiles
+                </a>
             </li>
             <li>
-                <app-add-to-fav-list-icon
-                    [size]="16"
-                    [color]="'#fff'"
-                    [strokeWidth]="2"
-                    [fill]="'#fff'">
-                </app-add-to-fav-list-icon>
+                <a href="/travel-experiences">
+                    <app-search-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [stroke]="'#fff'"
+                        [strokeWidth]="2">
+                    </app-search-icon>
+                    Travel Experiences
+                </a>
+            </li>
+            <li>
                 <a href="/destinations/favourite-list">
+                    <app-add-to-fav-list-icon
+                        class="nav-icon"
+                        [size]="16"
+                        [color]="'#fff'"
+                        [strokeWidth]="2"
+                        [fill]="'#fff'">
+                    </app-add-to-fav-list-icon>
                     Favourite List
                 </a>
             </li>

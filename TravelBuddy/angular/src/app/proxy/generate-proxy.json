@@ -5275,7 +5275,7 @@
               "name": "ITravelExperienceService",
               "methods": [
                 {
-                  "name": "FilterTravelExperiencesByKeyword",
+                  "name": "FilterTravelExperiences",
                   "parametersOnMethod": [
                     {
                       "name": "pagedAndSortedResultRequestDto",
@@ -5290,6 +5290,14 @@
                       "typeAsString": "System.String, System.Private.CoreLib",
                       "type": "System.String",
                       "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "appreciation",
+                      "typeAsString": "System.Nullable`1[[TravelBuddy.TravelExperiences.Appreciation, TravelBuddy.Domain.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib",
+                      "type": "TravelBuddy.TravelExperiences.Appreciation?",
+                      "typeSimple": "enum?",
                       "isOptional": false,
                       "defaultValue": null
                     }
@@ -5340,31 +5348,6 @@
                       "typeAsString": "System.Guid, System.Private.CoreLib",
                       "type": "System.Guid",
                       "typeSimple": "string",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
-                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
-                  }
-                },
-                {
-                  "name": "FilterTravelExperiencesByAppreciation",
-                  "parametersOnMethod": [
-                    {
-                      "name": "pagedAndSortedResultRequestDto",
-                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
-                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                      "isOptional": false,
-                      "defaultValue": null
-                    },
-                    {
-                      "name": "appreciation",
-                      "typeAsString": "TravelBuddy.TravelExperiences.Appreciation, TravelBuddy.Domain.Shared",
-                      "type": "TravelBuddy.TravelExperiences.Appreciation",
-                      "typeSimple": "enum",
                       "isOptional": false,
                       "defaultValue": null
                     }
@@ -5700,11 +5683,11 @@
               "allowAnonymous": null,
               "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<TravelBuddy.TravelExperiences.TravelExperienceDTO,System.Guid,TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO>"
             },
-            "FilterTravelExperiencesByKeywordByPagedAndSortedResultRequestDtoAndKeyWord": {
-              "uniqueName": "FilterTravelExperiencesByKeywordByPagedAndSortedResultRequestDtoAndKeyWord",
-              "name": "FilterTravelExperiencesByKeyword",
+            "FilterTravelExperiencesByPagedAndSortedResultRequestDtoAndKeyWordAndAppreciation": {
+              "uniqueName": "FilterTravelExperiencesByPagedAndSortedResultRequestDtoAndKeyWordAndAppreciation",
+              "name": "FilterTravelExperiences",
               "httpMethod": "POST",
-              "url": "api/app/travel-experience/filter-travel-experiences-by-keyword",
+              "url": "api/app/travel-experience/filter-travel-experiences",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
@@ -5720,6 +5703,14 @@
                   "typeAsString": "System.String, System.Private.CoreLib",
                   "type": "System.String",
                   "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "appreciation",
+                  "typeAsString": "System.Nullable`1[[TravelBuddy.TravelExperiences.Appreciation, TravelBuddy.Domain.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib",
+                  "type": "TravelBuddy.TravelExperiences.Appreciation?",
+                  "typeSimple": "enum?",
                   "isOptional": false,
                   "defaultValue": null
                 }
@@ -5740,6 +5731,18 @@
                 {
                   "nameOnMethod": "keyWord",
                   "name": "keyWord",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "appreciation",
+                  "name": "appreciation",
                   "jsonName": null,
                   "type": "System.String",
                   "typeSimple": "string",
@@ -5909,63 +5912,6 @@
                   "defaultValue": null,
                   "constraintTypes": [],
                   "bindingSourceId": "Path",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>",
-                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.TravelExperiences.TravelExperienceDTO>"
-              },
-              "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
-            },
-            "FilterTravelExperiencesByAppreciationByPagedAndSortedResultRequestDtoAndAppreciation": {
-              "uniqueName": "FilterTravelExperiencesByAppreciationByPagedAndSortedResultRequestDtoAndAppreciation",
-              "name": "FilterTravelExperiencesByAppreciation",
-              "httpMethod": "POST",
-              "url": "api/app/travel-experience/filter-travel-experiences-by-appreciation",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "pagedAndSortedResultRequestDto",
-                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
-                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                  "isOptional": false,
-                  "defaultValue": null
-                },
-                {
-                  "name": "appreciation",
-                  "typeAsString": "TravelBuddy.TravelExperiences.Appreciation, TravelBuddy.Domain.Shared",
-                  "type": "TravelBuddy.TravelExperiences.Appreciation",
-                  "typeSimple": "enum",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
-                  "name": "pagedAndSortedResultRequestDto",
-                  "jsonName": null,
-                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                },
-                {
-                  "nameOnMethod": "appreciation",
-                  "name": "appreciation",
-                  "jsonName": null,
-                  "type": "System.String",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
                   "descriptorName": ""
                 }
               ],
@@ -8821,6 +8767,41 @@
       "enumValues": null,
       "genericArguments": null,
       "properties": []
+    },
+    "System.Nullable<T0>": {
+      "baseType": "System.ValueType",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": [
+        "T"
+      ],
+      "properties": [
+        {
+          "name": "HasValue",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Value",
+          "jsonName": null,
+          "type": "T",
+          "typeSimple": "T",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
     },
     "TravelBuddy.Destinations.CalificationDTO": {
       "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
