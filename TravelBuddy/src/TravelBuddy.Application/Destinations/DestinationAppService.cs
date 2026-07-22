@@ -191,6 +191,7 @@ namespace TravelBuddy.Destinations
                     var avgRating = await _calificationService.GetAvgCalification(existing.Id);
                     var countCalifications = await _calificationService.GetCalificationsCount(existing.Id);
 
+                    destination.Id = existing.Id;
                     destination.AvgCalification = avgRating;
                     destination.countCalifications = countCalifications;
                 }

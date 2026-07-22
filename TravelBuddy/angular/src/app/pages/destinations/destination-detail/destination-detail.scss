@@ -1,8 +1,19 @@
 .destination-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-page-info {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 24px;
   padding: 24px;
+}
+
+.travel-experiences-title {
+  color: #444;
+  font-size: 24px;
+  padding: 10px;
 }
 
 .destination-comments-section-container {
@@ -10,10 +21,23 @@
 }
 
 @media (max-width: 768px) {
-  .destination-page {
+  .destination-page-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
   }
+}
+
+.no-travel-experiences-message {
+  color: #888;
+  font-size: 16px;
+  text-align: center;
+  padding: 40px 24px;
+  font-style: italic;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  margin: 0 24px 24px;
+  margin-bottom: 50px;
+  background-color: #fafafa;
 }

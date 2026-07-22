@@ -43,6 +43,10 @@ export const APP_ROUTES: Routes = [
         c => c.AdminPanelComponent
       ),
   },
+  {
+    path: 'travel-experiences',
+    loadComponent: () => import('./pages/travel-experiences/travel-experiences').then(c => c.TravelExperiencesPage),
+  }
 ];
 
 export const appConfig: ApplicationConfig = {

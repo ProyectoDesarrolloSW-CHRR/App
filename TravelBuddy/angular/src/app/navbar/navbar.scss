@@ -28,14 +28,21 @@
     gap: 2.5rem;
 }
 
-.nav-links li,
+.nav-icon {
+    display: flex;
+    place-items: center;
+}
+
+.nav-links a,
 .nav-division-link {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 10px;
+    padding: 20px;
     border-radius: 6px;
     transition: .25s;
+    text-decoration: none;
+    color: #fff;
 }
 
 .nav-division-link {
@@ -45,7 +52,7 @@
     border: none;
 }
 
-.nav-links li:hover {
+.nav-links a:hover {
     background: #7598c2;
     cursor: pointer;
 }
@@ -72,15 +79,8 @@
     height: 18px;
 }
 
-.nav-link-admin a {
-    text-decoration: none;
+.nav-link-admin a, .mobile-menu .nav-link-admin a {
     color: #ffd97d;
-    height: 18px;
-    font-weight: 600;
-}
-
-.nav-link-admin:hover {
-    background: rgba(255, 217, 125, 0.15) !important;
 }
 
 .menu-btn {
@@ -117,22 +117,18 @@
     padding: 0;
 }
 
-.mobile-menu li {
+.mobile-menu a {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: .5rem;
     padding: 1rem;
-}
-
-.mobile-menu li:hover {
-    background: #7598c2;
-}
-
-.mobile-menu a {
     color: #fff;
     text-decoration: none;
-    height: 18px;
+}
+
+.mobile-menu a:hover {
+    background: #7598c2;
 }
 
 .account-dropdown {
@@ -169,31 +165,51 @@
     padding: 0;
 }
 
-.account-dropdown li {
-    width: 100%;
-}
-
-.account-dropdown a,
-.account-dropdown button {
+.account-dropdown li a, .account-dropdown li button {
     width: 100%;
     padding: .5rem .7rem;
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
     border: none;
     background: #f4f4f4;
     color: #444;
-    text-align: left;
-    text-decoration: none;
-    text-align: center;
     cursor: pointer;
     transition: .2s;
 }
 
-.account-dropdown a:hover,
-.account-dropdown button:hover {
+.account-dropdown li a {
+    text-decoration: none;
+}
+
+.account-dropdown li span, .account-dropdown li button {
+    flex: 1;
+    text-align: center;
+    color: #444;
+}
+
+.account-dropdown li a:hover, .account-dropdown li button:hover {
     background: #e4e4e4;
 }
 
-@media (min-width:768px) {
+.account-dropdown li button span {
+    color: #f00;
+}
+
+.account-dropdown li:last-child:hover button {
+    background-color: #f00;
+}
+
+.account-dropdown li:last-child:hover button span {
+    color: #fff;
+}
+
+.account-dropdown li:last-child:hover button ::ng-deep app-logout-icon svg {
+    stroke: #fff;
+}
+
+@media (min-width: 900px) {
     .navbar {
         padding: 0 4rem;
     }
