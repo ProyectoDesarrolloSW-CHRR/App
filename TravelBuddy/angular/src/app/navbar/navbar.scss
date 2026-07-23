@@ -38,7 +38,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 10px;
+    padding: 20px;
     border-radius: 6px;
     transition: .25s;
     text-decoration: none;
@@ -71,6 +71,16 @@
 
 .nav-division-link:hover {
     cursor: pointer;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    height: 18px;
+}
+
+.nav-link-admin a, .mobile-menu .nav-link-admin a {
+    color: #ffd97d;
 }
 
 .menu-btn {

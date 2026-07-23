@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -19,7 +19,6 @@ namespace TravelBuddy.Profiles
         public string Name { get; set; }
         [Required]
         public string Surname { get; set; }
-        [Required]
-        public string Role { get; set; }
+        public string Role { get; set; } = "user";
     }
 }

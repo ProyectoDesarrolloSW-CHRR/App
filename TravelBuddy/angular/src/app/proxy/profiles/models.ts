@@ -19,7 +19,7 @@ export interface CreateProfileDTO {
   password: string;
   name: string;
   surname: string;
-  role: string;
+  role?: string;
 }
 
 export interface PublicProfileDTO extends EntityDto<string> {
@@ -31,6 +31,7 @@ export interface PublicProfileDTO extends EntityDto<string> {
   byMail: boolean;
   byScreen: boolean;
   weeklySummary: boolean;
+  role?: string;
 }
 
 export interface SearchProfileDTO {

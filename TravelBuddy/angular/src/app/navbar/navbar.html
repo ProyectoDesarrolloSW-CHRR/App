@@ -53,6 +53,18 @@
                     Favourite List
                 </a>
             </li>
+            @if (isAdmin) {
+                <li class="nav-link-admin">
+                    <a href="/admin">
+                        <app-settings-icon
+                            class="nav-icon"
+                            [size]="16"
+                            [color]="'#ffd97d'"
+                        ></app-settings-icon>
+                        Admin Panel
+                    </a>
+                </li>
+            }
         </ul>
     </div>
     <div class="navbar-right">
@@ -147,6 +159,18 @@
                     Favourite List
                 </a>
             </li>
+            @if (isAdmin) {
+                <li class="nav-link-admin">
+                    <a href="/admin">
+                        <app-settings-icon
+                            class="nav-icon"
+                            [size]="16"
+                            [color]="'#ffd97d'"
+                        ></app-settings-icon>
+                        Admin Panel
+                    </a>
+                </li>
+            }
         </ul>
     </div>
 </nav>

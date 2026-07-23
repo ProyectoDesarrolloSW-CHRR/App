@@ -15,8 +15,8 @@ namespace TravelBuddy.Profiles
         public string? Surname { get; set; }
         public string? ProfilePhoto { get; set; }
         public bool ByMail { get; set; }
-
         public bool ByScreen { get; set; }
         public bool WeeklySummary { get; set; }
+        public string? Role { get; set; }
     }
 }

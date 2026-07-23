@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { NavMenuIcon } from '../shared/icons/nav-menu-icon/nav-menu-icon';
 import { AddToFavListIcon } from '../shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';
 import { SearchIcon } from '../shared/icons/search-icon/search-icon';
@@ -12,7 +14,7 @@ import { LogoutIcon } from '../shared/icons/logout-icon/logout-icon';
 
 @Component({
   selector: 'app-navbar',
-  imports: [NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon],
+  imports: [CommonModule, RouterModule, NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
@@ -22,6 +24,7 @@ export class Navbar implements OnInit {
   user: any;
   profileImage: string = ''
   username: string = ''
+  isAdmin: boolean = false;
 
   constructor(
     private profileService: ProfileService,
@@ -44,6 +47,9 @@ export class Navbar implements OnInit {
           });
 
         this.username = user?.userName ?? ''
+
+        const roles: string[] = user?.roles ?? [];
+        this.isAdmin = roles.includes('admin');
       }
 
   }
