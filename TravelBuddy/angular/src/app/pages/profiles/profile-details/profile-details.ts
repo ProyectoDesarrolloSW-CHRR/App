@@ -73,7 +73,7 @@ export class ProfileDetails implements OnInit {
     this.isLoadingTravelExperiences = true;
 
     this.travelExperienceService
-      .getListForUserByPagedAndSortedResultRequestDtoAndUserId(pagedRequest, this.user?.id ?? '').subscribe(teList => {
+      .getListForUserByInputAndUserId(pagedRequest, this.user?.id ?? '').subscribe(teList => {
         this.travelExperienceList = teList?.items ?? [];
         this.totalCount = teList?.totalCount ?? 0
       }).add(() => this.isLoadingTravelExperiences = false);

@@ -9,10 +9,12 @@ import { AddCommentSection } from '../add-comment-section/add-comment-section';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
 import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
 import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
+import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
+import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 
 @Component({
   selector: 'app-destination-detail',
-  imports: [DestinationInfo, DestinationComments, AddCommentSection, TravelExperiencesList ,Pagination],
+  imports: [DestinationInfo, DestinationComments, AddCommentSection, TravelExperiencesList, Pagination, CreateTravelExperienceModal, PlusIcon],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
 })
@@ -40,6 +42,8 @@ export class DestinationDetail implements OnInit {
   totalCountTE: number = 0;
   currentPageTE: number = 1;
   itemsPerPageTE: number = MAX_RESULT_COUNTS;
+
+  isCreateTravelExperienceModalOpen = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -76,6 +80,21 @@ export class DestinationDetail implements OnInit {
     });
   }
 
+  openCreateTravelExperienceModal(): void {
+    this.isCreateTravelExperienceModalOpen = true;
+  }
+
+  closeCreateTravelExperienceModal(): void {
+    this.isCreateTravelExperienceModalOpen = false;
+  }
+
+  onTravelExperienceCreated(): void {
+    this.isCreateTravelExperienceModalOpen = false;
+    this.currentPageTE = 1;
+
+    this.getTravelExperiences(this?.destination.id ?? '');
+  }
+
   getTravelExperiences(id: string): void {
     const pagedRequest: PagedAndSortedResultRequestDto = {
       skipCount: (this.currentPageTE - 1) * this.itemsPerPageTE,
@@ -84,7 +103,7 @@ export class DestinationDetail implements OnInit {
 
     this.isLoadingTravelExperiences = true;
     this.travelExperienceService
-      .getTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId(pagedRequest, id)
+      .getTravelExperiencesByDestinationIdByInputAndDestinationId(pagedRequest, id)
       .subscribe(teList => {
         this.travelExperienceList = teList?.items ?? [];
         this.totalCountTE = teList?.totalCount ?? 0;

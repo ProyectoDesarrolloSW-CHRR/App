@@ -13,6 +13,7 @@ export interface DetailedTravelExperienceList {
   travelExperience: TravelExperienceDTO;
   user: PublicProfileDTO;
   photoUrl: string;
+  imageUrls: string[];
   currentImagePage?: number;
 }
 
@@ -50,11 +51,16 @@ export class TravelExperiencesList implements OnChanges {
             ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
             : 'assets/images/default-avatar.png';
 
+          const imageUrls = te.images.map(image =>
+            `${environment.apis.default.url}${image.imageUrl}`
+          );
+
           this.detailedTravelExperienceList.push({
             travelExperience: te,
             destination: dest,
             user: user,
             photoUrl: photoUrl,
+            imageUrls: imageUrls,
             currentImagePage: 1
           });
         })

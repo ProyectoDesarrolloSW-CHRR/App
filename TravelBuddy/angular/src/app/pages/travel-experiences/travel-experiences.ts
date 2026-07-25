@@ -51,7 +51,7 @@ export class TravelExperiencesPage implements OnInit {
       maxResultCount: this.itemsPerPage,
     };
 
-    this.travelExperienceService.filterTravelExperiencesByPagedAndSortedResultRequestDtoAndKeyWordAndAppreciation(request, this.keyword, this.appreciation as Appreciation).subscribe(res => {
+    this.travelExperienceService.filterTravelExperiencesByInputAndKeyWordAndAppreciation(request, this.keyword, this.appreciation as Appreciation).subscribe(res => {
       this.travelExperienceList = res?.items ?? [];
       this.totalCount = res?.totalCount ?? 0;
     });

@@ -1,5 +1,5 @@
 import type { Appreciation } from './appreciation.enum';
-import type { CreateUpdateTravelExperienceDTO, TravelExperienceDTO } from './models';
+import type { TravelExperienceDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -9,42 +9,33 @@ import { Injectable } from '@angular/core';
 })
 export class TravelExperienceService {
   apiName = 'Default';
-
-
-  create = (dto: CreateUpdateTravelExperienceDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, TravelExperienceDTO>({
-      method: 'POST',
-      url: '/api/app/travel-experience',
-      body: dto,
-    },
-      { apiName: this.apiName, ...config });
-
+  
 
   delete = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({
       method: 'DELETE',
       url: `/api/app/travel-experience/${id}`,
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
-
-  filterTravelExperiencesByPagedAndSortedResultRequestDtoAndKeyWordAndAppreciation = (pagedAndSortedResultRequestDto: PagedAndSortedResultRequestDto, keyWord: string, appreciation: Appreciation, config?: Partial<Rest.Config>) =>
+  filterTravelExperiencesByInputAndKeyWordAndAppreciation = (input: PagedAndSortedResultRequestDto, keyWord: string, appreciation: Appreciation, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<TravelExperienceDTO>>({
       method: 'POST',
       url: '/api/app/travel-experience/filter-travel-experiences',
       params: { keyWord, appreciation },
-      body: pagedAndSortedResultRequestDto,
+      body: input,
     },
-      { apiName: this.apiName, ...config });
-
+    { apiName: this.apiName,...config });
+  
 
   get = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, TravelExperienceDTO>({
       method: 'GET',
       url: `/api/app/travel-experience/${id}`,
     },
-      { apiName: this.apiName, ...config });
-
+    { apiName: this.apiName,...config });
+  
 
   getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<TravelExperienceDTO>>({
@@ -52,34 +43,25 @@ export class TravelExperienceService {
       url: '/api/app/travel-experience',
       params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
-
-  getListForUserByPagedAndSortedResultRequestDtoAndUserId = (pagedAndSortedResultRequestDto: PagedAndSortedResultRequestDto, userId: string, config?: Partial<Rest.Config>) =>
+  getListForUserByInputAndUserId = (input: PagedAndSortedResultRequestDto, userId: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<TravelExperienceDTO>>({
       method: 'GET',
       url: `/api/app/travel-experience/for-user/${userId}`,
-      params: { sorting: pagedAndSortedResultRequestDto.sorting, skipCount: pagedAndSortedResultRequestDto.skipCount, maxResultCount: pagedAndSortedResultRequestDto.maxResultCount },
+      params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
+  
 
-
-  getTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId = (pagedAndSortedResultRequestDto: PagedAndSortedResultRequestDto, destinationId: string, config?: Partial<Rest.Config>) =>
+  getTravelExperiencesByDestinationIdByInputAndDestinationId = (input: PagedAndSortedResultRequestDto, destinationId: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<TravelExperienceDTO>>({
       method: 'GET',
       url: `/api/app/travel-experience/travel-experiences-by-destination-id/${destinationId}`,
-      params: { sorting: pagedAndSortedResultRequestDto.sorting, skipCount: pagedAndSortedResultRequestDto.skipCount, maxResultCount: pagedAndSortedResultRequestDto.maxResultCount },
+      params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
     },
-      { apiName: this.apiName, ...config });
+    { apiName: this.apiName,...config });
 
-
-  update = (id: string, dto: CreateUpdateTravelExperienceDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, TravelExperienceDTO>({
-      method: 'PUT',
-      url: `/api/app/travel-experience/${id}`,
-      body: dto,
-    },
-      { apiName: this.apiName, ...config });
-
-  constructor(private restService: RestService) { }
+  constructor(private restService: RestService) {}
 }

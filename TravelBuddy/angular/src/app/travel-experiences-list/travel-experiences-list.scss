@@ -1,16 +1,19 @@
 .travel-experiences-section {
   width: 100%;
   max-width: 1200px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   gap: 24px;
   padding: 2rem;
-  justify-content: center;
-  align-items: start;
+  box-sizing: border-box;
   overflow-x: hidden;
 }
 
 .travel-experience {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
   background: #fff;
   border: 1px solid #dbdbdb;
   border-radius: 8px;
@@ -18,7 +21,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  max-width: 400px;
 }
 
 
@@ -177,7 +179,15 @@
   text-align: center;
 }
 
-/* Circular loader */
+.travel-experiences-section > app-pagination {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+}
+
 .loader {
   border: 4px solid rgba(0, 0, 0, 0.1);
   border-left-color: #09f;

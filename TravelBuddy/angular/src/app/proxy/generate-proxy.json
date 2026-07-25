@@ -976,58 +976,6 @@
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Controllers.ProfileController"
             },
-            "ChangePasswordByInput": {
-              "uniqueName": "ChangePasswordByInput",
-              "name": "ChangePassword",
-              "httpMethod": "PUT",
-              "url": "api/profile/change-password",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "input",
-                  "typeAsString": "TravelBuddy.Profiles.ChangePasswordDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Profiles.ChangePasswordDTO",
-                  "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "input",
-                  "name": "input",
-                  "jsonName": null,
-                  "type": "TravelBuddy.Profiles.ChangePasswordDTO",
-                  "typeSimple": "TravelBuddy.Profiles.ChangePasswordDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
-                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Controllers.ProfileController"
-            },
-            "DeleteAccount": {
-              "uniqueName": "DeleteAccount",
-              "name": "DeleteAccount",
-              "httpMethod": "DELETE",
-              "url": "api/profile/account",
-              "supportedVersions": [],
-              "parametersOnMethod": [],
-              "parameters": [],
-              "returnValue": {
-                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
-                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Controllers.ProfileController"
-            },
             "GetProfilePhotoByUserId": {
               "uniqueName": "GetProfilePhotoByUserId",
               "name": "GetProfilePhoto",
@@ -1064,6 +1012,321 @@
               },
               "allowAnonymous": true,
               "implementFrom": "TravelBuddy.Controllers.ProfileController"
+            }
+          }
+        },
+        "TravelBuddy.Controllers.TravelExperienceController": {
+          "controllerName": "TravelExperience",
+          "controllerGroupName": null,
+          "isRemoteService": false,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Controllers.TravelExperienceController",
+          "interfaces": [],
+          "actions": {
+            "CreateByForm": {
+              "uniqueName": "CreateByForm",
+              "name": "Create",
+              "httpMethod": "POST",
+              "url": "api/travel-experience",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "form",
+                  "typeAsString": "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm, TravelBuddy.HttpApi",
+                  "type": "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm",
+                  "typeSimple": "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "form",
+                  "name": "Comment",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "Appreciation",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "DestinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "KeyWords",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<System.String>",
+                  "typeSimple": "[string]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "Files",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<Microsoft.AspNetCore.Http.IFormFile>",
+                  "typeSimple": "[Microsoft.AspNetCore.Http.IFormFile]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "FormFile",
+                  "descriptorName": "form"
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.TravelExperiences.TravelExperienceDTO",
+                "typeSimple": "TravelBuddy.TravelExperiences.TravelExperienceDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Controllers.TravelExperienceController"
+            },
+            "UpdateByIdAndForm": {
+              "uniqueName": "UpdateByIdAndForm",
+              "name": "Update",
+              "httpMethod": "PUT",
+              "url": "api/travel-experience/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "form",
+                  "typeAsString": "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm, TravelBuddy.HttpApi",
+                  "type": "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm",
+                  "typeSimple": "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "Comment",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "Appreciation",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "DestinationId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "KeyWords",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<System.String>",
+                  "typeSimple": "[string]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "Files",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<Microsoft.AspNetCore.Http.IFormFile>",
+                  "typeSimple": "[Microsoft.AspNetCore.Http.IFormFile]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "FormFile",
+                  "descriptorName": "form"
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.TravelExperiences.TravelExperienceDTO",
+                "typeSimple": "TravelBuddy.TravelExperiences.TravelExperienceDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Controllers.TravelExperienceController"
+            },
+            "UploadImagesByTravelExperienceIdAndFiles": {
+              "uniqueName": "UploadImagesByTravelExperienceIdAndFiles",
+              "name": "UploadImages",
+              "httpMethod": "POST",
+              "url": "api/travel-experience/{travelExperienceId}/upload-images",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "travelExperienceId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "files",
+                  "typeAsString": "System.Collections.Generic.List`1[[Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.Features, Version=9.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60]], System.Private.CoreLib",
+                  "type": "System.Collections.Generic.List<Microsoft.AspNetCore.Http.IFormFile>",
+                  "typeSimple": "[Microsoft.AspNetCore.Http.IFormFile]",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "travelExperienceId",
+                  "name": "travelExperienceId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "files",
+                  "name": "files",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<Microsoft.AspNetCore.Http.IFormFile>",
+                  "typeSimple": "[Microsoft.AspNetCore.Http.IFormFile]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Controllers.TravelExperienceController"
+            },
+            "GetImageByTravelExperienceIdAndImageId": {
+              "uniqueName": "GetImageByTravelExperienceIdAndImageId",
+              "name": "GetImage",
+              "httpMethod": "GET",
+              "url": "api/travel-experience/{travelExperienceId}/images/{imageId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "travelExperienceId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "imageId",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "travelExperienceId",
+                  "name": "travelExperienceId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "imageId",
+                  "name": "imageId",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.IActionResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.IActionResult"
+              },
+              "allowAnonymous": true,
+              "implementFrom": "TravelBuddy.Controllers.TravelExperienceController"
             }
           }
         },
@@ -5358,6 +5621,56 @@
                   }
                 },
                 {
+                  "name": "UploadImagesAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "travelExperienceId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "images",
+                      "typeAsString": "System.Collections.Generic.List`1[[TravelBuddy.TravelExperiences.ImageUploadInput, TravelBuddy.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib",
+                      "type": "System.Collections.Generic.List<TravelBuddy.TravelExperiences.ImageUploadInput>",
+                      "typeSimple": "[TravelBuddy.TravelExperiences.ImageUploadInput]",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "GetImageInternalAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "travelExperienceId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "imageId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.TravelExperiences.TravelExperienceImageResult",
+                    "typeSimple": "TravelBuddy.TravelExperiences.TravelExperienceImageResult"
+                  }
+                },
+                {
                   "name": "GetAsync",
                   "parametersOnMethod": [
                     {
@@ -5454,43 +5767,6 @@
             }
           ],
           "actions": {
-            "CreateAsyncByDto": {
-              "uniqueName": "CreateAsyncByDto",
-              "name": "CreateAsync",
-              "httpMethod": "POST",
-              "url": "api/app/travel-experience",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "dto",
-                  "typeAsString": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "typeSimple": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "dto",
-                  "name": "dto",
-                  "jsonName": null,
-                  "type": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "typeSimple": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "TravelBuddy.TravelExperiences.TravelExperienceDTO",
-                "typeSimple": "TravelBuddy.TravelExperiences.TravelExperienceDTO"
-              },
-              "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.ICreateAppService<TravelBuddy.TravelExperiences.TravelExperienceDTO,TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO>"
-            },
             "DeleteAsyncById": {
               "uniqueName": "DeleteAsyncById",
               "name": "DeleteAsync",
@@ -5626,72 +5902,15 @@
               "allowAnonymous": null,
               "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<TravelBuddy.TravelExperiences.TravelExperienceDTO,TravelBuddy.TravelExperiences.TravelExperienceDTO,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
             },
-            "UpdateAsyncByIdAndDto": {
-              "uniqueName": "UpdateAsyncByIdAndDto",
-              "name": "UpdateAsync",
-              "httpMethod": "PUT",
-              "url": "api/app/travel-experience/{id}",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "id",
-                  "typeAsString": "System.Guid, System.Private.CoreLib",
-                  "type": "System.Guid",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null
-                },
-                {
-                  "name": "dto",
-                  "typeAsString": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "typeSimple": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "id",
-                  "name": "id",
-                  "jsonName": null,
-                  "type": "System.Guid",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": [],
-                  "bindingSourceId": "Path",
-                  "descriptorName": ""
-                },
-                {
-                  "nameOnMethod": "dto",
-                  "name": "dto",
-                  "jsonName": null,
-                  "type": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "typeSimple": "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "TravelBuddy.TravelExperiences.TravelExperienceDTO",
-                "typeSimple": "TravelBuddy.TravelExperiences.TravelExperienceDTO"
-              },
-              "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<TravelBuddy.TravelExperiences.TravelExperienceDTO,System.Guid,TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO>"
-            },
-            "FilterTravelExperiencesByPagedAndSortedResultRequestDtoAndKeyWordAndAppreciation": {
-              "uniqueName": "FilterTravelExperiencesByPagedAndSortedResultRequestDtoAndKeyWordAndAppreciation",
+            "FilterTravelExperiencesByInputAndKeyWordAndAppreciation": {
+              "uniqueName": "FilterTravelExperiencesByInputAndKeyWordAndAppreciation",
               "name": "FilterTravelExperiences",
               "httpMethod": "POST",
               "url": "api/app/travel-experience/filter-travel-experiences",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "pagedAndSortedResultRequestDto",
+                  "name": "input",
                   "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
                   "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
                   "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
@@ -5717,8 +5936,8 @@
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
-                  "name": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
+                  "name": "input",
                   "jsonName": null,
                   "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
                   "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
@@ -5760,15 +5979,15 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
             },
-            "GetTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId": {
-              "uniqueName": "GetTravelExperiencesByDestinationIdByPagedAndSortedResultRequestDtoAndDestinationId",
+            "GetTravelExperiencesByDestinationIdByInputAndDestinationId": {
+              "uniqueName": "GetTravelExperiencesByDestinationIdByInputAndDestinationId",
               "name": "GetTravelExperiencesByDestinationId",
               "httpMethod": "GET",
               "url": "api/app/travel-experience/travel-experiences-by-destination-id/{destinationId}",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "pagedAndSortedResultRequestDto",
+                  "name": "input",
                   "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
                   "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
                   "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
@@ -5786,7 +6005,7 @@
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
                   "name": "Sorting",
                   "jsonName": null,
                   "type": "System.String",
@@ -5795,10 +6014,10 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "pagedAndSortedResultRequestDto"
+                  "descriptorName": "input"
                 },
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
                   "name": "SkipCount",
                   "jsonName": null,
                   "type": "System.Int32",
@@ -5807,10 +6026,10 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "pagedAndSortedResultRequestDto"
+                  "descriptorName": "input"
                 },
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
                   "name": "MaxResultCount",
                   "jsonName": null,
                   "type": "System.Int32",
@@ -5819,7 +6038,7 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "pagedAndSortedResultRequestDto"
+                  "descriptorName": "input"
                 },
                 {
                   "nameOnMethod": "destinationId",
@@ -5841,15 +6060,15 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.TravelExperiences.ITravelExperienceService"
             },
-            "GetListForUserByPagedAndSortedResultRequestDtoAndUserId": {
-              "uniqueName": "GetListForUserByPagedAndSortedResultRequestDtoAndUserId",
+            "GetListForUserByInputAndUserId": {
+              "uniqueName": "GetListForUserByInputAndUserId",
               "name": "GetListForUser",
               "httpMethod": "GET",
               "url": "api/app/travel-experience/for-user/{userId}",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "pagedAndSortedResultRequestDto",
+                  "name": "input",
                   "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
                   "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
                   "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
@@ -5867,7 +6086,7 @@
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
                   "name": "Sorting",
                   "jsonName": null,
                   "type": "System.String",
@@ -5876,10 +6095,10 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "pagedAndSortedResultRequestDto"
+                  "descriptorName": "input"
                 },
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
                   "name": "SkipCount",
                   "jsonName": null,
                   "type": "System.Int32",
@@ -5888,10 +6107,10 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "pagedAndSortedResultRequestDto"
+                  "descriptorName": "input"
                 },
                 {
-                  "nameOnMethod": "pagedAndSortedResultRequestDto",
+                  "nameOnMethod": "input",
                   "name": "MaxResultCount",
                   "jsonName": null,
                   "type": "System.Int32",
@@ -5900,7 +6119,7 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "pagedAndSortedResultRequestDto"
+                  "descriptorName": "input"
                 },
                 {
                   "nameOnMethod": "userId",
@@ -8803,6 +9022,75 @@
         }
       ]
     },
+    "TravelBuddy.Controllers.CreateUpdateTravelExperienceForm": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Comment",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Appreciation",
+          "jsonName": null,
+          "type": "TravelBuddy.TravelExperiences.Appreciation",
+          "typeSimple": "enum",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "DestinationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "KeyWords",
+          "jsonName": null,
+          "type": "[System.String]",
+          "typeSimple": "[string]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Files",
+          "jsonName": null,
+          "type": "[Microsoft.AspNetCore.Http.IFormFile]",
+          "typeSimple": "[Microsoft.AspNetCore.Http.IFormFile]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "TravelBuddy.Destinations.CalificationDTO": {
       "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
       "isEnum": false,
@@ -10135,75 +10423,6 @@
       ],
       "genericArguments": null,
       "properties": null
-    },
-    "TravelBuddy.TravelExperiences.CreateUpdateTravelExperienceDTO": {
-      "baseType": null,
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": [
-        {
-          "name": "Comment",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "Appreciation",
-          "jsonName": null,
-          "type": "TravelBuddy.TravelExperiences.Appreciation",
-          "typeSimple": "enum",
-          "isRequired": true,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "Images",
-          "jsonName": null,
-          "type": "[System.String]",
-          "typeSimple": "[string]",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "KeyWords",
-          "jsonName": null,
-          "type": "[System.String]",
-          "typeSimple": "[string]",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "DestinationId",
-          "jsonName": null,
-          "type": "System.Guid",
-          "typeSimple": "string",
-          "isRequired": true,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
     },
     "TravelBuddy.TravelExperiences.KeyWordDTO": {
       "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",

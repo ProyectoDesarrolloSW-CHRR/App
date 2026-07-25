@@ -14,7 +14,10 @@
 
         @if (te.travelExperience.images.length > 0) {
           <div class="travel-experience-images">
-            <img [src]="te.travelExperience.images[te.currentImagePage! - 1].imageUrl" [alt]="te.destination.name"/>
+            <img
+              [src]="te.imageUrls[te.currentImagePage! - 1]"
+              [alt]="te.destination.name"
+            />
           </div>
           <div class="travel-experience-pagination-container">
             @if (te.travelExperience.images.length > 1) {

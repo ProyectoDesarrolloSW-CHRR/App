@@ -41,22 +41,53 @@
 
 
 
-  <h2 class="travel-experiences-title">Travel Experiences</h2>
-  @if (isLoadingTravelExperiences) {
-    <span class="loader"></span>
-  } 
-  
-  @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
-    <p class="no-travel-experiences-message">This destination doesn't have any travel experiences yet.</p>
-  }
-  
-  @if (travelExperienceList.length > 0) {
-    <app-travel-experiences-list 
-      [travelExperienceList]="travelExperienceList" 
-      [totalCount]="totalCountTE"
-      [currentPage]="currentPageTE" 
-      [itemsPerPage]="itemsPerPageTE"
-      (pageChange)="onTravelExperiencePageChange($event)"
-    ></app-travel-experiences-list>
-  }
+  <section class="travel-experiences-section">
+    <div class="travel-experiences-header">
+      <h2 class="travel-experiences-title">
+        Travel Experiences
+      </h2>
+      <button
+        type="button"
+        class="add-travel-experience-button"
+        (click)="openCreateTravelExperienceModal()"
+      >
+        <app-plus-icon
+          [size]="16"
+          [stroke]="'#fff'"
+          [strokeWidth]="2"
+        ></app-plus-icon>
+        Add Travel Experience
+      </button>
+    </div>
+
+    @if (isLoadingTravelExperiences) {
+      <span class="loader"></span>
+    }
+
+    @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
+      <p class="no-travel-experiences-message">
+        This destination doesn't have any travel experiences yet.
+      </p>
+    }
+
+
+    @if (travelExperienceList.length > 0) {
+      <app-travel-experiences-list 
+        [travelExperienceList]="travelExperienceList" 
+        [totalCount]="totalCountTE"
+        [currentPage]="currentPageTE" 
+        [itemsPerPage]="itemsPerPageTE"
+        (pageChange)="onTravelExperiencePageChange($event)"
+      ></app-travel-experiences-list>
+    }
+
+  </section>
+
+
+    <app-create-travel-experience-modal
+      [isOpen]="isCreateTravelExperienceModalOpen"
+      [destinationId]="destination?.id ?? ''"
+      (close)="closeCreateTravelExperienceModal()"
+      (created)="onTravelExperienceCreated()"
+    ></app-create-travel-experience-modal>
 </div>

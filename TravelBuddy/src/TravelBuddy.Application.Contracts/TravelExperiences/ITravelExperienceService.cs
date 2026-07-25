@@ -19,6 +19,8 @@ namespace TravelBuddy.TravelExperiences
         public Task<PagedResultDto<TravelExperienceDTO>> GetTravelExperiencesByDestinationId(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto,Guid destinationId);
         public Task<PagedResultDto<TravelExperienceDTO>> GetListForUser(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto, Guid userId);
 
+        Task UploadImagesAsync(Guid travelExperienceId, List<ImageUploadInput> images);
+        Task<TravelExperienceImageResult> GetImageInternalAsync(Guid travelExperienceId, Guid imageId);
 
     }
 }
