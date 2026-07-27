@@ -61,7 +61,7 @@
     </div>
 
     @if (isLoadingTravelExperiences) {
-      <span class="loader"></span>
+      <app-loader />
     }
 
     @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {

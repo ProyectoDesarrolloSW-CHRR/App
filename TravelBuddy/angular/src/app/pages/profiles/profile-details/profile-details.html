@@ -9,10 +9,10 @@
   ></app-profile-info>
 
   @if (isLoadingTravelExperiences) {
-    <span class="loader"></span>
+    <app-loader />
   }
 
-  @if (travelExperienceList.length > 0) {
+  @if (travelExperienceList.length > 0 && !isLoadingTravelExperiences) {
     <app-travel-experiences-list
       [travelExperienceList]="travelExperienceList"
       [totalCount]="totalCount"

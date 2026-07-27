@@ -11,10 +11,11 @@ import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-ex
 import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
 import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
+import { Loader } from 'src/app/shared/components/loader/loader';
 
 @Component({
   selector: 'app-destination-detail',
-  imports: [DestinationInfo, DestinationComments, AddCommentSection, TravelExperiencesList, Pagination, CreateTravelExperienceModal, PlusIcon],
+  imports: [DestinationInfo, DestinationComments, AddCommentSection, TravelExperiencesList, Pagination, CreateTravelExperienceModal, PlusIcon, Loader],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
 })
@@ -32,8 +33,8 @@ export class DestinationDetail implements OnInit {
   userCalification: CalificationResponseDTO | null = null
 
   travelExperienceList: TravelExperienceDTO[] = [];
-  isLoadingTravelExperiences: boolean = false;
-  isLoadingComments: boolean = false;
+  isLoadingTravelExperiences: boolean = true;
+  isLoadingComments: boolean = true;
 
   totalCount: number = 0;
   currentPage: number = 1;
@@ -113,6 +114,7 @@ export class DestinationDetail implements OnInit {
 
   onTravelExperiencePageChange(page: number) {
     this.currentPageTE = page;
+    this.getTravelExperiences(this.destination?.id ?? '');
   }
 
   isInFavouriteList() {

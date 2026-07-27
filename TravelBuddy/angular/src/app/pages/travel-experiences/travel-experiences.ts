@@ -5,11 +5,12 @@ import { Appreciation, TravelExperienceDTO, TravelExperienceService } from 'src/
 import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
 import { TravelExperienceSearchForm, SearchCriteria } from './components/travel-experience-search-form/travel-experience-search-form';
 import { PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import { Loader } from 'src/app/shared/components/loader/loader';
 
 @Component({
   selector: 'app-travel-experiences-page',
   standalone: true,
-  imports: [CommonModule, TravelExperiencesList, TravelExperienceSearchForm],
+  imports: [CommonModule, TravelExperiencesList, TravelExperienceSearchForm, Loader],
   templateUrl: './travel-experiences.html',
   styleUrls: ['./travel-experiences.scss']
 })
@@ -22,6 +23,8 @@ export class TravelExperiencesPage implements OnInit {
   currentPage: number = 1;
   itemsPerPage: number = 5;
   totalCount: number = 0;
+
+  isLoading: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -51,10 +54,12 @@ export class TravelExperiencesPage implements OnInit {
       maxResultCount: this.itemsPerPage,
     };
 
+    this.isLoading = true;
+
     this.travelExperienceService.filterTravelExperiencesByInputAndKeyWordAndAppreciation(request, this.keyword, this.appreciation as Appreciation).subscribe(res => {
       this.travelExperienceList = res?.items ?? [];
       this.totalCount = res?.totalCount ?? 0;
-    });
+    }).add(() => this.isLoading = false);
   }
 
   onPageChange(page: number) {

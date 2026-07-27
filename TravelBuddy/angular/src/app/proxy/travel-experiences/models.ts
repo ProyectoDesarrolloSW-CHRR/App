@@ -7,7 +7,7 @@ export interface KeyWordDTO extends AuditedEntityDto<string> {
 export interface TravelExperienceDTO extends AuditedEntityDto<string> {
   userId?: string;
   destinationId?: string;
-  appreciationText?: string;
+  appreciation: number;
   images: TravelExperienceImageDTO[];
   keyWords: KeyWordDTO[];
   comment?: string;

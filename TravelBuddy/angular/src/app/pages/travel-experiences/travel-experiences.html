@@ -11,11 +11,13 @@
   </app-travel-experience-search-form>
 
   <div class="results-container">
-    @if (travelExperienceList.length === 0) {
+    @if (travelExperienceList.length === 0 && !isLoading) {
       <div class="no-results">
         <p>No experiences found matching your criteria.</p>
       </div>
-    } @else {
+    } 
+    
+    @if (travelExperienceList.length > 0) {
       <app-travel-experiences-list
         [travelExperienceList]="travelExperienceList"
         [totalCount]="totalCount"
@@ -23,6 +25,10 @@
         [itemsPerPage]="itemsPerPage"
         (pageChange)="onPageChange($event)">
       </app-travel-experiences-list>
+    }
+
+    @if (isLoading) {
+      <app-loader />
     }
   </div>
 </div>

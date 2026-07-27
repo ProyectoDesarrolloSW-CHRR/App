@@ -8,10 +8,11 @@ import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/trav
 import { ProfileInfo } from './components/profile-info/profile-info';
 import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
 import { ActivatedRoute } from '@angular/router';
+import { Loader } from 'src/app/shared/components/loader/loader';
 
 @Component({
   selector: 'app-profile-details',
-  imports: [CommonModule, ProfileInfo, TravelExperiencesList],
+  imports: [CommonModule, ProfileInfo, TravelExperiencesList, Loader],
   templateUrl: './profile-details.html',
   styleUrls: ['./profile-details.scss'],
 })

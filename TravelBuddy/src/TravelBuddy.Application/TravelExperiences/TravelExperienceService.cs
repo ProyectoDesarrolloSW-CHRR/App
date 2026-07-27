@@ -403,7 +403,7 @@ namespace TravelBuddy.TravelExperiences
                 UserId = te.UserId,
                 DestinationId = te.DestinationId,
                 Comment = te.Comment,
-                AppreciationText = te.Appreciation.ToString(),
+                Appreciation = (int)te.Appreciation,
                 CreationTime = te.CreationTime,
                 LastModificationTime = te.LastModificationTime,
                 Images = images.Where(i => i.TravelExperienceId == te.Id)

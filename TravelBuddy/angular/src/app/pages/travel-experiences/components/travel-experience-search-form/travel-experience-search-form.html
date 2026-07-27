@@ -16,9 +16,9 @@
       <label for="appreciation">Appreciation</label>
       <select id="appreciation" name="appreciation" [(ngModel)]="appreciation" class="form-control">
         <option [ngValue]="undefined" value="null">All</option>
-        <option value="0">Positive</option>
-        <option value="1">Neutral</option>
-        <option value="2">Negative</option>
+        @for (opt of appreciationOptions; track opt.value) {
+          <option [ngValue]="opt.value">{{ opt.key }}</option>
+        }
       </select>
     </div>
 

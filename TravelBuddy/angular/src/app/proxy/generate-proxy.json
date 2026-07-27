@@ -10477,10 +10477,10 @@
           "regex": null
         },
         {
-          "name": "AppreciationText",
+          "name": "Appreciation",
           "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
+          "type": "System.Int32",
+          "typeSimple": "number",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

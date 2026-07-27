@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Appreciation, appreciationOptions } from 'src/app/proxy/travel-experiences';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { PublicProfileDTO, ProfileService } from 'src/app/proxy/profiles';
@@ -31,6 +32,8 @@ export class TravelExperiencesList implements OnChanges {
   @Input() itemsPerPage: number = 5;
 
   @Output() pageChange = new EventEmitter<number>();
+
+  appreciations = Appreciation;
 
   detailedTravelExperienceList: DetailedTravelExperienceList[] = [];
 
@@ -66,6 +69,11 @@ export class TravelExperiencesList implements OnChanges {
         })
       })
     }
+  }
+
+  transformAppreciationToText(appreciation: number) {
+    const app = appreciationOptions.find(a => a.value === appreciation);
+    return app?.key ?? undefined;
   }
 
   onPageChange(page: number) {
