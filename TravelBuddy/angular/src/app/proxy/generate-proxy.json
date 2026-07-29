@@ -1100,6 +1100,18 @@
                   "constraintTypes": null,
                   "bindingSourceId": "FormFile",
                   "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "ExistingImageIds",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<System.Guid>",
+                  "typeSimple": "[string]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
+                  "descriptorName": "form"
                 }
               ],
               "returnValue": {
@@ -1204,6 +1216,18 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "FormFile",
+                  "descriptorName": "form"
+                },
+                {
+                  "nameOnMethod": "form",
+                  "name": "ExistingImageIds",
+                  "jsonName": null,
+                  "type": "System.Collections.Generic.List<System.Guid>",
+                  "typeSimple": "[string]",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Form",
                   "descriptorName": "form"
                 }
               ],
@@ -9082,6 +9106,18 @@
           "jsonName": null,
           "type": "[Microsoft.AspNetCore.Http.IFormFile]",
           "typeSimple": "[Microsoft.AspNetCore.Http.IFormFile]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ExistingImageIds",
+          "jsonName": null,
+          "type": "[System.Guid]",
+          "typeSimple": "[string]",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

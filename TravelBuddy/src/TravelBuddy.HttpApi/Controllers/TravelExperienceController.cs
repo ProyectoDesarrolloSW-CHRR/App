@@ -50,7 +50,8 @@ namespace TravelBuddy.Controllers
                 Appreciation = form.Appreciation,
                 DestinationId = form.DestinationId,
                 KeyWords = form.KeyWords ?? new List<string>(),
-                Images = await ConvertFilesAsync(form.Files)
+                Images = await ConvertFilesAsync(form.Files),
+                ExistingImageIds = form.ExistingImageIds
             };
 
             return await _travelExperienceService.UpdateAsync(id, dto);

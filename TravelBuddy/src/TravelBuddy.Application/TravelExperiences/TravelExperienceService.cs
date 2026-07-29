@@ -71,6 +71,8 @@ namespace TravelBuddy.TravelExperiences
                 dto.Appreciation
             );
 
+            experience.LastModificationTime = null;
+
             foreach (var keyWord in dto.KeyWords ?? Enumerable.Empty<string>())
             {
                 if (string.IsNullOrWhiteSpace(keyWord)) continue;
@@ -103,33 +105,27 @@ namespace TravelBuddy.TravelExperiences
             experience.Comment = dto.Comment ?? string.Empty;
             experience.Appreciation = dto.Appreciation;
 
-            var existingKeyWords = await _keyWordRepository.GetListAsync(
-                k => k.TravelExperienceId == id
-            );
+            var existingKeyWords = await _keyWordRepository.GetListAsync(k => k.TravelExperienceId == id);
 
             foreach (var keyWord in existingKeyWords)
             {
                 await _keyWordRepository.DeleteAsync(keyWord.Id);
             }
 
+            experience.ClearKeyWords();
+
             foreach (var keyWord in dto.KeyWords ?? Enumerable.Empty<string>())
             {
-                if (string.IsNullOrWhiteSpace(keyWord))
-                {
-                    continue;
-                }
-
-                experience.AddKeyWord(
-                    _guidGenerator.Create(),
-                    keyWord
-                );
+                if (string.IsNullOrWhiteSpace(keyWord)) continue;
+                experience.AddKeyWord(_guidGenerator.Create(), keyWord);
             }
 
-            var existingImages = await _imageRepository.GetListAsync(
-                i => i.TravelExperienceId == id
-            );
+            var existingImages = await _imageRepository.GetListAsync(i => i.TravelExperienceId == id);
+            
+            var existingImageIds = dto.ExistingImageIds ?? new List<Guid>();
+            var imagesToDelete = existingImages.Where(image => !existingImageIds.Contains(image.Id)).ToList();
 
-            foreach (var image in existingImages)
+            foreach (var image in imagesToDelete)
             {
                 if (!string.IsNullOrWhiteSpace(image.ImageUrl))
                 {
@@ -139,17 +135,11 @@ namespace TravelBuddy.TravelExperiences
                 await _imageRepository.DeleteAsync(image.Id);
             }
 
-            await _repository.UpdateAsync(
-                experience,
-                autoSave: true
-            );
+            await _repository.UpdateAsync(experience, autoSave: true);
 
             if (dto.Images != null && dto.Images.Count > 0)
             {
-                await UploadImagesInternalAsync(
-                    experience,
-                    dto.Images
-                );
+                await UploadImagesInternalAsync(experience, dto.Images);
             }
 
             return await BuildTravelExperienceDtoAsync(experience);
@@ -385,8 +375,6 @@ namespace TravelBuddy.TravelExperiences
             
             return result.Items.First();
         }
-
-
         private async Task<PagedResultDto<TravelExperienceDTO>> BuildTravelExperienceDtoListAsync(List<TravelExperience> experiences, long totalCount)
         {
             if (experiences.Count == 0) return new PagedResultDto<TravelExperienceDTO>(totalCount, new List<TravelExperienceDTO>());
@@ -398,7 +386,7 @@ namespace TravelBuddy.TravelExperiences
 
             var keyWords = await _keyWordRepository.GetListAsync(k => experienceIds.Contains(k.TravelExperienceId));
 
-            var result = experiences.Select(te =>new TravelExperienceDTO {
+            var result = experiences.Select(te => new TravelExperienceDTO {
                 Id = te.Id,
                 UserId = te.UserId,
                 DestinationId = te.DestinationId,

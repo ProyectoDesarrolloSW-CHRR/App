@@ -1,18 +1,18 @@
 <aside class="destination-info">
   <img
     class="destination-image"
-    [src]="destination.image"
-    alt="Imagen del destino"
+    [src]="destination?.image ?? ''"
+    alt="destination image"
   />
 
-  <h2 class="destination-name">{{ destination.name }}</h2>
-  <p class="destination-country">{{ destination.country }}</p>
+  <h2 class="destination-name">{{ destination?.name ?? '' }}</h2>
+  <p class="destination-country">{{ destination?.country ?? '' }}</p>
 
   <div class="destination-rating">
     <app-star-rating
       [rating]="destination?.avgCalification ?? 0">
     </app-star-rating>
-    <p>({{ destination.countCalifications }})</p>
+    <p>({{ destination?.countCalifications ?? 0 }})</p>
   </div>
 
   <div class="destination-meta">
@@ -23,7 +23,7 @@
           [stroke]="'#1F3A59'"
           [strokeWidth]="2"
         />
-        {{ destination.population }}
+        {{ destination?.population ?? 0 }}
       </p>
       <p>
         <app-location-icon
@@ -31,7 +31,7 @@
           [stroke]="'#1F3A59'"
           [strokeWidth]="2"
         />
-        {{ destination.latitude }}, {{ destination.longitude }}
+        {{ destination?.latitude ?? 0 }}, {{ destination?.longitude ?? 0}}
       </p>
     </div>
     <div class="destination-actions">

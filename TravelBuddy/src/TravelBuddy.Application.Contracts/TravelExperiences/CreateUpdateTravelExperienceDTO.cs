@@ -20,5 +20,7 @@ namespace TravelBuddy.TravelExperiences
         public Guid DestinationId { get; set; }
 
         public List<ImageUploadInput> Images { get; set; } = new();
+
+        public List<Guid>? ExistingImageIds { get; set; } = new();
     }
 }

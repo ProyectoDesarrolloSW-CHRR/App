@@ -12,5 +12,7 @@ namespace TravelBuddy.Controllers
         public Guid DestinationId { get; set; }
         public List<string> KeyWords { get; set; } = new();
         public List<IFormFile> Files { get; set; } = new();
+
+        public List<Guid> ExistingImageIds { get; set; } = new();
     }
 }

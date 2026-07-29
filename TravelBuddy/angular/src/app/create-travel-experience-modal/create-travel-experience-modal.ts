@@ -1,71 +1,124 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges, OnChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Rest, RestService } from '@abp/ng.core';
-
-import {
-  Appreciation,
-  appreciationOptions
-} from 'src/app/proxy/travel-experiences/appreciation.enum';
-
-import { TravelExperienceDTO } from '../proxy/travel-experiences';
+import { Appreciation, appreciationOptions } from 'src/app/proxy/travel-experiences/appreciation.enum';
 import { CloseIcon } from '../shared/icons/close-icon/close-icon';
 import { TravelExperienceCustomService } from '../shared/services/custom-travel-experience-service';
 import { MAX_TRAVEL_EXPERIENCES_IMAGES } from '../constants';
+import { KeyWordDTO, TravelExperienceDTO } from '../proxy/travel-experiences';
+import { environment } from 'src/environments/environment';
+import { SaveIcon } from '../shared/icons/save-icon/save-icon';
+import { PlusIcon } from '../shared/icons/plus-icon/plus-icon';
+import { CancelIcon } from '../shared/icons/cancel-icon/cancel-icon';
 
 @Component({
   selector: 'app-create-travel-experience-modal',
   standalone: true,
   imports: [
     FormsModule,
-    CloseIcon
+    CloseIcon,
+    SaveIcon,
+    PlusIcon,
+    CancelIcon
   ],
   templateUrl: './create-travel-experience-modal.html',
   styleUrl: './create-travel-experience-modal.scss'
 })
-export class CreateTravelExperienceModal {
+export class CreateTravelExperienceModal implements OnChanges {
 
   @Input() isOpen = false;
   @Input() destinationId = '';
+  @Input() travelExperience: TravelExperienceDTO | null = null;
 
   @Output() close = new EventEmitter<void>();
-  @Output() created = new EventEmitter<void>();
+  @Output() saved = new EventEmitter<void>();
 
+  selectedFiles: File[] = [];
+  filePreviews: string[] = [];
+  existingImages: {
+    id: string;
+    imageUrl: string;
+  }[] = [];
   comment = '';
   appreciation: Appreciation | null = null;
   keyWords: string[] = [];
   keyWordInput = '';
-  selectedFiles: File[] = [];
   isSubmitting = false;
   error = '';
   maxImages = MAX_TRAVEL_EXPERIENCES_IMAGES;
 
   readonly appreciationOptions = appreciationOptions;
 
+  get isEditMode(): boolean {
+    return !!this.travelExperience;
+  }
+
+  get modalTitle(): string {
+    return this.isEditMode
+      ? 'Edit Travel Experience'
+      : 'Create Travel Experience';
+  }
+
+  get submitButtonText(): string {
+    return this.isEditMode
+      ? 'Save Changes'
+      : 'Create Experience';
+  }
+
   constructor(
-    private travelExperienceService: TravelExperienceCustomService
+    private travelExperienceCustomService: TravelExperienceCustomService
   ) {}
 
-  closeModal(): void {
-    if (this.isSubmitting) {
-      return;
+  private loadTravelExperience(): void {
+    if (!this.travelExperience) return;
+
+    this.comment = this.travelExperience.comment ?? '';
+    this.appreciation = this.travelExperience.appreciation;
+
+    this.keyWords =
+      this.travelExperience.keyWords?.map(
+        (k: KeyWordDTO) => k?.word ?? ''
+      ) ?? [];
+
+    this.existingImages =
+      this.travelExperience.images?.map(image => ({
+        id: image.id ?? '',
+        imageUrl: image.imageUrl ?? ''
+      })) ?? [];
+
+    this.selectedFiles = [];
+    this.filePreviews = [];
+
+    this.error = '';
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['travelExperience'] || changes['isOpen']) {
+      if (this.isOpen && this.travelExperience) this.loadTravelExperience();
+      if (this.isOpen && !this.travelExperience) this.resetForm();
     }
+  }
+
+  getImageUrl(imageUrl: string): string {
+    return `${environment.apis.default.url}${imageUrl}`;
+  }
+
+  getFilePreview(file: File): string {
+    return URL.createObjectURL(file);
+  }
+
+  closeModal(): void {
+    if (this.isSubmitting) return;
 
     this.resetForm();
-
     this.close.emit();
   }
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-
-    if (!input.files || input.files.length === 0) {
-      return;
-    }
+    if (!input.files || input.files.length === 0) return;
 
     const files = Array.from(input.files);
-
-    const remainingSlots =
-      this.maxImages - this.selectedFiles.length;
+    const remainingSlots = this.maxImages - this.selectedFiles.length;
 
     if (remainingSlots <= 0) {
       input.value = '';
@@ -78,6 +131,9 @@ export class CreateTravelExperienceModal {
 
     this.selectedFiles.push(...filesToAdd);
 
+    for (const file of filesToAdd) {
+      this.filePreviews.push(URL.createObjectURL(file));
+    }
     input.value = '';
   }
 
@@ -91,15 +147,20 @@ export class CreateTravelExperienceModal {
   }
 
   removeFile(index: number): void {
+    URL.revokeObjectURL(this.filePreviews[index]);
+
     this.selectedFiles.splice(index, 1);
+    this.filePreviews.splice(index, 1);
+  }
+
+  removeExistingImage(index: number): void {
+    this.existingImages.splice(index, 1);
   }
 
   addKeyWord(): void {
     const keyWord = this.keyWordInput.trim();
 
-    if (!keyWord) {
-      return;
-    }
+    if (!keyWord) return;
 
     if (!this.keyWords.includes(keyWord)) {
       this.keyWords.push(keyWord);
@@ -113,9 +174,9 @@ export class CreateTravelExperienceModal {
   }
 
   onKeyWordKeyDown(event: KeyboardEvent): void {
+
     if (event.key === 'Enter') {
       event.preventDefault();
-
       this.addKeyWord();
     }
   }
@@ -137,45 +198,48 @@ export class CreateTravelExperienceModal {
 
     this.isSubmitting = true;
 
-    this.travelExperienceService
-      .create({
-        comment: this.comment,
-        appreciation: this.appreciation,
-        destinationId: this.destinationId,
-        keyWords: this.keyWords,
-        files: this.selectedFiles
-      })
-      .subscribe({
-        next: () => {
-          this.resetForm();
-          this.created.emit();
-          this.close.emit();
-        },
+    const form = {
+      comment: this.comment,
+      appreciation: this.appreciation,
+      destinationId: this.destinationId,
+      keyWords: this.keyWords,
+      files: this.selectedFiles,
+      existingImageIds: this.isEditMode ? this.existingImages.map(image => image.id)
+                                        : []
+    };
 
+    const request$ = this.isEditMode
+                      ? this.travelExperienceCustomService.update(this.travelExperience!.id ?? '',form)
+                      : this.travelExperienceCustomService.create(form);
+
+    request$.subscribe({
+        next: () => {
+            this.resetForm();
+            this.saved.emit();
+            this.close.emit();
+        },
         error: (error: any) => {
-          console.error('Error creating travel experience:', error);
-          this.error =
-            error?.error?.error?.message ??
-            error?.error?.message ??
-            'An error occurred while creating the travel experience.';
-          this.isSubmitting = false;
+            console.error('Error saving travel experience:', error);
+            this.error =
+                error?.error?.error?.message ??
+                error?.error?.message ??
+                'An error occurred while saving the travel experience.';
+            this.isSubmitting = false;
         }
-      });
+    });
   }
 
-  private resetForm(): void {
+  resetForm(): void {
+    this.filePreviews.forEach(url => URL.revokeObjectURL(url));
+
     this.comment = '';
-
     this.appreciation = null;
-
     this.keyWords = [];
-
     this.keyWordInput = '';
-
     this.selectedFiles = [];
-
+    this.filePreviews = [];
+    this.existingImages = [];
     this.error = '';
-
     this.isSubmitting = false;
   }
 }

@@ -1,0 +1,117 @@
+.confirm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.confirm-modal {
+    width: 100%;
+    max-width: 420px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    overflow: hidden;
+    animation: confirm-modal-appear 0.15s ease-out;
+}
+
+.confirm-modal-header {
+    padding: 1.25rem 1.5rem 0.75rem;
+}
+
+.confirm-modal-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.confirm-modal-body {
+    padding: 0 1.5rem 1.25rem;
+}
+
+.confirm-modal-body p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+.confirm-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: #f1f2f3;
+    border-top: 1px solid #e5e5e5;
+}
+
+.confirm-modal-actions button {
+    min-width: 80px;
+    padding: 0.65rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        opacity 0.2s;
+}
+
+.confirm-modal-no-button {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #555;
+}
+
+.confirm-modal-no-button:hover {
+    background: #f2f2f2;
+}
+
+.confirm-modal-yes-button {
+    border: none;
+    background: #4a74a7;
+    color: #fff;
+}
+
+.confirm-modal-yes-button:hover {
+    background: #3d6290;
+}
+
+.confirm-modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes confirm-modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .confirm-modal-overlay {
+        padding: 0.75rem;
+    }
+
+    .confirm-modal {
+        max-width: 100%;
+    }
+
+    .confirm-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .confirm-modal-actions button {
+        width: 100%;
+    }
+}

@@ -209,21 +209,6 @@
     stroke: #fff;
 }
 
-@media (min-width: 900px) {
-    .navbar {
-        padding: 0 4rem;
-    }
-    .menu-btn {
-        display: none;
-    }
-    .nav-links {
-        display: flex;
-    }
-    .mobile-menu {
-        display: none !important;
-    }
-}
-
 @media (min-width:1024px) {
     .navbar {
         padding: 0 6rem;
@@ -233,5 +218,15 @@
 @media (min-width:1280px) {
     .navbar {
         padding: 0 8rem;
+    }
+
+    .menu-btn {
+        display: none;
+    }
+    .nav-links {
+        display: flex;
+    }
+    .mobile-menu {
+        display: none !important;
     }
 }

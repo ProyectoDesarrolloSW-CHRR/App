@@ -39,13 +39,9 @@
     (submitCalification)="createUpdateCalification()"
   ></app-add-comment-section>
 
-
-
   <section class="travel-experiences-section">
     <div class="travel-experiences-header">
-      <h2 class="travel-experiences-title">
-        Travel Experiences
-      </h2>
+      <h2 class="travel-experiences-title">Travel Experiences</h2>
       <button
         type="button"
         class="add-travel-experience-button"
@@ -59,35 +55,42 @@
         Add Travel Experience
       </button>
     </div>
-
     @if (isLoadingTravelExperiences) {
       <app-loader />
     }
-
     @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
       <p class="no-travel-experiences-message">
         This destination doesn't have any travel experiences yet.
       </p>
     }
-
-
     @if (travelExperienceList.length > 0) {
-      <app-travel-experiences-list 
-        [travelExperienceList]="travelExperienceList" 
+      <app-travel-experiences-list
+        [travelExperienceList]="travelExperienceList"
         [totalCount]="totalCountTE"
-        [currentPage]="currentPageTE" 
+        [currentPage]="currentPageTE"
         [itemsPerPage]="itemsPerPageTE"
-        (pageChange)="onTravelExperiencePageChange($event)"
+        [currentUserId]="user?.id ?? null"
+        (pageChange)= "onTravelExperiencePageChange($event)"
+        (edit)="onEditTravelExperience($event)"
+        (delete)="onDeleteTravelExperience($event)"
       ></app-travel-experiences-list>
     }
-
   </section>
 
+  <app-create-travel-experience-modal
+    [isOpen]="isCreateTravelExperienceModalOpen"
+    [destinationId]="destination?.id ?? ''"
+    [travelExperience]="selectedTravelExperience"
+    (close)="closeCreateTravelExperienceModal()"
+    (saved)="onTravelExperienceSaved()"
+  ></app-create-travel-experience-modal>
 
-    <app-create-travel-experience-modal
-      [isOpen]="isCreateTravelExperienceModalOpen"
-      [destinationId]="destination?.id ?? ''"
-      (close)="closeCreateTravelExperienceModal()"
-      (created)="onTravelExperienceCreated()"
-    ></app-create-travel-experience-modal>
+  <app-confirm-modal
+  [isOpen]="isConfirmDeleteModalOpen"
+  [title]="'Delete Travel Experience'"
+  [message]="'Are you sure you want to delete this travel experience?'"
+  [isLoading]="isDeletingTravelExperience"
+  (confirm)="confirmDeleteTravelExperience()"
+  (cancel)="cancelDeleteTravelExperience()"
+  ></app-confirm-modal>
 </div>

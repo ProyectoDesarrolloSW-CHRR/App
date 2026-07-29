@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO } from 'src/app/proxy/destinations';
+import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO, CreateUpdateDestinationDTO } from 'src/app/proxy/destinations';
 import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationInfo } from '../destination-info/destination-info';
@@ -12,39 +12,48 @@ import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/trav
 import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
 import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 import { Loader } from 'src/app/shared/components/loader/loader';
+import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-destination-detail',
-  imports: [DestinationInfo, DestinationComments, AddCommentSection, TravelExperiencesList, Pagination, CreateTravelExperienceModal, PlusIcon, Loader],
+  standalone: true,
+  imports: [
+    DestinationInfo,
+    DestinationComments,
+    AddCommentSection,
+    TravelExperiencesList,
+    Pagination,
+    CreateTravelExperienceModal,
+    PlusIcon,
+    Loader,
+    ConfirmModal
+  ],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
 })
 export class DestinationDetail implements OnInit {
-  destination!: DestinationDTO
-  califications: CalificationResponseDTO[] = []
-
-  isFavourite: boolean = false
-  idFavList: string | null = null
-
-  comment = ''
-  selectedRating = 0
-  
-  user: any
-  userCalification: CalificationResponseDTO | null = null
-
+  destination!: DestinationDTO;
+  califications: CalificationResponseDTO[] = [];
+  isFavourite: boolean = false;
+  idFavList: string | null = null;
+  comment = '';
+  selectedRating = 0;
+  user: any;
+  userCalification: CalificationResponseDTO | null = null;
   travelExperienceList: TravelExperienceDTO[] = [];
   isLoadingTravelExperiences: boolean = true;
   isLoadingComments: boolean = true;
-
   totalCount: number = 0;
   currentPage: number = 1;
   itemsPerPage: number = MAX_RESULT_COUNTS;
-
   totalCountTE: number = 0;
   currentPageTE: number = 1;
   itemsPerPageTE: number = MAX_RESULT_COUNTS;
-
   isCreateTravelExperienceModalOpen = false;
+  selectedTravelExperience: TravelExperienceDTO | null = null;
+  isConfirmDeleteModalOpen = false;
+  travelExperienceToDeleteId: string | null = null;
+  isDeletingTravelExperience = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -58,42 +67,87 @@ export class DestinationDetail implements OnInit {
   ngOnInit() {
     this.user = this.config.getOne('currentUser');
 
-    if (!this.user) this.authService.navigateToLogin()
+    if (!this.user) {
+      this.authService.navigateToLogin();
+      return;
+    }
 
     this.route.paramMap.subscribe(params => {
       const apiId = Number(params.get('apiId'));
-
       this.destinationService
         .getDestinationByApiIdFromApiByApiId(apiId)
         .subscribe(dest => {
-          const { id, ...createUpdateDestDTO } = dest
-
-          this.destinationService.create(createUpdateDestDTO as CreateUpdateDestinationDTO).subscribe(d => {
-            this.destination = d
-            this.getAverage()
-            this.getCountCalifications()
-            this.loadCalifications()
-            this.isInFavouriteList()
-          })
-
+          const {
+            id,
+            ...createUpdateDestDTO
+          } = dest;
+          this.destinationService
+            .create(createUpdateDestDTO as CreateUpdateDestinationDTO)
+            .subscribe(d => {
+              this.destination = d;
+              this.getAverage();
+              this.getCountCalifications();
+              this.loadCalifications();
+              this.isInFavouriteList();
+            });
           this.getTravelExperiences(dest?.id ?? '');
         });
     });
   }
 
   openCreateTravelExperienceModal(): void {
+    this.selectedTravelExperience = null;
+    this.isCreateTravelExperienceModalOpen = true;
+  }
+
+  onEditTravelExperience(travelExperience: TravelExperienceDTO): void {
+    this.selectedTravelExperience = travelExperience;
     this.isCreateTravelExperienceModalOpen = true;
   }
 
   closeCreateTravelExperienceModal(): void {
     this.isCreateTravelExperienceModalOpen = false;
+    this.selectedTravelExperience = null;
   }
 
-  onTravelExperienceCreated(): void {
+  onTravelExperienceSaved(): void {
     this.isCreateTravelExperienceModalOpen = false;
+    this.selectedTravelExperience = null;
     this.currentPageTE = 1;
+    this.getTravelExperiences(this.destination?.id ?? '');
+  }
 
-    this.getTravelExperiences(this?.destination.id ?? '');
+  onDeleteTravelExperience(id: string): void {
+    this.travelExperienceToDeleteId = id;
+    this.isConfirmDeleteModalOpen = true;
+  }
+
+  cancelDeleteTravelExperience(): void {
+    if (this.isDeletingTravelExperience) return;
+    this.isConfirmDeleteModalOpen = false;
+    this.travelExperienceToDeleteId = null;
+  }
+
+  confirmDeleteTravelExperience(): void {
+    if (this.isDeletingTravelExperience || !this.travelExperienceToDeleteId) return;
+
+    this.isDeletingTravelExperience = true;
+
+    this.travelExperienceService
+      .delete(this.travelExperienceToDeleteId)
+      .subscribe({
+        next: () => {
+          this.isConfirmDeleteModalOpen = false;
+          this.travelExperienceToDeleteId = null;
+          this.isDeletingTravelExperience = false;
+          this.getTravelExperiences(this.destination?.id ?? '');
+        },
+
+        error: error => {
+          console.error('Error deleting travel experience:', error);
+          this.isDeletingTravelExperience = false;
+        }
+      });
   }
 
   getTravelExperiences(id: string): void {
@@ -103,13 +157,16 @@ export class DestinationDetail implements OnInit {
     };
 
     this.isLoadingTravelExperiences = true;
+
     this.travelExperienceService
       .getTravelExperiencesByDestinationIdByInputAndDestinationId(pagedRequest, id)
       .subscribe(teList => {
         this.travelExperienceList = teList?.items ?? [];
         this.totalCountTE = teList?.totalCount ?? 0;
       })
-      .add(() => this.isLoadingTravelExperiences = false);
+      .add(() => {
+        this.isLoadingTravelExperiences = false;
+      });
   }
 
   onTravelExperiencePageChange(page: number) {
@@ -118,22 +175,53 @@ export class DestinationDetail implements OnInit {
   }
 
   isInFavouriteList() {
-    this.destinationService.getDestinationInFavouriteListByIdDestination(this.destination?.id ?? '').subscribe(favDest => {
-      this.isFavourite = favDest.destination.name !== null
-      this.idFavList = favDest?.id ?? ''
-    })
+    this.destinationService
+      .getDestinationInFavouriteListByIdDestination(this.destination?.id ?? '')
+      .subscribe(favDest => {
+        this.isFavourite = favDest.destination.name !== null;
+        this.idFavList = favDest?.id ?? '';
+      });
+  }
+
+  addToFavouriteList() {
+    const createFavDest: CreateFavDestinationDTO = {
+      destinationId: this.destination?.id ?? ''
+    };
+
+    this.destinationService.addDestinationToFavListByCreateFavDestinationDTO(createFavDest)
+      .subscribe(fav => {
+        this.isFavourite = true;
+        this.idFavList = fav?.id ?? '';
+      });
+  }
+
+  deleteFromFavouriteList() {
+    this.destinationService.deleteDestinationFromFavouriteListByIdFavDest(this?.idFavList ?? '')
+      .subscribe(() => {
+        this.isFavourite = false;
+        this.idFavList = null;
+      });
+  }
+
+  onToggleFavourite() {
+    if (this.isFavourite) this.deleteFromFavouriteList();
+    else this.addToFavouriteList();
   }
 
   getAverage() {
-    this.destinationService.getAvgCalificationByDestinationIdByDestinationId(this.destination?.id ?? '').subscribe(avg => {
-      this.destination.avgCalification = avg
-    })
+    this.destinationService
+      .getAvgCalificationByDestinationIdByDestinationId(this.destination?.id ?? '')
+      .subscribe(avg => {
+        this.destination.avgCalification = avg;
+      });
   }
 
   getCountCalifications() {
-    this.destinationService.getCalificationsCountByDestinationIdByDestinationId(this.destination?.id ?? '').subscribe(count => {
-      this.destination.countCalifications = count
-    })
+    this.destinationService
+      .getCalificationsCountByDestinationIdByDestinationId(this.destination?.id ?? '')
+      .subscribe(count => {
+        this.destination.countCalifications = count;
+      });
   }
 
   loadCalifications() {
@@ -158,9 +246,15 @@ export class DestinationDetail implements OnInit {
       .getCalificationsByCalificationsRequestDTO(calificationRequest)
       .subscribe(async cals => {
         this.totalCount = cals?.totalCount ?? 0;
+
         for (const cal of cals?.items ?? []) {
-          const username = cal.calification.userId === this.user.id ? `${cal.userName} (you)` : cal.userName;
+          const username =
+            cal.calification.userId === this.user.id
+              ? `${cal.userName} (you)`
+              : cal.userName;
+
           cal.userName = username;
+
           if (cal.calification.userId === this.user.id) {
             this.userCalification = cal;
             this.califications.unshift(cal);
@@ -169,7 +263,9 @@ export class DestinationDetail implements OnInit {
           }
         }
       })
-      .add(() => this.isLoadingComments = false);
+      .add(() => {
+        this.isLoadingComments = false;
+      });
   }
 
   onPageChange(page: number) {
@@ -190,9 +286,11 @@ export class DestinationDetail implements OnInit {
     this.comment = cal?.comment ?? '';
 
     setTimeout(() => {
-      document
-        .getElementById('comment-section')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('comment-section')
+        ?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
     });
   }
 
@@ -200,25 +298,25 @@ export class DestinationDetail implements OnInit {
     if (!this.selectedRating || !this.comment.trim()) return;
 
     const cal = this.userCalification?.calification;
-    const destinationId = cal?.destinationId ?? ''
-
+    const destinationId = cal?.destinationId ?? '';
+    
     if (this.userCalification) {
       this.calificationService
-        .update(cal?.id ?? '', {
-          destinationId,
-          rating: this.selectedRating,
-          comment: this.comment
-        })
+        .update(cal?.id ?? '',
+          {
+            destinationId,
+            rating: this.selectedRating,
+            comment: this.comment
+          }
+        )
         .subscribe(() => {
           this.userCalification!.calification.rating = this.selectedRating;
           this.userCalification!.calification.comment = this.comment;
           this.userCalification!.calification.lastModificationTime = new Date();
-
-          this.resetForm()
-          this.getAverage()
-          this.getCountCalifications()
+          this.resetForm();
+          this.getAverage();
+          this.getCountCalifications();
         });
-
       return;
     }
 
@@ -226,24 +324,28 @@ export class DestinationDetail implements OnInit {
       destinationId: this.destination?.id ?? '',
       rating: this.selectedRating,
       comment: this.comment
-    }
+    };
 
     this.destinationService
-      .createCalificationByCreateUpdateCalificationDTO(createUpdateCalificationDTO)
+      .createCalificationByCreateUpdateCalificationDTO(
+        createUpdateCalificationDTO
+      )
       .subscribe(() => {
         this.resetForm();
-        this.getAverage()
-        this.getCountCalifications()
+        this.getAverage();
+        this.getCountCalifications();
         this.loadCalifications();
       });
   }
 
   deleteCalification(id: string) {
-    this.calificationService.delete(id).subscribe(() => {
-      this.loadCalifications();
-      this.getAverage()
-      this.getCountCalifications()
-    })
+    this.calificationService
+      .delete(id)
+      .subscribe(() => {
+        this.loadCalifications();
+        this.getAverage();
+        this.getCountCalifications();
+      });
   }
 
   resetForm() {
@@ -253,31 +355,5 @@ export class DestinationDetail implements OnInit {
 
   hasUserCalification(): boolean {
     return !!this.userCalification;
-  }
-
-  addToFavouriteList() {
-    const createFavDest: CreateFavDestinationDTO = {
-      destinationId: this.destination?.id ?? '',
-    }
-
-    this.destinationService.addDestinationToFavListByCreateFavDestinationDTO(createFavDest).subscribe(fav => {
-      this.isFavourite = true
-      this.idFavList = fav?.id ?? ''
-    })
-  }
-
-  deleteFromFavouriteList() {
-    this.destinationService.deleteDestinationFromFavouriteListByIdFavDest(this?.idFavList ?? '').subscribe(_ => {
-      this.isFavourite = false
-      this.idFavList = null
-    })
-  }
-
-  onToggleFavourite() {
-    if (this.isFavourite) {
-      this.deleteFromFavouriteList();
-    } else {
-      this.addToFavouriteList();
-    }
   }
 }

@@ -58,6 +58,11 @@ namespace TravelBuddy.TravelExperiences
             );
         }
 
+        public void ClearImages()
+        {
+            Images.Clear();
+        }
+
         public void AddKeyWord(Guid idKeyword, string keyWord)
         {
             if (KeyWords.Count == 5) throw new BusinessException("TravelBuddy:MaxKeywordsExceeded")
@@ -70,6 +75,10 @@ namespace TravelBuddy.TravelExperiences
                     keyWord.Normalize()
                 )
             );
+        }
+        public void ClearKeyWords()
+        {
+            KeyWords.Clear();
         }
     }
 }

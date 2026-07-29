@@ -7,4 +7,5 @@ export interface CreateUpdateTravelExperienceForm {
   destinationId?: string;
   keyWords: string[];
   files: IFormFile[];
+  existingImageIds: string[];
 }
