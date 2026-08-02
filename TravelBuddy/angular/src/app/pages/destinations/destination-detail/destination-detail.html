@@ -55,15 +55,25 @@
         Add Travel Experience
       </button>
     </div>
+    
+    <app-travel-experience-search-form
+      [initialKeyword]="keyWord"
+      [initialAppreciation]="appreciation"
+      [destinationId]="destination?.id ?? ''"
+      (searchTravelExperiences)="onSearchTravelExperiences($event)"
+    ></app-travel-experience-search-form>
+
     @if (isLoadingTravelExperiences) {
       <app-loader />
     }
+
     @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
       <p class="no-travel-experiences-message">
         This destination doesn't have any travel experiences yet.
       </p>
     }
     @if (travelExperienceList.length > 0) {
+
       <app-travel-experiences-list
         [travelExperienceList]="travelExperienceList"
         [totalCount]="totalCountTE"
@@ -86,11 +96,11 @@
   ></app-create-travel-experience-modal>
 
   <app-confirm-modal
-  [isOpen]="isConfirmDeleteModalOpen"
-  [title]="'Delete Travel Experience'"
-  [message]="'Are you sure you want to delete this travel experience?'"
-  [isLoading]="isDeletingTravelExperience"
-  (confirm)="confirmDeleteTravelExperience()"
-  (cancel)="cancelDeleteTravelExperience()"
+    [isOpen]="isConfirmDeleteModalOpen"
+    [title]="'Delete Travel Experience'"
+    [message]="'Are you sure you want to delete this travel experience?'"
+    [isLoading]="isDeletingTravelExperience"
+    (confirm)="confirmDeleteTravelExperience()"
+    (cancel)="cancelDeleteTravelExperience()"
   ></app-confirm-modal>
 </div>

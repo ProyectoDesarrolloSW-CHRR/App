@@ -1,4 +1,19 @@
-import type { AuditedEntityDto } from '@abp/ng.core';
+import type { AuditedEntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import type { Appreciation } from './appreciation.enum';
+
+export interface FilterTravelExperienceRequestDTO {
+  pagingAndSorting: PagedAndSortedResultRequestDto;
+  destinationId?: string;
+  keyWord?: string;
+  appreciation?: Appreciation;
+}
+
+export interface FilterTravelExperiencesByUserRequestDTO {
+  userId?: string;
+  pagingAndSorting: PagedAndSortedResultRequestDto;
+  appreciation?: Appreciation;
+  keyWord?: string;
+}
 
 export interface KeyWordDTO extends AuditedEntityDto<string> {
   word?: string;

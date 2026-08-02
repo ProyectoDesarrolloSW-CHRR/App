@@ -1,18 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO, CreateUpdateDestinationDTO } from 'src/app/proxy/destinations';
-import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationInfo } from '../destination-info/destination-info';
 import { DestinationComments } from '../destination-comments/destination-comments';
 import { AddCommentSection } from '../add-comment-section/add-comment-section';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
 import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
-import { TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
+import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
 import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 import { Loader } from 'src/app/shared/components/loader/loader';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
+import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
 
 @Component({
   selector: 'app-destination-detail',
@@ -24,6 +25,7 @@ import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-mo
     TravelExperiencesList,
     Pagination,
     CreateTravelExperienceModal,
+    TravelExperienceSearchForm,
     PlusIcon,
     Loader,
     ConfirmModal
@@ -41,6 +43,8 @@ export class DestinationDetail implements OnInit {
   user: any;
   userCalification: CalificationResponseDTO | null = null;
   travelExperienceList: TravelExperienceDTO[] = [];
+  keyWord: string = '';
+  appreciation?: Appreciation;
   isLoadingTravelExperiences: boolean = true;
   isLoadingComments: boolean = true;
   totalCount: number = 0;
@@ -62,7 +66,7 @@ export class DestinationDetail implements OnInit {
     private authService: AuthService,
     private calificationService: CalificationService,
     private travelExperienceService: TravelExperienceService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.user = this.config.getOne('currentUser');
@@ -89,9 +93,9 @@ export class DestinationDetail implements OnInit {
               this.getCountCalifications();
               this.loadCalifications();
               this.isInFavouriteList();
+              this.onSearchTravelExperiences();
             });
-          this.getTravelExperiences(dest?.id ?? '');
-        });
+        })
     });
   }
 
@@ -114,7 +118,7 @@ export class DestinationDetail implements OnInit {
     this.isCreateTravelExperienceModalOpen = false;
     this.selectedTravelExperience = null;
     this.currentPageTE = 1;
-    this.getTravelExperiences(this.destination?.id ?? '');
+    this.onSearchTravelExperiences();
   }
 
   onDeleteTravelExperience(id: string): void {
@@ -140,7 +144,7 @@ export class DestinationDetail implements OnInit {
           this.isConfirmDeleteModalOpen = false;
           this.travelExperienceToDeleteId = null;
           this.isDeletingTravelExperience = false;
-          this.getTravelExperiences(this.destination?.id ?? '');
+          this.onSearchTravelExperiences();
         },
 
         error: error => {
@@ -150,16 +154,31 @@ export class DestinationDetail implements OnInit {
       });
   }
 
-  getTravelExperiences(id: string): void {
-    const pagedRequest: PagedAndSortedResultRequestDto = {
-      skipCount: (this.currentPageTE - 1) * this.itemsPerPageTE,
-      maxResultCount: this.itemsPerPageTE
+  onSearchTravelExperiences(criteria?: SearchCriteria) {
+    this.currentPageTE = 1;
+    if (criteria) {
+      this.keyWord = criteria.keyword;
+      this.appreciation = criteria.appreciation;
+    }
+
+    this.performSearchTravelExperiences();
+  }
+
+  performSearchTravelExperiences(): void {
+    const request: FilterTravelExperienceRequestDTO = {
+      pagingAndSorting: {
+        skipCount: (this.currentPageTE - 1) * this.itemsPerPageTE,
+        maxResultCount: this.itemsPerPageTE
+      },
+      keyWord: this.keyWord ?? '',
+      appreciation: this.appreciation as Appreciation,
+      destinationId: this.destination?.id ?? '',
     };
 
     this.isLoadingTravelExperiences = true;
 
     this.travelExperienceService
-      .getTravelExperiencesByDestinationIdByInputAndDestinationId(pagedRequest, id)
+      .filterTravelExperiencesByFilter(request)
       .subscribe(teList => {
         this.travelExperienceList = teList?.items ?? [];
         this.totalCountTE = teList?.totalCount ?? 0;
@@ -171,7 +190,7 @@ export class DestinationDetail implements OnInit {
 
   onTravelExperiencePageChange(page: number) {
     this.currentPageTE = page;
-    this.getTravelExperiences(this.destination?.id ?? '');
+    this.performSearchTravelExperiences();
   }
 
   isInFavouriteList() {
@@ -299,7 +318,7 @@ export class DestinationDetail implements OnInit {
 
     const cal = this.userCalification?.calification;
     const destinationId = cal?.destinationId ?? '';
-    
+
     if (this.userCalification) {
       this.calificationService
         .update(cal?.id ?? '',

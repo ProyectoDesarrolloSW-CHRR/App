@@ -210,73 +210,69 @@ namespace TravelBuddy.TravelExperiences
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
 
-        public async Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiences(PagedAndSortedResultRequestDto input, string? keyWord, Appreciation? appreciation)
+        public async Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiences(FilterTravelExperienceRequestDTO filter)
         {
             EnsureAuthenticated();
 
             var queryable = await _repository.GetQueryableAsync();
 
-            if (appreciation.HasValue)
+            if (filter.DestinationId != null && filter.DestinationId != Guid.Empty)
             {
-                queryable = queryable.Where(te => te.Appreciation == appreciation.Value);
+                queryable = queryable.Where(te => te.DestinationId == filter.DestinationId);
             }
 
-            if (!string.IsNullOrWhiteSpace(keyWord))
+            if (!filter.KeyWord.IsNullOrWhiteSpace())
             {
-                var keyWords = await _keyWordRepository.GetListAsync(k => k.word.Contains(keyWord));
+                var keyWords = await _keyWordRepository.GetListAsync(k => k.word.Contains(filter.KeyWord));
 
-                var experienceIds = keyWords.Select(k =>k.TravelExperienceId)
+                var experienceIds = keyWords.Select(k => k.TravelExperienceId)
                                             .Distinct()
                                             .ToList();
 
                 queryable = queryable.Where(te => experienceIds.Contains(te.Id));
             }
 
+            if (filter.Appreciation.HasValue)
+            {
+                queryable = queryable.Where(te => te.Appreciation == filter.Appreciation.Value);
+            }
+
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
             if (totalCount == 0) return new PagedResultDto<TravelExperienceDTO>(0, new List<TravelExperienceDTO>());
 
-            queryable = ApplySorting(queryable,input);
-            queryable = ApplyPaging(queryable,input);
+            queryable = ApplySorting(queryable, filter.PagingAndSorting);
+            queryable = ApplyPaging(queryable, filter.PagingAndSorting);
 
             var experiences = await AsyncExecuter.ToListAsync(queryable);
 
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
-
-        public async Task<PagedResultDto<TravelExperienceDTO>> GetTravelExperiencesByDestinationId(PagedAndSortedResultRequestDto input, Guid destinationId)
+        public async Task<PagedResultDto<TravelExperienceDTO>>FilterTravelExperiencesForUser(FilterTravelExperiencesByUserRequestDTO filter)
         {
             EnsureAuthenticated();
 
             var queryable = await _repository.GetQueryableAsync();
-            queryable = queryable.Where(te => te.DestinationId == destinationId);
-            
-            var totalCount = await AsyncExecuter.CountAsync(queryable);
+            queryable = queryable.Where(te => te.UserId == filter.UserId);
 
+            if (filter.Appreciation.HasValue)
+            {
+                queryable = queryable.Where(te => te.Appreciation == filter.Appreciation.Value);
+            }
 
-            if (totalCount == 0) return new PagedResultDto<TravelExperienceDTO>(0, new List<TravelExperienceDTO>());
-
-            queryable = ApplySorting(queryable, input);
-            queryable = ApplyPaging(queryable,input);
-
-            var experiences = await AsyncExecuter.ToListAsync(queryable);
-
-            return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
-        }
-
-        public async Task<PagedResultDto<TravelExperienceDTO>>GetListForUser(PagedAndSortedResultRequestDto input, Guid userId)
-        {
-            EnsureAuthenticated();
-
-            var queryable = await _repository.GetQueryableAsync();
-            queryable = queryable.Where(te => te.UserId == userId);
+            if (!filter.KeyWord.IsNullOrWhiteSpace())
+            {
+                var keyWords = await _keyWordRepository.GetListAsync(k => k.word.Contains(filter.KeyWord));
+                var experienceIds = keyWords.Select(k => k.TravelExperienceId)
+                                            .Distinct()
+                                            .ToList();
+                queryable = queryable.Where(te => experienceIds.Contains(te.Id));
+            }
 
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
-            if (totalCount == 0) return new PagedResultDto<TravelExperienceDTO>(0, new List<TravelExperienceDTO>());
-
-            queryable = ApplySorting(queryable, input);
-            queryable = ApplyPaging(queryable, input);
+            queryable = ApplySorting(queryable, filter.PagingAndSorting);
+            queryable = ApplyPaging(queryable, filter.PagingAndSorting);
 
             var experiences = await AsyncExecuter.ToListAsync(queryable);
 

@@ -49,7 +49,6 @@ export class TravelExperiencesList implements OnChanges {
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(this.travelExperienceList)
     if (!changes['travelExperienceList']) return;
 
     if (this.travelExperienceList.length === 0) {

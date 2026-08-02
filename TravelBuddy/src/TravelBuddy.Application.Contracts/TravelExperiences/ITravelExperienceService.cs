@@ -15,9 +15,8 @@ namespace TravelBuddy.TravelExperiences
             CreateUpdateTravelExperienceDTO
     >
     {
-        public Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiences(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto, string? keyWord, Appreciation? appreciation);
-        public Task<PagedResultDto<TravelExperienceDTO>> GetTravelExperiencesByDestinationId(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto,Guid destinationId);
-        public Task<PagedResultDto<TravelExperienceDTO>> GetListForUser(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto, Guid userId);
+        public Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiences(FilterTravelExperienceRequestDTO filter);
+        public Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiencesForUser(FilterTravelExperiencesByUserRequestDTO filter);
 
         Task UploadImagesAsync(Guid travelExperienceId, List<ImageUploadInput> images);
         Task<TravelExperienceImageResult> GetImageInternalAsync(Guid travelExperienceId, Guid imageId);

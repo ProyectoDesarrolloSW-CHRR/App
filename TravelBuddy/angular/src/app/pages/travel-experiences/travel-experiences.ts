@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Appreciation, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
+import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
 import { TravelExperienceSearchForm, SearchCriteria } from './components/travel-experience-search-form/travel-experience-search-form';
-import { ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import { ConfigStateService } from '@abp/ng.core';
 import { Loader } from 'src/app/shared/components/loader/loader';
 import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
@@ -77,15 +77,19 @@ export class TravelExperiencesPage implements OnInit {
   }
 
   fetchExperiences(): void {
-    const request: PagedAndSortedResultRequestDto = {
-      skipCount: (this.currentPage - 1) * this.itemsPerPage,
-      maxResultCount: this.itemsPerPage,
+    const request: FilterTravelExperienceRequestDTO = {
+      pagingAndSorting: {
+        skipCount: (this.currentPage - 1) * this.itemsPerPage,
+        maxResultCount: this.itemsPerPage,
+      },
+      appreciation: this.appreciation as Appreciation,
+      keyWord: this.keyword
     };
 
     this.isLoading = true;
 
     this.travelExperienceService
-      .filterTravelExperiencesByInputAndKeyWordAndAppreciation(request, this.keyword, this.appreciation as Appreciation)
+      .filterTravelExperiencesByFilter(request)
       .subscribe({
         next: res => {
           this.travelExperienceList = res?.items ?? [];
@@ -107,7 +111,7 @@ export class TravelExperiencesPage implements OnInit {
     this.fetchExperiences();
   }
 
-  onSearch(criteria: SearchCriteria): void {
+  onSearchTravelExperiences(criteria: SearchCriteria): void {
     this.router.navigate(['/travel-experiences'], {
       queryParams: {
         keyword: criteria.keyword || null,

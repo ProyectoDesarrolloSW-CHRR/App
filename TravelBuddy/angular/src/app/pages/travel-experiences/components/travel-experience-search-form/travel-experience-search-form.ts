@@ -6,6 +6,7 @@ import { SearchIcon } from 'src/app/shared/icons/search-icon/search-icon';
 import { ClearIcon } from 'src/app/shared/icons/clear-icon/clear-icon';
 
 export interface SearchCriteria {
+  destinationId: string;
   keyword: string;
   appreciation?: Appreciation;
 }
@@ -20,8 +21,9 @@ export interface SearchCriteria {
 export class TravelExperienceSearchForm implements OnInit {
   @Input() initialKeyword: string = '';
   @Input() initialAppreciation?: number;
+  @Input() destinationId: string = '';
   
-  @Output() search = new EventEmitter<SearchCriteria>();
+  @Output() searchTravelExperiences = new EventEmitter<SearchCriteria>();
 
   appreciationOptions = options;
 
@@ -33,8 +35,9 @@ export class TravelExperienceSearchForm implements OnInit {
     this.appreciation = this.initialAppreciation ?? undefined;
   }
 
-  onSearch() {
-    this.search.emit({
+  onSearchTravelExperiences() {
+    this.searchTravelExperiences.emit({
+      destinationId: this.destinationId,
       keyword: this.keyword,
       appreciation: this.appreciation
     });
@@ -43,6 +46,6 @@ export class TravelExperienceSearchForm implements OnInit {
   clear() {
     this.keyword = '';
     this.appreciation = undefined;
-    this.onSearch();
+    this.onSearchTravelExperiences();
   }
 }
