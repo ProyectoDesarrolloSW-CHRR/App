@@ -1,16 +1,16 @@
 import type { EntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 
-export interface ChangePasswordDTO {
-  currentPassword: string;
-  newPassword: string;
-  confirmNewPassword: string;
-}
-
 export interface AdminUpdateProfileDTO {
   name?: string;
   surname?: string;
   email?: string;
   role?: string;
+}
+
+export interface ChangePasswordDTO {
+  currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
 }
 
 export interface CreateProfileDTO {

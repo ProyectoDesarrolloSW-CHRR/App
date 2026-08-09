@@ -8,21 +8,47 @@
     (fileSelected)="onFileSelected($event)"
   ></app-profile-info>
 
+  <app-travel-experience-search-form
+    [initialKeyword]="keyWord"
+    [initialAppreciation]="appreciation"
+    (searchTravelExperiences)="onSearchTravelExperiences($event)"
+  ></app-travel-experience-search-form>
+
   @if (isLoadingTravelExperiences) {
-    <span class="loader"></span>
+    <app-loader />
   }
 
-  @if (travelExperienceList.length > 0) {
+  @if (travelExperienceList.length > 0 && !isLoadingTravelExperiences) {
     <app-travel-experiences-list
       [travelExperienceList]="travelExperienceList"
       [totalCount]="totalCount"
       [currentPage]="currentPage"
       [itemsPerPage]="itemsPerPage"
+      [currentUserId]="currentUser?.id ?? null"
       (pageChange)="onPageChange($event)"
+      (edit)="onEditTravelExperience($event)"
+      (delete)="onDeleteTravelExperience($event)"
     ></app-travel-experiences-list>
   }
 
   @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
     <p class="no-travel-experiences-message">This user doesn't have any travel experiences yet.</p>
   }
+
+  <app-create-travel-experience-modal
+    [isOpen]="isCreateTravelExperienceModalOpen"
+    [destinationId]="selectedTravelExperience?.destinationId ?? ''"
+    [travelExperience]="selectedTravelExperience"
+    (close)="closeCreateTravelExperienceModal()"
+    (saved)="onTravelExperienceSaved()"
+  ></app-create-travel-experience-modal>
+
+  <app-confirm-modal
+    [isOpen]="isConfirmDeleteModalOpen"
+    [title]="'Delete Travel Experience'"
+    [message]="'Are you sure you want to delete this travel experience?'"
+    [isLoading]="isDeletingTravelExperience"
+    (confirm)="confirmDeleteTravelExperience()"
+    (cancel)="cancelDeleteTravelExperience()"
+  ></app-confirm-modal>
 </div>

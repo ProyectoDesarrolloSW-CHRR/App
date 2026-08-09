@@ -1,3 +1,7 @@
+$primary: #2d79bb;
+$primary-hover: #24659e;
+$primary-disabled: #6c93b5;
+
 .destination-page {
   display: flex;
   flex-direction: column;
@@ -10,10 +14,42 @@
   padding: 24px;
 }
 
+.travel-experiences-header {
+  display: flex;
+  align-items: center;
+}
+
 .travel-experiences-title {
+  flex: 1;
   color: #444;
-  font-size: 24px;
+  text-align: center;
+  font-size: 28px;
   padding: 10px;
+}
+
+.add-travel-experience-button {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  background-color: #24659e;
+  color: #fff;
+  margin: 5px 16px 5px 5px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #2d79bb;
+  }
+
+  app-plus-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 .destination-comments-section-container {
@@ -26,6 +62,18 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+  }
+
+  .add-travel-experience-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 5px 12px 5px 5px;
+    border-radius: 8px;
+
+    span {
+      display: none;
+    }
   }
 }
 

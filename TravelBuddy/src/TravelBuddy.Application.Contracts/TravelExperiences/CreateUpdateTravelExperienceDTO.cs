@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -13,11 +13,14 @@ namespace TravelBuddy.TravelExperiences
 
         [Required]
         public Appreciation Appreciation { get; set; }
-        public List<string> Images { get; set; } = new List<string>();
 
-        public List<string> KeyWords { get; set; } = new List<string>();
+        public List<string> KeyWords { get; set; } = new();
 
         [Required]
         public Guid DestinationId { get; set; }
+
+        public List<ImageUploadInput> Images { get; set; } = new();
+
+        public List<Guid>? ExistingImageIds { get; set; } = new();
     }
 }

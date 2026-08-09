@@ -1,0 +1,231 @@
+@if (isOpen) {
+    <div class="modal-overlay" (click)="closeModal()">
+        <div class="travel-experience-modal" (click)="$event.stopPropagation()">
+            <header class="modal-header">
+                <h2>{{ modalTitle }}</h2>
+                <button
+                    type="button"
+                    class="close-button"
+                    (click)="closeModal()"
+                    [disabled]="isSubmitting"
+                >
+                    <app-close-icon
+                        [size]="16"
+                        [color]="'#000'"
+                    ></app-close-icon>
+                </button>
+            </header>
+            <form class="travel-experience-form" (ngSubmit)="createTravelExperience()">
+                <div class="form-group">
+                    <label for="appreciation">
+                        Appreciation
+                    </label>
+                    <select
+                        id="appreciation"
+                        name="appreciation"
+                        [(ngModel)]="appreciation"
+                        [disabled]="isSubmitting"
+                    >
+                        <option [ngValue]="null">
+                            Select an appreciation
+                        </option>
+                        @for (option of appreciationOptions; track option.value) {
+                            <option [ngValue]="option.value">
+                                {{ option.key }}
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="comment">
+                        Comment
+                    </label>
+                    <textarea
+                        id="comment"
+                        name="comment"
+                        [(ngModel)]="comment"
+                        placeholder="Share your travel experience..."
+                        rows="5"
+                        [disabled]="isSubmitting"
+                    ></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="keyWord">
+                        Keywords
+                    </label>
+                    <div class="keyword-input-container">
+                        <input
+                            id="keyWord"
+                            type="text"
+                            name="keyWord"
+                            [(ngModel)]="keyWordInput"
+                            (keydown)="onKeyWordKeyDown($event)"
+                            placeholder="Add a keyword"
+                        />
+                        <button
+                            type="button"
+                            (click)="addKeyWord()"
+                            [disabled]="isSubmitting || keyWords.length >= maxKeywords"
+                        >
+                            Add
+                        </button>
+                        <span class="keyword-limit">
+                            {{ keyWords.length }}/{{ maxKeywords }}
+                        </span>
+                    </div>
+                    @if (keyWords.length > 0) {
+                        <div class="keywords-list">
+                            @for (keyWord of keyWords; track $index) {
+                                <span class="keyword">
+                                    {{ keyWord }}
+                                    <button
+                                        type="button"
+                                        (click)="removeKeyWord($index)"
+                                        [disabled]="isSubmitting"
+                                    >
+                                        <app-close-icon
+                                            [size]="16"
+                                            [color]="'#000'"
+                                        ></app-close-icon>
+                                    </button>
+                                </span>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="form-group">
+                    <label for="images">
+                        Images
+                    </label>
+                    <div class="image-input-container">
+                        <input
+                            id="images"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            multiple
+                            (change)="onFileSelected($event)"
+                            [disabled]="isSubmitting || selectedFiles.length + existingImages.length >= maxImages"
+                        />
+                        <span class="image-limit">
+                            {{ selectedFiles.length + existingImages.length }}/{{ maxImages }}
+                        </span>
+                    </div>
+                    @if (existingImages.length > 0) {
+                        <div class="selected-files-list">
+                            @for (image of existingImages; track image.id) {
+                            <div class="selected-file">
+                                <img
+                                    class="selected-file-preview"
+                                    [src]="getImageUrl(image.imageUrl)"
+                                    [alt]="'Existing travel experience image'"
+                                />
+                                <span class="selected-file-name">
+                                    {{ image.imageUrl.split('/').pop() }}
+                                </span>
+
+                                <button
+                                        type="button"
+                                        class="remove-file-button"
+                                        (click)="removeExistingImage($index)"
+                                        [disabled]="isSubmitting"
+                                        [attr.aria-label]="'Remove ' + image.imageUrl"
+                                    >
+                                    <app-close-icon
+                                        [size]="16"
+                                        [color]="'#000'"
+                                    ></app-close-icon>
+                                </button>
+                            </div>
+                            }
+                        </div>
+                    }
+                    @if (selectedFiles.length > 0) {
+                        <div class="selected-files-list">
+                            @for (file of selectedFiles; track $index) {
+                                <div class="selected-file">
+                                    <img
+                                        class="selected-file-preview"
+                                        [src]="filePreviews[$index]"
+                                        [alt]="file.name"
+                                    />
+                                    <span class="selected-file-name">
+                                        {{ file.name }}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        class="remove-file-button"
+                                        (click)="removeFile($index)"
+                                        [disabled]="isSubmitting"
+                                        [attr.aria-label]="'Remove ' + file.name"
+                                    >
+                                        <app-close-icon
+                                            [size]="16"
+                                            [color]="'#000'"
+                                        ></app-close-icon>
+                                    </button>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+                    @if (selectedFiles.length >= maxImages) {
+                        <p class="image-limit-message">
+                            You can select a maximum of {{ maxImages }} images.
+                        </p>
+                    }
+                </div>
+
+                @if (error) {
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                }
+
+                <footer class="modal-actions">
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        (click)="closeModal()"
+                        [disabled]="isSubmitting"
+                    >
+                        <app-cancel-icon
+                            [size]="18"
+                            [color]="'#555'"
+                            [strokeWidth]="2"
+                        ></app-cancel-icon>
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        [disabled]="isSubmitting || !formIsValid()"
+                    >
+                    
+                        @if (isSubmitting) {
+                            Saving...
+                        } @else {
+                            @if (isEditMode) {
+                                <app-save-icon
+                                    [size]="18"
+                                    [color]="'#fff'"
+                                    [strokeWidth]="2"
+                                ></app-save-icon>
+                            } @else {
+                                <app-plus-icon
+                                    [size]="18"
+                                    [stroke]="'#fff'"
+                                    [strokeWidth]="2"
+                                ></app-plus-icon>
+                            }
+                            {{ submitButtonText }}
+                        }
+                    </button>
+                </footer>
+            </form>
+        </div>
+    </div>
+}
