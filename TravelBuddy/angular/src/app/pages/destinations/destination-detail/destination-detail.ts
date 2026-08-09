@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO, CreateUpdateDestinationDTO } from 'src/app/proxy/destinations';
-import { AuthService, ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, PagedResultDto } from '@abp/ng.core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationInfo } from '../destination-info/destination-info';
 import { DestinationComments } from '../destination-comments/destination-comments';
@@ -14,6 +14,7 @@ import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 import { Loader } from 'src/app/shared/components/loader/loader';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
 import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
+import { TravelExperienceAppreciations } from '../../travel-experiences/components/travel-experience-appreciations/travel-experience-appreciations';
 
 @Component({
   selector: 'app-destination-detail',
@@ -26,6 +27,7 @@ import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experie
     Pagination,
     CreateTravelExperienceModal,
     TravelExperienceSearchForm,
+    TravelExperienceAppreciations,
     PlusIcon,
     Loader,
     ConfirmModal
@@ -58,6 +60,7 @@ export class DestinationDetail implements OnInit {
   isConfirmDeleteModalOpen = false;
   travelExperienceToDeleteId: string | null = null;
   isDeletingTravelExperience = false;
+  appreciationsData: any = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -147,7 +150,7 @@ export class DestinationDetail implements OnInit {
           this.onSearchTravelExperiences();
         },
 
-        error: error => {
+        error: (error: any) => {
           console.error('Error deleting travel experience:', error);
           this.isDeletingTravelExperience = false;
         }
@@ -179,9 +182,25 @@ export class DestinationDetail implements OnInit {
 
     this.travelExperienceService
       .filterTravelExperiencesByFilter(request)
-      .subscribe(teList => {
+      .subscribe((teList: PagedResultDto<TravelExperienceDTO>) => {
         this.travelExperienceList = teList?.items ?? [];
         this.totalCountTE = teList?.totalCount ?? 0;
+
+        if (this.travelExperienceList.length > 0) {
+          this.travelExperienceService
+            .getTravelExperienceAppreciationsByDestinationId(this.destination?.id ?? '')
+            .subscribe({
+              next: (data: any) => {
+                this.appreciationsData = data;
+              },
+              error: (err : any) => {
+                console.error('Error fetching travel experience appreciations:', err);
+                this.appreciationsData = null;
+              }
+            });
+        } else {
+          this.appreciationsData = null;
+        }
       })
       .add(() => {
         this.isLoadingTravelExperiences = false;

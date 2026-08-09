@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Appreciation, appreciationOptions } from 'src/app/proxy/travel-experiences/appreciation.enum';
 import { CloseIcon } from '../shared/icons/close-icon/close-icon';
 import { TravelExperienceCustomService } from '../shared/services/custom-travel-experience-service';
-import { MAX_TRAVEL_EXPERIENCES_IMAGES } from '../constants';
+import { MAX_TRAVEL_EXPERIENCES_IMAGES, MAX_TRAVEL_EXPERIENCES_KEYWORDS } from '../constants';
 import { KeyWordDTO, TravelExperienceDTO } from '../proxy/travel-experiences';
 import { environment } from 'src/environments/environment';
 import { SaveIcon } from '../shared/icons/save-icon/save-icon';
@@ -45,6 +45,7 @@ export class CreateTravelExperienceModal implements OnChanges {
   isSubmitting = false;
   error = '';
   maxImages = MAX_TRAVEL_EXPERIENCES_IMAGES;
+  maxKeywords = MAX_TRAVEL_EXPERIENCES_KEYWORDS;
 
   readonly appreciationOptions = appreciationOptions;
 
@@ -161,6 +162,7 @@ export class CreateTravelExperienceModal implements OnChanges {
     const keyWord = this.keyWordInput.trim();
 
     if (!keyWord) return;
+    if (this.keyWords.length >= this.maxKeywords) return;
 
     if (!this.keyWords.includes(keyWord)) {
       this.keyWords.push(keyWord);
@@ -179,6 +181,10 @@ export class CreateTravelExperienceModal implements OnChanges {
       event.preventDefault();
       this.addKeyWord();
     }
+  }
+
+  formIsValid(): boolean {
+    return this.appreciation !== null && (this.keyWords.length !== 0 || this.comment !== '')
   }
 
   createTravelExperience(): void {

@@ -97,17 +97,8 @@
     resize: vertical;
 }
 
-.keyword-input-container {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.keyword-input-container input {
-    flex: 1;
-}
-
 .keyword-input-container button {
-    padding: 0 1rem;
+    padding: .8rem 1rem;
     border: none;
     border-radius: 6px;
     background: #4a74a7;
@@ -154,17 +145,17 @@
     background: rgba(0, 0, 0, 0.1);
 }
 
-.image-input-container {
+.image-input-container, .keyword-input-container {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
 
-.image-input-container input {
+.image-input-container input, .keyword-input-container input {
     flex: 1;
 }
 
-.image-limit {
+.image-limit, .keyword-limit {
     flex-shrink: 0;
     font-size: 0.85rem;
     color: #666;
@@ -299,6 +290,11 @@
 
 
 .modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.keyword-input-container button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }

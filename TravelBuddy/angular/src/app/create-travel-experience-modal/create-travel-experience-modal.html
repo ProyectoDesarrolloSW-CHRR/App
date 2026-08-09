@@ -61,15 +61,17 @@
                             [(ngModel)]="keyWordInput"
                             (keydown)="onKeyWordKeyDown($event)"
                             placeholder="Add a keyword"
-                            [disabled]="isSubmitting"
                         />
                         <button
                             type="button"
                             (click)="addKeyWord()"
-                            [disabled]="isSubmitting"
+                            [disabled]="isSubmitting || keyWords.length >= maxKeywords"
                         >
                             Add
                         </button>
+                        <span class="keyword-limit">
+                            {{ keyWords.length }}/{{ maxKeywords }}
+                        </span>
                     </div>
                     @if (keyWords.length > 0) {
                         <div class="keywords-list">
@@ -200,10 +202,7 @@
                     <button
                         type="submit"
                         class="submit-button"
-                        [disabled]="
-                        isSubmitting ||
-                        appreciation === null
-                        "
+                        [disabled]="isSubmitting || !formIsValid()"
                     >
                     
                         @if (isSubmitting) {

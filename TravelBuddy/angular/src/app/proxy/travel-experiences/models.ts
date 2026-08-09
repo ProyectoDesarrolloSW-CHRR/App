@@ -19,6 +19,12 @@ export interface KeyWordDTO extends AuditedEntityDto<string> {
   word?: string;
 }
 
+export interface TravelExperienceAppreciationsDto {
+  positive: number;
+  neutral: number;
+  negative: number;
+}
+
 export interface TravelExperienceDTO extends AuditedEntityDto<string> {
   userId?: string;
   destinationId?: string;

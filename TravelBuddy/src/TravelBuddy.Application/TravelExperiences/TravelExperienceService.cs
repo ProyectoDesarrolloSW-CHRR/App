@@ -71,8 +71,6 @@ namespace TravelBuddy.TravelExperiences
                 dto.Appreciation
             );
 
-            experience.LastModificationTime = null;
-
             foreach (var keyWord in dto.KeyWords ?? Enumerable.Empty<string>())
             {
                 if (string.IsNullOrWhiteSpace(keyWord)) continue;
@@ -80,12 +78,12 @@ namespace TravelBuddy.TravelExperiences
                 experience.AddKeyWord(_guidGenerator.Create(), keyWord);
             }
 
-            await _repository.InsertAsync(experience, autoSave: true);
-
             if (dto.Images != null && dto.Images.Count > 0)
             {
-                await UploadImagesInternalAsync(experience, dto.Images);
+                await UploadImagesInternalAsync(experience, dto.Images, saveToRepository: false);
             }
+
+            await _repository.InsertAsync(experience, autoSave: true);
 
             return await BuildTravelExperienceDtoAsync(experience);
         }
@@ -279,6 +277,24 @@ namespace TravelBuddy.TravelExperiences
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
 
+        public async Task<TravelExperienceAppreciationsDto> GetTravelExperienceAppreciations(Guid destinationId)
+        {
+            EnsureAuthenticated();
+
+            var queryable = await _repository.GetQueryableAsync();
+            var groupedByQueryable = queryable.Where(te => te.DestinationId == destinationId)
+                                              .GroupBy(te => te.Appreciation)
+                                              .Select(g => new { Appreciation = g.Key, Count = g.Count() });
+
+            var appreciationResponse = groupedByQueryable.ToDictionary(ac => ac.Appreciation, ac => ac.Count);
+
+            return new TravelExperienceAppreciationsDto
+            {
+                Positive = appreciationResponse.TryGetValue(Appreciation.Positive, out var pos) ? pos : 0,
+                Neutral = appreciationResponse.TryGetValue(Appreciation.Neutral, out var neu) ? neu : 0,
+                Negative = appreciationResponse.TryGetValue(Appreciation.Negative, out var neg) ? neg : 0
+            };
+        }
         [RemoteService(false)]
         public async Task UploadImagesAsync(Guid travelExperienceId, List<ImageUploadInput> images)
         {
@@ -322,7 +338,7 @@ namespace TravelBuddy.TravelExperiences
                 ContentType = GetContentType(blobName)
             };
         }
-        private async Task UploadImagesInternalAsync(TravelExperience experience, List<ImageUploadInput> images)
+        private async Task UploadImagesInternalAsync(TravelExperience experience, List<ImageUploadInput> images, bool saveToRepository = true)
         {
             if (images == null || images.Count == 0) return;
 
@@ -357,7 +373,10 @@ namespace TravelBuddy.TravelExperiences
                 experience.AddImage(imageId, blobName);
             }
 
-            await _repository.UpdateAsync(experience, autoSave: true);
+            if (saveToRepository)
+            {
+                await _repository.UpdateAsync(experience, autoSave: true);
+            }
         }
 
         private async Task<TravelExperienceDTO> BuildTravelExperienceDtoAsync(TravelExperience experience)

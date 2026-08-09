@@ -52,10 +52,16 @@
           [stroke]="'#fff'"
           [strokeWidth]="2"
         ></app-plus-icon>
-        Add Travel Experience
+        <span>Add Travel Experience</span>
       </button>
     </div>
     
+    @if (appreciationsData) {
+      <app-travel-experience-appreciations
+        [appreciationsData]="appreciationsData"
+      ></app-travel-experience-appreciations>
+    }
+
     <app-travel-experience-search-form
       [initialKeyword]="keyWord"
       [initialAppreciation]="appreciation"

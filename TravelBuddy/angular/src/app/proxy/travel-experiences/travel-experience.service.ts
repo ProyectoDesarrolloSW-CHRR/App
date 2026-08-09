@@ -1,4 +1,4 @@
-import type { FilterTravelExperienceRequestDTO, FilterTravelExperiencesByUserRequestDTO, TravelExperienceDTO } from './models';
+import type { FilterTravelExperienceRequestDTO, FilterTravelExperiencesByUserRequestDTO, TravelExperienceAppreciationsDto, TravelExperienceDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -49,6 +49,14 @@ export class TravelExperienceService {
       method: 'GET',
       url: '/api/app/travel-experience',
       params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getTravelExperienceAppreciationsByDestinationId = (destinationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TravelExperienceAppreciationsDto>({
+      method: 'GET',
+      url: `/api/app/travel-experience/travel-experience-appreciations/${destinationId}`,
     },
     { apiName: this.apiName,...config });
 
