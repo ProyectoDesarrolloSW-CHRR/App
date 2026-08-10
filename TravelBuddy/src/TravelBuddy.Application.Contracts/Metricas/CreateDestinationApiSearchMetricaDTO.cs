@@ -9,9 +9,11 @@ namespace TravelBuddy.Metricas
 {
     public class CreateDestinationApiSearchMetricaDTO
     {
+        public SearchCitiesRequestDTO? SearchCitiesRequest { get; set; } = new();
+
         [Required]
         public double ResponseTimeMs { get; set; }
-        
+
         [Required]
         public bool IsSuccess { get; set; }
     }

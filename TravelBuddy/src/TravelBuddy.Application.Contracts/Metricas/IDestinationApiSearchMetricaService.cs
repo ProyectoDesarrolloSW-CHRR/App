@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 
 namespace TravelBuddy.Metricas
@@ -11,8 +12,10 @@ namespace TravelBuddy.Metricas
     {
         Task CreateAsync(CreateDestinationApiSearchMetricaDTO createDestinationApiSearchMetricaDTO);
 
-        Task<DestinationApiSearchMetricaSummaryDTO> GetMetricasSummary();
+        Task<DestinationApiSearchMetricaSummaryDTO> GetMetricasSummary(PagedAndSortedResultRequestDto pagedAndSorted);
         double CalculateResponseTime(DateTime startTime);
-        Task CreateMetricaRecord(DateTime startTime, bool isSuccess);
+        Task CreateMetricaRecord(SearchCitiesRequestDTO searchCitiesRequestDTO, DateTime startTime, bool isSuccess);
+
+        SearchCitiesRequestDTO CreateSearchCityRecord(string? cityPrefix, string? countryPrefix, string? regionPrefix, int? minPopulation, int? apiId);
     }
 }

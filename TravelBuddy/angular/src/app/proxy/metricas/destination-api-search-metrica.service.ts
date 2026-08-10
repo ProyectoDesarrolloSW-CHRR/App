@@ -1,5 +1,6 @@
-import type { CreateDestinationApiSearchMetricaDTO, DestinationApiSearchMetricaSummaryDTO } from './models';
+import type { CreateDestinationApiSearchMetricaDTO, DestinationApiSearchMetricaSummaryDTO, SearchCitiesRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
+import type { PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -27,19 +28,30 @@ export class DestinationApiSearchMetricaService {
     { apiName: this.apiName,...config });
   
 
-  createMetricaRecordByStartTimeAndIsSuccess = (startTime: string, isSuccess: boolean, config?: Partial<Rest.Config>) =>
+  createMetricaRecordByRequestAndStartTimeAndIsSuccess = (request: SearchCitiesRequestDTO, startTime: string, isSuccess: boolean, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({
       method: 'POST',
       url: '/api/app/destination-api-search-metrica/metrica-record',
       params: { startTime, isSuccess },
+      body: request,
     },
     { apiName: this.apiName,...config });
   
 
-  getMetricasSummary = (config?: Partial<Rest.Config>) =>
+  createSearchCityRecordByCityPrefixAndCountryPrefixAndRegionPrefixAndMinPopulationAndApiId = (cityPrefix: string, countryPrefix: string, regionPrefix: string, minPopulation: number, apiId: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, SearchCitiesRequestDTO>({
+      method: 'POST',
+      url: `/api/app/destination-api-search-metrica/search-city-record/${apiId}`,
+      params: { cityPrefix, countryPrefix, regionPrefix, minPopulation },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getMetricasSummaryByPagedAndSorted = (pagedAndSorted: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, DestinationApiSearchMetricaSummaryDTO>({
       method: 'GET',
       url: '/api/app/destination-api-search-metrica/metricas-summary',
+      params: { sorting: pagedAndSorted.sorting, skipCount: pagedAndSorted.skipCount, maxResultCount: pagedAndSorted.maxResultCount },
     },
     { apiName: this.apiName,...config });
 

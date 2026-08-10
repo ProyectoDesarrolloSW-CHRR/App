@@ -29,6 +29,7 @@ namespace TravelBuddy.Destinations
         {
             var startTime = DateTime.UtcNow;
             var result = new List<CountryResponseDTO>();
+            var searchCityRequest = _destinationApiSearchMetricaService.CreateSearchCityRecord(null, countryNamePrefix, null, null, null);
 
             if (string.IsNullOrWhiteSpace(countryNamePrefix))
                 return result;
@@ -43,7 +44,7 @@ namespace TravelBuddy.Destinations
                 var response = await _httpClient.SendAsync(httpRequest);
 
                 if (!response.IsSuccessStatusCode) { 
-                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest ,startTime, false);
                     return result;
                 }
 
@@ -55,12 +56,12 @@ namespace TravelBuddy.Destinations
 
                 if (dataArray != null) result = dataArray;
 
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest ,startTime, true);
                 return result;
             }
             catch (Exception)
             {
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                 return new List<CountryResponseDTO>();
             }
         }
@@ -69,6 +70,9 @@ namespace TravelBuddy.Destinations
         {
             var startTime = DateTime.UtcNow;
             var result = new List<RegionResponseDTO>();
+            var searchCityRequest = _destinationApiSearchMetricaService.CreateSearchCityRecord(null, null, regionNamePrefix, null, null);
+
+
             if (string.IsNullOrWhiteSpace(countryCode))
                 return result;
 
@@ -96,7 +100,7 @@ namespace TravelBuddy.Destinations
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                     return result;
                 }
 
@@ -108,12 +112,12 @@ namespace TravelBuddy.Destinations
 
                 if (dataArray != null) result = dataArray;
 
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, true);
                 return result;
             }
             catch (Exception)
             {
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                 return new List<RegionResponseDTO>();
             }
         }
@@ -126,6 +130,7 @@ namespace TravelBuddy.Destinations
                 TotalCount = 0,
                 Items = new List<DestinationDTO>()
             };
+            var searchCityRequest = _destinationApiSearchMetricaService.CreateSearchCityRecord(request.PartialCityName, request.Country, request.Region, request.MinPopulation, null);
 
             string url;
 
@@ -188,7 +193,7 @@ namespace TravelBuddy.Destinations
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                     return result;
                 }
 
@@ -223,7 +228,7 @@ namespace TravelBuddy.Destinations
                     }
                 }
 
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, true);
                 return new PagedResultDto<DestinationDTO>
                 {
                     TotalCount = result.TotalCount,
@@ -232,7 +237,7 @@ namespace TravelBuddy.Destinations
             }
             catch (Exception)
             {
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                 return new PagedResultDto<DestinationDTO>
                 {
                     TotalCount = 0,
@@ -245,6 +250,7 @@ namespace TravelBuddy.Destinations
         {
             var startTime = DateTime.UtcNow;
             var result = new DestinationDTO();
+            var searchCityRequest = _destinationApiSearchMetricaService.CreateSearchCityRecord(null, null, null, null, apiId);
 
             if (apiId <= 0)
                 return result;
@@ -261,7 +267,7 @@ namespace TravelBuddy.Destinations
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                    await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                     return result;
                 }
 
@@ -289,12 +295,12 @@ namespace TravelBuddy.Destinations
                     };
                 }
 
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, true);
                 return result;
             }
             catch (Exception)
             {
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                await _destinationApiSearchMetricaService.CreateMetricaRecord(searchCityRequest, startTime, false);
                 return new DestinationDTO();
             }
         }

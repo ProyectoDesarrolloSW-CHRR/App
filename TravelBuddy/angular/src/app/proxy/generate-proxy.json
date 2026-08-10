@@ -4141,7 +4141,16 @@
                 },
                 {
                   "name": "GetMetricasSummary",
-                  "parametersOnMethod": [],
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSorted",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
                   "returnValue": {
                     "type": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO",
                     "typeSimple": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO"
@@ -4168,6 +4177,14 @@
                   "name": "CreateMetricaRecord",
                   "parametersOnMethod": [
                     {
+                      "name": "searchCitiesRequestDTO",
+                      "typeAsString": "TravelBuddy.Metricas.SearchCitiesRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                      "typeSimple": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
                       "name": "startTime",
                       "typeAsString": "System.DateTime, System.Private.CoreLib",
                       "type": "System.DateTime",
@@ -4187,6 +4204,55 @@
                   "returnValue": {
                     "type": "System.Void",
                     "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "CreateSearchCityRecord",
+                  "parametersOnMethod": [
+                    {
+                      "name": "cityPrefix",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "countryPrefix",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "regionPrefix",
+                      "typeAsString": "System.String, System.Private.CoreLib",
+                      "type": "System.String",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "minPopulation",
+                      "typeAsString": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                      "type": "System.Int32?",
+                      "typeSimple": "number?",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "apiId",
+                      "typeAsString": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                      "type": "System.Int32?",
+                      "typeSimple": "number?",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                    "typeSimple": "TravelBuddy.Metricas.SearchCitiesRequestDTO"
                   }
                 }
               ]
@@ -4230,14 +4296,60 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
             },
-            "GetMetricasSummary": {
-              "uniqueName": "GetMetricasSummary",
+            "GetMetricasSummaryByPagedAndSorted": {
+              "uniqueName": "GetMetricasSummaryByPagedAndSorted",
               "name": "GetMetricasSummary",
               "httpMethod": "GET",
               "url": "api/app/destination-api-search-metrica/metricas-summary",
               "supportedVersions": [],
-              "parametersOnMethod": [],
-              "parameters": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSorted",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSorted"
+                },
+                {
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSorted"
+                },
+                {
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSorted"
+                }
+              ],
               "returnValue": {
                 "type": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO",
                 "typeSimple": "TravelBuddy.Metricas.DestinationApiSearchMetricaSummaryDTO"
@@ -4282,13 +4394,21 @@
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
             },
-            "CreateMetricaRecordByStartTimeAndIsSuccess": {
-              "uniqueName": "CreateMetricaRecordByStartTimeAndIsSuccess",
+            "CreateMetricaRecordByRequestAndStartTimeAndIsSuccess": {
+              "uniqueName": "CreateMetricaRecordByRequestAndStartTimeAndIsSuccess",
               "name": "CreateMetricaRecord",
               "httpMethod": "POST",
               "url": "api/app/destination-api-search-metrica/metrica-record",
               "supportedVersions": [],
               "parametersOnMethod": [
+                {
+                  "name": "request",
+                  "typeAsString": "TravelBuddy.Metricas.SearchCitiesRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                  "typeSimple": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
                 {
                   "name": "startTime",
                   "typeAsString": "System.DateTime, System.Private.CoreLib",
@@ -4307,6 +4427,18 @@
                 }
               ],
               "parameters": [
+                {
+                  "nameOnMethod": "request",
+                  "name": "request",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                  "typeSimple": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                },
                 {
                   "nameOnMethod": "startTime",
                   "name": "startTime",
@@ -4338,6 +4470,519 @@
               },
               "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
+            },
+            "CreateSearchCityRecordByCityPrefixAndCountryPrefixAndRegionPrefixAndMinPopulationAndApiId": {
+              "uniqueName": "CreateSearchCityRecordByCityPrefixAndCountryPrefixAndRegionPrefixAndMinPopulationAndApiId",
+              "name": "CreateSearchCityRecord",
+              "httpMethod": "POST",
+              "url": "api/app/destination-api-search-metrica/search-city-record/{apiId}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "cityPrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "countryPrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "regionPrefix",
+                  "typeAsString": "System.String, System.Private.CoreLib",
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "minPopulation",
+                  "typeAsString": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                  "type": "System.Int32?",
+                  "typeSimple": "number?",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "apiId",
+                  "typeAsString": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                  "type": "System.Int32?",
+                  "typeSimple": "number?",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "cityPrefix",
+                  "name": "cityPrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "countryPrefix",
+                  "name": "countryPrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "regionPrefix",
+                  "name": "regionPrefix",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "minPopulation",
+                  "name": "minPopulation",
+                  "jsonName": null,
+                  "type": "System.Int32?",
+                  "typeSimple": "number?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "apiId",
+                  "name": "apiId",
+                  "jsonName": null,
+                  "type": "System.Int32?",
+                  "typeSimple": "number?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+                "typeSimple": "TravelBuddy.Metricas.SearchCitiesRequestDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IDestinationApiSearchMetricaService"
+            }
+          }
+        },
+        "TravelBuddy.Metricas.EventsApiSearchMetricaService": {
+          "controllerName": "EventsApiSearchMetrica",
+          "controllerGroupName": "EventsApiSearchMetrica",
+          "isRemoteService": true,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "TravelBuddy.Metricas.EventsApiSearchMetricaService",
+          "interfaces": [
+            {
+              "type": "TravelBuddy.Metricas.IEventsApiSearchMetricaService",
+              "name": "IEventsApiSearchMetricaService",
+              "methods": [
+                {
+                  "name": "CreateAsync",
+                  "parametersOnMethod": [
+                    {
+                      "name": "createEventApiSearchMetricaDTO",
+                      "typeAsString": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO",
+                      "typeSimple": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "GetMetricasSummary",
+                  "parametersOnMethod": [
+                    {
+                      "name": "pagedAndSorted",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Metricas.EventApiSearchMetricaSummaryDTO",
+                    "typeSimple": "TravelBuddy.Metricas.EventApiSearchMetricaSummaryDTO"
+                  }
+                },
+                {
+                  "name": "CalculateResponseTime",
+                  "parametersOnMethod": [
+                    {
+                      "name": "startTime",
+                      "typeAsString": "System.DateTime, System.Private.CoreLib",
+                      "type": "System.DateTime",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Double",
+                    "typeSimple": "number"
+                  }
+                },
+                {
+                  "name": "CreateMetricaRecord",
+                  "parametersOnMethod": [
+                    {
+                      "name": "searchCitiesRequestDTO",
+                      "typeAsString": "TravelBuddy.Metricas.SearchEventsRequestDTO, TravelBuddy.Application.Contracts",
+                      "type": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                      "typeSimple": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "startTime",
+                      "typeAsString": "System.DateTime, System.Private.CoreLib",
+                      "type": "System.DateTime",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "isSuccess",
+                      "typeAsString": "System.Boolean, System.Private.CoreLib",
+                      "type": "System.Boolean",
+                      "typeSimple": "boolean",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
+                  "name": "CreateSearchEventRecord",
+                  "parametersOnMethod": [
+                    {
+                      "name": "latitude",
+                      "typeAsString": "System.Decimal, System.Private.CoreLib",
+                      "type": "System.Decimal",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "longitude",
+                      "typeAsString": "System.Decimal, System.Private.CoreLib",
+                      "type": "System.Decimal",
+                      "typeSimple": "number",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                    "typeSimple": "TravelBuddy.Metricas.SearchEventsRequestDTO"
+                  }
+                }
+              ]
+            }
+          ],
+          "actions": {
+            "CreateAsyncByCreateEventApiSearchMetricaDTO": {
+              "uniqueName": "CreateAsyncByCreateEventApiSearchMetricaDTO",
+              "name": "CreateAsync",
+              "httpMethod": "POST",
+              "url": "api/app/events-api-search-metrica",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "createEventApiSearchMetricaDTO",
+                  "typeAsString": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO",
+                  "typeSimple": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "createEventApiSearchMetricaDTO",
+                  "name": "createEventApiSearchMetricaDTO",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO",
+                  "typeSimple": "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IEventsApiSearchMetricaService"
+            },
+            "GetMetricasSummaryByPagedAndSorted": {
+              "uniqueName": "GetMetricasSummaryByPagedAndSorted",
+              "name": "GetMetricasSummary",
+              "httpMethod": "GET",
+              "url": "api/app/events-api-search-metrica/metricas-summary",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "pagedAndSorted",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSorted"
+                },
+                {
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSorted"
+                },
+                {
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": "pagedAndSorted"
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Metricas.EventApiSearchMetricaSummaryDTO",
+                "typeSimple": "TravelBuddy.Metricas.EventApiSearchMetricaSummaryDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IEventsApiSearchMetricaService"
+            },
+            "CalculateResponseTimeByStartTime": {
+              "uniqueName": "CalculateResponseTimeByStartTime",
+              "name": "CalculateResponseTime",
+              "httpMethod": "POST",
+              "url": "api/app/events-api-search-metrica/calculate-response-time",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "startTime",
+                  "typeAsString": "System.DateTime, System.Private.CoreLib",
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "startTime",
+                  "name": "startTime",
+                  "jsonName": null,
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Double",
+                "typeSimple": "number"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IEventsApiSearchMetricaService"
+            },
+            "CreateMetricaRecordByRequestAndStartTimeAndIsSuccess": {
+              "uniqueName": "CreateMetricaRecordByRequestAndStartTimeAndIsSuccess",
+              "name": "CreateMetricaRecord",
+              "httpMethod": "POST",
+              "url": "api/app/events-api-search-metrica/metrica-record",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "request",
+                  "typeAsString": "TravelBuddy.Metricas.SearchEventsRequestDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                  "typeSimple": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "startTime",
+                  "typeAsString": "System.DateTime, System.Private.CoreLib",
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "isSuccess",
+                  "typeAsString": "System.Boolean, System.Private.CoreLib",
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "request",
+                  "name": "request",
+                  "jsonName": null,
+                  "type": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                  "typeSimple": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "startTime",
+                  "name": "startTime",
+                  "jsonName": null,
+                  "type": "System.DateTime",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "isSuccess",
+                  "name": "isSuccess",
+                  "jsonName": null,
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IEventsApiSearchMetricaService"
+            },
+            "CreateSearchEventRecordByLatitudeAndLongitude": {
+              "uniqueName": "CreateSearchEventRecordByLatitudeAndLongitude",
+              "name": "CreateSearchEventRecord",
+              "httpMethod": "POST",
+              "url": "api/app/events-api-search-metrica/search-event-record",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "latitude",
+                  "typeAsString": "System.Decimal, System.Private.CoreLib",
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "longitude",
+                  "typeAsString": "System.Decimal, System.Private.CoreLib",
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "latitude",
+                  "name": "latitude",
+                  "jsonName": null,
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "longitude",
+                  "name": "longitude",
+                  "jsonName": null,
+                  "type": "System.Decimal",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+                "typeSimple": "TravelBuddy.Metricas.SearchEventsRequestDTO"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Metricas.IEventsApiSearchMetricaService"
             }
           }
         },
@@ -9575,6 +10220,63 @@
       "genericArguments": null,
       "properties": [
         {
+          "name": "SearchCitiesRequest",
+          "jsonName": null,
+          "type": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+          "typeSimple": "TravelBuddy.Metricas.SearchCitiesRequestDTO",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "ResponseTimeMs",
+          "jsonName": null,
+          "type": "System.Double",
+          "typeSimple": "number",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsSuccess",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.CreateEventApiSearchMetricaDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "SearchEventsRequest",
+          "jsonName": null,
+          "type": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+          "typeSimple": "TravelBuddy.Metricas.SearchEventsRequestDTO",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "ResponseTimeMs",
           "jsonName": null,
           "type": "System.Double",
@@ -9641,6 +10343,327 @@
           "maxLength": null,
           "minimum": null,
           "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "SearchCitiesRequests",
+          "jsonName": null,
+          "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Metricas.SearchCitiesMetricaResponseDTO>",
+          "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Metricas.SearchCitiesMetricaResponseDTO>",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.EventApiSearchMetricaSummaryDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "AverageResponseTimeMs",
+          "jsonName": null,
+          "type": "System.Double",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "TotalSearches",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "FailedSearches",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "SearchEventsRequests",
+          "jsonName": null,
+          "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Metricas.SearchEventsMetricaResponseDTO>",
+          "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Metricas.SearchEventsMetricaResponseDTO>",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.SearchCitiesMetricaResponseDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "ResponseTimeMs",
+          "jsonName": null,
+          "type": "System.Double",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsSuccess",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "CityPrefix",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "CountryPrefix",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "RegionPrefix",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "MinPopulation",
+          "jsonName": null,
+          "type": "System.Int32?",
+          "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": "0",
+          "maximum": "2147483647",
+          "regex": null
+        },
+        {
+          "name": "ApiId",
+          "jsonName": null,
+          "type": "System.Int32?",
+          "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.SearchCitiesRequestDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "CityPrefix",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "CountryPrefix",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "RegionPrefix",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "MinPopulation",
+          "jsonName": null,
+          "type": "System.Int32?",
+          "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": "0",
+          "maximum": "2147483647",
+          "regex": null
+        },
+        {
+          "name": "ApiId",
+          "jsonName": null,
+          "type": "System.Int32?",
+          "typeSimple": "number?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.SearchEventsMetricaResponseDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "ResponseTimeMs",
+          "jsonName": null,
+          "type": "System.Double",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsSuccess",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Latitude",
+          "jsonName": null,
+          "type": "System.Decimal",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Longitude",
+          "jsonName": null,
+          "type": "System.Decimal",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "TravelBuddy.Metricas.SearchEventsRequestDTO": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Latitude",
+          "jsonName": null,
+          "type": "System.Decimal",
+          "typeSimple": "number",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": "-90",
+          "maximum": "90",
+          "regex": null
+        },
+        {
+          "name": "Longitude",
+          "jsonName": null,
+          "type": "System.Decimal",
+          "typeSimple": "number",
+          "isRequired": true,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": "-180",
+          "maximum": "180",
           "regex": null
         }
       ]

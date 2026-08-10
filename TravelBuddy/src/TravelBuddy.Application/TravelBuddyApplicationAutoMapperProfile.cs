@@ -3,6 +3,7 @@ using TravelBuddy.Destinations;
 using TravelBuddy.Notifications;
 using TravelBuddy.Metricas;
 using TravelBuddy.TravelExperiences;
+using System;
 
 namespace TravelBuddy;
 
@@ -38,7 +39,19 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
             .ForMember(dest => dest.UserId, opt => opt.Ignore())
             .ForMember(dest => dest.KeyWords, opt => opt.Ignore());
 
-        CreateMap<CreateDestinationApiSearchMetricaDTO, DestinationApiSearchMetrica>();
+        CreateMap<CreateDestinationApiSearchMetricaDTO, DestinationApiSearchMetrica>()
+            .ForMember( c => c.SearchCityRequestId, opt => opt.Ignore());
+        CreateMap<SearchCitiesRequestDTO, SearchCityRequest>();
+        CreateMap<SearchCityRequest, SearchCitiesRequestDTO>();
+        CreateMap<SearchCitiesRequestDTO, SearchCitiesMetricaResponseDTO>()
+            .ForMember(s => s.ResponseTimeMs, opt => opt.Ignore());
+
+        CreateMap<CreateEventApiSearchMetricaDTO, EventsApiSearchMetrica>()
+             .ForMember(c => c.SearchEventRequestId, opt => opt.Ignore());
+        CreateMap<SearchEventsRequestDTO, SearchEventRequest>();
+        CreateMap<SearchEventRequest, SearchEventsRequestDTO>();
+        CreateMap<SearchEventsRequestDTO, SearchEventsMetricaResponseDTO>()
+            .ForMember(s => s.ResponseTimeMs, opt => opt.Ignore());
 
         CreateMap<Notification, NotificationDTO>();
         CreateMap<NotificationUser, NotificationUserDTO>();

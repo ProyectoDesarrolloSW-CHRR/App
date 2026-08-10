@@ -1,0 +1,43 @@
+<div class="tb-metricas-navbar">
+    <ul class="nav" id="admin-nav-tab" role="tablist">
+
+        <li [class.active]="selectedTab === 0" class="nav-item" (click)="changeSelectedTab(0)">
+            <a
+                class="nav-link"
+                id="tab-cities-metrica"
+                role="tab"
+                href="javascript:void(0)">
+                    Cities
+            </a>
+        </li>
+
+        <li [class.active]="selectedTab === 1" class="nav-item" (click)="changeSelectedTab(1)">
+            <a
+                class="nav-link"
+                id="tab-events-metrica"
+                role="tab"
+                href="javascript:void(0)">
+                    Events
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="tb-content-col tb-admin-content">
+
+    @if (selectedTab === 0) {
+    <div class="tab-content">
+        <div class="tab-pane active" role="tabpanel">
+            <app-search-cities-metricas></app-search-cities-metricas>
+        </div>
+    </div>
+    }
+
+    @if (selectedTab === 1) {
+    <div class="tab-content">
+        <div class="tab-pane active" role="tabpanel">
+            <app-search-events-metricas></app-search-events-metricas>
+        </div>
+    </div>
+    }
+</div>
