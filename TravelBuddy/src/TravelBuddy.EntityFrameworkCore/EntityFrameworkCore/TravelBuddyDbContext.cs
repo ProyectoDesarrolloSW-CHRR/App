@@ -49,6 +49,11 @@ public class TravelBuddyDbContext :
 
     public DbSet<DestinationApiSearchMetrica> DestinationApiSearchMetricas { get; set; }
 
+    public DbSet<EventsApiSearchMetrica> EventsApiSearchMetricas { get; set; }
+
+    public DbSet<SearchCityRequest> SearchCityRequests { get; set; }
+
+    public DbSet<SearchEventRequest> SearchEventRequests { get; set; }
     #region Entities from the modules
 
     /* Notice: We only implemented IIdentityProDbContext and ISaasDbContext
@@ -244,6 +249,41 @@ public class TravelBuddyDbContext :
 
             m.Property(m => m.ResponseTimeMs).IsRequired();
             m.Property(m => m.IsSuccess).IsRequired();
+
+            m.HasOne<SearchCityRequest>()
+                .WithMany()
+                .HasForeignKey(m => m.SearchCityRequestId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<EventsApiSearchMetrica>(m =>
+        {
+            m.ToTable(TravelBuddyConsts.DbTablePrefix + "EventsApiSearchMetricas", TravelBuddyConsts.DbSchema);
+            m.ConfigureByConvention();
+
+            m.Property(m => m.ResponseTimeMs).IsRequired();
+            m.Property(m => m.IsSuccess).IsRequired();
+
+            m.HasOne<SearchEventRequest>()
+                .WithMany()
+                .HasForeignKey(m => m.SearchEventRequestId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<SearchEventRequest>(s =>
+        {
+            s.ToTable(TravelBuddyConsts.DbTablePrefix + "SearchEventsRequests", TravelBuddyConsts.DbSchema);
+            s.Property(s => s.Latitude).IsRequired();
+            s.Property(s => s.Longitude).IsRequired();
+            s.ConfigureByConvention();
+        });
+
+        builder.Entity<SearchCityRequest>(s =>
+        {
+            s.ToTable(TravelBuddyConsts.DbTablePrefix + "SearchCityRequests", TravelBuddyConsts.DbSchema);
+            s.ConfigureByConvention();
         });
     }
 }

@@ -9,6 +9,7 @@ namespace TravelBuddy.Metricas
 {
     public class DestinationApiSearchMetrica : AuditedEntity<Guid>
     {
+        public Guid SearchCityRequestId { get; set; }
         public double ResponseTimeMs { get; set; }
         public bool IsSuccess { get; set; }
     }

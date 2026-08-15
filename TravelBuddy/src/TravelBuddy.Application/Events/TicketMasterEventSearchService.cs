@@ -19,17 +19,18 @@ namespace TravelBuddy.Events
         private static readonly string ApiKey = "ywckX5mJQVKYXTK6zuMIDH003kOUy9ye";
         private const string BaseUrl = "https://app.ticketmaster.com/discovery/v2/events.json?size=1";
         private readonly HttpClient _httpClient;
-        private readonly IDestinationApiSearchMetricaService _destinationApiSearchMetricaService;
+        private readonly IEventsApiSearchMetricaService _eventsApiSearchMetricaService;
 
-        public TicketMasterEventSearchService(HttpClient httpClient, IDestinationApiSearchMetricaService destinationApiSearchMetricaService)
+        public TicketMasterEventSearchService(HttpClient httpClient, IEventsApiSearchMetricaService eventsApiSearchMetricaService)
         {
             _httpClient = httpClient;
-            _destinationApiSearchMetricaService = destinationApiSearchMetricaService;
+            _eventsApiSearchMetricaService = eventsApiSearchMetricaService;
         }
         public async Task<List<EventDTO>> SearchEventsAsync(decimal latitude, decimal longitude)
         {
             var startTime = DateTime.UtcNow;
             var result = new List<EventDTO>();
+            var searchEventRequestDto = _eventsApiSearchMetricaService.CreateSearchEventRecord(latitude, longitude);
 
             if (latitude < -90 || latitude > 90
                 || longitude < -180 || longitude > 180)
@@ -46,7 +47,7 @@ namespace TravelBuddy.Events
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                    await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventRequestDto, startTime, false);
                     return result;
                 }
 
@@ -77,11 +78,11 @@ namespace TravelBuddy.Events
                     result.Add(eventDTO);
                 }
 
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, true);
+                await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventRequestDto, startTime, true);
                 return result;
             } catch (Exception)
             {
-                await _destinationApiSearchMetricaService.CreateMetricaRecord(startTime, false);
+                await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventRequestDto, startTime, false);
                 return new List<EventDTO>();
             }
         }

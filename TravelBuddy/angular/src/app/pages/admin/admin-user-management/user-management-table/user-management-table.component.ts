@@ -6,14 +6,14 @@ import { PublicProfileDTO } from 'src/app/proxy/profiles';
 import { finalize } from 'rxjs/operators';
 import { UserManagementModalComponent } from '../user-management-modal/user-management-modal.component';
 import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
-import { Pagination } from 'src/app/shared/components/pagination/pagination';
+import { TableComponent, TableColumn } from 'src/app/shared/components/table/table';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { PagedAndSortedResultRequestDto } from '@abp/ng.core';
 
 @Component({
   selector: 'app-user-management-table',
   standalone: true,
-  imports: [CommonModule, UserManagementModalComponent, PlusIcon, Pagination],
+  imports: [CommonModule, UserManagementModalComponent, PlusIcon, TableComponent],
   templateUrl: './user-management-table.component.html',
   styleUrls: ['./user-management-table.component.scss']
 })
@@ -24,6 +24,18 @@ export class UserManagementTableComponent implements OnInit {
   totalCount = 0;
   itemsPerPage = MAX_RESULT_COUNTS;
   currentPage = 1;
+
+  columns: TableColumn<PublicProfileDTO>[] = [
+    { header: 'Username', field: 'userName' },
+    { header: 'Name', valueGetter: (user) => `${user.name ?? ''} ${user.surname ?? ''}`.trim() },
+    { header: 'Email', field: 'email' },
+    {
+      header: 'Role',
+      type: 'badge',
+      badgeTextGetter: (user) => user.role ?? 'user',
+      badgeClassGetter: (user) => user.role === 'admin' ? 'tb-role-badge tb-role-admin' : 'tb-role-badge tb-role-user'
+    }
+  ];
 
   constructor(
     private profileService: ProfileService,
