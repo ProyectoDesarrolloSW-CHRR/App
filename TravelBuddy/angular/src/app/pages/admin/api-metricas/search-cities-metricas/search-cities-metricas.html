@@ -4,58 +4,15 @@
     [failedSearches]="response.failedSearches"
 ></app-metricas-cards>
 
-@if (isLoading) {
-    <div class="tb-loading-state">
-        <span class="tb-spinner" role="status"></span>
-        <span>Loading metricas...</span>
-    </div>
-} @else if (response.searchCitiesRequests.items?.length === 0) {
-    <p class="tb-empty-state">No metricas found.</p>
-} @else {
-    <div class="tb-table-wrapper">
-        <table class="tb-table">
-        <thead>
-            <tr>
-            <th>Response Time</th>
-            <th>ApiId</th>
-            <th>City Prefix</th>
-            <th>Country</th>
-            <th>Region</th>
-            <th>Min Population</th>
-            <th>Success</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (metrica of response.searchCitiesRequests.items; track $index) {
-            <tr>
-                <td>{{ transformResponseTime(metrica.responseTimeMs) ?? '-'}}</td>
-                <td>{{ metrica.apiId ?? '-'}}</td>
-                <td>{{ metrica.cityPrefix ?? '-' }}</td>
-                <td>{{ metrica.countryPrefix ?? '-' }}</td>
-                <td>{{ metrica.regionPrefix ?? '-' }}</td>
-                <td>{{ metrica.minPopulation ?? 0 }}</td>
-                <td>
-                    <span
-                        class="tb-metrica-badge"
-                        [class.tb-success]="metrica.isSuccess"
-                        [class.tb-error]="!metrica.isSuccess">
-                        {{ metrica.isSuccess ? 'Yes' : 'No' }}
-                    </span>
-                </td>
-            </tr>
-            }
-        </tbody>
-        </table>
-    </div>
+<app-table
+    [data]="response.searchCitiesRequests?.items ?? []"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [emptyText]="'No metricas found.'"
+    [totalCount]="totalCount"
+    [itemsPerPage]="itemsPerPage"
+    [currentPage]="currentPage"
+    [alignCenter]="true"
+    (pageChange)="onPageChange($event)">
+</app-table>
 
-    @if (totalCount > itemsPerPage) {
-        <div class="tb-pagination-container">
-            <app-pagination
-                [totalItems]="response.searchCitiesRequests?.totalCount ?? 0"
-                [itemsPerPage]="itemsPerPage"
-                [currentPage]="currentPage"
-                (pageChange)="onPageChange($event)">
-            </app-pagination>
-        </div>
-    }
-}

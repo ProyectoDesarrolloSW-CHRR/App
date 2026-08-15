@@ -37,6 +37,8 @@ namespace TravelBuddy.Metricas
             var queryable = await _destinationApiSearchMetricaRepository.GetQueryableAsync();
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
+            if (totalCount == 0) return new DestinationApiSearchMetricaSummaryDTO();
+
             var failedSearchesCount = await AsyncExecuter.CountAsync(queryable.Where(m => !m.IsSuccess));
             var averageResponseTime = await AsyncExecuter.AverageAsync(queryable, m => m.ResponseTimeMs);
 

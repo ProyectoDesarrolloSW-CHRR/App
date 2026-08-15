@@ -1,13 +1,13 @@
 import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { Component, OnInit } from '@angular/core';
 import { MAX_API_METRICAS_COUNT } from 'src/app/constants';
-import { DestinationApiSearchMetricaService, DestinationApiSearchMetricaSummaryDTO } from 'src/app/proxy/metricas';
-import { Pagination } from 'src/app/shared/components/pagination/pagination';
+import { DestinationApiSearchMetricaService, DestinationApiSearchMetricaSummaryDTO, SearchCitiesMetricaResponseDTO } from 'src/app/proxy/metricas';
 import { MetricasCards } from '../metricas-cards/metricas-cards';
+import { TableComponent, TableColumn } from 'src/app/shared/components/table/table';
 
 @Component({
   selector: 'app-search-cities-metricas',
-  imports: [Pagination, MetricasCards],
+  imports: [TableComponent, MetricasCards],
   templateUrl: './search-cities-metricas.html',
   styleUrl: './search-cities-metricas.scss'
 })
@@ -27,6 +27,21 @@ export class SearchCitiesMetricas implements OnInit {
   }
   currentPage: number = 1;
   user: any;
+
+  columns: TableColumn<SearchCitiesMetricaResponseDTO>[] = [
+    { header: 'Response Time', valueGetter: (metrica) => this.transformResponseTime(metrica.responseTimeMs) ?? '-' },
+    { header: 'ApiId', valueGetter: (metrica) => metrica.apiId ?? '-' },
+    { header: 'City Prefix', valueGetter: (metrica) => metrica.cityPrefix ?? '-' },
+    { header: 'Country', valueGetter: (metrica) => metrica.countryPrefix ?? '-' },
+    { header: 'Region', valueGetter: (metrica) => metrica.regionPrefix ?? '-' },
+    { header: 'Min Population', valueGetter: (metrica) => metrica.minPopulation ?? 0 },
+    {
+      header: 'Success',
+      type: 'badge',
+      badgeTextGetter: (metrica) => metrica.isSuccess ? 'Yes' : 'No',
+      badgeClassGetter: (metrica) => metrica.isSuccess ? 'tb-metrica-badge tb-success' : 'tb-metrica-badge tb-error'
+    }
+  ];
   
   constructor(
     private config: ConfigStateService,

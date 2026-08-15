@@ -1,13 +1,13 @@
 import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { Component, OnInit } from '@angular/core';
 import { MAX_API_METRICAS_COUNT } from 'src/app/constants';
-import { EventApiSearchMetricaSummaryDTO, EventsApiSearchMetricaService } from 'src/app/proxy/metricas';
-import { Pagination } from 'src/app/shared/components/pagination/pagination';
+import { EventApiSearchMetricaSummaryDTO, EventsApiSearchMetricaService, SearchEventsMetricaResponseDTO } from 'src/app/proxy/metricas';
+import { TableComponent, TableColumn } from 'src/app/shared/components/table/table';
 import { MetricasCards } from '../metricas-cards/metricas-cards';
 
 @Component({
   selector: 'app-search-events-metricas',
-  imports: [Pagination, MetricasCards],
+  imports: [TableComponent, MetricasCards],
   templateUrl: './search-events-metricas.html',
   styleUrl: './search-events-metricas.scss'
 })
@@ -27,6 +27,18 @@ export class SearchEventsMetricas implements OnInit {
   }
   currentPage: number = 1;
   user: any;
+
+  columns: TableColumn<SearchEventsMetricaResponseDTO>[] = [
+    { header: 'Response Time', valueGetter: (metrica) => this.transformResponseTime(metrica.responseTimeMs) ?? '-' },
+    { header: 'Latitude', valueGetter: (metrica) => metrica.latitude ?? '-' },
+    { header: 'Longitude', valueGetter: (metrica) => metrica.longitude ?? '-' },
+    {
+      header: 'Success',
+      type: 'badge',
+      badgeTextGetter: (metrica) => metrica.isSuccess ? 'Yes' : 'No',
+      badgeClassGetter: (metrica) => metrica.isSuccess ? 'tb-metrica-badge tb-success' : 'tb-metrica-badge tb-error'
+    }
+  ];
   
   constructor(
     private config: ConfigStateService,

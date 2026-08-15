@@ -84,7 +84,7 @@
         <div class="metric-progress">
         <div
             class="metric-progress-bar"
-            [style.width.%]="100"
+            [style.width.%]="(totalSearches ?? 0) > 0 ? 100 : 0"
         ></div>
         </div>
 

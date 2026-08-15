@@ -1,0 +1,49 @@
+<div class="tb-table-container">
+  @if (isLoading) {
+    <div class="tb-loading-state">
+      <app-loader></app-loader>
+    </div>
+  } @else if (data.length === 0) {
+    <p class="tb-empty-state">{{ emptyText }}</p>
+  } @else {
+    <div class="tb-table-wrapper">
+      <table class="tb-table" [class.tb-table-center]="alignCenter">
+        <thead>
+          <tr>
+            @for (col of columns; track col.header) {
+              <th>{{ col.header }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of data; track $index) {
+            <tr>
+              @for (col of columns; track col.header) {
+                <td>
+                  @if (col.type === 'badge') {
+                    <span [class]="getBadgeClass(item, col)">
+                      {{ getBadgeText(item, col) }}
+                    </span>
+                  } @else {
+                    {{ getCellValue(item, col) }}
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (totalCount > itemsPerPage) {
+      <div class="tb-pagination-container">
+        <app-pagination
+          [totalItems]="totalCount"
+          [itemsPerPage]="itemsPerPage"
+          [currentPage]="currentPage"
+          (pageChange)="onPageChange($event)">
+        </app-pagination>
+      </div>
+    }
+  }
+</div>

@@ -4,54 +4,17 @@
     [failedSearches]="response.failedSearches"
 ></app-metricas-cards>
 
-@if (isLoading) {
-    <div class="tb-loading-state">
-        <span class="tb-spinner" role="status"></span>
-        <span>Loading metricas...</span>
-    </div>
-} @else if (response.searchEventsRequests.items?.length === 0) {
-    <p class="tb-empty-state">No metricas found.</p>
-} @else {
-    <div class="tb-table-wrapper">
-        <table class="tb-table">
-        <thead>
-            <tr>
-                <th>Response Time</th>
-                <th>Latitude</th>
-                <th>Longitude</th>
-                <th>Success</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (metrica of response.searchEventsRequests.items; track $index) {
-            <tr>
-                <td>{{ transformResponseTime(metrica.responseTimeMs) ?? '-'}}</td>
-                <td>{{ metrica.latitude ?? '-'}}</td>
-                <td>{{ metrica.longitude ?? '-' }}</td>
-                <td>
-                    <span
-                        class="tb-metrica-badge"
-                        [class.tb-success]="metrica.isSuccess"
-                        [class.tb-error]="!metrica.isSuccess">
-                        {{ metrica.isSuccess ? 'Yes' : 'No' }}
-                    </span>
-                </td>
-            </tr>
-            }
-        </tbody>
-        </table>
-    </div>
+<app-table
+    [data]="response.searchEventsRequests?.items ?? []"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [emptyText]="'No metricas found.'"
+    [totalCount]="totalCount"
+    [itemsPerPage]="itemsPerPage"
+    [currentPage]="currentPage"
+    [alignCenter]="true"
+    (pageChange)="onPageChange($event)">
+</app-table>
 
-    @if (totalCount > itemsPerPage) {
-        <div class="tb-pagination-container">
-            <app-pagination
-                [totalItems]="response.searchEventsRequests?.totalCount ?? 0"
-                [itemsPerPage]="itemsPerPage"
-                [currentPage]="currentPage"
-                (pageChange)="onPageChange($event)">
-            </app-pagination>
-        </div>
-    }
-}
 
 
