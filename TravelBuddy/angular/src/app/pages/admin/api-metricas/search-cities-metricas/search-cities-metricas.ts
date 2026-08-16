@@ -1,5 +1,6 @@
 import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { Component, OnInit } from '@angular/core';
+import { formatDate } from '@angular/common';
 import { MAX_API_METRICAS_COUNT } from 'src/app/constants';
 import { DestinationApiSearchMetricaService, DestinationApiSearchMetricaSummaryDTO, SearchCitiesMetricaResponseDTO } from 'src/app/proxy/metricas';
 import { MetricasCards } from '../metricas-cards/metricas-cards';
@@ -29,6 +30,7 @@ export class SearchCitiesMetricas implements OnInit {
   user: any;
 
   columns: TableColumn<SearchCitiesMetricaResponseDTO>[] = [
+    { header: 'Date', valueGetter: (metrica) => metrica.creationTime ? formatDate(metrica.creationTime, 'yyyy/MM/dd HH:mm', 'en-US') : '-' },
     { header: 'Response Time', valueGetter: (metrica) => this.transformResponseTime(metrica.responseTimeMs) ?? '-' },
     { header: 'ApiId', valueGetter: (metrica) => metrica.apiId ?? '-' },
     { header: 'City Prefix', valueGetter: (metrica) => metrica.cityPrefix ?? '-' },

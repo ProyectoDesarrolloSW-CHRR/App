@@ -11,6 +11,8 @@ namespace TravelBuddy.Metricas
     {
         public double ResponseTimeMs { get; set; }
         public bool IsSuccess { get; set; }
+        
+        public DateTime CreationTime { get; set; }
         public string? CityPrefix { get; set; }
         public string? CountryPrefix { get; set; }
         public string? RegionPrefix { get; set; }

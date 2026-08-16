@@ -43,6 +43,9 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
             .ForMember( c => c.SearchCityRequestId, opt => opt.Ignore());
         CreateMap<SearchCitiesRequestDTO, SearchCityRequest>();
         CreateMap<SearchCityRequest, SearchCitiesRequestDTO>();
+        CreateMap<SearchCityRequest, SearchCitiesMetricaResponseDTO>()
+            .ForMember(s => s.ResponseTimeMs, opt => opt.Ignore())
+            .ForMember(s => s.IsSuccess, opt => opt.Ignore());
         CreateMap<SearchCitiesRequestDTO, SearchCitiesMetricaResponseDTO>()
             .ForMember(s => s.ResponseTimeMs, opt => opt.Ignore());
 
@@ -50,6 +53,9 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
              .ForMember(c => c.SearchEventRequestId, opt => opt.Ignore());
         CreateMap<SearchEventsRequestDTO, SearchEventRequest>();
         CreateMap<SearchEventRequest, SearchEventsRequestDTO>();
+        CreateMap<SearchEventRequest, SearchEventsMetricaResponseDTO>()
+            .ForMember(s => s.ResponseTimeMs, opt => opt.Ignore())
+            .ForMember(s => s.IsSuccess, opt => opt.Ignore());
         CreateMap<SearchEventsRequestDTO, SearchEventsMetricaResponseDTO>()
             .ForMember(s => s.ResponseTimeMs, opt => opt.Ignore());
 

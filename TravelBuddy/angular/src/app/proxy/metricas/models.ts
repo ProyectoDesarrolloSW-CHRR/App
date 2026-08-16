@@ -29,6 +29,7 @@ export interface EventApiSearchMetricaSummaryDTO {
 export interface SearchCitiesMetricaResponseDTO {
   responseTimeMs: number;
   isSuccess: boolean;
+  creationTime?: string;
   cityPrefix?: string;
   countryPrefix?: string;
   regionPrefix?: string;
@@ -46,6 +47,7 @@ export interface SearchCitiesRequestDTO {
 
 export interface SearchEventsMetricaResponseDTO {
   responseTimeMs: number;
+  creationTime?: string;
   isSuccess: boolean;
   latitude: number;
   longitude: number;

@@ -35,14 +35,15 @@ namespace TravelBuddy.Metricas
         public async Task<DestinationApiSearchMetricaSummaryDTO> GetMetricasSummary(PagedAndSortedResultRequestDto pagedAndSorted)
         {
             var queryable = await _destinationApiSearchMetricaRepository.GetQueryableAsync();
+            var orderedQuery = queryable.OrderByDescending(o => o.CreationTime);
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
             if (totalCount == 0) return new DestinationApiSearchMetricaSummaryDTO();
 
-            var failedSearchesCount = await AsyncExecuter.CountAsync(queryable.Where(m => !m.IsSuccess));
-            var averageResponseTime = await AsyncExecuter.AverageAsync(queryable, m => m.ResponseTimeMs);
+            var failedSearchesCount = await AsyncExecuter.CountAsync(orderedQuery.Where(m => !m.IsSuccess));
+            var averageResponseTime = await AsyncExecuter.AverageAsync(orderedQuery, m => m.ResponseTimeMs);
 
-            var paged = await AsyncExecuter.ToListAsync(queryable
+            var paged = await AsyncExecuter.ToListAsync(orderedQuery
                                                             .Skip(pagedAndSorted.SkipCount)
                                                             .Take(pagedAndSorted.MaxResultCount));
 
@@ -51,8 +52,7 @@ namespace TravelBuddy.Metricas
             foreach (var metrica in paged)
             {
                 var searchRequest = await _searchCityRequestRepository.GetAsync(x => x.Id == metrica.SearchCityRequestId);
-                var searchRequestDTO = ObjectMapper.Map<SearchCityRequest, SearchCitiesRequestDTO>(searchRequest);
-                var searchResponseDTO = ObjectMapper.Map<SearchCitiesRequestDTO, SearchCitiesMetricaResponseDTO>(searchRequestDTO);
+                var searchResponseDTO = ObjectMapper.Map<SearchCityRequest, SearchCitiesMetricaResponseDTO>(searchRequest);
 
                 searchResponseDTO.ResponseTimeMs = metrica.ResponseTimeMs;
                 searchResponseDTO.IsSuccess = metrica.IsSuccess;

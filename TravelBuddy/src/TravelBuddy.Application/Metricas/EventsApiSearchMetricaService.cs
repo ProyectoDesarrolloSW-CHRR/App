@@ -36,14 +36,15 @@ namespace TravelBuddy.Metricas
         public async Task<EventApiSearchMetricaSummaryDTO> GetMetricasSummary(PagedAndSortedResultRequestDto pagedAndSorted)
         {
             var queryable = await _eventApiSearchMetricaRepository.GetQueryableAsync();
+            var orderedQuery = queryable.OrderByDescending(o => o.CreationTime);
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
             if (totalCount == 0) return new EventApiSearchMetricaSummaryDTO();
 
-            var failedSearchesCount = await AsyncExecuter.CountAsync(queryable.Where(m => !m.IsSuccess));
-            var averageResponseTime = await AsyncExecuter.AverageAsync(queryable, m => m.ResponseTimeMs);
+            var failedSearchesCount = await AsyncExecuter.CountAsync(orderedQuery.Where(m => !m.IsSuccess));
+            var averageResponseTime = await AsyncExecuter.AverageAsync(orderedQuery, m => m.ResponseTimeMs);
 
-            var paged = await AsyncExecuter.ToListAsync(queryable
+            var paged = await AsyncExecuter.ToListAsync(orderedQuery
                                                             .Skip(pagedAndSorted.SkipCount)
                                                             .Take(pagedAndSorted.MaxResultCount));
 
@@ -52,8 +53,7 @@ namespace TravelBuddy.Metricas
             foreach (var metrica in paged)
             {
                 var searchRequest = await _searchEventRequestRepository.GetAsync(x => x.Id == metrica.SearchEventRequestId);
-                var searchRequestDTO = ObjectMapper.Map<SearchEventRequest, SearchEventsRequestDTO>(searchRequest);
-                var searchResponseDTO = ObjectMapper.Map<SearchEventsRequestDTO, SearchEventsMetricaResponseDTO>(searchRequestDTO);
+                var searchResponseDTO = ObjectMapper.Map<SearchEventRequest, SearchEventsMetricaResponseDTO>(searchRequest);
 
                 searchResponseDTO.ResponseTimeMs = metrica.ResponseTimeMs;
                 searchResponseDTO.IsSuccess = metrica.IsSuccess;

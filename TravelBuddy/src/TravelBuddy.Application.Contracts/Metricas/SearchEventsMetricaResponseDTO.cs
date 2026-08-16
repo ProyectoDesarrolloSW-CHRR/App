@@ -10,6 +10,7 @@ namespace TravelBuddy.Metricas
     public class SearchEventsMetricaResponseDTO
     {
         public double ResponseTimeMs { get; set; }
+        public DateTime CreationTime { get; set; }
         public bool IsSuccess { get; set; }
         public decimal Latitude { get; set; }
         public decimal Longitude { get; set; }

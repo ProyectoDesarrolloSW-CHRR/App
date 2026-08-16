@@ -1,5 +1,6 @@
 import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { Component, OnInit } from '@angular/core';
+import { formatDate } from '@angular/common';
 import { MAX_API_METRICAS_COUNT } from 'src/app/constants';
 import { EventApiSearchMetricaSummaryDTO, EventsApiSearchMetricaService, SearchEventsMetricaResponseDTO } from 'src/app/proxy/metricas';
 import { TableComponent, TableColumn } from 'src/app/shared/components/table/table';
@@ -29,6 +30,7 @@ export class SearchEventsMetricas implements OnInit {
   user: any;
 
   columns: TableColumn<SearchEventsMetricaResponseDTO>[] = [
+    { header: 'Date', valueGetter: (metrica) => metrica.creationTime ? formatDate(metrica.creationTime, 'yyyy/MM/dd HH:mm', 'en-US') : '-' },
     { header: 'Response Time', valueGetter: (metrica) => this.transformResponseTime(metrica.responseTimeMs) ?? '-' },
     { header: 'Latitude', valueGetter: (metrica) => metrica.latitude ?? '-' },
     { header: 'Longitude', valueGetter: (metrica) => metrica.longitude ?? '-' },
