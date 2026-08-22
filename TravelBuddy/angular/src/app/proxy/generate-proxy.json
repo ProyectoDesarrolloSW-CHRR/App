@@ -4999,6 +4999,31 @@
               "name": "INotificationService",
               "methods": [
                 {
+                  "name": "GetWeeklySummaryForUserAsync",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Collections.Generic.List<TravelBuddy.Notifications.NotificationDTO>",
+                    "typeSimple": "[TravelBuddy.Notifications.NotificationDTO]"
+                  }
+                },
+                {
+                  "name": "MarkNotificationAsRead",
+                  "parametersOnMethod": [
+                    {
+                      "name": "notificationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Notifications.NotificationUserDTO",
+                    "typeSimple": "TravelBuddy.Notifications.NotificationUserDTO"
+                  }
+                },
+                {
                   "name": "GetNotificationsForUserAsync",
                   "parametersOnMethod": [
                     {
@@ -5341,6 +5366,21 @@
               "allowAnonymous": false,
               "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<TravelBuddy.Notifications.NotificationDTO,System.Guid,TravelBuddy.Notifications.CreateUpdateNotificationDTO>"
             },
+            "GetWeeklySummaryForUserAsync": {
+              "uniqueName": "GetWeeklySummaryForUserAsync",
+              "name": "GetWeeklySummaryForUserAsync",
+              "httpMethod": "GET",
+              "url": "api/app/notification/weekly-summary-for-user",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Collections.Generic.List<TravelBuddy.Notifications.NotificationDTO>",
+                "typeSimple": "[TravelBuddy.Notifications.NotificationDTO]"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Notifications.INotificationService"
+            },
             "GetNotificationsForUserAsyncBySearchNotificationsRequestDTO": {
               "uniqueName": "GetNotificationsForUserAsyncBySearchNotificationsRequestDTO",
               "name": "GetNotificationsForUserAsync",
@@ -5445,11 +5485,11 @@
                 }
               ],
               "returnValue": {
-                "type": "TravelBuddy.Notifications.NotificationUser",
-                "typeSimple": "TravelBuddy.Notifications.NotificationUser"
+                "type": "TravelBuddy.Notifications.NotificationUserDTO",
+                "typeSimple": "TravelBuddy.Notifications.NotificationUserDTO"
               },
               "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Notifications.NotificationService"
+              "implementFrom": "TravelBuddy.Notifications.INotificationService"
             },
             "SendNotificationToByUserIdAndNotification": {
               "uniqueName": "SendNotificationToByUserIdAndNotification",
@@ -10794,51 +10834,6 @@
         }
       ]
     },
-    "TravelBuddy.Notifications.NotificationUser": {
-      "baseType": "Volo.Abp.Domain.Entities.Entity",
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": [
-        {
-          "name": "NotificationId",
-          "jsonName": null,
-          "type": "System.Guid",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "UserId",
-          "jsonName": null,
-          "type": "System.Guid",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "IsRead",
-          "jsonName": null,
-          "type": "System.Boolean",
-          "typeSimple": "boolean",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
     "TravelBuddy.Notifications.NotificationUserDTO": {
       "baseType": "Volo.Abp.Application.Dtos.EntityDto",
       "isEnum": false,
@@ -14439,14 +14434,6 @@
           "regex": null
         }
       ]
-    },
-    "Volo.Abp.Domain.Entities.Entity": {
-      "baseType": null,
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": []
     },
     "Volo.Abp.FeatureManagement.FeatureDto": {
       "baseType": null,

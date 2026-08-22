@@ -1,4 +1,4 @@
-import type { CreateUpdateNotificationDTO, NotificationDTO, NotificationUser, SearchNotificationsRequestDTO } from './models';
+import type { CreateUpdateNotificationDTO, NotificationDTO, NotificationUserDTO, SearchNotificationsRequestDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -53,8 +53,16 @@ export class NotificationService {
     { apiName: this.apiName,...config });
   
 
+  getWeeklySummaryForUser = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, NotificationDTO[]>({
+      method: 'GET',
+      url: '/api/app/notification/weekly-summary-for-user',
+    },
+    { apiName: this.apiName,...config });
+  
+
   markNotificationAsReadByNotificationId = (notificationId: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, NotificationUser>({
+    this.restService.request<any, NotificationUserDTO>({
       method: 'POST',
       url: `/api/app/notification/mark-notification-as-read/${notificationId}`,
     },

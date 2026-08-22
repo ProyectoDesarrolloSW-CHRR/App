@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
@@ -6,8 +6,7 @@ using Microsoft.Extensions.Logging;
 using Volo.Abp.BackgroundWorkers;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Threading;
-using TravelBuddy.Destinations;
-using TravelBuddy.Events;
+using TravelBuddy.Notifications;
 
 namespace TravelBuddy.Workers;
 
@@ -29,12 +28,12 @@ public class EventSyncWorker : AsyncPeriodicBackgroundWorkerBase
 
         using var scope = workerContext.ServiceProvider.CreateScope();
 
-        var destinationService = scope.ServiceProvider
-            .GetRequiredService<IDestinationAppService>();
+        var notificationService = scope.ServiceProvider
+            .GetRequiredService<INotificationService>();
 
         try
         {
-            await destinationService.SendNotificationsByEmailForEvents();
+            await notificationService.SendNotificationsByEmailForEvents();
         }
         catch (Exception ex)
         {

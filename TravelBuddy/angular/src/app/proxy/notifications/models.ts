@@ -1,5 +1,4 @@
 import type { AuditedEntityDto, EntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
-import type { Entity } from '../volo/abp/domain/entities/models';
 
 export interface CreateUpdateNotificationDTO {
   title: string;
@@ -12,12 +11,6 @@ export interface NotificationDTO extends AuditedEntityDto<string> {
   message?: string;
   destinationId?: string;
   notificationUsers: NotificationUserDTO[];
-}
-
-export interface NotificationUser extends Entity {
-  notificationId?: string;
-  userId?: string;
-  isRead: boolean;
 }
 
 export interface NotificationUserDTO extends EntityDto {

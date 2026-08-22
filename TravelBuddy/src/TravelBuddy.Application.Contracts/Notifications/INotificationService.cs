@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,6 +16,11 @@ namespace TravelBuddy.Notifications
             CreateUpdateNotificationDTO
     >
     {
+        public Task<List<NotificationDTO>> GetWeeklySummaryForUserAsync();
+        public Task SendWeeklySummaryNotificationsAsync();
+
+        public Task<NotificationUserDTO> MarkNotificationAsRead(Guid notificationId);
         public Task<PagedResultDto<NotificationDTO>> GetNotificationsForUserAsync(SearchNotificationsRequestDTO searchNotificationsRequestDTO);
+        public Task SendNotificationsByEmailForEvents();
     }
 }
