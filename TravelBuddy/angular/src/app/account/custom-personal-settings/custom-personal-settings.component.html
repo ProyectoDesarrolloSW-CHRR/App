@@ -79,50 +79,72 @@
 
     <div class="tb-form-group">
       <label class="form-label tb-label-semibold">Notifications preferences</label>
-      <div class="tb-preferences-grid">
-        <div class="form-check tb-pref-item">
-          <input 
-            type="checkbox" 
-            id="check-by-mail" 
-            class="form-check-input" 
-            formControlName="byMail" />
-          <label for="check-by-mail" class="form-check-label">
-            <app-email-icon
-              [color]="'#6c757d'"
-              [size]="16"
-              class="tb-me-1 tb-text-muted tb-custom-icon"></app-email-icon>
-            Email notifications
-          </label>
-        </div>
-        <div class="form-check tb-pref-item">
-          <input 
-            type="checkbox" 
-            id="check-by-screen" 
-            class="form-check-input" 
-            formControlName="byScreen" />
-          <label for="check-by-screen" class="form-check-label">
-            <app-bell-icon
-              [color]="'#6c757d'"
-              [size]="16"
-              class="tb-me-1 tb-text-muted tb-custom-icon"></app-bell-icon>
-            On window notifications
-          </label>
-        </div>
-        <div class="form-check tb-pref-item">
-          <input 
-            type="checkbox" 
-            id="check-weekly" 
-            class="form-check-input" 
-            formControlName="weeklySummary" />
-          <label for="check-weekly" class="form-check-label">
-            <app-calendar-icon
-              [color]="'#6c757d'"
-              [size]="16"
-              class="tb-me-1 tb-text-muted tb-custom-icon"></app-calendar-icon>
-            Weekly summary
-          </label>
-        </div>
+      <div class="form-check tb-pref-item tb-notification-toggle">
+        <input
+          type="checkbox"
+          id="check-by-mail"
+          class="form-check-input"
+          (change)="changeNotificationsEnabled()"
+          formControlName="notificationsEnabled" />
+
+        <label for="check-by-mail" class="form-check-label">
+          <app-bell-icon
+            [color]="'#6c757d'"
+            [size]="16"
+            class="tb-me-1 tb-text-muted tb-custom-icon"></app-bell-icon>
+          Receive Notifications
+        </label>
       </div>
+      @if (enableNotificationsValue) {
+        <div class="tb-preferences-grid">
+          <div class="form-check tb-pref-item">
+            <input 
+              type="checkbox" 
+              id="check-by-mail" 
+              class="form-check-input" 
+              (change)="changeByMail()"
+              formControlName="byMail" />
+            <label for="check-by-mail" class="form-check-label">
+              <app-email-icon
+                [color]="'#6c757d'"
+                [size]="16"
+                class="tb-me-1 tb-text-muted tb-custom-icon"></app-email-icon>
+              Email notifications
+            </label>
+          </div>
+          <div class="form-check tb-pref-item">
+            <input 
+              type="checkbox" 
+              id="check-by-screen" 
+              class="form-check-input" 
+              formControlName="byScreen" />
+            <label for="check-by-screen" class="form-check-label">
+              <app-bell-icon
+                [color]="'#6c757d'"
+                [size]="16"
+                class="tb-me-1 tb-text-muted tb-custom-icon"></app-bell-icon>
+              On window notifications
+            </label>
+          </div>
+          @if (byMailValue) {
+
+            <div class="form-check tb-pref-item">
+              <input 
+                type="checkbox" 
+                id="check-weekly" 
+                class="form-check-input" 
+                formControlName="weeklySummary" />
+              <label for="check-weekly" class="form-check-label">
+                <app-calendar-icon
+                  [color]="'#6c757d'"
+                  [size]="16"
+                  class="tb-me-1 tb-text-muted tb-custom-icon"></app-calendar-icon>
+                Weekly summary
+              </label>
+            </div>
+          }
+        </div>
+      }
     </div>
 
     <div class="tb-submit-form">

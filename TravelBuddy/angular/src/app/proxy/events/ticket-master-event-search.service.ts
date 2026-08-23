@@ -9,11 +9,11 @@ export class TicketMasterEventSearchService {
   apiName = 'Default';
   
 
-  searchEvents = (latitude: number, longitude: number, config?: Partial<Rest.Config>) =>
+  searchEvents = (latitude: number, longitude: number, startDateTime?: string, endDateTime?: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, EventDTO[]>({
       method: 'POST',
       url: '/api/app/ticket-master-event-search/search-events',
-      params: { latitude, longitude },
+      params: { latitude, longitude, startDateTime, endDateTime },
     },
     { apiName: this.apiName,...config });
 

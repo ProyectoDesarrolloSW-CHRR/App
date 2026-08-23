@@ -11,10 +11,13 @@ import { environment } from 'src/environments/environment';
 import { ProfileIcon } from '../shared/icons/profile-icon/profile-icon';
 import { SettingsIcon } from '../shared/icons/settings-icon/settings-icon';
 import { LogoutIcon } from '../shared/icons/logout-icon/logout-icon';
+import { BellIcon } from '../shared/icons/bell-icon/bell-icon';
+import { NotificationUnreadIcon } from '../shared/icons/notification-unread-icon/notification-unread-icon';
+import { NotificationService } from '../proxy/notifications';
 
 @Component({
   selector: 'app-navbar',
-  imports: [CommonModule, RouterModule, NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon],
+  imports: [CommonModule, RouterModule, NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon, BellIcon, NotificationUnreadIcon],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
@@ -25,11 +28,14 @@ export class Navbar implements OnInit {
   profileImage: string = ''
   username: string = ''
   isAdmin: boolean = false;
+  notificationsEnabled: boolean = false;
+  hasNotificationsUnread: boolean = false;
 
   constructor(
     private profileService: ProfileService,
     private config: ConfigStateService,
-    private authService: AuthService
+    private authService: AuthService,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -41,7 +47,14 @@ export class Navbar implements OnInit {
               this.user = user;
               this.profileImage = user.profilePhoto
                 ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
-                : 'assets/images/default-avatar.png';
+                : 'assets/images/default-avatar.png';     
+                
+              this.profileService.getProfile(this.user.id ?? '').subscribe(res => {
+                if (res.notificationsEnabled) {
+                  this.notificationsEnabled = res.notificationsEnabled;
+                  this.hasUnreadNotifications();
+                }
+              })
             },
             error: () => this.profileImage = ''
           });
@@ -52,6 +65,12 @@ export class Navbar implements OnInit {
         this.isAdmin = roles.includes('admin');
       }
 
+  }
+
+  hasUnreadNotifications() {
+    this.notificationService.hasUnreadNotifications().subscribe(res => {
+      this.hasNotificationsUnread = res;
+    })
   }
 
   toggleMenu(): void {

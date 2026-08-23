@@ -19,7 +19,7 @@ namespace TravelBuddy.Profiles
         public Task<PublicProfileDTO> AdminUpdateUserAsync(
             Guid userId,
             AdminUpdateProfileDTO input);
-        public Task UpdatePreferences(bool byMail, bool byScreen, bool weekly);
+        public Task UpdatePreferences(bool notificationsEnabled, bool byMail, bool byScreen, bool weekly);
 
         public Task ChangePasswordAsync(ChangePasswordDTO input);
 

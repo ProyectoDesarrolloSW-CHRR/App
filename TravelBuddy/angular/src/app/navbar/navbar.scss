@@ -20,6 +20,10 @@
     position: relative;
 }
 
+.navbar-right {
+    gap: 8px;
+}
+
 .nav-links {
     display: none;
     list-style: none;
@@ -133,7 +137,7 @@
 
 .account-dropdown {
     position: absolute;
-    top: 50px;
+    top: 55px;
     right: 0;
     width: 140px;
     display: none;
@@ -147,7 +151,7 @@
     content: "";
     position: absolute;
     top: -8px;
-    right: 22px;
+    right: 35px;
     width: 0;
     height: 0;
     border-left: 10px solid transparent;

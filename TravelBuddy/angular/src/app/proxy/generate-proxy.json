@@ -2263,14 +2263,6 @@
                   }
                 },
                 {
-                  "name": "SendNotificationsByEmailForEvents",
-                  "parametersOnMethod": [],
-                  "returnValue": {
-                    "type": "System.Void",
-                    "typeSimple": "System.Void"
-                  }
-                },
-                {
                   "name": "GetAsync",
                   "parametersOnMethod": [
                     {
@@ -3117,21 +3109,6 @@
                   "descriptorName": ""
                 }
               ],
-              "returnValue": {
-                "type": "System.Void",
-                "typeSimple": "System.Void"
-              },
-              "allowAnonymous": null,
-              "implementFrom": "TravelBuddy.Destinations.IDestinationAppService"
-            },
-            "SendNotificationsByEmailForEvents": {
-              "uniqueName": "SendNotificationsByEmailForEvents",
-              "name": "SendNotificationsByEmailForEvents",
-              "httpMethod": "POST",
-              "url": "api/app/destination/send-notifications-by-email-for-events",
-              "supportedVersions": [],
-              "parametersOnMethod": [],
-              "parameters": [],
               "returnValue": {
                 "type": "System.Void",
                 "typeSimple": "System.Void"
@@ -4040,6 +4017,22 @@
                       "typeSimple": "number",
                       "isOptional": false,
                       "defaultValue": null
+                    },
+                    {
+                      "name": "startDateTime",
+                      "typeAsString": "System.Nullable`1[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                      "type": "System.DateTime?",
+                      "typeSimple": "string?",
+                      "isOptional": true,
+                      "defaultValue": null
+                    },
+                    {
+                      "name": "endDateTime",
+                      "typeAsString": "System.Nullable`1[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                      "type": "System.DateTime?",
+                      "typeSimple": "string?",
+                      "isOptional": true,
+                      "defaultValue": null
                     }
                   ],
                   "returnValue": {
@@ -4051,8 +4044,8 @@
             }
           ],
           "actions": {
-            "SearchEventsAsyncByLatitudeAndLongitude": {
-              "uniqueName": "SearchEventsAsyncByLatitudeAndLongitude",
+            "SearchEventsAsyncByLatitudeAndLongitudeAndStartDateTimeAndEndDateTime": {
+              "uniqueName": "SearchEventsAsyncByLatitudeAndLongitudeAndStartDateTimeAndEndDateTime",
               "name": "SearchEventsAsync",
               "httpMethod": "POST",
               "url": "api/app/ticket-master-event-search/search-events",
@@ -4072,6 +4065,22 @@
                   "type": "System.Decimal",
                   "typeSimple": "number",
                   "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "startDateTime",
+                  "typeAsString": "System.Nullable`1[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                  "type": "System.DateTime?",
+                  "typeSimple": "string?",
+                  "isOptional": true,
+                  "defaultValue": null
+                },
+                {
+                  "name": "endDateTime",
+                  "typeAsString": "System.Nullable`1[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], System.Private.CoreLib",
+                  "type": "System.DateTime?",
+                  "typeSimple": "string?",
+                  "isOptional": true,
                   "defaultValue": null
                 }
               ],
@@ -4094,6 +4103,30 @@
                   "jsonName": null,
                   "type": "System.Decimal",
                   "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "startDateTime",
+                  "name": "startDateTime",
+                  "jsonName": null,
+                  "type": "System.DateTime?",
+                  "typeSimple": "string?",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "endDateTime",
+                  "name": "endDateTime",
+                  "jsonName": null,
+                  "type": "System.DateTime?",
+                  "typeSimple": "string?",
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
@@ -5007,6 +5040,14 @@
                   }
                 },
                 {
+                  "name": "SendWeeklySummaryNotificationsAsync",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
+                  }
+                },
+                {
                   "name": "MarkNotificationAsRead",
                   "parametersOnMethod": [
                     {
@@ -5027,17 +5068,33 @@
                   "name": "GetNotificationsForUserAsync",
                   "parametersOnMethod": [
                     {
-                      "name": "searchNotificationsRequestDTO",
-                      "typeAsString": "TravelBuddy.Notifications.SearchNotificationsRequestDTO, TravelBuddy.Application.Contracts",
-                      "type": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
-                      "typeSimple": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
+                      "name": "pagedAndSorted",
+                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
                       "isOptional": false,
                       "defaultValue": null
                     }
                   ],
                   "returnValue": {
-                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>",
-                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>"
+                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationResponseDTO>",
+                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationResponseDTO>"
+                  }
+                },
+                {
+                  "name": "HasUnreadNotifications",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Boolean",
+                    "typeSimple": "boolean"
+                  }
+                },
+                {
+                  "name": "SendNotificationsByEmailForEvents",
+                  "parametersOnMethod": [],
+                  "returnValue": {
+                    "type": "System.Void",
+                    "typeSimple": "System.Void"
                   }
                 },
                 {
@@ -5381,26 +5438,41 @@
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Notifications.INotificationService"
             },
-            "GetNotificationsForUserAsyncBySearchNotificationsRequestDTO": {
-              "uniqueName": "GetNotificationsForUserAsyncBySearchNotificationsRequestDTO",
+            "SendWeeklySummaryNotificationsAsync": {
+              "uniqueName": "SendWeeklySummaryNotificationsAsync",
+              "name": "SendWeeklySummaryNotificationsAsync",
+              "httpMethod": "POST",
+              "url": "api/app/notification/send-weekly-summary-notifications",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Notifications.INotificationService"
+            },
+            "GetNotificationsForUserAsyncByPagedAndSorted": {
+              "uniqueName": "GetNotificationsForUserAsyncByPagedAndSorted",
               "name": "GetNotificationsForUserAsync",
               "httpMethod": "GET",
               "url": "api/app/notification/notifications-for-user",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "searchNotificationsRequestDTO",
-                  "typeAsString": "TravelBuddy.Notifications.SearchNotificationsRequestDTO, TravelBuddy.Application.Contracts",
-                  "type": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
-                  "typeSimple": "TravelBuddy.Notifications.SearchNotificationsRequestDTO",
+                  "name": "pagedAndSorted",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
                   "isOptional": false,
                   "defaultValue": null
                 }
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "searchNotificationsRequestDTO",
-                  "name": "PagingAndSorting.Sorting",
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "Sorting",
                   "jsonName": null,
                   "type": "System.String",
                   "typeSimple": "string",
@@ -5408,11 +5480,11 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "searchNotificationsRequestDTO"
+                  "descriptorName": "pagedAndSorted"
                 },
                 {
-                  "nameOnMethod": "searchNotificationsRequestDTO",
-                  "name": "PagingAndSorting.SkipCount",
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "SkipCount",
                   "jsonName": null,
                   "type": "System.Int32",
                   "typeSimple": "number",
@@ -5420,11 +5492,11 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "searchNotificationsRequestDTO"
+                  "descriptorName": "pagedAndSorted"
                 },
                 {
-                  "nameOnMethod": "searchNotificationsRequestDTO",
-                  "name": "PagingAndSorting.MaxResultCount",
+                  "nameOnMethod": "pagedAndSorted",
+                  "name": "MaxResultCount",
                   "jsonName": null,
                   "type": "System.Int32",
                   "typeSimple": "number",
@@ -5432,24 +5504,12 @@
                   "defaultValue": null,
                   "constraintTypes": null,
                   "bindingSourceId": "ModelBinding",
-                  "descriptorName": "searchNotificationsRequestDTO"
-                },
-                {
-                  "nameOnMethod": "searchNotificationsRequestDTO",
-                  "name": "UserId",
-                  "jsonName": null,
-                  "type": "System.Guid",
-                  "typeSimple": "string",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
-                  "descriptorName": "searchNotificationsRequestDTO"
+                  "descriptorName": "pagedAndSorted"
                 }
               ],
               "returnValue": {
-                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>",
-                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationDTO>"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationResponseDTO>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<TravelBuddy.Notifications.NotificationResponseDTO>"
               },
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Notifications.INotificationService"
@@ -5487,6 +5547,21 @@
               "returnValue": {
                 "type": "TravelBuddy.Notifications.NotificationUserDTO",
                 "typeSimple": "TravelBuddy.Notifications.NotificationUserDTO"
+              },
+              "allowAnonymous": false,
+              "implementFrom": "TravelBuddy.Notifications.INotificationService"
+            },
+            "HasUnreadNotifications": {
+              "uniqueName": "HasUnreadNotifications",
+              "name": "HasUnreadNotifications",
+              "httpMethod": "POST",
+              "url": "api/app/notification/has-unread-notifications",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Boolean",
+                "typeSimple": "boolean"
               },
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Notifications.INotificationService"
@@ -5547,6 +5622,21 @@
               },
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Notifications.NotificationService"
+            },
+            "SendNotificationsByEmailForEvents": {
+              "uniqueName": "SendNotificationsByEmailForEvents",
+              "name": "SendNotificationsByEmailForEvents",
+              "httpMethod": "POST",
+              "url": "api/app/notification/send-notifications-by-email-for-events",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "TravelBuddy.Notifications.INotificationService"
             }
           }
         },
@@ -5675,6 +5765,14 @@
                 {
                   "name": "UpdatePreferences",
                   "parametersOnMethod": [
+                    {
+                      "name": "notificationsEnabled",
+                      "typeAsString": "System.Boolean, System.Private.CoreLib",
+                      "type": "System.Boolean",
+                      "typeSimple": "boolean",
+                      "isOptional": false,
+                      "defaultValue": null
+                    },
                     {
                       "name": "byMail",
                       "typeAsString": "System.Boolean, System.Private.CoreLib",
@@ -5936,13 +6034,21 @@
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Profiles.IProfileAppService"
             },
-            "UpdatePreferencesByByMailAndByScreenAndWeekly": {
-              "uniqueName": "UpdatePreferencesByByMailAndByScreenAndWeekly",
+            "UpdatePreferencesByNotificationsEnabledAndByMailAndByScreenAndWeekly": {
+              "uniqueName": "UpdatePreferencesByNotificationsEnabledAndByMailAndByScreenAndWeekly",
               "name": "UpdatePreferences",
               "httpMethod": "PUT",
               "url": "api/app/profile/preferences",
               "supportedVersions": [],
               "parametersOnMethod": [
+                {
+                  "name": "notificationsEnabled",
+                  "typeAsString": "System.Boolean, System.Private.CoreLib",
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
                 {
                   "name": "byMail",
                   "typeAsString": "System.Boolean, System.Private.CoreLib",
@@ -5969,6 +6075,18 @@
                 }
               ],
               "parameters": [
+                {
+                  "nameOnMethod": "notificationsEnabled",
+                  "name": "notificationsEnabled",
+                  "jsonName": null,
+                  "type": "System.Boolean",
+                  "typeSimple": "boolean",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "ModelBinding",
+                  "descriptorName": ""
+                },
                 {
                   "nameOnMethod": "byMail",
                   "name": "byMail",
@@ -10834,6 +10952,75 @@
         }
       ]
     },
+    "TravelBuddy.Notifications.NotificationResponseDTO": {
+      "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Title",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Message",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "DestinationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "NotificationId",
+          "jsonName": null,
+          "type": "System.Guid",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsRead",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "TravelBuddy.Notifications.NotificationUserDTO": {
       "baseType": "Volo.Abp.Application.Dtos.EntityDto",
       "isEnum": false,
@@ -10870,39 +11057,6 @@
           "jsonName": null,
           "type": "System.Boolean",
           "typeSimple": "boolean",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
-    "TravelBuddy.Notifications.SearchNotificationsRequestDTO": {
-      "baseType": null,
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": [
-        {
-          "name": "PagingAndSorting",
-          "jsonName": null,
-          "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-          "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "UserId",
-          "jsonName": null,
-          "type": "System.Guid",
-          "typeSimple": "string",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,
@@ -11199,6 +11353,18 @@
           "regex": null
         },
         {
+          "name": "NotificationsEnabled",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "Role",
           "jsonName": null,
           "type": "System.String",
@@ -11281,6 +11447,18 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "NotificationsEnabled",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,

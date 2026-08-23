@@ -44,6 +44,9 @@ export class CustomPersonalSettingsComponent implements OnInit {
 
   photoTimestamp = Date.now();
 
+  enableNotificationsValue: boolean = false;
+  byMailValue: boolean = false;
+
   getProfilePhotoUrl(): string | null {
     if (this.previewUrl) return this.previewUrl;
     if (this.currentPhotoBlob && this.user.id) {
@@ -76,6 +79,7 @@ export class CustomPersonalSettingsComponent implements OnInit {
       name: [user.name ?? ''],
       surname: [user.surName ?? ''],
       email: [user.email ?? '', [Validators.email]],
+      notificationsEnabled: [false],
       byMail: [false],
       byScreen: [false],
       weeklySummary: [false],
@@ -87,14 +91,26 @@ export class CustomPersonalSettingsComponent implements OnInit {
         next: (requestForUser: PublicProfileDTO) => {
           this.currentPhotoBlob = requestForUser.profilePhoto ?? null;
           this.form.patchValue({
+            notificationsEnabled: requestForUser.notificationsEnabled,
             byMail: requestForUser.byMail,
             byScreen: requestForUser.byScreen,
             weeklySummary: requestForUser.weeklySummary,
           });
+
+          this.byMailValue = requestForUser.byMail;
+          this.enableNotificationsValue = requestForUser.notificationsEnabled;
         },
         error: (_err) => {
         },
       });
+  }
+
+  changeNotificationsEnabled(): void {
+    this.enableNotificationsValue = !this.enableNotificationsValue;
+  }
+
+  changeByMail(): void {
+    this.byMailValue = !this.byMailValue;
   }
 
   onFileSelected(event: Event): void {
@@ -144,6 +160,7 @@ export class CustomPersonalSettingsComponent implements OnInit {
         name: value.name,
         surname: value.surname,
         email: value.email,
+        notificationsEnabled: value.notificationsEnabled,
         byMail: value.byMail,
         byScreen: value.byScreen,
         weeklySummary: value.weeklySummary,

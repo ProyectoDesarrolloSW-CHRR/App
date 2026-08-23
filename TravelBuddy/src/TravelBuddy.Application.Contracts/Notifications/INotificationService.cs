@@ -20,7 +20,9 @@ namespace TravelBuddy.Notifications
         public Task SendWeeklySummaryNotificationsAsync();
 
         public Task<NotificationUserDTO> MarkNotificationAsRead(Guid notificationId);
-        public Task<PagedResultDto<NotificationDTO>> GetNotificationsForUserAsync(SearchNotificationsRequestDTO searchNotificationsRequestDTO);
+        public Task<PagedResultDto<NotificationResponseDTO>> GetNotificationsForUserAsync(PagedAndSortedResultRequestDto pagedAndSorted);
+
+        public Task<bool> HasUnreadNotifications();
         public Task SendNotificationsByEmailForEvents();
     }
 }

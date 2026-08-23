@@ -56,6 +56,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         user.Name = input.Name;
         user.Surname = input.Surname;
 
+        user.SetProperty("NotificationsEnabled", false);
         user.SetProperty("NotificationByMail", false);
         user.SetProperty("NotificationByScreen", false);
         user.SetProperty("WeeklySummary", false);
@@ -93,21 +94,42 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         if (!string.IsNullOrEmpty(input.Surname)) user.Surname = input.Surname;
         if (!string.IsNullOrEmpty(input.Email)) await _userManager.SetEmailAsync(user, input.Email);
 
-        user.SetProperty("NotificationByMail", input.ByMail);
-        user.SetProperty("NotificationByScreen", input.ByScreen);
-        user.SetProperty("WeeklySummary", input.WeeklySummary);
+        user.SetProperty("NotificationsEnabled", input.NotificationsEnabled);
+
+        if (input.NotificationsEnabled)
+        {
+            user.SetProperty("NotificationByMail", input.ByMail);
+            user.SetProperty("NotificationByScreen", input.ByScreen);
+            user.SetProperty("WeeklySummary", input.WeeklySummary);
+        } else
+        {
+            user.SetProperty("NotificationByMail", false);
+            user.SetProperty("NotificationByScreen", false);
+            user.SetProperty("WeeklySummary", false);
+        }
 
         await _userManager.UpdateAsync(user);
 
         return await MapToDtoAsync(user);
     }
-    public async Task UpdatePreferences(bool byMail, bool byScreen, bool weekly)
+    public async Task UpdatePreferences(bool notificationsEnabled, bool byMail, bool byScreen, bool weekly)
     {
         var user = await _userRepository.GetAsync(_currentUser.GetId());
 
-        user.SetProperty("NotificationByMail", byMail);
-        user.SetProperty("NotificationByScreen", byScreen);
-        user.SetProperty("WeeklySummary", weekly);
+        user.SetProperty("NotificationsEnabled", notificationsEnabled);
+
+        if (!notificationsEnabled)
+        {
+            user.SetProperty("NotificationByMail", false);
+            user.SetProperty("NotificationByScreen", false);
+            user.SetProperty("WeeklySummary", false);
+        } else
+        {
+            user.SetProperty("NotificationByMail", byMail);
+            user.SetProperty("NotificationByScreen", byScreen);
+            user.SetProperty("WeeklySummary", weekly);
+        }
+
 
         await _userRepository.UpdateAsync(user);
     }
@@ -310,6 +332,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             Name = user.Name,
             Surname = user.Surname,
             Email = user.Email,
+            NotificationsEnabled = user.GetProperty<bool>("NotificationsEnabled"),
             ProfilePhoto = user.GetProperty<string>("ProfilePhoto"),
             ByMail = user.GetProperty<bool>("NotificationByMail"),
             ByScreen = user.GetProperty<bool>("NotificationByScreen"),

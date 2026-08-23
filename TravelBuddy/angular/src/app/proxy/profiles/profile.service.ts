@@ -80,11 +80,11 @@ export class ProfileService {
     { apiName: this.apiName,...config });
   
 
-  updatePreferencesByByMailAndByScreenAndWeekly = (byMail: boolean, byScreen: boolean, weekly: boolean, config?: Partial<Rest.Config>) =>
+  updatePreferencesByNotificationsEnabledAndByMailAndByScreenAndWeekly = (notificationsEnabled: boolean, byMail: boolean, byScreen: boolean, weekly: boolean, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({
       method: 'PUT',
       url: '/api/app/profile/preferences',
-      params: { byMail, byScreen, weekly },
+      params: { notificationsEnabled, byMail, byScreen, weekly },
     },
     { apiName: this.apiName,...config });
 

@@ -68,48 +68,67 @@
         </ul>
     </div>
     <div class="navbar-right">
-        <button
-            class="nav-division-link"
-            (click)="toggleAccountDropdown()">
-            <img [src]="profileImage" [alt]="username"/>
-            <span>{{username}}</span>
-        </button>
-        <div
-            class="account-dropdown"
-            [class.show]="accountDropdown">
-            <ul>
-                <li>
-                    <a href="profiles/{{username}}">
-                        <app-profile-icon
-                            [size]="18"
-                            [color]="'#444'"
-                            [strokeWidth]="2"
-                        ></app-profile-icon>
-                            <span>Profile</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/account/manage">
-                        <app-settings-icon
-                            [size]="18"
-                            [color]="'#444'"
-                        ></app-settings-icon>
-                            <span>Account</span>
-                    </a>
-                </li>
-                <li>
-                    <button
-                    (click)="logout()">
-                        <app-logout-icon
-                            [size]="18"
-                            [stroke]="'#f00'"
-                            [strokeWidth]="2"
-                        ></app-logout-icon>
-                            <span>Log out</span>
-                    </button>
-                </li>
-            </ul>
+        <div>
+            <button
+                class="nav-division-link"
+                (click)="toggleAccountDropdown()">
+                <img [src]="profileImage" [alt]="username"/>
+                <span>{{username}}</span>
+            </button>
+            <div
+                class="account-dropdown"
+                [class.show]="accountDropdown">
+                <ul>
+                    <li>
+                        <a href="profiles/{{username}}">
+                            <app-profile-icon
+                                [size]="18"
+                                [color]="'#444'"
+                                [strokeWidth]="2"
+                            ></app-profile-icon>
+                                <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account/manage">
+                            <app-settings-icon
+                                [size]="18"
+                                [color]="'#444'"
+                            ></app-settings-icon>
+                                <span>Account</span>
+                        </a>
+                    </li>
+                    <li>
+                        <button
+                        (click)="logout()">
+                            <app-logout-icon
+                                [size]="18"
+                                [stroke]="'#f00'"
+                                [strokeWidth]="2"
+                            ></app-logout-icon>
+                                <span>Log out</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
         </div>
+        @if (notificationsEnabled) {
+            <div>
+                <a href="/notifications">
+                    @if (hasNotificationsUnread) {
+                        <app-notification-unread-icon
+                            [size]="18"
+                            [color]="'#fa461e'"
+                        ></app-notification-unread-icon>
+                    } @else {
+                        <app-bell-icon
+                            [size]="18"
+                            [color]="'#fff'"
+                        ></app-bell-icon>
+                    }
+                </a>
+            </div>
+        }
     </div>
     <div
         class="mobile-menu"
