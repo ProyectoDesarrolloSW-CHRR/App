@@ -33,7 +33,7 @@ public class EventSyncWorker : AsyncPeriodicBackgroundWorkerBase
 
         try
         {
-            await notificationService.SendNotificationsByEmailForEvents();
+            await notificationService.SendNotificationsForEventsAsync();
         }
         catch (Exception ex)
         {

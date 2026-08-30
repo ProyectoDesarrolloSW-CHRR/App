@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,19 +10,19 @@ using TravelBuddy.Destinations;
 using TravelBuddy.Events;
 using TravelBuddy.Profiles;
 using TravelBuddy.TravelExperiences;
+using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Authorization;
 using Volo.Abp.Data;
+using Volo.Abp.Domain.Entities;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
+using Volo.Abp.EventBus.Distributed;
 using Volo.Abp.Guids;
 using Volo.Abp.Identity;
 using Volo.Abp.TextTemplating;
 using Volo.Abp.Users;
-using Volo.Abp.Domain.Entities;
-using Volo.Abp;
-using Microsoft.Extensions.Logging;
 
 namespace TravelBuddy.Notifications
 {
@@ -45,6 +46,7 @@ namespace TravelBuddy.Notifications
         private readonly ITemplateRenderer _templateRenderer;
         private readonly IIdentityUserRepository _userRepository;
         private readonly IEventSearchService _eventSearchService;
+        private readonly IDistributedEventBus _distributedEventBus;
 
         public NotificationService(
             IRepository<Notification, Guid> repository,
@@ -57,7 +59,8 @@ namespace TravelBuddy.Notifications
             IProfileAppService profileAppService,
             ITemplateRenderer templateRenderer,
             IIdentityUserRepository userRepository,
-            IEventSearchService eventSearchService
+            IEventSearchService eventSearchService,
+            IDistributedEventBus distributedEventBus
         ) : base(repository)
         {
             _repository = repository;
@@ -71,6 +74,7 @@ namespace TravelBuddy.Notifications
             _templateRenderer = templateRenderer;
             _userRepository = userRepository;
             _eventSearchService = eventSearchService;
+            _distributedEventBus = distributedEventBus;
         }
         [Authorize(Roles = "admin")]
         public override async Task<NotificationDTO> CreateAsync(CreateUpdateNotificationDTO input)
@@ -86,11 +90,13 @@ namespace TravelBuddy.Notifications
             }
 
             var queryable = await _favDestinationRepository.GetQueryableAsync();
-            var users = queryable
-                            .Where(queryable => queryable.DestinationId == input.DestinationId)
-                            .Select(fd => fd.UserId)
-                            .Distinct()
-                            .ToList();
+
+            var users = await AsyncExecuter.ToListAsync(
+                queryable
+                    .Where(fd => fd.DestinationId == input.DestinationId)
+                    .Select(fd => fd.UserId)
+                    .Distinct()
+            );
 
             var notification = new Notification(
                 _guidGenerator.Create(),
@@ -99,22 +105,40 @@ namespace TravelBuddy.Notifications
                 input.DestinationId
             );
 
+            var eligibleUsers = new List<Guid>();
+
             foreach (var userId in users)
             {
+                var user = await _profileAppService.GetProfileAsync(userId);
+
+                if (!user.NotificationsEnabled) continue;
+
                 notification.AddNotificationUser(userId);
+                eligibleUsers.Add(userId);
             }
 
             await _repository.InsertAsync(notification, autoSave: true);
 
             var notificationDTO = ObjectMapper.Map<Notification, NotificationDTO>(notification);
 
-            foreach (var userId in users)
+            foreach (var userId in eligibleUsers)
             {
-                await SendNotificationTo(userId, notificationDTO);
+                var user = await _profileAppService.GetProfileAsync(userId);
+
+                if (user.ByMail)
+                {
+                    await SendNotificationTo(user, notificationDTO);
+                }
+
+                if (user.ByScreen)
+                {
+                    await PublishNotificationToScreenAsync(userId, notification);
+                }
             }
 
             return notificationDTO;
         }
+
         [Authorize(Roles = "admin")]
         public override async Task<NotificationDTO> GetAsync(Guid id)
         {
@@ -197,103 +221,53 @@ namespace TravelBuddy.Notifications
             return await base.UpdateAsync(id, input);
         }
 
-        [Authorize]
-        public async Task<List<NotificationDTO>> GetWeeklySummaryForUserAsync()
-        {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to view notifications");
-            } 
-
-            var user = await _profileAppService.GetProfileAsync(_currentUser.GetId());
-
-            if (!user.WeeklySummary)
-            {
-                throw new BusinessException("TravelBuddy:WeeklySummaryDisabled")
-                            .WithData("message", "Weekly summary is disabled for this user");
-            }
-
-            return await GetWeeklySummaryForUserInternalAsync(_currentUser.GetId());
-        }
-
-        private async Task<List<NotificationDTO>> GetWeeklySummaryForUserInternalAsync(Guid userId)
-        {
-            var result = new List<NotificationDTO>();
-            var favDestinations = await _favDestinationRepository.GetListAsync(fd => fd.UserId == userId);
-
-            if (!favDestinations.Any())
-            {
-                return result;
-            }
-
-            var startDateTime = DateTime.UtcNow;
-            var endDateTime = DateTime.UtcNow.AddDays(7);
-
-            foreach (var fav in favDestinations)
-            {
-                var destination = await _destinationRepository.FindAsync(fav.DestinationId);
-                if (destination == null || destination.Coordinates == null) continue;
-
-                var events = await _eventSearchService.SearchEventsAsync(
-                    destination.Coordinates.Latitude,
-                    destination.Coordinates.Longitude,
-                    startDateTime,
-                    endDateTime
-                );
-
-                foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
-                {
-                    var localDate = ev.dateTime.ToLocalTime();
-                    result.Add(new NotificationDTO
-                    {
-                        Id = Guid.NewGuid(),
-                        Title = destination.Name,
-                        Message = $"{ev.name} on {localDate:dddd, MMMM dd} at {localDate:HH:mm}",
-                        DestinationId = destination.Id,
-                        CreationTime = DateTime.UtcNow
-                    });
-                }
-            }
-
-            return result;
-        }
-
         public async Task SendWeeklySummaryNotificationsAsync()
         {
             var users = await _userRepository.GetListAsync();
 
-            foreach (var user in users)
+            var eligibleUsers = users.Where(u =>
+                                        u.GetProperty<bool>("NotificationsEnabled") &&
+                                        u.GetProperty<bool>("NotificationByMail") &&
+                                        u.GetProperty<bool>("WeeklySummary")
+                                    ).ToList();
+
+            if (!eligibleUsers.Any()) return;
+
+            foreach (var user in eligibleUsers)
             {
-                var byMail = user.GetProperty<bool>("NotificationByMail");
-                var weeklySummary = user.GetProperty<bool>("WeeklySummary");
-
-                if (byMail && weeklySummary)
+                try
                 {
-                    try
-                    {
-                        var notifications = await GetWeeklySummaryForUserInternalAsync(user.Id);
-                        if (notifications != null && notifications.Any())
-                        {
-                            var emailBody = await _templateRenderer.RenderAsync(
-                                "NotificationList",
-                                new
-                                {
-                                    username = user.UserName ?? user.Email,
-                                    notifications = notifications,
-                                }
-                            );
+                    var notifications = await GenerateWeeklySummaryNotificationsAsync(user.Id);
 
-                            await _emailSender.SendAsync(
-                                user.Email,
-                                "Weekly Event Summary - TravelBuddy",
-                                emailBody
-                            );
+                    if (!notifications.Any()) continue;
+
+                    var emailBody = await _templateRenderer.RenderAsync(
+                        "NotificationList",
+                        new
+                        {
+                            username = user.UserName ?? user.Email,
+                            notifications = notifications
                         }
-                    }
-                    catch (Exception ex)
+                    );
+
+                    await _emailSender.SendAsync(user.Email, "Weekly Event Summary - TravelBuddy", emailBody);
+
+                    if (user.GetProperty<bool>("NotificationByScreen"))
                     {
-                        Logger.LogError($"Failed to send weekly summary email to user {user.Id}: {ex.Message}");
+                        await _distributedEventBus.PublishAsync(new WeeklySummaryReadyEto
+                            {
+                                UserId = user.Id
+                            }
+                        );
                     }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(
+                        ex,
+                        "Failed to send weekly summary to user {UserId}",
+                        user.Id
+                    );
                 }
             }
         }
@@ -309,11 +283,12 @@ namespace TravelBuddy.Notifications
             var queryable = await _notificationUserRepository.GetQueryableAsync();
             queryable = queryable.Where(nu => nu.UserId == _currentUser.GetId());
 
-            var totalCount = queryable.Count();
+            var totalCount = await AsyncExecuter.CountAsync(queryable);
 
             queryable = queryable
-                            .Skip(pagedAndSorted.SkipCount)
-                            .Take(pagedAndSorted.MaxResultCount);
+                .OrderByDescending(q => q.CreationTime)
+                .Skip(pagedAndSorted.SkipCount)
+                .Take(pagedAndSorted.MaxResultCount);
 
             var notifications = new List<NotificationResponseDTO>();
 
@@ -350,11 +325,9 @@ namespace TravelBuddy.Notifications
                 throw new EntityNotFoundException("Notification not found");
             }
 
-            if (notificationUser.UserId != _currentUser.GetId()) {
-                throw new AbpAuthorizationException("You are not authorized to read this notification");
-            }
-
             notificationUser.IsRead = true;
+
+            await _notificationUserRepository.UpdateAsync(notificationUser, autoSave: true);
 
             return ObjectMapper.Map<NotificationUser, NotificationUserDTO>(notificationUser);
         }
@@ -373,75 +346,63 @@ namespace TravelBuddy.Notifications
             return unread;
         }
 
-        [Authorize(Roles = "admin")]
-        public async Task SendNotificationTo(Guid userId, NotificationDTO notification)
+        public async Task SendNotificationTo(PublicProfileDTO user, NotificationDTO notification)
         {
-            var user = await _profileAppService.GetProfileAsync(userId);
+            if (!user.ByMail) return;
 
-            if (user.ByMail && !user.WeeklySummary) 
+            try
             {
-                try
-                {
-                    var emailBody = await _templateRenderer.RenderAsync(
-                        "Notification",
-                        new
-                        {
-                            username = user.UserName ?? user.Email,
-                            title = notification.Title,
-                            message = notification.Message
-                        }
-                    );
+                var emailBody = await _templateRenderer.RenderAsync("Notification",
+                    new
+                    {
+                        username = user.UserName ?? user.Email,
+                        title = notification.Title,
+                        message = notification.Message
+                    }
+                );
 
-                    await _emailSender.SendAsync(
-                        user.Email,
-                        notification.Title,
-                        emailBody
-                    );
-
-                } catch (Exception ex)
-                {
-                    Logger.LogError($"Failed to send notification email to user {userId}: {ex.Message}");
-                }
+                await _emailSender.SendAsync(user.Email, notification.Title, emailBody);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(
+                    ex,
+                    "Failed to send notification email to user {UserId}",
+                    user.Id
+                );
             }
         }
 
-        public async Task SendNotificationsByEmailForEvents()
+        public async Task SendNotificationsForEventsAsync()
         {
             var users = await _userRepository.GetListAsync();
+            var eligibleUsers = users.Where(u => u.GetProperty<bool>("NotificationsEnabled") && !u.GetProperty<bool>("WeeklySummary"))
+                                     .ToList();
 
-            var eligibleUsers = users
-                .Where(u => u.GetProperty<bool>("NotificationByMail") && !u.GetProperty<bool>("WeeklySummary"))
-                .ToList();
+            if (!eligibleUsers.Any()) return;
 
-            if (!eligibleUsers.Any())
-            {
-                return;
-            }
-
-            var eligibleUserIds = eligibleUsers.Select(u => u.Id).ToHashSet();
+            var eligibleUserIds = eligibleUsers.Select(u => u.Id)
+                                               .ToHashSet();
 
             var favDestinations = await _favDestinationRepository.GetListAsync(fd => eligibleUserIds.Contains(fd.UserId));
-            if (!favDestinations.Any())
-            {
-                return;
-            }
 
-            var groupedFavs = favDestinations
-                .GroupBy(fd => fd.DestinationId)
-                .ToList();
+            if (!favDestinations.Any()) return;
+
+            var groupedFavs = favDestinations.GroupBy(fd => fd.DestinationId)
+                                             .ToList();
 
             foreach (var group in groupedFavs)
             {
                 var destinationId = group.Key;
-                var interestedUserIds = group.Select(fd => fd.UserId).Distinct().ToList();
+                var interestedUserIds = group.Select(fd => fd.UserId)
+                                             .Distinct()
+                                             .ToList();
 
                 var destination = await _destinationRepository.FindAsync(destinationId);
+
                 if (destination == null || destination.Coordinates == null) continue;
 
-                var events = await _eventSearchService.SearchEventsAsync(
-                    destination.Coordinates.Latitude,
-                    destination.Coordinates.Longitude
-                );
+                var events = await _eventSearchService.SearchEventsAsync(destination.Coordinates.Latitude,  destination.Coordinates.Longitude);
 
                 foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
                 {
@@ -462,14 +423,90 @@ namespace TravelBuddy.Notifications
                     }
 
                     await _repository.InsertAsync(notification, autoSave: true);
+
                     var notificationDTO = ObjectMapper.Map<Notification, NotificationDTO>(notification);
 
                     foreach (var userId in interestedUserIds)
                     {
-                        await SendNotificationTo(userId, notificationDTO);
+                        var user = await _profileAppService.GetProfileInternalAsync(userId);
+
+                        if (user.ByMail)
+                        {
+                            await SendNotificationTo(user, notificationDTO);
+                        }
+
+                        if (user.ByScreen)
+                        {
+                            await PublishNotificationToScreenAsync(userId, notification);
+                        }
                     }
                 }
             }
+        }
+        private async Task<List<NotificationDTO>> GenerateWeeklySummaryNotificationsAsync(Guid userId)
+        {
+            var result = new List<NotificationDTO>();
+
+            var favDestinations = await _favDestinationRepository.GetListAsync(fd => fd.UserId == userId);
+
+            if (!favDestinations.Any()) return result;
+
+            var startDateTime = DateTime.UtcNow;
+            var endDateTime = DateTime.UtcNow.AddDays(7);
+
+            foreach (var fav in favDestinations)
+            {
+                var destination = await _destinationRepository.FindAsync(fav.DestinationId);
+
+                if (destination == null || destination.Coordinates == null) continue;
+
+                var events =
+                    await _eventSearchService.SearchEventsAsync(
+                        destination.Coordinates.Latitude,
+                        destination.Coordinates.Longitude,
+                        startDateTime,
+                        endDateTime
+                    );
+
+                foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
+                {
+                    var localDate = ev.dateTime.ToLocalTime();
+                    var title = destination.Name;
+                    var message = $"{ev.name} on {localDate:dddd, MMMM dd} at {localDate:HH:mm}";
+
+                    var notification = new Notification(
+                        _guidGenerator.Create(),
+                        title,
+                        message,
+                        destination.Id
+                    );
+
+                    notification.AddNotificationUser(userId);
+
+                    await _repository.InsertAsync(notification, autoSave: true);
+
+                    var notificationDTO = ObjectMapper.Map<Notification, NotificationDTO>(notification);
+
+                    result.Add(notificationDTO);
+                }
+            }
+
+            return result;
+        }
+
+        private async Task PublishNotificationToScreenAsync(Guid userId, Notification notification)
+        {
+            var notificationResponse = ObjectMapper.Map<Notification, NotificationResponseDTO>(notification);
+
+            notificationResponse.IsRead = false;
+
+            await _distributedEventBus.PublishAsync(
+                new NotificationCreatedEto
+                {
+                    UserId = userId,
+                    Notification = notificationResponse
+                }
+            );
         }
     }
 }

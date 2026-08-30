@@ -76,7 +76,15 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             throw new AbpAuthorizationException("You must be logged in to see other profiles");
         }
         var user = await _userRepository.GetAsync(id);
+        
+        return await MapToDtoAsync(user);
+    }
 
+    [AllowAnonymous]
+    [RemoteService(false)]
+    public async Task<PublicProfileDTO> GetProfileInternalAsync(Guid id)
+    {
+        var user = await _userRepository.GetAsync(id);
         return await MapToDtoAsync(user);
     }
 

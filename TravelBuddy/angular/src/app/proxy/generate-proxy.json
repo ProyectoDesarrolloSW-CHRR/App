@@ -5032,36 +5032,11 @@
               "name": "INotificationService",
               "methods": [
                 {
-                  "name": "GetWeeklySummaryForUserAsync",
-                  "parametersOnMethod": [],
-                  "returnValue": {
-                    "type": "System.Collections.Generic.List<TravelBuddy.Notifications.NotificationDTO>",
-                    "typeSimple": "[TravelBuddy.Notifications.NotificationDTO]"
-                  }
-                },
-                {
                   "name": "SendWeeklySummaryNotificationsAsync",
                   "parametersOnMethod": [],
                   "returnValue": {
                     "type": "System.Void",
                     "typeSimple": "System.Void"
-                  }
-                },
-                {
-                  "name": "MarkNotificationAsRead",
-                  "parametersOnMethod": [
-                    {
-                      "name": "notificationId",
-                      "typeAsString": "System.Guid, System.Private.CoreLib",
-                      "type": "System.Guid",
-                      "typeSimple": "string",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "TravelBuddy.Notifications.NotificationUserDTO",
-                    "typeSimple": "TravelBuddy.Notifications.NotificationUserDTO"
                   }
                 },
                 {
@@ -5082,6 +5057,23 @@
                   }
                 },
                 {
+                  "name": "MarkNotificationAsRead",
+                  "parametersOnMethod": [
+                    {
+                      "name": "notificationId",
+                      "typeAsString": "System.Guid, System.Private.CoreLib",
+                      "type": "System.Guid",
+                      "typeSimple": "string",
+                      "isOptional": false,
+                      "defaultValue": null
+                    }
+                  ],
+                  "returnValue": {
+                    "type": "TravelBuddy.Notifications.NotificationUserDTO",
+                    "typeSimple": "TravelBuddy.Notifications.NotificationUserDTO"
+                  }
+                },
+                {
                   "name": "HasUnreadNotifications",
                   "parametersOnMethod": [],
                   "returnValue": {
@@ -5090,7 +5082,7 @@
                   }
                 },
                 {
-                  "name": "SendNotificationsByEmailForEvents",
+                  "name": "SendNotificationsForEventsAsync",
                   "parametersOnMethod": [],
                   "returnValue": {
                     "type": "System.Void",
@@ -5423,21 +5415,6 @@
               "allowAnonymous": false,
               "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<TravelBuddy.Notifications.NotificationDTO,System.Guid,TravelBuddy.Notifications.CreateUpdateNotificationDTO>"
             },
-            "GetWeeklySummaryForUserAsync": {
-              "uniqueName": "GetWeeklySummaryForUserAsync",
-              "name": "GetWeeklySummaryForUserAsync",
-              "httpMethod": "GET",
-              "url": "api/app/notification/weekly-summary-for-user",
-              "supportedVersions": [],
-              "parametersOnMethod": [],
-              "parameters": [],
-              "returnValue": {
-                "type": "System.Collections.Generic.List<TravelBuddy.Notifications.NotificationDTO>",
-                "typeSimple": "[TravelBuddy.Notifications.NotificationDTO]"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "TravelBuddy.Notifications.INotificationService"
-            },
             "SendWeeklySummaryNotificationsAsync": {
               "uniqueName": "SendWeeklySummaryNotificationsAsync",
               "name": "SendWeeklySummaryNotificationsAsync",
@@ -5566,18 +5543,18 @@
               "allowAnonymous": false,
               "implementFrom": "TravelBuddy.Notifications.INotificationService"
             },
-            "SendNotificationToByUserIdAndNotification": {
-              "uniqueName": "SendNotificationToByUserIdAndNotification",
+            "SendNotificationToByUserAndNotification": {
+              "uniqueName": "SendNotificationToByUserAndNotification",
               "name": "SendNotificationTo",
               "httpMethod": "POST",
-              "url": "api/app/notification/send-notification-to/{userId}",
+              "url": "api/app/notification/send-notification-to",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
-                  "name": "userId",
-                  "typeAsString": "System.Guid, System.Private.CoreLib",
-                  "type": "System.Guid",
-                  "typeSimple": "string",
+                  "name": "user",
+                  "typeAsString": "TravelBuddy.Profiles.PublicProfileDTO, TravelBuddy.Application.Contracts",
+                  "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO",
                   "isOptional": false,
                   "defaultValue": null
                 },
@@ -5592,15 +5569,15 @@
               ],
               "parameters": [
                 {
-                  "nameOnMethod": "userId",
-                  "name": "userId",
+                  "nameOnMethod": "user",
+                  "name": "user",
                   "jsonName": null,
-                  "type": "System.Guid",
-                  "typeSimple": "string",
+                  "type": "TravelBuddy.Profiles.PublicProfileDTO",
+                  "typeSimple": "TravelBuddy.Profiles.PublicProfileDTO",
                   "isOptional": false,
                   "defaultValue": null,
-                  "constraintTypes": [],
-                  "bindingSourceId": "Path",
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
                   "descriptorName": ""
                 },
                 {
@@ -5620,14 +5597,14 @@
                 "type": "System.Void",
                 "typeSimple": "System.Void"
               },
-              "allowAnonymous": false,
+              "allowAnonymous": null,
               "implementFrom": "TravelBuddy.Notifications.NotificationService"
             },
-            "SendNotificationsByEmailForEvents": {
-              "uniqueName": "SendNotificationsByEmailForEvents",
-              "name": "SendNotificationsByEmailForEvents",
+            "SendNotificationsForEventsAsync": {
+              "uniqueName": "SendNotificationsForEventsAsync",
+              "name": "SendNotificationsForEventsAsync",
               "httpMethod": "POST",
-              "url": "api/app/notification/send-notifications-by-email-for-events",
+              "url": "api/app/notification/send-notifications-for-events",
               "supportedVersions": [],
               "parametersOnMethod": [],
               "parameters": [],

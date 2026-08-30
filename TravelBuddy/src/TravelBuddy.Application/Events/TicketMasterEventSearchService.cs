@@ -39,7 +39,7 @@ namespace TravelBuddy.Events
             
             var lat = latitude.ToString(CultureInfo.InvariantCulture);
             var lng = longitude.ToString(CultureInfo.InvariantCulture);
-            var urlBuilder = new StringBuilder($"{BaseUrl}?size=10&latlong={lat},{lng}&apikey={Uri.EscapeDataString(ApiKey)}");
+            var urlBuilder = new StringBuilder($"{BaseUrl}?size=1&latlong={lat},{lng}&apikey={Uri.EscapeDataString(ApiKey)}");
 
             if (startDateTime.HasValue)
             {

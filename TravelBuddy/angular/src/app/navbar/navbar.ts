@@ -5,7 +5,7 @@ import { NavMenuIcon } from '../shared/icons/nav-menu-icon/nav-menu-icon';
 import { AddToFavListIcon } from '../shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';
 import { SearchIcon } from '../shared/icons/search-icon/search-icon';
 import { HomeIcon } from '../shared/icons/home-icon/home-icon';
-import { AuthService, ConfigStateService } from '@abp/ng.core';
+import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { ProfileService } from '../proxy/profiles';
 import { environment } from 'src/environments/environment';
 import { ProfileIcon } from '../shared/icons/profile-icon/profile-icon';
@@ -13,23 +13,29 @@ import { SettingsIcon } from '../shared/icons/settings-icon/settings-icon';
 import { LogoutIcon } from '../shared/icons/logout-icon/logout-icon';
 import { BellIcon } from '../shared/icons/bell-icon/bell-icon';
 import { NotificationUnreadIcon } from '../shared/icons/notification-unread-icon/notification-unread-icon';
-import { NotificationService } from '../proxy/notifications';
+import { NotificationResponseDTO, NotificationService } from '../proxy/notifications';
+import { MAX_RESULT_COUNTS } from '../constants';
+import { Loader } from '../shared/components/loader/loader';
 
 @Component({
   selector: 'app-navbar',
-  imports: [CommonModule, RouterModule, NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon, BellIcon, NotificationUnreadIcon],
+  imports: [CommonModule, RouterModule, NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon, BellIcon, NotificationUnreadIcon, Loader],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
 export class Navbar implements OnInit {
   mobileMenuOpen: boolean = false;
-  accountDropdown:boolean = false;
+  accountDropdown: boolean = false;
+  notificationsDropdown: boolean = false;
   user: any;
   profileImage: string = ''
   username: string = ''
   isAdmin: boolean = false;
   notificationsEnabled: boolean = false;
   hasNotificationsUnread: boolean = false;
+  notificationsList: NotificationResponseDTO[] = [];
+  isLoadingNotifications: boolean = false;
+  areNotificationsFetched: boolean = false;
 
   constructor(
     private profileService: ProfileService,
@@ -78,14 +84,38 @@ export class Navbar implements OnInit {
 
     if (this.mobileMenuOpen) {
       this.accountDropdown = false;
+      this.notificationsDropdown = false;
     }
   }
 
   toggleAccountDropdown(): void {
     this.accountDropdown = !this.accountDropdown;
-
+    
     if (this.accountDropdown) {
+      this.notificationsDropdown = false;
       this.mobileMenuOpen = false;
+    }
+  }
+
+  toggleNotificationsDropdown(): void {
+    this.notificationsDropdown = !this.notificationsDropdown;
+
+    if (this.notificationsDropdown) {
+      this.accountDropdown = false;
+      this.mobileMenuOpen = false;
+
+      if (!this.areNotificationsFetched && this.notificationsEnabled) {
+        this.isLoadingNotifications = true;
+
+        const pagedRequest: PagedAndSortedResultRequestDto = {
+          maxResultCount: MAX_RESULT_COUNTS,
+          skipCount: 0
+        }
+
+        this.notificationService.getNotificationsForUser(pagedRequest).subscribe(res => {
+          this.notificationsList = res?.items ?? [];
+        }).add(() => this.isLoadingNotifications = false)
+      }
     }
   }
 

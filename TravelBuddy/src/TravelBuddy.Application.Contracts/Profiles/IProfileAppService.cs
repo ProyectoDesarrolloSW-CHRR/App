@@ -11,6 +11,8 @@ namespace TravelBuddy.Profiles
     {
         public Task<PublicProfileDTO> CreateAsync(CreateProfileDTO input);
         public Task<PublicProfileDTO> GetProfileAsync(Guid id);
+        public Task<PublicProfileDTO> GetProfileInternalAsync(Guid id);
+
         public Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName);
 
         public Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input);

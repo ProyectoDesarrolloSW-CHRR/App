@@ -1,0 +1,36 @@
+@if (visible) {
+    <div class="notification-floating">
+        <a href="/notifications" class="notification-floating-redirect">
+            <div class="notification-icon">
+                <span>
+                    <app-bell-icon
+                        [size]="24"
+                        [color]="'#000'"
+                    ></app-bell-icon>
+                </span>
+            </div>
+    
+            <div class="notification-content">
+                <div class="notification-title">
+                    {{ notification.title }}
+                </div>
+    
+                <div class="notification-message">
+                    {{ notification.message }}
+                </div>
+            </div>
+            
+            <button
+            type="button"
+            class="notification-close"
+            (click)="visible = false"
+            aria-label="Close notification">
+                <app-close-icon
+                    [size]="24"
+                    [color]="'#000'"
+                ></app-close-icon>
+        </button>
+        
+        </a>
+    </div>
+}

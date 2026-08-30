@@ -22,15 +22,15 @@ export class NotificationList implements OnInit {
     private authService: AuthService,
     private config: ConfigStateService,
     private notificationService: NotificationService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-      this.user = this.config.getOne('currentUser');
-      
-      if (!this.user) this.authService.navigateToLogin();
+    this.user = this.config.getOne('currentUser');
 
-      this.currentPage = 1;
-      this.performLoadNotifications();
+    if (!this.user) this.authService.navigateToLogin();
+
+    this.currentPage = 1;
+    this.performLoadNotifications();
   }
 
   performLoadNotifications(): void {
