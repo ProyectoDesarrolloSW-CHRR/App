@@ -157,14 +157,6 @@ export class DestinationService {
     { apiName: this.apiName,...config });
   
 
-  sendNotificationsByEmailForEvents = (config?: Partial<Rest.Config>) =>
-    this.restService.request<any, void>({
-      method: 'POST',
-      url: '/api/app/destination/send-notifications-by-email-for-events',
-    },
-    { apiName: this.apiName,...config });
-  
-
   update = (id: string, input: CreateUpdateDestinationDTO, config?: Partial<Rest.Config>) =>
     this.restService.request<any, DestinationDTO>({
       method: 'PUT',

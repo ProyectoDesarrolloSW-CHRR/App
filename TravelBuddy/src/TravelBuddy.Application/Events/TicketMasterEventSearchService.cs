@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Hosting;
 using System;
 using System.Buffers.Text;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ namespace TravelBuddy.Events
     public class TicketMasterEventSearchService : ApplicationService, IEventSearchService
     {
         private static readonly string ApiKey = "ywckX5mJQVKYXTK6zuMIDH003kOUy9ye";
-        private const string BaseUrl = "https://app.ticketmaster.com/discovery/v2/events.json?size=1";
+        private const string BaseUrl = "https://app.ticketmaster.com/discovery/v2/events.json";
         private readonly HttpClient _httpClient;
         private readonly IEventsApiSearchMetricaService _eventsApiSearchMetricaService;
 
@@ -26,7 +26,7 @@ namespace TravelBuddy.Events
             _httpClient = httpClient;
             _eventsApiSearchMetricaService = eventsApiSearchMetricaService;
         }
-        public async Task<List<EventDTO>> SearchEventsAsync(decimal latitude, decimal longitude)
+        public async Task<List<EventDTO>> SearchEventsAsync(decimal latitude, decimal longitude, DateTime? startDateTime = null, DateTime? endDateTime = null)
         {
             var startTime = DateTime.UtcNow;
             var result = new List<EventDTO>();
@@ -39,7 +39,19 @@ namespace TravelBuddy.Events
             
             var lat = latitude.ToString(CultureInfo.InvariantCulture);
             var lng = longitude.ToString(CultureInfo.InvariantCulture);
-            var url = $"{BaseUrl}&latlong={lat},{lng}&apikey={Uri.EscapeDataString(ApiKey)}";
+            var urlBuilder = new StringBuilder($"{BaseUrl}?size=1&latlong={lat},{lng}&apikey={Uri.EscapeDataString(ApiKey)}");
+
+            if (startDateTime.HasValue)
+            {
+                urlBuilder.Append($"&startDateTime={startDateTime.Value.ToUniversalTime():yyyy-MM-ddTHH:mm:ssZ}");
+            }
+
+            if (endDateTime.HasValue)
+            {
+                urlBuilder.Append($"&endDateTime={endDateTime.Value.ToUniversalTime():yyyy-MM-ddTHH:mm:ssZ}");
+            }
+
+            var url = urlBuilder.ToString();
 
             try
             {

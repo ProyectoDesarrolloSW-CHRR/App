@@ -68,47 +68,99 @@
         </ul>
     </div>
     <div class="navbar-right">
+        <div>
+            <button
+                class="nav-division-link"
+                (click)="toggleAccountDropdown()">
+                <img [src]="profileImage" [alt]="username"/>
+                <span>{{username}}</span>
+            </button>
+            <div
+                class="dropdown account-dropdown"
+                [class.show]="accountDropdown">
+                <ul>
+                    <li>
+                        <a href="profiles/{{username}}">
+                            <app-profile-icon
+                                [size]="18"
+                                [color]="'#444'"
+                                [strokeWidth]="2"
+                            ></app-profile-icon>
+                                <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/account/manage">
+                            <app-settings-icon
+                                [size]="18"
+                                [color]="'#444'"
+                            ></app-settings-icon>
+                                <span>Account</span>
+                        </a>
+                    </li>
+                    <li>
+                        <button
+                        (click)="logout()">
+                            <app-logout-icon
+                                [size]="18"
+                                [stroke]="'#f00'"
+                                [strokeWidth]="2"
+                            ></app-logout-icon>
+                                <span>Log out</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
         <button
-            class="nav-division-link"
-            (click)="toggleAccountDropdown()">
-            <img [src]="profileImage" [alt]="username"/>
-            <span>{{username}}</span>
+            (click)="toggleNotificationsDropdown()"
+            class="notifications-button">
+            @if (hasNotificationsUnread) {
+                <app-notification-unread-icon
+                        [size]="18"
+                        [color]="'#fa461e'"
+                    ></app-notification-unread-icon>
+            } @else {
+                <app-bell-icon
+                    [size]="18"
+                    [color]="'#fff'"
+                ></app-bell-icon>
+            }
         </button>
         <div
-            class="account-dropdown"
-            [class.show]="accountDropdown">
-            <ul>
-                <li>
-                    <a href="profiles/{{username}}">
-                        <app-profile-icon
-                            [size]="18"
-                            [color]="'#444'"
-                            [strokeWidth]="2"
-                        ></app-profile-icon>
-                            <span>Profile</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="/account/manage">
-                        <app-settings-icon
-                            [size]="18"
-                            [color]="'#444'"
-                        ></app-settings-icon>
-                            <span>Account</span>
-                    </a>
-                </li>
-                <li>
-                    <button
-                    (click)="logout()">
-                        <app-logout-icon
-                            [size]="18"
-                            [stroke]="'#f00'"
-                            [strokeWidth]="2"
-                        ></app-logout-icon>
-                            <span>Log out</span>
-                    </button>
-                </li>
-            </ul>
+            class="dropdown notifications-dropdown"
+            [class.show]="notificationsDropdown">
+            @if (isLoadingNotifications) {
+                <app-loader></app-loader>
+            }
+            @if (!notificationsEnabled) {
+                <p class="not-enabled-notifications-msg">You have not notifications enabled, 
+                </p>
+                <p class="enable-not-message">
+                    <a href="/account/manage">click here to enable</a>
+                </p>
+            }
+            @if (!isLoadingNotifications && notificationsList.length === 0 && notificationsEnabled) {
+                <p class="no-notifications-msg">You have not any notifications</p>
+            }
+            @if (notificationsList.length > 0) {
+                <ul class="notifications-list">
+                    @for (not of notificationsList; track $index) {
+                        <li class="notification"
+                            [class.unread]="!not.isRead"
+                        >
+                            <article>
+                                <header class="notification-title">{{ not.title }}</header>
+                                <aside class="notification-message">{{ not.message }}</aside>
+                            </article>
+                            <hr />
+                        </li>
+                    }
+                </ul>
+                <a class="see-all-notifications" href="/notifications">
+                    See all notifications
+                </a>
+            }
         </div>
     </div>
     <div

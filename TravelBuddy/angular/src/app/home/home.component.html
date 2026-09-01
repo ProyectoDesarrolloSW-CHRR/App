@@ -1,3 +1,9 @@
+@if (floatingNotification) { 
+  <app-floating-notification 
+    [notification]="floatingNotification"
+  ></app-floating-notification> 
+}
+
 <app-city-search-form
   [countriesList]="countriesList"
   [regionsList]="regionsList"

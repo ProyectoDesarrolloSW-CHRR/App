@@ -61,6 +61,9 @@ public class TravelBuddyApplicationAutoMapperProfile : Profile
 
         CreateMap<Notification, NotificationDTO>();
         CreateMap<NotificationUser, NotificationUserDTO>();
+        CreateMap<Notification, NotificationResponseDTO>()
+            .ForMember(nr => nr.NotificationId, opt => opt.MapFrom(n => n.Id))
+            .ForMember(nr => nr.IsRead, opt => opt.Ignore());
 
         CreateMap<CreateUpdateNotificationDTO, Notification>()
             .ForMember(n => n.NotificationUsers, opt => opt.Ignore());

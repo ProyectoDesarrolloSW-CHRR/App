@@ -1,0 +1,101 @@
+.tb-notifications-page-title {
+  font-size: 1.5rem;
+  font-family: system-ui;
+  font-weight: 500;
+  color: #444;
+  padding: .3rem .6rem;
+}
+
+.tb-notifications {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  background-color: #fff;
+}
+
+.tb-notification {
+  width: 100%;
+  min-height: 85px;
+  padding: 0.75rem 1.5rem;
+  background-color: #fff;
+  border: none;
+  border-bottom: 1px solid #e5edf5;
+  border-radius: 0;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+.tb-notification-unread {
+  background-color: #f1f7fc;
+}
+
+.tb-notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.tb-notification-title {
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    color: #24659e;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+.tb-notification-date {
+  flex-shrink: 0;
+
+  p {
+    margin: 0;
+    color: #8194a6;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}
+
+.tb-notification-content {
+  p {
+    margin: 0;
+    color: #3f5568;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
+
+.tb-notification-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.35rem;
+}
+
+.tb-notification-read-btn {
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #2d79bb;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover,
+  &:focus,
+  &:active {
+    color: #2d79bb;
+    background: transparent;
+    text-decoration: none;
+    outline: none;
+    box-shadow: none;
+  }
+}

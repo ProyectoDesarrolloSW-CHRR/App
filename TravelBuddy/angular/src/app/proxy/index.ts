@@ -6,5 +6,4 @@ import * as Microsoft from './microsoft';
 import * as Notifications from './notifications';
 import * as Profiles from './profiles';
 import * as TravelExperiences from './travel-experiences';
-import * as Volo from './volo';
-export { Controllers, Destinations, Events, Metricas, Microsoft, Notifications, Profiles, TravelExperiences, Volo };
+export { Controllers, Destinations, Events, Metricas, Microsoft, Notifications, Profiles, TravelExperiences };

@@ -9,9 +9,9 @@ namespace TravelBuddy.Notifications
 {
     public class NotificationDTO : AuditedEntityDto<Guid>
     {
-        public string Title { get; set; }
-        
-        public string Message { get; set; }
+        public string Title { get; set; } = string.Empty;
+
+        public string Message { get; set; } = string.Empty;
         
         public Guid DestinationId { get; set; }
 

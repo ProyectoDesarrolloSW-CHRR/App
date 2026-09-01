@@ -43,6 +43,7 @@ public static class TravelBuddyModuleExtensionConfigurator
             {
                 identity.ConfigureUser(user =>
                 {
+                    user.AddOrUpdateProperty<bool>("NotificationsEnabled");
                     user.AddOrUpdateProperty<bool>("NotificationByMail");
                     user.AddOrUpdateProperty<bool>("NotificationByScreen");
                     user.AddOrUpdateProperty<bool>("WeeklySummary");

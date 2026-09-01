@@ -36,17 +36,18 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('./pages/profiles/profiles.routes').then(c => c.PROFILES_ROUTES),
   },
   {
-    path: 'admin',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./pages/admin/admin-panel/admin-panel.component').then(
-        c => c.AdminPanelComponent
-      ),
+    path: 'travel-experiences',
+    loadChildren: () => import('./pages/travel-experiences/travel-experiences.routes').then(c => c.TRAVEL_EXPERIENCES_ROUTES),
   },
   {
-    path: 'travel-experiences',
-    loadComponent: () => import('./pages/travel-experiences/travel-experiences').then(c => c.TravelExperiencesPage),
-  }
+    path: 'notifications',
+    loadChildren: () => import('./pages/notifications/notification.routes').then(c => c.NOTIFICATION_ROUTES),
+  },
+  {
+    path: 'admin',
+    canActivate: [authGuard],
+    loadChildren: () => import('./pages/admin/admin.routes').then(c => c.ADMIN_ROUTES),
+  },
 ];
 
 export const appConfig: ApplicationConfig = {

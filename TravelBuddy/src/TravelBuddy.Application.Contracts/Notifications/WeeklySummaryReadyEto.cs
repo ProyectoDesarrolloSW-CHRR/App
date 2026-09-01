@@ -3,14 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Volo.Abp.Application.Dtos;
 
 namespace TravelBuddy.Notifications
 {
-    public class SearchNotificationsRequestDTO
+    public class WeeklySummaryReadyEto
     {
-        public PagedAndSortedResultRequestDto PagingAndSorting { get; set; } = new PagedAndSortedResultRequestDto();
-
         public Guid UserId { get; set; }
+        public string Title { get; set; } = "Weekly Summary";
+        public string Message { get; set; } = "Your weekly summary was sent, go check it now!";
     }
 }

@@ -4,12 +4,15 @@ import { CountryResponseDTO, DestinationDTO, DestinationService, RegionResponseD
 import { CitySearchForm, CitySearchFormModel } from '../city-search-form/city-search-form';
 import { DestinationsList } from '../destinations-list/destinations-list';
 import { MAX_RESULT_COUNTS } from '../constants';
+import { FloatingNotification } from '../shared/components/floating-notification/floating-notification';
+import { NotificationResponseDTO } from '../proxy/notifications';
+import { NotificationRealtimeService, WeeklySummaryReady } from '../shared/services/notification-realtime-service';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [CitySearchForm, DestinationsList]
+  imports: [CitySearchForm, DestinationsList, FloatingNotification]
 })
 export class HomeComponent implements OnInit {
   destinationsList: DestinationDTO[] = [];
@@ -24,14 +27,35 @@ export class HomeComponent implements OnInit {
   itemsPerPage: number = MAX_RESULT_COUNTS;
   lastSearchParams: CitySearchFormModel | null = null;
 
+  floatingNotification: NotificationResponseDTO | WeeklySummaryReady | null = null;
+
   constructor(
-    private destinationService: DestinationService
+    private destinationService: DestinationService,
+    private notificationRealtimeService: NotificationRealtimeService
   ) 
   {}
 
-  ngOnInit() {
+  async ngOnInit() {
     if (!this.hasLoggedIn) this.login();
     this.loadPopularDestinations();
+
+    this.notificationRealtimeService.notification$.subscribe(notification => {
+      this.floatingNotification = notification;
+
+      setTimeout(() => {
+        this.floatingNotification = null;
+      }, 3000)
+    })
+
+    this.notificationRealtimeService.weeklySummary$.subscribe(not => {
+      this.floatingNotification = not;
+
+      setTimeout(() => {
+        this.floatingNotification = null;
+      }, 3000);
+    });
+
+    await this.notificationRealtimeService.start();
   }
 
   private loadPopularDestinations() {

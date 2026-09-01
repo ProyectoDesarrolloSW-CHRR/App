@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -328,34 +328,6 @@ namespace TravelBuddy.Destinations
         public async Task DeleteDestinationFromFavouriteList(Guid idFavDest)
         {
             await _favDestinationService.DeleteAsync(idFavDest);
-        }
-        public async Task SendNotificationsByEmailForEvents()
-        {
-            var favDestinations = await _favDestinationService.GetListAsync(new PagedAndSortedResultRequestDto());
-
-            foreach (var favDest in favDestinations.Items)
-            {
-                var destination = await this.GetAsync(favDest.Destination.Id);
-
-                var events = await _eventSearchService.SearchEventsAsync(
-                    destination.Latitude,
-                    destination.Longitude
-                );
-
-                foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
-                {
-                    var localDate = ev.dateTime.ToLocalTime();
-
-                    var notificationDTO = new CreateUpdateNotificationDTO
-                    {
-                        Title = destination.Name,
-                        Message = $"{ev.name} on {localDate:dddd, MMMM dd} at {localDate:HH:mm}",
-                        DestinationId = destination.Id
-                    };
-
-                    await _notificationService.CreateAsync(notificationDTO);
-                }
-            }
         }
         private async Task<FavDestinationDTO> MapDestinationToFavDestinationDTO(DestinationDTO dest, FavDestinationDTO favDestination)
         {

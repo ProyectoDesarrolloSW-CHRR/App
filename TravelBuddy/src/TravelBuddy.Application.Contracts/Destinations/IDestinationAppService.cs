@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,6 +32,5 @@ namespace TravelBuddy.Destinations
         public Task<FavDestinationDTO> GetDestinationInFavouriteList(Guid idDestination);
         public Task<PagedResultDto<FavDestinationDTO>> GetDestinationFavouriteList(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto);
         public Task DeleteDestinationFromFavouriteList(Guid idFavDest);
-        public Task SendNotificationsByEmailForEvents();
     }
 }

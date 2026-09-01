@@ -31,6 +31,7 @@ export interface PublicProfileDTO extends EntityDto<string> {
   byMail: boolean;
   byScreen: boolean;
   weeklySummary: boolean;
+  notificationsEnabled: boolean;
   role?: string;
 }
 
@@ -43,6 +44,7 @@ export interface UpdateProfileDTO {
   name?: string;
   surname?: string;
   email?: string;
+  notificationsEnabled: boolean;
   byMail: boolean;
   byScreen: boolean;
   weeklySummary: boolean;

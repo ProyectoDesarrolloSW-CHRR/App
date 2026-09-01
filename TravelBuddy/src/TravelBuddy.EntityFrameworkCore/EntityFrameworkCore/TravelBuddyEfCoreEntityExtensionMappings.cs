@@ -16,7 +16,14 @@ public static class TravelBuddyEfCoreEntityExtensionMappings
 
         OneTimeRunner.Run(() =>
         {
-
+            ObjectExtensionManager.Instance
+                .MapEfCoreProperty<IdentityUser, bool>(
+                    "NotificationsEnabled",
+                     (entityBuilder, propertyBuilder) =>
+                     {
+                         propertyBuilder.IsRequired();
+                     }
+                );
             /* You can configure extra properties for the
              * entities defined in the modules used by your application.
              *

@@ -1,5 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Threading.Tasks;
 using TravelBuddy.Destinations;
 using TravelBuddy.Events;
 using TravelBuddy.Workers;
@@ -39,9 +40,11 @@ public class TravelBuddyApplicationModule : AbpModule
         context.Services.AddTransient<IEventSearchService, TicketMasterEventSearchService>();
     }
 
-    public override void OnApplicationInitialization(ApplicationInitializationContext context)
+    public override async Task OnApplicationInitializationAsync(ApplicationInitializationContext context)
     {
+        await base.OnApplicationInitializationAsync(context);
         var workerManager = context.ServiceProvider.GetRequiredService<IBackgroundWorkerManager>();
-        workerManager.AddAsync(context.ServiceProvider.GetRequiredService<EventSyncWorker>());
+        await workerManager.AddAsync(context.ServiceProvider.GetRequiredService<EventSyncWorker>());
+        await workerManager.AddAsync(context.ServiceProvider.GetRequiredService<WeeklySummaryWorker>());
     }
 }

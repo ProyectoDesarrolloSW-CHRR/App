@@ -1,10 +1,11 @@
-﻿using System;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using Serilog.Events;
+using System;
+using System.Threading.Tasks;
+using TravelBuddy.Hubs;
 
 namespace TravelBuddy;
 
@@ -21,6 +22,8 @@ public class Program
         {
             Log.Information("Starting TravelBuddy.HttpApi.Host.");
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddSignalR();
+            builder.Services.AddSingleton<Microsoft.AspNetCore.SignalR.IUserIdProvider, CustomUserIdProvider>();
             builder.Host
                 .AddAppSettingsSecretsJson()
                 .UseAutofac()
@@ -41,6 +44,7 @@ public class Program
                 });
             await builder.AddApplicationAsync<TravelBuddyHttpApiHostModule>();
             var app = builder.Build();
+            app.MapHub<NotificationHub>("/signalr-hubs/notification");
             await app.InitializeApplicationAsync();
             await app.RunAsync();
             return 0;

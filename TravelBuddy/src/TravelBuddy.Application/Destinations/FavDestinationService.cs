@@ -88,7 +88,7 @@ namespace TravelBuddy.Destinations
         {
             if (!_currentUser.IsAuthenticated)
             {
-                throw new AbpAuthorizationException("You must be logged in to update a calification.");
+                throw new AbpAuthorizationException("You must be logged in to get favorite destinations.");
             }
 
             var queryable = await Repository.GetQueryableAsync();
