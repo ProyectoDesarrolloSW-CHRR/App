@@ -7,10 +7,9 @@ namespace TravelBuddy.TravelExperiences
     {
         public Guid TravelExperienceId { get; set; }
 
-        public string ImageUrl { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;  
 
         protected TravelExperienceImage() { }
-        
         public TravelExperienceImage(Guid id, Guid travelExperienceId, string imageUrl)
             : base(id)
         {

@@ -11,27 +11,24 @@
   </app-travel-experience-search-form>
 
   <div class="results-container">
-    @if (travelExperienceList.length === 0 && !isLoading) {
+    @if (isLoading) {
+      <app-loader />
+    } @else if (travelExperienceList.length === 0) {
       <div class="no-results">
         <p>No experiences found matching your criteria.</p>
       </div>
-    } 
-    
-    @if (travelExperienceList.length > 0) {
+    } @else {
       <app-travel-experiences-list
         [travelExperienceList]="travelExperienceList"
         [totalCount]="totalCount"
         [currentPage]="currentPage"
         [itemsPerPage]="itemsPerPage"
         [currentUserId]="currentUserId"
+        [showResultsInfo]="false"
         (pageChange)="onPageChange($event)"
         (edit)="onEditTravelExperience($event)"
         (delete)="onDeleteTravelExperience($event)"
       ></app-travel-experiences-list>
-    }
-
-    @if (isLoading) {
-      <app-loader />
     }
   </div>
 

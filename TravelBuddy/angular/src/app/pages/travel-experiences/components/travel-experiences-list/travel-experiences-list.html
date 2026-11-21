@@ -1,0 +1,151 @@
+@if (detailedTravelExperienceList.length > 0) {
+  <section class="travel-experiences-section">
+    <div class="travel-experiences-grid">
+      @for (te of detailedTravelExperienceList; track $index) {
+        <article class="travel-experience">
+          <header class="travel-experience-header">
+            <div class="travel-experience-header-user">
+              <img
+                class="travel-experience-user-img"
+                [src]="te.photoUrl"
+                [alt]="te.user.userName"
+              />
+              <span class="travel-experience-username">
+                {{ te.user.userName }}
+              </span>
+            </div>
+
+            <div class="travel-experience-header-right">
+              <div class="travel-experience-header-creation">
+                <p class="travel-experience-header-creation-time">
+                  {{ (te.travelExperience.lastModificationTime ?? te.travelExperience.creationTime) | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+
+                @if (te.travelExperience.lastModificationTime) {
+                  <span class="travel-experience-edited-indicator">
+                    Edited
+                  </span>
+                }
+              </div>
+
+              @if (isOwner(te.travelExperience)) {
+                <div class="travel-experience-menu-container">
+                  <button
+                    type="button"
+                    class="travel-experience-menu-button"
+                    (click)="toggleMenu(te.travelExperience?.id ?? '')"
+                    [attr.aria-expanded]="openMenuId === te.travelExperience.id"
+                    aria-label="Travel experience options"
+                  >
+                    <app-dots-icon
+                      [size]="24"
+                      [color]="'#555'"
+                    />
+                  </button>
+                  @if (openMenuId === te.travelExperience.id) {
+                    <div class="travel-experience-menu">
+                      <button
+                        type="button"
+                        class="travel-experience-menu-item"
+                        (click)="onEdit(te.travelExperience)"
+                      >
+                        <app-edit-icon
+                          [size]="18"
+                          [color]="'#333'"
+                          [strokeWidth]="2"
+                        ></app-edit-icon>
+                          Edit
+                      </button>
+
+                      <button
+                        type="button"
+                        class="travel-experience-menu-item delete"
+                        (click)="onDelete(te.travelExperience)"
+                      >
+                        <app-delete-icon
+                          [size]="18"
+                          [color]="'#dc2626'"
+                          [strokeWidth]="2"
+                        ></app-delete-icon>
+                          Delete
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </header>
+
+          @if (te.travelExperience.images.length > 0) {
+            <div class="travel-experience-images">
+              <img
+                [src]="te.imageUrls[te.currentImagePage! - 1]"
+                [alt]="te.destination.name"
+              />
+            </div>
+
+            <div class="travel-experience-pagination-container">
+              @if (te.travelExperience.images.length > 1) {
+                <app-pagination
+                  [currentPage]="te.currentImagePage!"
+                  [itemsPerPage]="1"
+                  [showResultsInfo]="showResultsInfo"
+                  position="inline"
+                  [totalItems]="te.travelExperience.images.length"
+                  (pageChange)="onImagePageChange($event, $index)"
+                ></app-pagination>
+              }
+            </div>
+          }
+
+          <aside class="travel-experience-aside">
+            <div class="travel-experience-info">
+              <a
+                class="travel-experience-info-appreciation"
+                [ngClass]="{
+                  'appreciation-positive': te.travelExperience.appreciation === appreciations.Positive,
+                  'appreciation-neutral': te.travelExperience.appreciation === appreciations.Neutral,
+                  'appreciation-negative': te.travelExperience.appreciation === appreciations.Negative
+                }"
+                href="/travel-experiences?appreciation={{te.travelExperience.appreciation}}"
+              >
+                {{ transformAppreciationToText(te.travelExperience.appreciation) }}
+              </a>
+
+              <a
+                class="travel-experience-info-destination"
+                [routerLink]="['/destinations/by-apiId', te.destination.apiId]"
+              >
+                {{ te.destination.name }}
+              </a>
+            </div>
+
+            <p class="travel-experience-comment">{{ te.travelExperience.comment }}</p>
+
+            @if (te.travelExperience.keyWords.length > 0) {
+              <div class="travel-experience-keywords">
+                @for (keyWord of te.travelExperience.keyWords; track $index) {
+                  <a
+                    class="travel-experience-keyword"
+                    href="/travel-experiences?keyword={{keyWord.word}}"
+                  >
+                    {{ "#" + keyWord.word }}
+                  </a>
+                }
+              </div>
+            }
+          </aside>
+        </article>
+      }
+    </div>
+    @if (totalCount > itemsPerPage) {
+      <app-pagination
+        [currentPage]="currentPage"
+        [itemsPerPage]="itemsPerPage"
+        [totalItems]="totalCount"
+        [position]="paginationPosition"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
+    }
+  </section>
+}

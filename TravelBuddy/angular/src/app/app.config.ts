@@ -16,10 +16,10 @@ import { provideRouter } from '@angular/router';
 import { environment } from '../environments/environment';
 import { APP_ROUTES } from './app.routes';
 import { APP_ROUTE_PROVIDER } from './route.provider';
-import { CustomPersonalSettingsComponent } from './account/custom-personal-settings/custom-personal-settings.component';
-import { CustomChangePasswordComponent } from './account/custom-change-password/custom-change-password.component';
-import { CustomManageProfileComponent } from './account/custom-manage-profile/custom-manage-profile.component';
-import { CustomLayout } from './custom-layout/custom-layout';
+import { CustomPersonalSettingsComponent } from './pages/account/custom-personal-settings/custom-personal-settings.component';
+import { CustomChangePasswordComponent } from './pages/account/custom-change-password/custom-change-password.component';
+import { CustomManageProfileComponent } from './pages/account/custom-manage-profile/custom-manage-profile.component';
+import { CustomLayout } from './shared/layouts/custom-layout/custom-layout';
 
 function replaceAccountComponents() {
   return () => {

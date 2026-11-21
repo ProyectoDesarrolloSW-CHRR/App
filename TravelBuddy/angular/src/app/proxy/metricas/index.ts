@@ -1,3 +1,3 @@
-export * from './destination-api-search-metrica.service';
-export * from './events-api-search-metrica.service';
-export * from './models';
+import * as Cities from './cities';
+import * as Events from './events';
+export { Cities, Events };

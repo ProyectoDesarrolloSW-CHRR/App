@@ -1,20 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { DestinationDTO, DestinationService, CalificationDTO, CalificationService, CalificationResponseDTO, CreateFavDestinationDTO, CreateUpdateCalificationDTO, CalificationsRequestDTO, CreateUpdateDestinationDTO } from 'src/app/proxy/destinations';
+import { DestinationDTO, DestinationService, CalificationService, CreateUpdateDestinationDTO } from 'src/app/proxy/destinations';
 import { AuthService, ConfigStateService, PagedResultDto } from '@abp/ng.core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationInfo } from '../destination-info/destination-info';
 import { DestinationComments } from '../destination-comments/destination-comments';
 import { AddCommentSection } from '../add-comment-section/add-comment-section';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
-import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
+import { TravelExperiencesList } from 'src/app/pages/travel-experiences/components/travel-experiences-list/travel-experiences-list';
 import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
-import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
+import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/components/create-travel-experience-modal/create-travel-experience-modal';
 import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 import { Loader } from 'src/app/shared/components/loader/loader';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
 import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
 import { TravelExperienceAppreciations } from '../../travel-experiences/components/travel-experience-appreciations/travel-experience-appreciations';
+import { CalificationDTO, CalificationResponseDTO, CalificationsRequestDTO, CreateUpdateCalificationDTO } from 'src/app/proxy/califications';
+import { CreateFavDestinationDTO } from 'src/app/proxy/favorite-destinations';
 
 @Component({
   selector: 'app-destination-detail',
@@ -79,26 +81,23 @@ export class DestinationDetail implements OnInit {
       return;
     }
 
-    this.route.paramMap.subscribe(params => {
-      const apiId = Number(params.get('apiId'));
+    this.route.data.subscribe(data => {
+      const dest = data['destinationData'];
+      if (!dest) return;
+
+      const {
+        id,
+        ...createUpdateDestDTO
+      } = dest;
       this.destinationService
-        .getDestinationByApiIdFromApiByApiId(apiId)
-        .subscribe(dest => {
-          const {
-            id,
-            ...createUpdateDestDTO
-          } = dest;
-          this.destinationService
-            .create(createUpdateDestDTO as CreateUpdateDestinationDTO)
-            .subscribe(d => {
-              this.destination = d;
-              this.getAverage();
-              this.getCountCalifications();
-              this.loadCalifications();
-              this.isInFavouriteList();
-              this.onSearchTravelExperiences();
-            });
-        })
+        .create(createUpdateDestDTO as CreateUpdateDestinationDTO)
+        .subscribe(d => {
+          this.destination = d;
+          this.getDestinationAverageAndCountCalifications();
+          this.loadCalifications();
+          this.isInFavouriteList();
+          this.onSearchTravelExperiences();
+        });
     });
   }
 
@@ -214,10 +213,16 @@ export class DestinationDetail implements OnInit {
 
   isInFavouriteList() {
     this.destinationService
-      .getDestinationInFavouriteListByIdDestination(this.destination?.id ?? '')
-      .subscribe(favDest => {
-        this.isFavourite = favDest.destination.name !== null;
-        this.idFavList = favDest?.id ?? '';
+      .getDestinationInFavouriteListByIdDestination(this.destination?.id ?? '', { skipHandleError: true })
+      .subscribe({
+        next: (favDest) => {
+          this.isFavourite = !!favDest?.id;
+          this.idFavList = favDest?.id ?? null;
+        },
+        error: () => {
+          this.isFavourite = false;
+          this.idFavList = null;
+        }
       });
   }
 
@@ -246,20 +251,11 @@ export class DestinationDetail implements OnInit {
     else this.addToFavouriteList();
   }
 
-  getAverage() {
-    this.destinationService
-      .getAvgCalificationByDestinationIdByDestinationId(this.destination?.id ?? '')
-      .subscribe(avg => {
-        this.destination.avgCalification = avg;
-      });
-  }
-
-  getCountCalifications() {
-    this.destinationService
-      .getCalificationsCountByDestinationIdByDestinationId(this.destination?.id ?? '')
-      .subscribe(count => {
-        this.destination.countCalifications = count;
-      });
+  getDestinationAverageAndCountCalifications() {
+    this.destinationService.getCalificationAverageForDestination(this.destination.id ?? '').subscribe(res => {
+      this.destination.countCalifications = res.totalCount ?? 0;
+      this.destination.avgCalification = res.average ?? 0;
+    })
   }
 
   loadCalifications() {
@@ -352,8 +348,7 @@ export class DestinationDetail implements OnInit {
           this.userCalification!.calification.comment = this.comment;
           this.userCalification!.calification.lastModificationTime = new Date();
           this.resetForm();
-          this.getAverage();
-          this.getCountCalifications();
+          this.getDestinationAverageAndCountCalifications();
         });
       return;
     }
@@ -370,8 +365,7 @@ export class DestinationDetail implements OnInit {
       )
       .subscribe(() => {
         this.resetForm();
-        this.getAverage();
-        this.getCountCalifications();
+        this.getDestinationAverageAndCountCalifications();
         this.loadCalifications();
       });
   }
@@ -381,8 +375,7 @@ export class DestinationDetail implements OnInit {
       .delete(id)
       .subscribe(() => {
         this.loadCalifications();
-        this.getAverage();
-        this.getCountCalifications();
+        this.getDestinationAverageAndCountCalifications();
       });
   }
 

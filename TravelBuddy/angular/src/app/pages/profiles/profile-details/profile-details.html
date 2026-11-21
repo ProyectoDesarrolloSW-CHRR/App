@@ -25,6 +25,7 @@
       [currentPage]="currentPage"
       [itemsPerPage]="itemsPerPage"
       [currentUserId]="currentUser?.id ?? null"
+      [showResultsInfo]="false"
       (pageChange)="onPageChange($event)"
       (edit)="onEditTravelExperience($event)"
       (delete)="onDeleteTravelExperience($event)"

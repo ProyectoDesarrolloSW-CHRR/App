@@ -48,6 +48,14 @@ export const APP_ROUTES: Routes = [
     canActivate: [authGuard],
     loadChildren: () => import('./pages/admin/admin.routes').then(c => c.ADMIN_ROUTES),
   },
+  {
+    path: '404',
+    loadComponent: () => import('./shared/components/not-found/not-found').then(c => c.NotFoundComponent),
+  },
+  {
+    path: '**',
+    redirectTo: '404',
+  },
 ];
 
 export const appConfig: ApplicationConfig = {

@@ -8,20 +8,21 @@
     </app-destination-info>
 
     <div class="destination-comments-section-container">
-      <app-destination-comments 
-        [califications]="califications" 
-        [userId]="user?.id"  
-        [destinationApiId]="destination?.apiId" 
-        [isLoading]="isLoadingComments" 
-        (editCalification)="onEdit($event)"  
+      <app-destination-comments
+        [califications]="califications"
+        [userId]="user?.id"
+        [destinationApiId]="destination?.apiId"
+        [isLoading]="isLoadingComments"
+        (editCalification)="onEdit($event)"
         (deleteCalification)="deleteCalification($event)"
       ></app-destination-comments>
 
       @if (!isLoadingComments && totalCount > itemsPerPage) {
-        <app-pagination 
-          [totalItems]="totalCount" 
-          [currentPage]="currentPage" 
-          [itemsPerPage]="itemsPerPage"    
+        <app-pagination
+          [totalItems]="totalCount"
+          [currentPage]="currentPage"
+          [itemsPerPage]="itemsPerPage"
+          position="inline"
           (pageChange)="onPageChange($event)"
         ></app-pagination>
       }
@@ -61,13 +62,14 @@
         [appreciationsData]="appreciationsData"
       ></app-travel-experience-appreciations>
     }
-
-    <app-travel-experience-search-form
-      [initialKeyword]="keyWord"
-      [initialAppreciation]="appreciation"
-      [destinationId]="destination?.id ?? ''"
-      (searchTravelExperiences)="onSearchTravelExperiences($event)"
-    ></app-travel-experience-search-form>
+    <div class="travel-experience-search-form-content">
+      <app-travel-experience-search-form
+        [initialKeyword]="keyWord"
+        [initialAppreciation]="appreciation"
+        [destinationId]="destination?.id ?? ''"
+        (searchTravelExperiences)="onSearchTravelExperiences($event)"
+      ></app-travel-experience-search-form>
+    </div>
 
     @if (isLoadingTravelExperiences) {
       <app-loader />
@@ -86,7 +88,9 @@
         [currentPage]="currentPageTE"
         [itemsPerPage]="itemsPerPageTE"
         [currentUserId]="user?.id ?? null"
-        (pageChange)= "onTravelExperiencePageChange($event)"
+        [paginationPosition]="'inline'"
+        [showResultsInfo]="false"
+        (pageChange)="onTravelExperiencePageChange($event)"
         (edit)="onEditTravelExperience($event)"
         (delete)="onDeleteTravelExperience($event)"
       ></app-travel-experiences-list>

@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { StarRatingComponent } from 'src/app/star-rating/star-rating';
+import { StarRatingComponent } from 'src/app/shared/components/star-rating/star-rating';
 import { FormsModule } from '@angular/forms';
 
 @Component({

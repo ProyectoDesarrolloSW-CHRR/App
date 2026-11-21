@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using TravelBuddy.SearchCities;
 using Xunit;
 
 namespace TravelBuddy.Destinations

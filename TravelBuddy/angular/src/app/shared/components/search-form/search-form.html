@@ -1,0 +1,170 @@
+<div class="filter-trigger-wrapper">
+  <app-filter-button
+    [label]="triggerButtonText"
+    [hasActiveFilters]="hasActiveFilters()"
+    (btnClick)="openModal()"
+  ></app-filter-button>
+</div>
+
+@if (isModalOpen) {
+  <div class="modal-overlay" (mousedown)="onOverlayMouseDown($event)">
+    <div 
+      class="modal-card" 
+      role="dialog" 
+      aria-modal="true" 
+      (mousedown)="$event.stopPropagation()"
+      (click)="dismissDropdowns()"
+    >
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="header-icon-badge">
+            <app-filter-icon [size]="20" color="#3b82f6"></app-filter-icon>
+          </div>
+          <h3>{{ filterTitle }}</h3>
+        </div>
+        <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close">
+          <app-close-icon [size]="20" color="#64748b"></app-close-icon>
+        </button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="onSearch()">
+        <div class="modal-body">
+          @for (field of fields; track field.key) {
+            <div 
+              class="input-container" 
+              [class.autocomplete]="field.type === FieldType.Autocomplete || field.type === FieldType.Select"
+            >
+              <label [for]="field.key" class="field-label">{{ field.label }}</label>
+
+              @switch (field.type) {
+                @case (FieldType.Text) {
+                  <input 
+                    [id]="field.key"
+                    [name]="field.key"
+                    type="text"
+                    class="form-control"
+                    [placeholder]="field.placeholder || ''"
+                    [disabled]="field.disabled || false"
+                    [ngModel]="values[field.key]"
+                    (ngModelChange)="onValueChange(field.key, $event)"
+                  />
+                }
+
+                @case (FieldType.Number) {
+                  <input 
+                    [id]="field.key"
+                    [name]="field.key"
+                    type="number"
+                    class="form-control"
+                    [placeholder]="field.placeholder || ''"
+                    [disabled]="field.disabled || false"
+                    [ngModel]="values[field.key]"
+                    (ngModelChange)="onValueChange(field.key, $event)"
+                  />
+                }
+
+                @case (FieldType.Select) {
+                  <div class="custom-select-wrapper">
+                    <button
+                      type="button"
+                      [id]="field.key"
+                      class="form-control custom-select-trigger"
+                      [disabled]="field.disabled || false"
+                      (click)="toggleSelect(field.key, $event)"
+                    >
+                      <span>{{ getSelectLabel(field) }}</span>
+                      <svg 
+                        class="chevron-icon" 
+                        [class.open]="openSelectKey === field.key"
+                        xmlns="http://www.w3.org/2000/svg" 
+                        width="16" 
+                        height="16" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="#475569" 
+                        stroke-width="2" 
+                        stroke-linecap="round" 
+                        stroke-linejoin="round"
+                      >
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+
+                    @if (openSelectKey === field.key && !field.disabled) {
+                      <ul class="suggestions-list" (click)="$event.stopPropagation()">
+                        @for (opt of field.options || []; track $index) {
+                          <li
+                            class="suggestion-item"
+                            [class.selected]="values[field.key] === opt.value"
+                            (click)="onChooseSelectOption(field.key, opt.value, $event)"
+                          >
+                            {{ opt.label }}
+                          </li>
+                        }
+                      </ul>
+                    }
+                  </div>
+                }
+
+                @case (FieldType.Autocomplete) {
+                  <input
+                    [id]="field.key"
+                    [name]="field.key"
+                    type="text"
+                    class="form-control"
+                    autocomplete="off"
+                    [placeholder]="field.placeholder || ''"
+                    [disabled]="field.disabled || false"
+                    [value]="getDisplayValue(field)"
+                    (focus)="onAutocompleteFocus(field.key, $event)"
+                    (click)="onAutocompleteFocus(field.key, $event)"
+                    (input)="onAutocompleteInputChange(field.key, $event)"
+                  />
+
+                  @if (shouldShowSuggestions(field)) {
+                    <ul class="suggestions-list" (click)="$event.stopPropagation()">
+                      @for (item of field.suggestions || []; track $index) {
+                        <li
+                          class="suggestion-item"
+                          (click)="onSelectSuggestion(field.key, item, $event)"
+                        >
+                          {{ item.label }}
+                        </li>
+                      }
+
+                      @if (field.isLoading) {
+                        <li class="suggestion-item loading">
+                          Loading...
+                        </li>
+                      }
+
+                      @if (!field.isLoading && (!field.suggestions || field.suggestions.length === 0) && getDisplayValue(field).trim() !== '') {
+                        <li class="suggestion-item no-results">
+                          {{ field.noResultsText || 'No results' }}
+                        </li>
+                      }
+                    </ul>
+                  }
+                }
+              }
+            </div>
+          }
+        </div>
+
+        <div class="modal-footer" (click)="$event.stopPropagation()">
+          @if (showClearButton) {
+            <app-clear-button
+              [label]="clearButtonText"
+              (btnClick)="onClear()"
+            ></app-clear-button>
+          }
+
+          <app-search-button
+            [label]="searchButtonText"
+            type="submit"
+          ></app-search-button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

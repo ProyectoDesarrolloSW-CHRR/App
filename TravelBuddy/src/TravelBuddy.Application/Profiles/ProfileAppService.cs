@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
+using TravelBuddy.Errors;
 using Volo.Abp;
 using Volo.Abp.Account;
 using Volo.Abp.Application.Dtos;
@@ -44,7 +45,7 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         _userManager = userManager;
     }
 
-    [Authorize(Roles = "admin")]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<PublicProfileDTO> CreateAsync(CreateProfileDTO input)
     {
         var user = new IdentityUser(
@@ -56,27 +57,22 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         user.Name = input.Name;
         user.Surname = input.Surname;
 
-        user.SetProperty("NotificationsEnabled", false);
-        user.SetProperty("NotificationByMail", false);
-        user.SetProperty("NotificationByScreen", false);
-        user.SetProperty("WeeklySummary", false);
+        user.SetProperty(CustomProperties.NotificationsEnabled, false);
+        user.SetProperty(CustomProperties.ByMail, false);
+        user.SetProperty(CustomProperties.ByScreen, false);
+        user.SetProperty(CustomProperties.WeeklySummary, false);
 
         var result = await _userManager.CreateAsync(user, input.Password);
         result.CheckErrors();
 
-        var targetRole = input.Role == "admin" ? "admin" : "user";
+        var targetRole = input.Role == Roles.Admin ? Roles.Admin : Roles.User;
         (await _userManager.AddToRoleAsync(user, targetRole)).CheckErrors();
 
         return await MapToDtoAsync(user);
     }
     public async Task<PublicProfileDTO> GetProfileAsync(Guid id)
     {
-        if (!_currentUser.IsAuthenticated)
-        {
-            throw new AbpAuthorizationException("You must be logged in to see other profiles");
-        }
-        var user = await _userRepository.GetAsync(id);
-        
+        var user = await _userRepository.GetAsync(id); 
         return await MapToDtoAsync(user);
     }
 
@@ -87,14 +83,9 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         var user = await _userRepository.GetAsync(id);
         return await MapToDtoAsync(user);
     }
-
     public async Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input)
     {
-        if (!_currentUser.IsAuthenticated)
-            throw new AbpAuthorizationException("User must be logged in");
-
-        if (input == null)
-            throw new Exception("Input must not be null");
+        EnsureParametersAreNotNullOrEmpty(input);
 
         var user = await _userRepository.GetAsync(_currentUser.GetId());
 
@@ -102,55 +93,31 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         if (!string.IsNullOrEmpty(input.Surname)) user.Surname = input.Surname;
         if (!string.IsNullOrEmpty(input.Email)) await _userManager.SetEmailAsync(user, input.Email);
 
-        user.SetProperty("NotificationsEnabled", input.NotificationsEnabled);
+        user.SetProperty(CustomProperties.NotificationsEnabled, input.NotificationsEnabled);
 
         if (input.NotificationsEnabled)
         {
-            user.SetProperty("NotificationByMail", input.ByMail);
-            user.SetProperty("NotificationByScreen", input.ByScreen);
-            user.SetProperty("WeeklySummary", input.WeeklySummary);
+            user.SetProperty(CustomProperties.ByMail, input.ByMail);
+            user.SetProperty(CustomProperties.ByScreen, input.ByScreen);
+            user.SetProperty(CustomProperties.WeeklySummary, input.WeeklySummary);
         } else
         {
-            user.SetProperty("NotificationByMail", false);
-            user.SetProperty("NotificationByScreen", false);
-            user.SetProperty("WeeklySummary", false);
+            user.SetProperty(CustomProperties.ByMail, false);
+            user.SetProperty(CustomProperties.ByScreen, false);
+            user.SetProperty(CustomProperties.WeeklySummary, false);
         }
 
-        await _userManager.UpdateAsync(user);
+        var result = await _userManager.UpdateAsync(user);
+        result.CheckErrors();
 
         return await MapToDtoAsync(user);
     }
-    public async Task UpdatePreferences(bool notificationsEnabled, bool byMail, bool byScreen, bool weekly)
-    {
-        var user = await _userRepository.GetAsync(_currentUser.GetId());
-
-        user.SetProperty("NotificationsEnabled", notificationsEnabled);
-
-        if (!notificationsEnabled)
-        {
-            user.SetProperty("NotificationByMail", false);
-            user.SetProperty("NotificationByScreen", false);
-            user.SetProperty("WeeklySummary", false);
-        } else
-        {
-            user.SetProperty("NotificationByMail", byMail);
-            user.SetProperty("NotificationByScreen", byScreen);
-            user.SetProperty("WeeklySummary", weekly);
-        }
-
-
-        await _userRepository.UpdateAsync(user);
-    }
-
     public async Task ChangePasswordAsync(ChangePasswordDTO input)
     {
-        if (!_currentUser.IsAuthenticated)
-            throw new AbpAuthorizationException("User must be logged in");
-
-        if (input == null)
-            throw new ArgumentNullException(nameof(input));
-
         var user = await _userManager.GetByIdAsync(_currentUser.GetId());
+
+        await EnsurePasswordIsCorrect(user, input.CurrentPassword);
+        EnsurePasswordAndConfirmPasswordMatch(input.NewPassword, input.ConfirmNewPassword);
 
         var result = await _userManager.ChangePasswordAsync(
             user,
@@ -158,40 +125,21 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             input.NewPassword
         );
 
-        if (!result.Succeeded)
-        {
-            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-            throw new UserFriendlyException(errors);
-        }
+        result.CheckErrors();
     }
-
     public async Task DeleteAccountAsync()
     {
-        if (!_currentUser.IsAuthenticated)
-            throw new AbpAuthorizationException("User must be logged in");
-
         var user = await _userManager.GetByIdAsync(_currentUser.GetId());
 
         var result = await _userManager.DeleteAsync(user);
 
-        if (!result.Succeeded)
-        {
-            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-            throw new UserFriendlyException(errors);
-        }
+        result.CheckErrors();
     }
 
-    [Authorize(Roles = "admin")]
-    public async Task<PublicProfileDTO> AdminUpdateUserAsync(
-        Guid userId,
-        AdminUpdateProfileDTO input)
+    [Authorize(Roles = Roles.Admin)]
+    public async Task<PublicProfileDTO> AdminUpdateUserAsync(Guid userId, AdminUpdateProfileDTO input)
     {
-        if (input == null || (string.IsNullOrEmpty(input?.Surname)
-            && string.IsNullOrEmpty(input?.Name)
-            && string.IsNullOrEmpty(input?.Email)
-            ))
-            throw new Exception("At least name, surname, email or role must not be empty to update user");
-
+        EnsureParametersAreNotNullOrEmptyAdmin(input);
         var user = await _userRepository.GetAsync(userId);
 
         if (!string.IsNullOrEmpty(input?.Name)) user.Name = input.Name;
@@ -200,51 +148,51 @@ public class ProfileAppService : ApplicationService, IProfileAppService
         if (!string.IsNullOrEmpty(input?.Email)) await _userManager.SetEmailAsync(user, input.Email);
 
         var result = await _userManager.UpdateAsync(user);
+        result.CheckErrors();
 
         var roles = await _userManager.GetRolesAsync(user);
         (await _userManager.RemoveFromRolesAsync(user, roles)).CheckErrors();
 
-        var newRole = input?.Role == "admin" ? "admin" : "user";
+        var newRole = input?.Role == Roles.Admin ? Roles.Admin : "user";
         (await _userManager.AddToRoleAsync(user, newRole)).CheckErrors();
 
         return await MapToDtoAsync(user);
     }
     public async Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName)
     {
-        if (!_currentUser.IsAuthenticated)
-            throw new AbpAuthorizationException("User must be logged in");
-
-        var user = await _userRepository.FindByNormalizedUserNameAsync(
-            userName.ToUpperInvariant()
-        );
+        var user = await _userRepository.FindByNormalizedUserNameAsync(userName.ToUpperInvariant());
 
         if (user == null)
-            throw new EntityNotFoundException(typeof(IdentityUser), userName);
+        {
+            throw new EntityNotFoundException(ErrorNames.UserNotFound);
+        }   
 
         return await MapToDtoAsync(user);
     }
     public async Task<PagedResultDto<PublicProfileDTO>> GetProfilesByUsernameAsync(SearchProfileDTO searchProfileDTO)
     {
-        if (!_currentUser.IsAuthenticated)
-        {
-            throw new AbpAuthorizationException("You must be logged in to see other profiles");
-        }
         var usersList = await _userRepository.GetListAsync();
 
         usersList = searchProfileDTO.PartialUserName != null
-            ? usersList.Where(u => u.UserName.Contains(searchProfileDTO.PartialUserName, StringComparison.OrdinalIgnoreCase)).ToList()
+            ? usersList.Where(u => u.NormalizedUserName.Contains(searchProfileDTO.PartialUserName.ToUpperInvariant())).ToList()
             : usersList;
 
         var totalCount = usersList.Count;
 
-        usersList = usersList
-                .Skip(searchProfileDTO.PagingAndSorting.SkipCount)
-                .Take(searchProfileDTO.PagingAndSorting.MaxResultCount)
-                .ToList();
+        if (totalCount == 0) return new PagedResultDto<PublicProfileDTO>();
+
+        var orderedUserList = usersList.OrderBy(u => u.NormalizedUserName);
+       
+        usersList = orderedUserList.Skip(searchProfileDTO.PagingAndSorting.SkipCount)
+                                   .Take(searchProfileDTO.PagingAndSorting.MaxResultCount)
+                                   .ToList();
 
         var items = new List<PublicProfileDTO>();
+
         foreach (var u in usersList)
+        {
             items.Add(await MapToDtoAsync(u));
+        }
 
         return new PagedResultDto<PublicProfileDTO>
         {
@@ -254,18 +202,12 @@ public class ProfileAppService : ApplicationService, IProfileAppService
     }
 
     [RemoteService(false)]
-    public async Task UploadProfilePhotoAsync(
-        byte[] content,
-        string fileName,
-        string contentType)
+    public async Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType)
     {
-        if (!_currentUser.IsAuthenticated)
-            throw new AbpAuthorizationException("User must be logged in");
-
         var extension = Path.GetExtension(fileName).ToLowerInvariant();
-        if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
-            throw new BusinessException("Only PNG or JPG allowed");
 
+        EnsureImageFormatIsValid(extension);
+        
         var user = await _userRepository.GetAsync(_currentUser.GetId());
 
         var blobName = $"{user.Id}{extension}";
@@ -276,36 +218,8 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             overrideExisting: true
         );
 
-        user.SetProperty("ProfilePhoto", blobName);
-        user.SetProperty("ProfilePhotoContentType", contentType);
-
-        await _userRepository.UpdateAsync(user);
-    }
-
-    [Authorize(Roles = "admin")]
-    [RemoteService(false)]
-    public async Task UploadPhotoForUserAsync(
-    Guid userId,
-    byte[] content,
-    string fileName,
-    string contentType)
-    {
-        var user = await _userRepository.GetAsync(userId);
-
-        var extension = Path.GetExtension(fileName).ToLowerInvariant();
-        if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
-            throw new BusinessException("Only PNG or JPG allowed");
-
-        var blobName = $"{user.Id}{extension}";
-
-        await _blobContainer.SaveAsync(
-            blobName,
-            content,
-            overrideExisting: true
-        );
-
-        user.SetProperty("ProfilePhoto", blobName);
-        user.SetProperty("ProfilePhotoContentType", contentType);
+        user.SetProperty(CustomProperties.ProfilePhoto, blobName);
+        user.SetProperty(CustomProperties.ProfilePhotoContentType, contentType);
 
         await _userRepository.UpdateAsync(user);
     }
@@ -315,13 +229,12 @@ public class ProfileAppService : ApplicationService, IProfileAppService
     public async Task<ProfilePhotoResult> GetProfilePhotoInternalAsync(Guid userId)
     {
         var user = await _userRepository.GetAsync(userId);
-        var blobName = user.GetProperty<string>("ProfilePhoto");
+        var blobName = user.GetProperty<string>(CustomProperties.ProfilePhoto);
 
-        if (blobName == null)
-            throw new EntityNotFoundException("Profile photo not found");
+        if (blobName == null) throw new EntityNotFoundException(ErrorNames.ProfilePhotoNotFound);
 
         var bytes = await _blobContainer.GetAllBytesAsync(blobName);
-        var contentType = user.GetProperty<string>("ProfilePhotoContentType") ?? "application/octet-stream";
+        var contentType = user.GetProperty<string>(CustomProperties.ProfilePhotoContentType) ?? "application/octet-stream";
 
         return new ProfilePhotoResult
         {
@@ -329,7 +242,6 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             ContentType = contentType
         };
     }
-
     private async Task<PublicProfileDTO> MapToDtoAsync(IdentityUser user)
     {
         var roles = await _userManager.GetRolesAsync(user);
@@ -340,12 +252,47 @@ public class ProfileAppService : ApplicationService, IProfileAppService
             Name = user.Name,
             Surname = user.Surname,
             Email = user.Email,
-            NotificationsEnabled = user.GetProperty<bool>("NotificationsEnabled"),
-            ProfilePhoto = user.GetProperty<string>("ProfilePhoto"),
-            ByMail = user.GetProperty<bool>("NotificationByMail"),
-            ByScreen = user.GetProperty<bool>("NotificationByScreen"),
-            WeeklySummary = user.GetProperty<bool>("WeeklySummary"),
-            Role = roles.Contains("admin") ? "admin" : "user",
+            NotificationsEnabled = user.GetProperty<bool>(CustomProperties.NotificationsEnabled),
+            ProfilePhoto = user.GetProperty<string>(CustomProperties.ProfilePhoto),
+            ByMail = user.GetProperty<bool>(CustomProperties.ByMail),
+            ByScreen = user.GetProperty<bool>(CustomProperties.ByScreen),
+            WeeklySummary = user.GetProperty<bool>(CustomProperties.WeeklySummary),
+            Role = roles.Contains(Roles.Admin) ? Roles.Admin : Roles.User,
         };
+    }
+    private void EnsurePasswordAndConfirmPasswordMatch(string password, string confirmPassword)
+    {
+        if (password != confirmPassword)
+        {
+            throw new UserFriendlyException(ErrorNames.PasswordsDoNotMatch);
+        }
+    }
+    private async Task EnsurePasswordIsCorrect(IdentityUser user, string password)
+    {
+        var isPasswordValid = await _userManager.CheckPasswordAsync(user, password);
+        if (!isPasswordValid)
+        {
+            throw new UserFriendlyException(ErrorNames.PasswordIncorrect);
+        }
+    }
+    private void EnsureParametersAreNotNullOrEmptyAdmin(AdminUpdateProfileDTO input)
+    {
+        if (input == null || string.IsNullOrEmpty(input?.Surname) || string.IsNullOrEmpty(input?.Name) || string.IsNullOrEmpty(input?.Email))
+            throw new ArgumentException(ErrorNames.LackOfUserParameters);
+    }
+    private void EnsureParametersAreNotNullOrEmpty(UpdateProfileDTO input)
+    {
+        if (input == null || string.IsNullOrEmpty(input?.Surname) || string.IsNullOrEmpty(input?.Name) || string.IsNullOrEmpty(input?.Email))
+        {
+            throw new ArgumentException(ErrorNames.LackOfUserParameters );
+        }
+    }
+    private void EnsureImageFormatIsValid(string extension)
+    {   
+        if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
+        {
+            throw new BusinessException(ErrorNames.FormatNotValidCode)
+                        .WithData("message", ErrorNames.FormatNotValid);
+        }
     }
 }

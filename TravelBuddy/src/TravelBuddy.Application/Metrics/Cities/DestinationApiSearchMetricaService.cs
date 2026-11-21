@@ -1,0 +1,87 @@
+﻿using AutoMapper;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using TravelBuddy.Utils;
+using Volo.Abp.Application.Dtos;
+using Volo.Abp.Application.Services;
+using Volo.Abp.Domain.Repositories;
+
+namespace TravelBuddy.Metricas.Cities
+{
+    public class DestinationApiSearchMetricaService : ApplicationService, IDestinationApiSearchMetricaService
+    {
+        private readonly IRepository<DestinationApiSearchMetrica> _destinationApiSearchMetricaRepository;
+        private readonly IRepository<SearchCityRequest> _searchCityRequestRepository;
+        public DestinationApiSearchMetricaService(IRepository<DestinationApiSearchMetrica> destinationApiSearchMetricaRepository, IRepository<SearchCityRequest> searchCityRequestRepository)
+        {
+            _destinationApiSearchMetricaRepository = destinationApiSearchMetricaRepository;
+            _searchCityRequestRepository = searchCityRequestRepository;
+        }
+
+        public async Task CreateAsync(CreateDestinationApiSearchMetricaDTO createDestinationApiSearchMetricaDTO)
+        {
+            var searchCityRequest = ObjectMapper.Map<SearchCitiesRequestDTO, SearchCityRequest>(createDestinationApiSearchMetricaDTO?.SearchCitiesRequest ?? new());
+            var searchRequestFromDb = await _searchCityRequestRepository.InsertAsync(searchCityRequest, autoSave: true);
+
+            var metrica = ObjectMapper.Map<CreateDestinationApiSearchMetricaDTO,DestinationApiSearchMetrica>(createDestinationApiSearchMetricaDTO ?? new());
+
+            metrica.SearchCityRequestId = searchRequestFromDb.Id;
+
+            await _destinationApiSearchMetricaRepository.InsertAsync(metrica, autoSave: true);
+        }
+        public async Task<DestinationApiSearchMetricaSummaryDTO> GetMetricasSummary(PagedAndSortedResultRequestDto pagedAndSorted)
+        {
+            var queryable = await _destinationApiSearchMetricaRepository.GetQueryableAsync();
+            var orderedQuery = queryable.OrderByDescending(o => o.CreationTime);
+            var totalCount = await AsyncExecuter.CountAsync(queryable);
+
+            if (totalCount == 0) return new DestinationApiSearchMetricaSummaryDTO();
+
+            var failedSearchesCount = await AsyncExecuter.CountAsync(orderedQuery.Where(m => !m.IsSuccess));
+            var averageResponseTime = await AsyncExecuter.AverageAsync(orderedQuery, m => m.ResponseTimeMs);
+
+            var paged = await AsyncExecuter.ToListAsync(orderedQuery
+                                                            .Skip(pagedAndSorted.SkipCount)
+                                                            .Take(pagedAndSorted.MaxResultCount));
+
+            var items = new List<SearchCitiesMetricaResponseDTO>();
+
+            foreach (var metrica in paged)
+            {
+                var searchRequest = await _searchCityRequestRepository.GetAsync(x => x.Id == metrica.SearchCityRequestId);
+                var searchResponseDTO = ObjectMapper.Map<SearchCityRequest, SearchCitiesMetricaResponseDTO>(searchRequest);
+
+                searchResponseDTO.ResponseTimeMs = metrica.ResponseTimeMs;
+                searchResponseDTO.IsSuccess = metrica.IsSuccess;
+                items.Add(searchResponseDTO);
+            }
+
+            var responseList = new PagedResultDto<SearchCitiesMetricaResponseDTO>
+            {
+                TotalCount = totalCount,
+                Items = items
+            };
+
+            return new DestinationApiSearchMetricaSummaryDTO
+            { 
+                SearchCitiesRequests = responseList,
+                AverageResponseTimeMs = averageResponseTime,
+                TotalSearches = totalCount,
+                FailedSearches = failedSearchesCount
+            };
+        }
+        public async Task CreateMetricaRecord(SearchCitiesRequestDTO request, DateTime startTime, bool isSuccess)
+        {
+            var metrica = new CreateDestinationApiSearchMetricaDTO
+            {
+                SearchCitiesRequest = request,
+                ResponseTimeMs = DateUtils.CalculateMilisecondsWithTodaysDate(startTime),
+                IsSuccess = isSuccess
+            };
+            await CreateAsync(metrica);
+        }
+    }
+}

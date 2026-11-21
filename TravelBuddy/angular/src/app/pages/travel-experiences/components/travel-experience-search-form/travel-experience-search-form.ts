@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Appreciation, appreciationOptions as options } from 'src/app/proxy/travel-experiences';
-import { SearchIcon } from 'src/app/shared/icons/search-icon/search-icon';
-import { ClearIcon } from 'src/app/shared/icons/clear-icon/clear-icon';
+import { SearchForm } from 'src/app/shared/components/search-form/search-form';
+import { FieldConfig, FieldType } from 'src/app/shared/components/search-form/search-form.types';
 
 export interface SearchCriteria {
   destinationId: string;
@@ -14,7 +13,7 @@ export interface SearchCriteria {
 @Component({
   selector: 'app-travel-experience-search-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, SearchIcon, ClearIcon],
+  imports: [CommonModule, SearchForm],
   templateUrl: './travel-experience-search-form.html',
   styleUrls: ['./travel-experience-search-form.scss']
 })
@@ -27,25 +26,55 @@ export class TravelExperienceSearchForm implements OnInit {
 
   appreciationOptions = options;
 
-  keyword: string = '';
-  appreciation?: number;
+  formValues: Record<string, any> = {
+    keyword: '',
+    appreciation: undefined
+  };
 
   ngOnInit() {
-    this.keyword = this.initialKeyword;
-    this.appreciation = this.initialAppreciation ?? undefined;
+    this.formValues = {
+      keyword: this.initialKeyword || '',
+      appreciation: this.initialAppreciation ?? undefined
+    };
   }
 
-  onSearchTravelExperiences() {
+  get fields(): FieldConfig[] {
+    return [
+      {
+        key: 'keyword',
+        label: 'Keyword',
+        type: FieldType.Text,
+        placeholder: 'Search by keyword (e.g. food, view)'
+      },
+      {
+        key: 'appreciation',
+        label: 'Appreciation',
+        type: FieldType.Select,
+        options: [
+          { label: 'All', value: undefined },
+          ...this.appreciationOptions.map(opt => ({
+            label: opt.key,
+            value: opt.value
+          }))
+        ]
+      }
+    ];
+  }
+
+  onSearchTravelExperiences(values?: Record<string, any>) {
+    const searchVals = values || this.formValues;
     this.searchTravelExperiences.emit({
       destinationId: this.destinationId,
-      keyword: this.keyword,
-      appreciation: this.appreciation
+      keyword: searchVals['keyword'] || '',
+      appreciation: searchVals['appreciation']
     });
   }
 
   clear() {
-    this.keyword = '';
-    this.appreciation = undefined;
-    this.onSearchTravelExperiences();
+    this.formValues = {
+      keyword: '',
+      appreciation: undefined
+    };
+    this.onSearchTravelExperiences(this.formValues);
   }
 }

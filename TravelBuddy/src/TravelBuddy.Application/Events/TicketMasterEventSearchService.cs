@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
-using TravelBuddy.Metricas;
+using TravelBuddy.Metricas.Events;
 using Volo.Abp.Application.Services;
 
 namespace TravelBuddy.Events
@@ -26,29 +26,25 @@ namespace TravelBuddy.Events
             _httpClient = httpClient;
             _eventsApiSearchMetricaService = eventsApiSearchMetricaService;
         }
-        public async Task<List<EventDTO>> SearchEventsAsync(decimal latitude, decimal longitude, DateTime? startDateTime = null, DateTime? endDateTime = null)
+        public async Task<List<EventDTO>> SearchEventsAsync(SearchEventsRequestDTO searchEventsRequestDTO)
         {
             var startTime = DateTime.UtcNow;
             var result = new List<EventDTO>();
-            var searchEventRequestDto = _eventsApiSearchMetricaService.CreateSearchEventRecord(latitude, longitude);
 
-            if (latitude < -90 || latitude > 90
-                || longitude < -180 || longitude > 180)
-                return result;
+            if (searchEventsRequestDTO.Latitude < -90 || searchEventsRequestDTO.Latitude > 90 || searchEventsRequestDTO.Longitude < -180 || searchEventsRequestDTO.Longitude > 180) return result;
             
-            
-            var lat = latitude.ToString(CultureInfo.InvariantCulture);
-            var lng = longitude.ToString(CultureInfo.InvariantCulture);
+            var lat = searchEventsRequestDTO.Latitude.ToString(CultureInfo.InvariantCulture);
+            var lng = searchEventsRequestDTO.Longitude.ToString(CultureInfo.InvariantCulture);
             var urlBuilder = new StringBuilder($"{BaseUrl}?size=1&latlong={lat},{lng}&apikey={Uri.EscapeDataString(ApiKey)}");
 
-            if (startDateTime.HasValue)
+            if (searchEventsRequestDTO.StartDate.HasValue)
             {
-                urlBuilder.Append($"&startDateTime={startDateTime.Value.ToUniversalTime():yyyy-MM-ddTHH:mm:ssZ}");
+                urlBuilder.Append($"&startDateTime={searchEventsRequestDTO.StartDate.Value.ToUniversalTime():yyyy-MM-ddTHH:mm:ssZ}");
             }
 
-            if (endDateTime.HasValue)
+            if (searchEventsRequestDTO.EndDate.HasValue)
             {
-                urlBuilder.Append($"&endDateTime={endDateTime.Value.ToUniversalTime():yyyy-MM-ddTHH:mm:ssZ}");
+                urlBuilder.Append($"&endDateTime={searchEventsRequestDTO.EndDate.Value.ToUniversalTime():yyyy-MM-ddTHH:mm:ssZ}");
             }
 
             var url = urlBuilder.ToString();
@@ -59,7 +55,7 @@ namespace TravelBuddy.Events
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventRequestDto, startTime, false);
+                    await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventsRequestDTO, startTime, false);
                     return result;
                 }
 
@@ -76,7 +72,7 @@ namespace TravelBuddy.Events
                 {
                     var eventDTO = new EventDTO();
 
-                    eventDTO.name = ev.GetProperty("name").GetString();
+                    eventDTO.name = ev.GetProperty("name").GetString() ?? string.Empty;
 
                     var dateTimeStr = ev
                         .GetProperty("dates")
@@ -90,12 +86,12 @@ namespace TravelBuddy.Events
                     result.Add(eventDTO);
                 }
 
-                await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventRequestDto, startTime, true);
+                await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventsRequestDTO, startTime, true);
                 return result;
             } catch (Exception)
             {
-                await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventRequestDto, startTime, false);
-                return new List<EventDTO>();
+                await _eventsApiSearchMetricaService.CreateMetricaRecord(searchEventsRequestDTO, startTime, false);
+                return [];
             }
         }
     }

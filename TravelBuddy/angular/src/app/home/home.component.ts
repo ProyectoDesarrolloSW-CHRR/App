@@ -1,18 +1,21 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
-import { CountryResponseDTO, DestinationDTO, DestinationService, RegionResponseDTO } from '../proxy/destinations';
-import { CitySearchForm, CitySearchFormModel } from '../city-search-form/city-search-form';
-import { DestinationsList } from '../destinations-list/destinations-list';
+import { DestinationDTO, DestinationService } from '../proxy/destinations';
+import { CitySearchForm, CitySearchFormModel } from './components/city-search-form/city-search-form';
+import { DestinationsList } from './components/destinations-list/destinations-list';
 import { MAX_RESULT_COUNTS } from '../constants';
 import { FloatingNotification } from '../shared/components/floating-notification/floating-notification';
 import { NotificationResponseDTO } from '../proxy/notifications';
 import { NotificationRealtimeService, WeeklySummaryReady } from '../shared/services/notification-realtime-service';
+import { CountryResponseDTO, RegionResponseDTO } from '../proxy/search-cities';
+import { Loader } from '../shared/components/loader/loader';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [CitySearchForm, DestinationsList, FloatingNotification]
+  imports: [CitySearchForm, DestinationsList, FloatingNotification, Loader]
 })
 export class HomeComponent implements OnInit {
   destinationsList: DestinationDTO[] = [];
@@ -30,22 +33,49 @@ export class HomeComponent implements OnInit {
   floatingNotification: NotificationResponseDTO | WeeklySummaryReady | null = null;
 
   constructor(
+    private route: ActivatedRoute,
+    private router: Router,
     private destinationService: DestinationService,
     private notificationRealtimeService: NotificationRealtimeService
-  ) 
-  {}
+  ) {}
 
   async ngOnInit() {
     if (!this.hasLoggedIn) this.login();
-    this.loadPopularDestinations();
+
+    this.route.queryParams.subscribe(params => {
+      const namePrefix = params['city'] || '';
+      const country = params['country'] || '';
+      const region = params['region'] || '';
+      const minPopulation = params['minPopulation'] ? Number(params['minPopulation']) : 0;
+
+      const newSearchModel: CitySearchFormModel = {
+        namePrefix,
+        country,
+        region,
+        minPopulation
+      };
+
+      if (this.isSameSearch(this.lastSearchParams, newSearchModel)) {
+        return;
+      }
+
+      this.lastSearchParams = newSearchModel;
+      this.currentPage = 1;
+
+      if (namePrefix || country || region || minPopulation) {
+        this.performSearch();
+      } else {
+        this.loadPopularDestinations();
+      }
+    });
 
     this.notificationRealtimeService.notification$.subscribe(notification => {
       this.floatingNotification = notification;
 
       setTimeout(() => {
         this.floatingNotification = null;
-      }, 3000)
-    })
+      }, 3000);
+    });
 
     this.notificationRealtimeService.weeklySummary$.subscribe(not => {
       this.floatingNotification = not;
@@ -58,12 +88,22 @@ export class HomeComponent implements OnInit {
     await this.notificationRealtimeService.start();
   }
 
+  private isSameSearch(a: CitySearchFormModel | null, b: CitySearchFormModel): boolean {
+    if (!a) return false;
+    return (
+      (a.namePrefix || '') === (b.namePrefix || '') &&
+      (a.country || '') === (b.country || '') &&
+      (a.region || '') === (b.region || '') &&
+      Number(a.minPopulation || 0) === Number(b.minPopulation || 0)
+    );
+  }
+
   private loadPopularDestinations() {
     this.isLoading = true;
-    const pagedRequest : PagedAndSortedResultRequestDto = {
+    const pagedRequest: PagedAndSortedResultRequestDto = {
       skipCount: (this.currentPage - 1) * this.itemsPerPage,
       maxResultCount: this.itemsPerPage
-    }
+    };
 
     this.destinationService.getPopularDestinations(pagedRequest).subscribe(dest => {
       this.destinationsList = dest?.items ?? [];
@@ -74,16 +114,20 @@ export class HomeComponent implements OnInit {
   }
 
   onCitySearch(event: CitySearchFormModel) {
-    if (event === this.lastSearchParams) return
-
-    this.lastSearchParams = event;
-    this.currentPage = 1;
-    this.performSearch();
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        city: event.namePrefix || null,
+        country: event.country || null,
+        region: event.region || null,
+        minPopulation: event.minPopulation ? event.minPopulation : null
+      }
+    });
   }
 
   onPageChange(page: number) {
     this.currentPage = page;
-    if (this.lastSearchParams) {
+    if (this.lastSearchParams && (this.lastSearchParams.namePrefix || this.lastSearchParams.country || this.lastSearchParams.region || this.lastSearchParams.minPopulation)) {
       this.performSearch();
     } else {
       this.loadPopularDestinations();
@@ -91,7 +135,7 @@ export class HomeComponent implements OnInit {
   }
 
   private performSearch() {
-    if (this.isLoading || !this.lastSearchParams) return;
+    if (!this.lastSearchParams) return;
 
     const { namePrefix, region, country, minPopulation } = this.lastSearchParams;
     this.isLoading = true;
@@ -155,7 +199,7 @@ export class HomeComponent implements OnInit {
   private authService = inject(AuthService);
   
   get hasLoggedIn(): boolean {
-    return this.authService.isAuthenticated
+    return this.authService.isAuthenticated;
   }
 
   login() {

@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
-import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
+import { TravelExperiencesList } from 'src/app/pages/travel-experiences/components/travel-experiences-list/travel-experiences-list';
 import { TravelExperienceSearchForm, SearchCriteria } from './components/travel-experience-search-form/travel-experience-search-form';
 import { ConfigStateService } from '@abp/ng.core';
 import { Loader } from 'src/app/shared/components/loader/loader';
-import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
+import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/components/create-travel-experience-modal/create-travel-experience-modal';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
 
 @Component({
@@ -161,7 +161,7 @@ export class TravelExperiencesPage implements OnInit {
     this.isDeletingTravelExperience = true;
 
     this.travelExperienceService
-      .delete(this.travelExperienceToDelete.id)
+      .delete(this.travelExperienceToDelete.id ?? '')
       .subscribe({
         next: () => {
           this.isConfirmDeleteModalOpen = false;

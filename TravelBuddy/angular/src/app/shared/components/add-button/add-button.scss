@@ -1,0 +1,30 @@
+.btn-clear {
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  transition: background 0.2s ease, transform 0.15s ease;
+
+  &:hover:not([disabled]) {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+
+  &:active:not([disabled]) {
+    transform: scale(0.98);
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

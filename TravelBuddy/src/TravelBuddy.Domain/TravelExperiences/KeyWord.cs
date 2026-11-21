@@ -10,15 +10,14 @@ namespace TravelBuddy.TravelExperiences
     public class KeyWord : AuditedEntity<Guid>
     {
         public Guid TravelExperienceId { get; set; }
-        public string word { get; set; }
+        public string Word { get; set; }
 
         protected KeyWord() { }
-
         public KeyWord(Guid id, Guid travelExperienceId, string keyWord)
             : base(id)
         {
             TravelExperienceId = travelExperienceId;
-            word = keyWord;
+            Word = keyWord;
         }
     }
 }
