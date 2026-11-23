@@ -9,6 +9,8 @@ import { environment } from 'src/environments/environment';
 import { SaveIcon } from '../../../../shared/icons/save-icon/save-icon';
 import { PlusIcon } from '../../../../shared/icons/plus-icon/plus-icon';
 import { CancelIcon } from '../../../../shared/icons/cancel-icon/cancel-icon';
+import { AddButton } from 'src/app/shared/components/add-button/add-button';
+import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
 
 @Component({
   selector: 'app-create-travel-experience-modal',
@@ -18,7 +20,9 @@ import { CancelIcon } from '../../../../shared/icons/cancel-icon/cancel-icon';
     CloseIcon,
     SaveIcon,
     PlusIcon,
-    CancelIcon
+    CancelIcon,
+    AddButton,
+    FieldRequirement
   ],
   templateUrl: './create-travel-experience-modal.html',
   styleUrl: './create-travel-experience-modal.scss'
@@ -44,6 +48,7 @@ export class CreateTravelExperienceModal implements OnChanges {
   keyWordInput = '';
   isSubmitting = false;
   error = '';
+  fieldRequirementOptions = FieldRequirementOptions;
   maxImages = MAX_TRAVEL_EXPERIENCES_IMAGES;
   maxKeywords = MAX_TRAVEL_EXPERIENCES_KEYWORDS;
 

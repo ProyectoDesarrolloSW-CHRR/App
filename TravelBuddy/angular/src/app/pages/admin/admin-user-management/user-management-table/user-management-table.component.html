@@ -1,17 +1,9 @@
 <div class="tb-user-management">
   <div class="tb-um-toolbar">
-    <button
-      type="button"
-      id="btn-new-user"
-      class="tb-btn-primary"
-      (click)="openModal()">
-        <app-plus-icon
-          [size]="16"
-          [stroke]="'#fff'"
-          [strokeWidth]="2"
-        ></app-plus-icon>
-        New User
-    </button>
+    <app-add-button
+      [label]="'Create user'"
+      (btnClick)="openModal()"
+    ></app-add-button>
   </div>
 
   <app-table

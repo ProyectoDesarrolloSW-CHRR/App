@@ -15,7 +15,6 @@
     max-height: 90vh;
     overflow-y: auto;
     background: #fff;
-    border-radius: 10px;
 }
 
 .modal-header {
@@ -56,6 +55,31 @@
     flex-direction: column;
     gap: 1.25rem;
     padding: 1.5rem;
+}
+
+.form-additional-info {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #d7cfcf;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.form-additional-info div:first-child {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.form-additional-info-title {
+    font-size: 1.15rem;
+    color: #262626;
+}
+
+.form-additional-info-description {
+    font-size: .7rem;
+    color: #8b8b8b;
 }
 
 .form-group {

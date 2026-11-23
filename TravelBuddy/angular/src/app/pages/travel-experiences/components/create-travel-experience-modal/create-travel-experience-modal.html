@@ -17,7 +17,7 @@
             </header>
             <form class="travel-experience-form" (ngSubmit)="createTravelExperience()">
                 <div class="form-group">
-                    <label for="appreciation">
+                    <label for="appreciation" [appFieldRequirement]="fieldRequirementOptions.Mandatory">
                         Appreciation
                     </label>
                     <select
@@ -36,65 +36,69 @@
                         }
                     </select>
                 </div>
-                <div class="form-group">
-                    <label for="comment">
-                        Comment
-                    </label>
-                    <textarea
-                        id="comment"
-                        name="comment"
-                        [(ngModel)]="comment"
-                        placeholder="Share your travel experience..."
-                        rows="5"
-                        [disabled]="isSubmitting"
-                    ></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="keyWord">
-                        Keywords
-                    </label>
-                    <div class="keyword-input-container">
-                        <input
-                            id="keyWord"
-                            type="text"
-                            name="keyWord"
-                            [(ngModel)]="keyWordInput"
-                            (keydown)="onKeyWordKeyDown($event)"
-                            placeholder="Add a keyword"
-                        />
-                        <button
-                            type="button"
-                            (click)="addKeyWord()"
-                            [disabled]="isSubmitting || keyWords.length >= maxKeywords"
-                        >
-                            Add
-                        </button>
-                        <span class="keyword-limit">
-                            {{ keyWords.length }}/{{ maxKeywords }}
-                        </span>
+                <div class="form-additional-info">
+                    <div>
+                        <h3 class="form-additional-info-title">Additional info</h3>
+                        <p class="form-additional-info-description">One of the following fields needs to be completed</p>
                     </div>
-                    @if (keyWords.length > 0) {
-                        <div class="keywords-list">
-                            @for (keyWord of keyWords; track $index) {
-                                <span class="keyword">
-                                    {{ keyWord }}
-                                    <button
-                                        type="button"
-                                        (click)="removeKeyWord($index)"
-                                        [disabled]="isSubmitting"
-                                    >
-                                        <app-close-icon
-                                            [size]="16"
-                                            [color]="'#000'"
-                                        ></app-close-icon>
-                                    </button>
-                                </span>
-                            }
+                    <div class="form-group">
+                        <label for="comment" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                            Comment
+                        </label>
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            [(ngModel)]="comment"
+                            placeholder="Share your travel experience..."
+                            rows="5"
+                            [disabled]="isSubmitting"
+                        ></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="keyWord" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                            Keywords
+                        </label>
+                        <div class="keyword-input-container">
+                            <input
+                                id="keyWord"
+                                type="text"
+                                name="keyWord"
+                                [(ngModel)]="keyWordInput"
+                                (keydown)="onKeyWordKeyDown($event)"
+                                placeholder="Add a keyword"
+                            />
+                            <app-add-button
+                                [label]="'Add'"
+                                [disabled]="isSubmitting || keyWords.length >= maxKeywords"
+                                (btnClick)="addKeyWord()"
+                            ></app-add-button>
+                            <span class="keyword-limit">
+                                {{ keyWords.length }}/{{ maxKeywords }}
+                            </span>
                         </div>
-                    }
+                        @if (keyWords.length > 0) {
+                            <div class="keywords-list">
+                                @for (keyWord of keyWords; track $index) {
+                                    <span class="keyword">
+                                        {{ keyWord }}
+                                        <button
+                                            type="button"
+                                            (click)="removeKeyWord($index)"
+                                            [disabled]="isSubmitting"
+                                        >
+                                            <app-close-icon
+                                                [size]="16"
+                                                [color]="'#000'"
+                                            ></app-close-icon>
+                                        </button>
+                                    </span>
+                                }
+                            </div>
+                        }
+                    </div>
                 </div>
                 <div class="form-group">
-                    <label for="images">
+                    <label for="images" [appFieldRequirement]="fieldRequirementOptions.Optional">
                         Images
                     </label>
                     <div class="image-input-container">

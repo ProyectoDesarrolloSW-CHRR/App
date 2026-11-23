@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddCommentSection } from './add-comment-section';
+import { CreateCalificationModal } from './create-calification-modal';
 
-describe('AddCommentSection', () => {
-  let component: AddCommentSection;
-  let fixture: ComponentFixture<AddCommentSection>;
+describe('CreateCalificationModal', () => {
+  let component: CreateCalificationModal;
+  let fixture: ComponentFixture<CreateCalificationModal>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddCommentSection]
+      imports: [CreateCalificationModal]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AddCommentSection);
+    fixture = TestBed.createComponent(CreateCalificationModal);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

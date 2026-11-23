@@ -5,11 +5,14 @@ import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService } from 'src/app/proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
+import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { CancelIcon } from 'src/app/shared/icons/cancel-icon/cancel-icon';
+import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 
 @Component({
   selector: 'app-user-management-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, CloseIcon],
+  imports: [CommonModule, ReactiveFormsModule, CloseIcon, FieldRequirement, CancelIcon, PlusIcon],
   templateUrl: './user-management-modal.component.html',
   styleUrls: ['./user-management-modal.component.scss']
 })
@@ -18,6 +21,7 @@ export class UserManagementModalComponent {
   @Output() closeModalEvent = new EventEmitter<void>();
   @Output() userCreated = new EventEmitter<void>();
 
+  fieldRequirementOptions = FieldRequirementOptions;
   createForm: FormGroup;
   isCreating = false;
 

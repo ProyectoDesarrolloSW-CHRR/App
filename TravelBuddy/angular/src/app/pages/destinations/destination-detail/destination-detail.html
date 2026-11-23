@@ -11,9 +11,11 @@
       <app-destination-comments
         [califications]="califications"
         [userId]="user?.id"
+        [acceptCreation]="!userCalification"
         [destinationApiId]="destination?.apiId"
         [isLoading]="isLoadingComments"
-        (editCalification)="onEdit($event)"
+        (openCreationModal)="onOpenCreateCalificationModal($event)"
+        (editCalification)="onEditCalification($event)"
         (deleteCalification)="deleteCalification($event)"
       ></app-destination-comments>
 
@@ -30,31 +32,17 @@
 
   </div>
 
-
-  <app-add-comment-section 
-    [selectedRating]="selectedRating" 
-    [comment]="comment" 
-    [hasUserCalification]="hasUserCalification()" 
-    (ratingChange)="onRatingSelected($event)" 
-    (commentChange)="onCommentChange($event)" 
-    (submitCalification)="createUpdateCalification()"
-  ></app-add-comment-section>
+  <app-create-calification-modal
+    [isOpen]="isCreateCalificationModalOpen"
+    [destinationId]="destination?.id ?? ''"
+    [calification]="selectedCalification"
+    (close)="closeCreateCalificationModal()"
+    (saved)="onCalificationSaved()"
+  ></app-create-calification-modal>
 
   <section class="travel-experiences-section">
     <div class="travel-experiences-header">
       <h2 class="travel-experiences-title">Travel Experiences</h2>
-      <button
-        type="button"
-        class="add-travel-experience-button"
-        (click)="openCreateTravelExperienceModal()"
-      >
-        <app-plus-icon
-          [size]="16"
-          [stroke]="'#fff'"
-          [strokeWidth]="2"
-        ></app-plus-icon>
-        <span>Add Travel Experience</span>
-      </button>
     </div>
     
     @if (appreciationsData) {
@@ -69,6 +57,11 @@
         [destinationId]="destination?.id ?? ''"
         (searchTravelExperiences)="onSearchTravelExperiences($event)"
       ></app-travel-experience-search-form>
+
+      <app-add-button
+        [label]="'Create Travel Experience'"
+        (btnClick)="openCreateTravelExperienceModal()"
+      ></app-add-button>
     </div>
 
     @if (isLoadingTravelExperiences) {

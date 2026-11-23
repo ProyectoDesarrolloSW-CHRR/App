@@ -1,22 +1,22 @@
-.btn-clear {
+.btn-add {
   box-sizing: border-box;
   height: 46px;
-  padding: 0 22px;
+  padding: 0 14px;
   border-radius: 12px;
   font-size: 0.925rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #547bae;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #396fa4;
+  color: #edf2fa;
   transition: background 0.2s ease, transform 0.15s ease;
 
   &:hover:not([disabled]) {
-    background: #e2e8f0;
-    color: #1e293b;
+    background: #2e5780;
+    color: #e7ecf4;
   }
 
   &:active:not([disabled]) {

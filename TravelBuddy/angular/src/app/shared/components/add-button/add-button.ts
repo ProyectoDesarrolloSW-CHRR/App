@@ -6,21 +6,22 @@ import { PlusIcon } from '../../icons/plus-icon/plus-icon';
   imports: [PlusIcon],
   template: `
     <button 
-      type=submit 
-      class="btn-clear" 
+      [type]="type" 
+      class="btn-add" 
       [disabled]="disabled"
       (click)="onClick($event)"
     >
-      <app-plus-icon [size]="iconSize" [strokeWidth]="2" stroke="#475569" />
+      <app-plus-icon [size]="iconSize" [strokeWidth]="2" stroke="#edf2fa" />
       <span>{{ label }}</span>
     </button>
   `,
   styleUrl: './add-button.scss'
 })
 export class AddButton {
+  @Input() type: 'submit' | 'button' = 'button';
   @Input() label: string = 'New';
   @Input() disabled: boolean = false;
-  @Input() iconSize: number = 18;
+  @Input() iconSize: number = 16;
 
   @Output() btnClick = new EventEmitter<MouseEvent>();
 
