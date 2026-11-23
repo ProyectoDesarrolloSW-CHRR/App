@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -20,7 +21,6 @@ namespace TravelBuddy.SearchCities
 {
     public class GeoDBCitiesSearchService : ApplicationService, ICitySearchService
     {
-        private static readonly string ApiKey = "1b87288382msh04081de1250362fp1acf94jsn6c66e7e31d14";
         private const string BaseUrl = "https://wft-geo-db.p.rapidapi.com/v1/geo";
         private const string Host = "wft-geo-db.p.rapidapi.com";
         private const string BaseWikiDataUrl = "https://www.wikidata.org/wiki/Special:EntityData";
@@ -31,10 +31,16 @@ namespace TravelBuddy.SearchCities
             + "Chrome/140.0.0.0 Safari/537.36";
         private readonly HttpClient _httpClient;
         private readonly IDestinationApiSearchMetricaService _destinationApiSearchMetricaService;
-        public GeoDBCitiesSearchService(HttpClient httpClient, IDestinationApiSearchMetricaService destinationApiSearchMetricaService)
+        private readonly string _apiKey;
+
+        public GeoDBCitiesSearchService(
+            HttpClient httpClient,
+            IDestinationApiSearchMetricaService destinationApiSearchMetricaService,
+            IConfiguration configuration)
         {
             _httpClient = httpClient;
             _destinationApiSearchMetricaService = destinationApiSearchMetricaService;
+            _apiKey = configuration["ExternalApis:GeoDB:ApiKey"] ?? string.Empty;
         }
 
         public async Task<List<CountryResponseDTO>> SearchCountries(string countryNamePrefix)
@@ -351,7 +357,7 @@ namespace TravelBuddy.SearchCities
         private HttpRequestMessage BuildHttpMessage(string url)
         {
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, url);
-            httpRequest.Headers.Add("X-RapidAPI-Key", ApiKey);
+            httpRequest.Headers.Add("X-RapidAPI-Key", _apiKey);
             httpRequest.Headers.Add("X-RapidAPI-Host", Host);
             return httpRequest;
         }
