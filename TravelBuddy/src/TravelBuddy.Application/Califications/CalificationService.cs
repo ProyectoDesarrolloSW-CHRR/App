@@ -75,11 +75,49 @@ namespace TravelBuddy.Destinations
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
             if (totalCount == 0) return new PagedResultDto<CalificationDTO>();
-            
-            queryable = ApplySorting(queryable, calificationsRequestDTO.PagingAndSorting);
-            queryable = ApplyPaging(queryable, calificationsRequestDTO.PagingAndSorting);
 
-            var items = await AsyncExecuter.ToListAsync(queryable);
+            var currentUserId = _currentUser.Id;
+            var userCalification = currentUserId.HasValue
+                ? await AsyncExecuter.FirstOrDefaultAsync(queryable.Where(c => c.UserId == currentUserId.Value))
+                : null;
+
+            List<Calification> items;
+            if (userCalification == null)
+            {
+                queryable = ApplySorting(queryable, calificationsRequestDTO.PagingAndSorting);
+                queryable = ApplyPaging(queryable, calificationsRequestDTO.PagingAndSorting);
+                items = await AsyncExecuter.ToListAsync(queryable);
+            }
+            else
+            {
+                var skipCount = calificationsRequestDTO.PagingAndSorting.SkipCount;
+                var maxResultCount = calificationsRequestDTO.PagingAndSorting.MaxResultCount;
+
+                var othersQuery = ApplySorting(
+                    queryable.Where(c => c.Id != userCalification.Id),
+                    calificationsRequestDTO.PagingAndSorting
+                );
+
+                if (skipCount == 0)
+                {
+                    items = new List<Calification>();
+                    if (maxResultCount > 0)
+                    {
+                        items.Add(userCalification);
+                        if (maxResultCount > 1)
+                        {
+                            var otherItems = await AsyncExecuter.ToListAsync(othersQuery.Take(maxResultCount - 1));
+                            items.AddRange(otherItems);
+                        }
+                    }
+                }
+                else
+                {
+                    items = await AsyncExecuter.ToListAsync(
+                        othersQuery.Skip(skipCount - 1).Take(maxResultCount)
+                    );
+                }
+            }
 
             var calificationsDTOList = ObjectMapper.Map<List<Calification>, List<CalificationDTO>>(items);
             

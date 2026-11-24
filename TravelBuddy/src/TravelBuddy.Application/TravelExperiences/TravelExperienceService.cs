@@ -216,10 +216,52 @@ namespace TravelBuddy.TravelExperiences
 
             if (totalCount == 0) return new PagedResultDto<TravelExperienceDTO>(0, new List<TravelExperienceDTO>());
 
-            queryable = ApplySorting(queryable, filter.PagingAndSorting);
-            queryable = ApplyPaging(queryable, filter.PagingAndSorting);
+            var currentUserId = _currentUser.Id;
+            var userCount = currentUserId.HasValue
+                ? await AsyncExecuter.CountAsync(queryable.Where(te => te.UserId == currentUserId.Value))
+                : 0;
 
-            var experiences = await AsyncExecuter.ToListAsync(queryable);
+            List<TravelExperience> experiences;
+            if (userCount == 0)
+            {
+                queryable = ApplySorting(queryable, filter.PagingAndSorting);
+                queryable = ApplyPaging(queryable, filter.PagingAndSorting);
+                experiences = await AsyncExecuter.ToListAsync(queryable);
+            }
+            else
+            {
+                var skipCount = filter.PagingAndSorting.SkipCount;
+                var maxResultCount = filter.PagingAndSorting.MaxResultCount;
+
+                var userQuery = ApplySorting(
+                    queryable.Where(te => te.UserId == currentUserId!.Value),
+                    filter.PagingAndSorting
+                );
+                var othersQuery = ApplySorting(
+                    queryable.Where(te => te.UserId != currentUserId!.Value),
+                    filter.PagingAndSorting
+                );
+
+                if (skipCount < userCount)
+                {
+                    experiences = await AsyncExecuter.ToListAsync(
+                        userQuery.Skip(skipCount).Take(maxResultCount)
+                    );
+
+                    var remaining = maxResultCount - experiences.Count;
+                    if (remaining > 0)
+                    {
+                        var otherItems = await AsyncExecuter.ToListAsync(othersQuery.Take(remaining));
+                        experiences.AddRange(otherItems);
+                    }
+                }
+                else
+                {
+                    experiences = await AsyncExecuter.ToListAsync(
+                        othersQuery.Skip(skipCount - userCount).Take(maxResultCount)
+                    );
+                }
+            }
 
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
