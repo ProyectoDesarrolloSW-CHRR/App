@@ -50,26 +50,35 @@
 
     <div class="tb-form-row">
       <div class="tb-col-half">
-        <label for="input-name" class="form-label">Name</label>
-        <input 
-          type="text" 
-          id="input-name" 
-          class="form-control" 
-          formControlName="name" 
-          placeholder="Your name" />
+        <app-label forId="input-name">Name</app-label>
+        <app-input
+          type="text"
+          id="input-name"
+          formControlName="name"
+          placeholder="Your name"
+        ></app-input>
       </div>
       <div class="tb-col-half">
-        <label for="input-surname" class="form-label">Surname</label>
-        <input type="text" id="input-surname" class="form-control" formControlName="surname"
-          placeholder="Your surname" />
+        <app-label forId="input-surname">Surname</app-label>
+        <app-input
+          type="text"
+          id="input-surname"
+          formControlName="surname"
+          placeholder="Your surname"
+        ></app-input>
       </div>
     </div>
 
     <div class="tb-form-group">
-      <label for="input-email" class="form-label">
-        Email <span class="tb-text-danger">*</span>
-      </label>
-      <input type="email" id="input-email" class="form-control" formControlName="email" placeholder="you@email.com" />
+      <app-label forId="input-email" [required]="true">
+        Email
+      </app-label>
+      <app-input
+        type="email"
+        id="input-email"
+        formControlName="email"
+        placeholder="you@email.com"
+      ></app-input>
       @if (form.get('email')?.invalid && form.get('email')?.touched) {
         <div class="tb-error-text">
             Complete with a valid email.
@@ -78,7 +87,7 @@
     </div>
 
     <div class="tb-form-group">
-      <label class="form-label tb-label-semibold">Notifications preferences</label>
+      <app-label>Notifications preferences</app-label>
       <div class="form-check tb-pref-item tb-notification-toggle">
         <input
           type="checkbox"

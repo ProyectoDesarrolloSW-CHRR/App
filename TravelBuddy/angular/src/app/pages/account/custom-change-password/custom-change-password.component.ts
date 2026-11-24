@@ -13,6 +13,8 @@ import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService } from '../../../proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
 
 export const passwordMatchValidator: ValidatorFn = (
   control: AbstractControl
@@ -27,7 +29,7 @@ export const passwordMatchValidator: ValidatorFn = (
 @Component({
   selector: 'app-custom-change-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SaveIcon],
+  imports: [CommonModule, ReactiveFormsModule, SaveIcon, Label, AppInput],
   templateUrl: './custom-change-password.component.html',
   styleUrls: ['./custom-change-password.component.scss'],
 })

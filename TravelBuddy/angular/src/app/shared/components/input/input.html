@@ -1,0 +1,15 @@
+<input
+  [id]="id || null"
+  [name]="name || null"
+  [type]="type"
+  class="tb-input-control"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [attr.autocomplete]="autocomplete"
+  [value]="value ?? ''"
+  (input)="onInput($event)"
+  (focus)="onFocus($event)"
+  (click)="onClick($event)"
+  (keydown)="onKeydown($event)"
+  (blur)="onBlur($event)"
+/>

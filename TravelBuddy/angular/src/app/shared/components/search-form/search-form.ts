@@ -7,11 +7,14 @@ import { SearchButton } from 'src/app/shared/components/search-button/search-but
 import { ClearButton } from 'src/app/shared/components/clear-button/clear-button';
 import { FieldConfig, FieldType, AutocompleteSuggestion, SearchFormFieldChangeEvent, AutocompleteInputEvent, AutocompleteSelectEvent } from './search-form.types';
 import { FilterButton } from '../filter-button/filter-button';
+import { Label } from '../label/label';
+import { AppInput } from '../input/input';
+import { Selector } from '../selector/selector';
 
 @Component({
   selector: 'app-search-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, FilterIcon, CloseIcon, SearchButton, ClearButton, FilterButton],
+  imports: [CommonModule, FormsModule, FilterIcon, CloseIcon, SearchButton, ClearButton, FilterButton, Label, AppInput, Selector],
   templateUrl: './search-form.html',
   styleUrl: './search-form.scss'
 })
@@ -117,12 +120,9 @@ export class SearchForm implements OnDestroy {
     this.activeAutocompleteKey = key;
   }
 
-  onAutocompleteInputChange(key: string, event: Event) {
-    event.stopPropagation();
+  onAutocompleteInputChange(key: string, query: string) {
     this.openSelectKey = null;
     this.activeAutocompleteKey = key;
-    const input = event.target as HTMLInputElement;
-    const query = input ? input.value : '';
     this.displayValues[key] = query;
     this.values[key] = '';
     this.autocompleteInput.emit({ key, query });

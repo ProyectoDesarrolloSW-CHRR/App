@@ -5,11 +5,14 @@ import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService } from 'src/app/proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
+import { Selector, SelectorOption } from 'src/app/shared/components/selector/selector';
 
 @Component({
   selector: 'app-user-management-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, CloseIcon],
+  imports: [CommonModule, ReactiveFormsModule, CloseIcon, Label, AppInput, Selector],
   templateUrl: './user-management-modal.component.html',
   styleUrls: ['./user-management-modal.component.scss']
 })
@@ -20,6 +23,10 @@ export class UserManagementModalComponent {
 
   createForm: FormGroup;
   isCreating = false;
+  readonly roleOptions: SelectorOption[] = [
+    { label: 'User', value: 'user' },
+    { label: 'Admin', value: 'admin' }
+  ];
 
   constructor(
     private profileService: ProfileService,

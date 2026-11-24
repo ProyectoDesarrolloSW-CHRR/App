@@ -18,12 +18,14 @@ import { CalendarIcon } from 'src/app/shared/icons/calendar-icon/calendar-icon';
 import { CameraIcon } from 'src/app/shared/icons/camera-icon/camera-icon';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
 import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
 
 
 @Component({
   selector: 'app-custom-personal-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, EmailIcon, BellIcon, CalendarIcon, CameraIcon, CloseIcon, SaveIcon],
+  imports: [CommonModule, ReactiveFormsModule, EmailIcon, BellIcon, CalendarIcon, CameraIcon, CloseIcon, SaveIcon, Label, AppInput],
   templateUrl: './custom-personal-settings.component.html',
   styleUrls: ['./custom-personal-settings.component.scss'],
 })

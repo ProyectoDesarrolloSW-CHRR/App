@@ -9,6 +9,9 @@ import { environment } from 'src/environments/environment';
 import { SaveIcon } from '../../../../shared/icons/save-icon/save-icon';
 import { PlusIcon } from '../../../../shared/icons/plus-icon/plus-icon';
 import { CancelIcon } from '../../../../shared/icons/cancel-icon/cancel-icon';
+import { Label } from '../../../../shared/components/label/label';
+import { AppInput } from '../../../../shared/components/input/input';
+import { Selector, SelectorOption } from '../../../../shared/components/selector/selector';
 
 @Component({
   selector: 'app-create-travel-experience-modal',
@@ -18,12 +21,19 @@ import { CancelIcon } from '../../../../shared/icons/cancel-icon/cancel-icon';
     CloseIcon,
     SaveIcon,
     PlusIcon,
-    CancelIcon
+    CancelIcon,
+    Label,
+    AppInput,
+    Selector
   ],
   templateUrl: './create-travel-experience-modal.html',
   styleUrl: './create-travel-experience-modal.scss'
 })
 export class CreateTravelExperienceModal implements OnChanges {
+  readonly appreciationSelectorOptions: SelectorOption[] = appreciationOptions.map(option => ({
+    label: option.key,
+    value: option.value
+  }));
 
   @Input() isOpen = false;
   @Input() destinationId = '';

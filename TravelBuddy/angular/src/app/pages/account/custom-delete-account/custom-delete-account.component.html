@@ -44,13 +44,13 @@
 
       <form [formGroup]="form" (ngSubmit)="onDeleteAccount()" id="delete-account-form" novalidate>
         <div class="tb-form-group">
-          <input
+          <app-input
             type="text"
             id="input-confirm-delete"
-            class="form-control tb-confirm-input"
             formControlName="confirmText"
             placeholder="Type DELETE to confirm"
-            autocomplete="off" />
+            autocomplete="off"
+          ></app-input>
           @if (form.get('confirmText')?.touched && form.get('confirmText')?.invalid) {
             <div class="tb-error-text">
               You must type exactly <strong>DELETE</strong> to proceed.

@@ -1,0 +1,6 @@
+<label [attr.for]="forId || null" class="tb-field-label">
+  <ng-content></ng-content>
+  @if (required) {
+    <span class="tb-required">*</span>
+  }
+</label>

@@ -17,29 +17,24 @@
             </header>
             <form class="travel-experience-form" (ngSubmit)="createTravelExperience()">
                 <div class="form-group">
-                    <label for="appreciation">
+                    <app-label forId="appreciation">
                         Appreciation
-                    </label>
-                    <select
+                    </app-label>
+                    <app-selector
                         id="appreciation"
-                        name="appreciation"
+                        [options]="appreciationSelectorOptions"
+                        [allowNullOption]="true"
+                        nullOptionLabel="Select an appreciation"
+                        placeholder="Select an appreciation"
                         [(ngModel)]="appreciation"
+                        name="appreciation"
                         [disabled]="isSubmitting"
-                    >
-                        <option [ngValue]="null">
-                            Select an appreciation
-                        </option>
-                        @for (option of appreciationOptions; track option.value) {
-                            <option [ngValue]="option.value">
-                                {{ option.key }}
-                            </option>
-                        }
-                    </select>
+                    ></app-selector>
                 </div>
                 <div class="form-group">
-                    <label for="comment">
+                    <app-label forId="comment">
                         Comment
-                    </label>
+                    </app-label>
                     <textarea
                         id="comment"
                         name="comment"
@@ -50,18 +45,18 @@
                     ></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="keyWord">
+                    <app-label forId="keyWord">
                         Keywords
-                    </label>
+                    </app-label>
                     <div class="keyword-input-container">
-                        <input
+                        <app-input
                             id="keyWord"
                             type="text"
                             name="keyWord"
                             [(ngModel)]="keyWordInput"
-                            (keydown)="onKeyWordKeyDown($event)"
+                            (inputKeydown)="onKeyWordKeyDown($event)"
                             placeholder="Add a keyword"
-                        />
+                        ></app-input>
                         <button
                             type="button"
                             (click)="addKeyWord()"
@@ -94,9 +89,9 @@
                     }
                 </div>
                 <div class="form-group">
-                    <label for="images">
+                    <app-label forId="images">
                         Images
-                    </label>
+                    </app-label>
                     <div class="image-input-container">
                         <input
                             id="images"
