@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using System;
 using System.Buffers.Text;
@@ -16,15 +17,19 @@ namespace TravelBuddy.Events
 {
     public class TicketMasterEventSearchService : ApplicationService, IEventSearchService
     {
-        private static readonly string ApiKey = "ywckX5mJQVKYXTK6zuMIDH003kOUy9ye";
         private const string BaseUrl = "https://app.ticketmaster.com/discovery/v2/events.json";
         private readonly HttpClient _httpClient;
         private readonly IEventsApiSearchMetricaService _eventsApiSearchMetricaService;
+        private readonly string _apiKey;
 
-        public TicketMasterEventSearchService(HttpClient httpClient, IEventsApiSearchMetricaService eventsApiSearchMetricaService)
+        public TicketMasterEventSearchService(
+            HttpClient httpClient,
+            IEventsApiSearchMetricaService eventsApiSearchMetricaService,
+            IConfiguration configuration)
         {
             _httpClient = httpClient;
             _eventsApiSearchMetricaService = eventsApiSearchMetricaService;
+            _apiKey = configuration["ExternalApis:TicketMaster:ApiKey"] ?? string.Empty;
         }
         public async Task<List<EventDTO>> SearchEventsAsync(SearchEventsRequestDTO searchEventsRequestDTO)
         {
@@ -35,7 +40,7 @@ namespace TravelBuddy.Events
             
             var lat = searchEventsRequestDTO.Latitude.ToString(CultureInfo.InvariantCulture);
             var lng = searchEventsRequestDTO.Longitude.ToString(CultureInfo.InvariantCulture);
-            var urlBuilder = new StringBuilder($"{BaseUrl}?size=1&latlong={lat},{lng}&apikey={Uri.EscapeDataString(ApiKey)}");
+            var urlBuilder = new StringBuilder($"{BaseUrl}?size=1&latlong={lat},{lng}&apikey={Uri.EscapeDataString(_apiKey)}");
 
             if (searchEventsRequestDTO.StartDate.HasValue)
             {

@@ -58,6 +58,13 @@ $primary-disabled: #6c93b5;
 
 .travel-experience-search-form-content {
   padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  app-add-button {
+    text-wrap: nowrap;
+  }
 }
 
 @media (max-width: 768px) {

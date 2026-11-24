@@ -9,16 +9,17 @@ $text-muted: #6c757d;
 
 .tb-btn-primary {
   min-width: 120px;
-  padding: 8px 16px;
+  padding: 12px 20px;
   border-radius: 10px;
   border: none;
   background-color: $primary;
   color: #fff;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   cursor: pointer;
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   transition: background-color 0.2s;
 
   &:hover:not(:disabled) {
@@ -33,13 +34,17 @@ $text-muted: #6c757d;
 
 .tb-btn-secondary {
   min-width: 90px;
-  padding: 8px 16px;
+  padding: 12px 20px;
   border-radius: 10px;
   border: 1px solid $border-color;
   background-color: #fff;
   color: $secondary;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: baseline;
   transition: background-color 0.2s;
 
   &:hover {
@@ -120,6 +125,15 @@ $text-muted: #6c757d;
     font-size: 1.1rem;
     font-weight: 600;
     color: #212529;
+  }
+
+  .tb-modal-close {
+    padding: 2px 4px;
+    border-radius: 50%;
+  }
+
+  .tb-modal-close:hover {
+    background-color: #eceff1;
   }
 }
 

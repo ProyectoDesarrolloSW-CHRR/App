@@ -5,15 +5,15 @@ import { ProfileService } from 'src/app/proxy/profiles/profile.service';
 import { PublicProfileDTO } from 'src/app/proxy/profiles';
 import { finalize } from 'rxjs/operators';
 import { UserManagementModalComponent } from '../user-management-modal/user-management-modal.component';
-import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 import { TableComponent, TableColumn } from 'src/app/shared/components/table/table';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import { AddButton } from 'src/app/shared/components/add-button/add-button';
 
 @Component({
   selector: 'app-user-management-table',
   standalone: true,
-  imports: [CommonModule, UserManagementModalComponent, PlusIcon, TableComponent],
+  imports: [CommonModule, UserManagementModalComponent, TableComponent, AddButton],
   templateUrl: './user-management-table.component.html',
   styleUrls: ['./user-management-table.component.scss']
 })

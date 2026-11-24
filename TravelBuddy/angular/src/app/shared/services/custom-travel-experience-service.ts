@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Rest, RestService } from '@abp/ng.core';
 import { TravelExperienceDTO } from 'src/app/proxy/travel-experiences';
-import { environment } from 'src/environments/environment';
 
 export interface CreateUpdateTravelExperienceForm {
     comment?: string;

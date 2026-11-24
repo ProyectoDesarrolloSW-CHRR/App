@@ -1,16 +1,22 @@
 <section class="comments-panel" id="comment-section">
   <header class="comments-heading">
-    <div class="comments-title-group">
-      <h2>Comments</h2>
-
-      @if (!isLoading && totalCount > 0) {
-        <span class="comments-count">{{ totalCount }}</span>
+    <div class="comment-header-group">
+      <div class="comments-title-group">
+        <h2>Comments</h2>
+      </div>
+  
+      <p class="comments-description">
+        Opinions and ratings from travelers
+      </p>
+    </div>  
+    <div class="comments-header-group">
+      @if (acceptCreation) {
+        <app-add-button
+          [label]="'Create Calification'"
+          (btnClick)="onOpenCreationModal($event)"
+        ></app-add-button>
       }
     </div>
-
-    <p class="comments-description">
-      Opinions and ratings from travelers
-    </p>
   </header>
 
   @if (isLoading) {
