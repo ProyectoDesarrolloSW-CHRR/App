@@ -1,6 +1,13 @@
-<label [attr.for]="forId || null" class="tb-field-label">
-  <ng-content></ng-content>
-  @if (required) {
-    <span class="tb-required">*</span>
-  }
-</label>
+@if (resolvedRequirement !== undefined) {
+  <label
+    [attr.for]="forId || null"
+    class="tb-field-label"
+    [appFieldRequirement]="resolvedRequirement"
+  >
+    <ng-content></ng-content>
+  </label>
+} @else {
+  <label [attr.for]="forId || null" class="tb-field-label">
+    <ng-content></ng-content>
+  </label>
+}

@@ -17,7 +17,7 @@
             </header>
             <form class="travel-experience-form" (ngSubmit)="createTravelExperience()">
                 <div class="form-group">
-                    <app-label forId="appreciation" [appFieldRequirement]="fieldRequirementOptions.Mandatory">
+                    <app-label forId="appreciation" [required]="true">
                         Appreciation
                     </app-label>
                     <app-selector
@@ -37,7 +37,7 @@
                         <p class="form-additional-info-description">One of the following fields needs to be completed</p>
                     </div>
                     <div class="form-group">
-                        <app-label forId="comment" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                        <app-label forId="comment" [required]="false">
                             Comment
                         </app-label>
                         <textarea
@@ -50,7 +50,7 @@
                         ></textarea>
                     </div>
                     <div class="form-group">
-                        <app-label forId="keyWord" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                        <app-label forId="keyWord" [required]="false">
                             Keywords
                         </app-label>
                         <div class="keyword-input-container">
@@ -93,7 +93,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <app-label forId="images" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                    <app-label forId="images" [required]="false">
                         Images
                     </app-label>
                     <div class="image-input-container">

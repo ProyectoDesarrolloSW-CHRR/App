@@ -24,7 +24,7 @@
 
         <div class="tb-form-row">
           <div class="tb-col-half">
-            <app-label forId="input-create-name" [appFieldRequirement]="fieldRequirementOptions.Mandatory">Name</app-label>
+            <app-label forId="input-create-name" [required]="true">Name</app-label>
             <app-input
               type="text"
               id="input-create-name"
@@ -36,7 +36,7 @@
             }
           </div>
           <div class="tb-col-half">
-            <app-label forId="input-create-surname" [appFieldRequirement]="fieldRequirementOptions.Mandatory">Surname</app-label>
+            <app-label forId="input-create-surname" [required]="true">Surname</app-label>
             <app-input
               type="text"
               id="input-create-surname"
@@ -50,7 +50,7 @@
         </div>
 
         <div class="tb-form-group">
-          <app-label forId="input-create-username" [appFieldRequirement]="fieldRequirementOptions.Mandatory">Username</app-label>
+          <app-label forId="input-create-username" [required]="true">Username</app-label>
           <app-input
             type="text"
             id="input-create-username"
@@ -63,7 +63,7 @@
         </div>
 
         <div class="tb-form-group">
-          <app-label forId="input-create-email" [appFieldRequirement]="fieldRequirementOptions.Mandatory">Email</app-label>
+          <app-label forId="input-create-email" [required]="true">Email</app-label>
           <app-input
             type="email"
             id="input-create-email"
@@ -76,7 +76,7 @@
         </div>
 
         <div class="tb-form-group">
-          <app-label forId="input-create-password" [appFieldRequirement]="fieldRequirementOptions.Mandatory">Password</app-label>
+          <app-label forId="input-create-password" [required]="true">Password</app-label>
           <app-input
             type="password"
             id="input-create-password"
@@ -89,7 +89,7 @@
         </div>
 
         <div class="tb-form-group">
-          <app-label forId="input-create-role" [appFieldRequirement]="fieldRequirementOptions.Mandatory">Role</app-label>
+          <app-label forId="input-create-role" [required]="true">Role</app-label>
           <app-selector
             id="input-create-role"
             formControlName="role"

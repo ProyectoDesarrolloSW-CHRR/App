@@ -8,14 +8,13 @@ import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
 import { Label } from 'src/app/shared/components/label/label';
 import { AppInput } from 'src/app/shared/components/input/input';
 import { Selector, SelectorOption } from 'src/app/shared/components/selector/selector';
-import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
 import { CancelIcon } from 'src/app/shared/icons/cancel-icon/cancel-icon';
 import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
 
 @Component({
   selector: 'app-user-management-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, CloseIcon, Label, AppInput, Selector, FieldRequirement, CancelIcon, PlusIcon],
+  imports: [CommonModule, ReactiveFormsModule, CloseIcon, Label, AppInput, Selector, CancelIcon, PlusIcon],
   templateUrl: './user-management-modal.component.html',
   styleUrls: ['./user-management-modal.component.scss']
 })
@@ -24,7 +23,6 @@ export class UserManagementModalComponent {
   @Output() closeModalEvent = new EventEmitter<void>();
   @Output() userCreated = new EventEmitter<void>();
 
-  fieldRequirementOptions = FieldRequirementOptions;
   createForm: FormGroup;
   isCreating = false;
   readonly roleOptions: SelectorOption[] = [

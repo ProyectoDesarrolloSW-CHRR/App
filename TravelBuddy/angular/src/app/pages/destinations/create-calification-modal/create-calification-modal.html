@@ -17,7 +17,7 @@
             </header>
             <form class="calification-form" (ngSubmit)="createCalification()">
                 <div class="form-group">
-                    <app-label forId="rating" [appFieldRequirement]="fieldRequirementOptions.Mandatory">
+                    <app-label forId="rating" [required]="true">
                         Rating
                     </app-label>
                     <app-star-rating
@@ -27,7 +27,7 @@
                     </app-star-rating>
                 </div>
                 <div class="form-group">
-                    <app-label forId="comment" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                    <app-label forId="comment" [required]="false">
                         Comment
                     </app-label>
                     <textarea
