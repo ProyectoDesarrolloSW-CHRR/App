@@ -3,6 +3,11 @@ import type { AuditedEntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.c
 export interface CalificationAverage {
   totalCount: number;
   average: number;
+  oneStarCount: number;
+  twoStarCount: number;
+  threeStarCount: number;
+  fourStarCount: number;
+  fiveStarCount: number;
 }
 
 export interface CalificationDTO extends AuditedEntityDto<string> {

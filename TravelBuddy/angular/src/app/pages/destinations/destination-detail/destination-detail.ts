@@ -7,16 +7,17 @@ import { DestinationInfo } from '../destination-info/destination-info';
 import { DestinationComments } from '../destination-comments/destination-comments';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
 import { TravelExperiencesList } from 'src/app/pages/travel-experiences/components/travel-experiences-list/travel-experiences-list';
-import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
+import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceAppreciationsDto, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/components/create-travel-experience-modal/create-travel-experience-modal';
 import { Loader } from 'src/app/shared/components/loader/loader';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
 import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
 import { TravelExperienceAppreciations } from '../../travel-experiences/components/travel-experience-appreciations/travel-experience-appreciations';
-import { CalificationDTO, CalificationResponseDTO, CalificationsRequestDTO, CreateUpdateCalificationDTO } from 'src/app/proxy/califications';
+import { CalificationAverage, CalificationDTO, CalificationResponseDTO, CalificationsRequestDTO, CreateUpdateCalificationDTO } from 'src/app/proxy/califications';
 import { CreateFavDestinationDTO } from 'src/app/proxy/favorite-destinations';
 import { CreateCalificationModal } from '../create-calification-modal/create-calification-modal';
 import { AddButton } from 'src/app/shared/components/add-button/add-button';
+import { CountsPerRating } from '../counts-per-rating/counts-per-rating';
 
 @Component({
   selector: 'app-destination-detail',
@@ -32,7 +33,8 @@ import { AddButton } from 'src/app/shared/components/add-button/add-button';
     TravelExperienceAppreciations,
     Loader,
     ConfirmModal,
-    AddButton
+    AddButton,
+    CountsPerRating
   ],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss'
@@ -64,7 +66,8 @@ export class DestinationDetail implements OnInit {
   isConfirmDeleteModalOpen: boolean = false;
   travelExperienceToDeleteId: string | null = null;
   isDeletingTravelExperience: boolean = false;
-  appreciationsData: any = null;
+  appreciationsData: TravelExperienceAppreciationsDto | null = null;
+  calificationAverage: CalificationAverage | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -144,6 +147,7 @@ export class DestinationDetail implements OnInit {
     this.isCreateCalificationModalOpen = false;
     this.selectedCalification = null;
     this.loadCalifications();
+    this.getDestinationAverageAndCountCalifications();
   }
 
   onDeleteTravelExperience(id: string): void {
@@ -212,7 +216,7 @@ export class DestinationDetail implements OnInit {
           this.travelExperienceService
             .getTravelExperienceAppreciationsByDestinationId(this.destination?.id ?? '')
             .subscribe({
-              next: (data: any) => {
+              next: (data: TravelExperienceAppreciationsDto) => {
                 this.appreciationsData = data;
               },
               error: (err : any) => {
@@ -278,6 +282,7 @@ export class DestinationDetail implements OnInit {
     this.destinationService.getCalificationAverageForDestination(this.destination.id ?? '').subscribe(res => {
       this.destination.countCalifications = res.totalCount ?? 0;
       this.destination.avgCalification = res.average ?? 0;
+      this.calificationAverage = res;
     })
   }
 

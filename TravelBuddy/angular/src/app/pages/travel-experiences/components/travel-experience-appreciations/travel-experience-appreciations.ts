@@ -1,16 +1,19 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Appreciation } from 'src/app/proxy/travel-experiences';
+import { TravelExperienceAppreciationsDto } from 'src/app/proxy/travel-experiences';
+import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
+import { EqualIcon } from 'src/app/shared/icons/equal-icon/equal-icon';
+import { NegativeIcon } from 'src/app/shared/icons/negative-icon/negative-icon';
 
 @Component({
   selector: 'app-travel-experience-appreciations',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, PlusIcon, EqualIcon, NegativeIcon],
   templateUrl: './travel-experience-appreciations.html',
   styleUrls: ['./travel-experience-appreciations.scss']
 })
 export class TravelExperienceAppreciations implements OnChanges {
-  @Input() appreciationsData: Record<any, number> | null = null;
+  @Input() appreciationsData: TravelExperienceAppreciationsDto | null = null;
 
   positiveCount = 0;
   neutralCount = 0;
@@ -39,26 +42,9 @@ export class TravelExperienceAppreciations implements OnChanges {
       return;
     }
 
-    this.positiveCount = this.appreciationsData.positive ?? 
-                        this.appreciationsData.Positive ?? 
-                        this.appreciationsData[Appreciation.Positive] ?? 
-                        this.appreciationsData['Positive'] ?? 
-                        this.appreciationsData[3] ?? 
-                        this.appreciationsData['3'] ?? 0;
-
-    this.neutralCount = this.appreciationsData.neutral ?? 
-                       this.appreciationsData.Neutral ?? 
-                       this.appreciationsData[Appreciation.Neutral] ?? 
-                       this.appreciationsData['Neutral'] ?? 
-                       this.appreciationsData[2] ?? 
-                       this.appreciationsData['2'] ?? 0;
-
-    this.negativeCount = this.appreciationsData.negative ?? 
-                        this.appreciationsData.Negative ?? 
-                        this.appreciationsData[Appreciation.Negative] ?? 
-                        this.appreciationsData['Negative'] ?? 
-                        this.appreciationsData[1] ?? 
-                        this.appreciationsData['1'] ?? 0;
+    this.positiveCount = this.appreciationsData.positive ?? 0;
+    this.neutralCount = this.appreciationsData.neutral ?? 0;
+    this.negativeCount = this.appreciationsData.negative ?? 0;
 
     this.totalCount = this.positiveCount + this.neutralCount + this.negativeCount;
 

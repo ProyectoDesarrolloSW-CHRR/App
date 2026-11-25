@@ -1,11 +1,13 @@
 <div class="destination-page">
 
   <div class="destination-page-info">
-    <app-destination-info 
-      [destination]="destination" 
-      [isFavourite]="isFavourite"
-      (toggleFavourite)="onToggleFavourite()">
-    </app-destination-info>
+    <div>
+      <app-destination-info 
+        [destination]="destination" 
+        [isFavourite]="isFavourite"
+        (toggleFavourite)="onToggleFavourite()">
+      </app-destination-info>
+    </div>
 
     <div class="destination-comments-section-container">
       <app-destination-comments
@@ -31,6 +33,12 @@
     </div>
 
   </div>
+
+  <hr />
+
+  <app-counts-per-rating
+    [calificationAverage]="calificationAverage"
+  ></app-counts-per-rating>
 
   <app-create-calification-modal
     [isOpen]="isCreateCalificationModalOpen"

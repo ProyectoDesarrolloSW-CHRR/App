@@ -130,14 +130,29 @@ namespace TravelBuddy.Destinations
         public async Task<CalificationAverage> GetCalificationAverageForDestination(Guid destinationId)
         {
             var queryable = await _repository.GetQueryableAsync();
+
             var califications = queryable.Where(c => c.DestinationId == destinationId);
 
-            var totalCount = await AsyncExecuter.CountAsync(califications);
+            var groupedRatings = await AsyncExecuter.ToListAsync(
+                califications.GroupBy(c => c.Rating)
+                             .Select(g => new
+                             {
+                                Rating = g.Key,
+                                Count = g.Count()
+                             })
+            );
+
+            var totalCount = groupedRatings.Sum(g => g.Count);
 
             return new CalificationAverage
             {
                 TotalCount = totalCount,
-                Average = totalCount > 0 ? await AsyncExecuter.SumAsync(califications.Select(c => c.Rating)) / totalCount : 0
+                Average = totalCount > 0 ? groupedRatings.Sum(g => g.Rating * g.Count) / (float)totalCount : 0,
+                OneStarCount = groupedRatings.FirstOrDefault(g => g.Rating == 1)?.Count ?? 0,
+                TwoStarCount = groupedRatings.FirstOrDefault(g => g.Rating == 2)?.Count ?? 0,
+                ThreeStarCount = groupedRatings.FirstOrDefault(g => g.Rating == 3)?.Count ?? 0,
+                FourStarCount = groupedRatings.FirstOrDefault(g => g.Rating == 4)?.Count ?? 0,
+                FiveStarCount = groupedRatings.FirstOrDefault(g => g.Rating == 5)?.Count ?? 0
             };
         }
         public async Task<PagedResultDto<CalificationDTO>> GetListForUser(PagedAndSortedResultRequestDto input)
