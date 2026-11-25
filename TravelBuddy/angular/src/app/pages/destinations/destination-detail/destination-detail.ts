@@ -289,7 +289,9 @@ export class DestinationDetail implements OnInit {
   performLoadCalifications() {
     this.isLoadingComments = true;
     this.califications = [];
-    this.userCalification = null;
+    if (this.currentPage === 1) {
+      this.userCalification = null;
+    }
 
     const calificationRequest: CalificationsRequestDTO = {
       pagingAndSorting: {
