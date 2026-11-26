@@ -83,76 +83,77 @@
 
 .comment-menu-container {
   position: relative;
-}
-
-.comment-menu-button {
-  width: 26px;
-  height: 26px;
-  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #536273;
+  background: transparent;
   border: none;
   border-radius: 50%;
-  background: transparent;
-  color: #555;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  transition: background-color 0.2s ease;
+}
+
+.comment-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #536273;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .comment-menu-button:hover {
-  background-color: #f2f2f2;
-  color: #000;
+  background: #f0f3f6;
 }
 
 .comment-menu {
   position: absolute;
-  top: calc(100% + 4px);
+  z-index: 20;
+  top: calc(100% + 6px);
   right: 0;
-  min-width: 120px;
-  padding: 4px;
+  min-width: 145px;
+  padding: 5px;
   background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  z-index: 100;
+  border: 1px solid #e5e9ef;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(25, 42, 62, 0.14);
 }
 
 .comment-menu-item {
+  display: flex;
+  align-items: center;
   width: 100%;
-  padding: 6px 10px;
+  gap: 9px;
+  padding: 9px 10px;
+  color: #34465a;
+  font-size: 13px;
+  text-align: left;
+  background: transparent;
   border: none;
   border-radius: 6px;
-  background: transparent;
-  text-align: left;
-  font-size: 0.75rem;
-  color: #333;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.comment-menu-item app-edit-icon,
-.comment-menu-item app-delete-icon {
-  height: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .comment-menu-item:hover {
-  background: #f5f5f5;
+  background: #f3f6f9;
 }
 
 .comment-menu-item.delete {
-  color: #dc2626;
+  color: #dc4545;
 }
 
 .comment-menu-item.delete:hover {
-  background: #fee2e2;
+  background: #fff0f0;
 }
 
 @media (max-width: 480px) {

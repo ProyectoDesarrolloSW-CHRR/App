@@ -3,7 +3,7 @@ const MONTHS = [
     'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'
 ];
 
-export function formatCommentDate(value: string | Date | null | undefined): string {
+export function formatDate(value: string | Date | null | undefined): string {
     if (!value) {
         return '';
     }

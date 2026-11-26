@@ -7,7 +7,7 @@ import { StarRatingComponent } from 'src/app/shared/components/star-rating/star-
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
 import { DotsIcon } from 'src/app/shared/icons/dots-icon/dots-icon';
-import { formatCommentDate } from 'src/app/shared/helpers/date-format.helper';
+import { formatDate } from 'src/app/shared/helpers/date-format.helper';
 
 @Component({
   selector: 'app-destination-comment',
@@ -66,7 +66,7 @@ export class DestinationComment implements OnChanges {
       this.comment?.calification?.lastModificationTime ||
       this.comment?.calification?.creationTime;
 
-    return formatCommentDate(date);
+    return formatDate(date);
   }
 
   onProfilePhotoError(): void {

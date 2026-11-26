@@ -1,0 +1,119 @@
+<div class="travel-experience-modal-backdrop" (click)="closeExpansion()">
+  <section
+    class="travel-experience-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Travel experience details"
+    (click)="stopPropagation($event)"
+  >
+    <button
+      type="button"
+      class="travel-experience-close"
+      aria-label="Close"
+      (click)="closeExpansion()"
+    >
+      <app-close-icon
+        [size]="22"
+        [color]="'#444'"
+      ></app-close-icon>
+    </button>
+    <div class="travel-experience-modal-images">
+      @if (experience.imageUrls.length > 0) {
+        <div class="travel-experience-modal-image-container">
+          <img
+            class="travel-experience-modal-image"
+            [src]="experience.imageUrls[currentImagePage - 1]"
+            [alt]="experience.destination.name + ' image ' + currentImagePage"
+          />
+        </div>
+        @if (experience.imageUrls.length > 1) {
+          <div class="travel-experience-modal-pagination">
+            <app-pagination
+              [currentPage]="currentImagePage"
+              [itemsPerPage]="1"
+              [totalItems]="experience.imageUrls.length"
+              [showResultsInfo]="false"
+              position="inline"
+              (pageChange)="onImagePageChange($event)"
+            />
+          </div>
+        }
+      } @else {
+        <div class="travel-experience-no-image">
+          <span>No images available</span>
+        </div>
+      }
+    </div>
+    <div class="travel-experience-modal-details">
+      <header class="travel-experience-modal-header">
+        <img
+          class="travel-experience-modal-user-img"
+          [src]="experience.photoUrl"
+          [alt]="experience.user.userName"
+        />
+        <div class="travel-experience-modal-user-details">
+          <span class="travel-experience-modal-username">
+            {{ experience.user.userName }}
+          </span>
+          <span class="travel-experience-modal-date">
+            @if (experience.travelExperience.lastModificationTime) {
+              <span class="edited-indicator">Edited · </span>
+            }
+            {{ formattedDate }}
+          </span>
+        </div>
+      </header>
+      <div class="travel-experience-modal-body">
+        <div class="travel-experience-modal-info">
+          <span
+            class="travel-experience-appreciation"
+            [ngClass]="{
+              'appreciation-positive': experience.travelExperience.appreciation === appreciations.Positive,
+              'appreciation-neutral': experience.travelExperience.appreciation === appreciations.Neutral,
+              'appreciation-negative': experience.travelExperience.appreciation === appreciations.Negative
+            }"
+          >
+            {{ transformAppreciationToText(experience.travelExperience.appreciation) }}
+          </span>
+          <a
+            class="travel-experience-modal-destination"
+            [routerLink]="['/destinations/by-apiId', experience.destination.apiId]"
+            (click)="closeExpansion()"
+          >
+            {{ experience.destination.name }}
+          </a>
+        </div>
+        <div class="travel-experience-modal-description">
+          @if (experience.travelExperience.comment) {
+            <p class="travel-experience-modal-comment">
+              {{ experience.travelExperience.comment }}
+            </p>
+          } @else {
+            <p class="travel-experience-modal-empty-comment">
+              No description provided.
+            </p>
+          }
+        </div>
+        @if (experience.travelExperience.keyWords.length > 0) {
+          <div class="travel-experience-modal-keywords">
+            @for (keyWord of experience.travelExperience.keyWords; track $index) {
+              <a
+                class="travel-experience-modal-keyword"
+                [href]="'/travel-experiences?keyword=' + keyWord.word"
+                (click)="closeExpansion()"
+              >
+                #{{ keyWord.word }}
+              </a>
+            }
+          </div>
+        }
+      </div>
+      <footer class="travel-experience-modal-footer">
+        <span>
+          {{ experience.imageUrls.length }}
+          {{ experience.imageUrls.length === 1 ? 'photo' : 'photos' }}
+        </span>
+      </footer>
+    </div>
+  </section>
+</div>
