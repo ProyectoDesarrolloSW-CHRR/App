@@ -6,28 +6,18 @@
         <article class="travel-experience">
 
           <header class="travel-experience-header">
-            <div class="travel-experience-header-user">
-              <img
-                class="travel-experience-user-img"
-                [src]="te.photoUrl"
-                [alt]="te.user.userName"
-                loading="lazy"
-              />
-
-              <div class="travel-experience-user-details">
-                <span class="travel-experience-username">
-                  {{ te.user.userName }}
-                </span>
-
-                <span class="travel-experience-header-creation-time">
-                  @if (te.travelExperience.lastModificationTime) {
-                    <span class="edited-indicator">Edited · </span>
-                  }
-                  {{ (formatTravelExperienceDate(te.travelExperience.lastModificationTime) ??
-                      formatTravelExperienceDate(te.travelExperience.creationTime)) }}
-                </span>
-              </div>
-            </div>
+            <app-user-badge
+              [userName]="te.user.userName"
+              [photoUrl]="te.photoUrl"
+            >
+              <span class="travel-experience-header-creation-time">
+                @if (te.travelExperience.lastModificationTime) {
+                  <span class="edited-indicator">Edited · </span>
+                }
+                {{ (formatTravelExperienceDate(te.travelExperience.lastModificationTime) ??
+                    formatTravelExperienceDate(te.travelExperience.creationTime)) }}
+              </span>
+            </app-user-badge>
 
             @if (isOwner(te.travelExperience)) {
               <div class="travel-experience-menu-container">

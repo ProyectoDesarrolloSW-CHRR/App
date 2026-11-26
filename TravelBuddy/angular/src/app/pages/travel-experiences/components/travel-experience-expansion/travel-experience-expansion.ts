@@ -6,6 +6,7 @@ import { Pagination } from 'src/app/shared/components/pagination/pagination';
 import { DetailedTravelExperienceList } from '../travel-experiences-list/travel-experiences-list';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
 import { formatDate } from 'src/app/shared/helpers/date-format.helper';
+import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
 
 @Component({
   selector: 'app-travel-experience-expansion',
@@ -14,7 +15,8 @@ import { formatDate } from 'src/app/shared/helpers/date-format.helper';
     CommonModule,
     RouterModule,
     CloseIcon,
-    Pagination
+    Pagination,
+    UserBadge
   ],
   templateUrl: './travel-experience-expansion.html',
   styleUrls: ['./travel-experience-expansion.scss']

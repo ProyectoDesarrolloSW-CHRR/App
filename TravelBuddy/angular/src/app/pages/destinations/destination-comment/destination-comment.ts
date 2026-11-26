@@ -4,6 +4,7 @@ import { CalificationResponseDTO } from 'src/app/proxy/califications';
 import { ProfileService } from 'src/app/proxy/profiles/profile.service';
 import { environment } from 'src/environments/environment';
 import { StarRatingComponent } from 'src/app/shared/components/star-rating/star-rating';
+import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
 import { DotsIcon } from 'src/app/shared/icons/dots-icon/dots-icon';
@@ -11,7 +12,7 @@ import { formatDate } from 'src/app/shared/helpers/date-format.helper';
 
 @Component({
   selector: 'app-destination-comment',
-  imports: [CommonModule, StarRatingComponent, EditIcon, DeleteIcon, DotsIcon],
+  imports: [CommonModule, StarRatingComponent, UserBadge, EditIcon, DeleteIcon, DotsIcon],
   templateUrl: './destination-comment.html',
   styleUrl: './destination-comment.scss'
 })

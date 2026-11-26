@@ -1,16 +1,13 @@
 <article class="comment-row">
   <header class="comment-header">
-    <img
-      class="comment-avatar"
-      [src]="profilePhotoUrl"
-      (error)="onProfilePhotoError()"
-      [alt]="'Profile photo of ' + comment.userName"
-      loading="lazy"
-    />
-
     <div class="comment-content">
       <div class="comment-top-line">
-        <span class="comment-author">{{ comment.userName }}</span>
+        <app-user-badge
+          [userName]="comment.userName"
+          [photoUrl]="profilePhotoUrl"
+          [size]="'sm'"
+          [isCurrentUser]="comment.calification.userId === userId"
+        />
 
         <div class="comment-top-right">
           <time
