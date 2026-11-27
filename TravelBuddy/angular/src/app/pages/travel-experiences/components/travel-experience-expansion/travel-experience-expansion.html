@@ -46,22 +46,18 @@
     </div>
     <div class="travel-experience-modal-details">
       <header class="travel-experience-modal-header">
-        <img
-          class="travel-experience-modal-user-img"
-          [src]="experience.photoUrl"
-          [alt]="experience.user.userName"
-        />
-        <div class="travel-experience-modal-user-details">
-          <span class="travel-experience-modal-username">
-            {{ experience.user.userName }}
-          </span>
+        <app-user-badge
+          [userName]="experience.user.userName"
+          [photoUrl]="experience.photoUrl"
+          (userClick)="closeExpansion()"
+        >
           <span class="travel-experience-modal-date">
             @if (experience.travelExperience.lastModificationTime) {
               <span class="edited-indicator">Edited · </span>
             }
             {{ formattedDate }}
           </span>
-        </div>
+        </app-user-badge>
       </header>
       <div class="travel-experience-modal-body">
         <div class="travel-experience-modal-info">

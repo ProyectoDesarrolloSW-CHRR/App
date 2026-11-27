@@ -1,23 +1,23 @@
 <article class="comment-row">
   <header class="comment-header">
-    <img
-      class="comment-avatar"
-      [src]="profilePhotoUrl"
-      (error)="onProfilePhotoError()"
-      [alt]="'Profile photo of ' + comment.userName"
-      loading="lazy"
-    />
-
     <div class="comment-content">
       <div class="comment-top-line">
-        <span class="comment-author">{{ comment.userName }}</span>
+        <app-user-badge
+          [userName]="comment.userName"
+          [photoUrl]="profilePhotoUrl"
+          [size]="'sm'"
+          [isCurrentUser]="comment.calification.userId === userId"
+        />
 
         <div class="comment-top-right">
-          <time
+          @if (comment.calification.lastModificationTime) {
+            <span class="comment-edited">Edited ·</span>
+          }
+          <span
             class="comment-date"
             [attr.datetime]="comment.calification.lastModificationTime || comment.calification.creationTime">
             {{ formattedDate }}
-          </time>
+          </span>
 
           @if (comment.calification.userId === userId) {
             <div class="comment-menu-container">
@@ -69,9 +69,6 @@
 
       <div class="comment-rating">
         <app-star-rating [rating]="comment.calification.rating" />
-        @if (comment.calification.lastModificationTime) {
-          <span class="comment-edited">Edited</span>
-        }
       </div>
 
       @if (comment.calification.comment) {

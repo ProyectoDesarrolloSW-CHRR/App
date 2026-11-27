@@ -14,6 +14,7 @@ import { TravelExperienceExpansion } from '../travel-experience-expansion/travel
 import { formatDate } from 'src/app/shared/helpers/date-format.helper';
 import { ExpandIcon } from 'src/app/shared/icons/expand-icon/expand-icon';
 import { MultipleImagesIcon } from 'src/app/shared/icons/multiple-images-icon/multiple-images-icon';
+import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
 
 export interface DetailedTravelExperienceList {
   destination: DestinationDTO;
@@ -35,7 +36,8 @@ export interface DetailedTravelExperienceList {
     DeleteIcon,
     ExpandIcon,
     TravelExperienceExpansion,
-    MultipleImagesIcon
+    MultipleImagesIcon,
+    UserBadge
 ],
   templateUrl: './travel-experiences-list.html',
   styleUrls: ['./travel-experiences-list.scss'],

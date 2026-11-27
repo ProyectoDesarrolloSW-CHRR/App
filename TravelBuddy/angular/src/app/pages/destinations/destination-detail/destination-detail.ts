@@ -312,13 +312,6 @@ export class DestinationDetail implements OnInit {
         this.totalCount = cals?.totalCount ?? 0;
 
         for (const cal of cals?.items ?? []) {
-          const username =
-            cal.calification.userId === this.user.id
-              ? `${cal.userName} (you)`
-              : cal.userName;
-
-          cal.userName = username;
-
           if (cal.calification.userId === this.user.id) {
             this.userCalification = cal;
             this.califications.unshift(cal);

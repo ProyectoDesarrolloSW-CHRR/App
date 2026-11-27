@@ -121,31 +121,6 @@
   border-bottom: 1px solid #edf0f3;
 }
 
-.travel-experience-modal-user-img {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  object-fit: cover;
-  border: 1px solid #e5e9ef;
-  border-radius: 50%;
-}
-
-.travel-experience-modal-user-details {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 4px;
-}
-
-.travel-experience-modal-username {
-  overflow: hidden;
-  color: #26384b;
-  font-size: 14px;
-  font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .travel-experience-modal-date {
   color: #8793a1;
   font-size: 11px;
