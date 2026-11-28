@@ -5,7 +5,9 @@ import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService } from '../../../proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
-import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
 
 export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const newPassword = control.get('newPassword');
@@ -24,7 +26,8 @@ export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): V
     CommonModule,
     ReactiveFormsModule,
     SaveIcon,
-    FieldRequirement
+    Label,
+    AppInput
   ],
   templateUrl: './custom-change-password.component.html',
   styleUrls: ['./custom-change-password.component.scss'],

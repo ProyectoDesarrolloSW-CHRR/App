@@ -8,7 +8,7 @@ import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
 import { EditIcon } from 'src/app/shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
 import { DotsIcon } from 'src/app/shared/icons/dots-icon/dots-icon';
-import { formatDate } from 'src/app/shared/helpers/date-format.helper';
+import { DateUtils } from 'src/app/shared/helpers/DateUtils';
 
 @Component({
   selector: 'app-destination-comment',
@@ -67,7 +67,7 @@ export class DestinationComment implements OnChanges {
       this.comment?.calification?.lastModificationTime ||
       this.comment?.calification?.creationTime;
 
-    return formatDate(date);
+    return DateUtils.formatDate(date);
   }
 
   onProfilePhotoError(): void {

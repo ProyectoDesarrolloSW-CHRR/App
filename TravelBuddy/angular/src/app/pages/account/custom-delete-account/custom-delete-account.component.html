@@ -44,10 +44,9 @@
 
       <form [formGroup]="form" (ngSubmit)="onDeleteAccount()" id="delete-account-form" novalidate>
         <div class="tb-form-group">
-          <input
+          <app-input
             type="text"
             id="input-confirm-delete"
-            class="form-control tb-confirm-input"
             formControlName="confirmText"
             placeholder="Type DELETE to confirm"
             autocomplete="off" />

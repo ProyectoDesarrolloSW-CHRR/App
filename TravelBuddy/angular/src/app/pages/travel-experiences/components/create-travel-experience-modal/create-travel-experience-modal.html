@@ -17,24 +17,17 @@
             </header>
             <form class="travel-experience-form" (ngSubmit)="createTravelExperience()">
                 <div class="form-group">
-                    <label for="appreciation" [appFieldRequirement]="fieldRequirementOptions.Mandatory">
+                    <app-label for="appreciation" [requirement]="fieldRequirementOptions.Mandatory">
                         Appreciation
-                    </label>
-                    <select
+                    </app-label>
+                    <app-selector
                         id="appreciation"
                         name="appreciation"
+                        placeholder="Select an appreciation"
+                        [options]="appreciationSelectOptions"
                         [(ngModel)]="appreciation"
                         [disabled]="isSubmitting"
-                    >
-                        <option [ngValue]="null">
-                            Select an appreciation
-                        </option>
-                        @for (option of appreciationOptions; track option.value) {
-                            <option [ngValue]="option.value">
-                                {{ option.key }}
-                            </option>
-                        }
-                    </select>
+                    />
                 </div>
                 <div class="form-additional-info">
                     <div>
@@ -42,9 +35,9 @@
                         <p class="form-additional-info-description">One of the following fields needs to be completed</p>
                     </div>
                     <div class="form-group">
-                        <label for="comment" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                        <app-label for="comment" [requirement]="fieldRequirementOptions.Optional">
                             Comment
-                        </label>
+                        </app-label>
                         <textarea
                             id="comment"
                             name="comment"
@@ -55,11 +48,11 @@
                         ></textarea>
                     </div>
                     <div class="form-group">
-                        <label for="keyWord" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                        <app-label for="keyWord" [requirement]="fieldRequirementOptions.Optional">
                             Keywords
-                        </label>
+                        </app-label>
                         <div class="keyword-input-container">
-                            <input
+                            <app-input
                                 id="keyWord"
                                 type="text"
                                 name="keyWord"
@@ -98,15 +91,15 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="images" [appFieldRequirement]="fieldRequirementOptions.Optional">
+                    <app-label for="images" [requirement]="fieldRequirementOptions.Optional">
                         Images
-                    </label>
+                    </app-label>
                     <div class="image-input-container">
-                        <input
+                        <app-input
                             id="images"
                             type="file"
                             accept="image/png,image/jpeg,image/webp"
-                            multiple
+                            [multiple]="true"
                             (change)="onFileSelected($event)"
                             [disabled]="isSubmitting || selectedFiles.length + existingImages.length >= maxImages"
                         />

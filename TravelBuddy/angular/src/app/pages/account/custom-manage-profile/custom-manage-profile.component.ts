@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CustomChangePasswordComponent } from '../custom-change-password/custom-change-password.component';
 import { CustomPersonalSettingsComponent } from '../custom-personal-settings/custom-personal-settings.component';
 import { CustomDeleteAccountComponent } from '../custom-delete-account/custom-delete-account.component';
-import { AdminSidebar, SidebarItem } from '../../admin/admin-sidebar/admin-sidebar';
+import { AdminSidebar, SidebarItem } from 'src/app/shared/components/admin-sidebar/admin-sidebar';
 
 @Component({
   selector: 'app-custom-manage-profile',

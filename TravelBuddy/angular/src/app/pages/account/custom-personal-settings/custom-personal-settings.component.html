@@ -64,57 +64,51 @@
     <div class="form-fields">
       <div class="form-row">
         <div class="form-field">
-          <label
+          <app-label
               for="settings-name"
-              class="field-label"
-              [appFieldRequirement]="fieldRequirementOptions.Mandatory"
+              [requirement]="fieldRequirementOptions.Mandatory"
             >
               Name
-            </label>
+            </app-label>
 
-            <input
+            <app-input
               id="settings-name"
               type="text"
-              class="settings-input"
               formControlName="name"
               placeholder="Enter your name"
-              required
+              [required]="true"
             />
         </div>
 
         <div class="form-field">
-          <label
+          <app-label
             for="settings-surname"
-            class="field-label"
-            [appFieldRequirement]="fieldRequirementOptions.Mandatory"
+            [requirement]="fieldRequirementOptions.Mandatory"
           >
             Surname
-          </label>
-          <input
+          </app-label>
+          <app-input
             id="settings-surname"
             type="text"
-            class="settings-input"
             formControlName="surname"
             placeholder="Enter your surname"
-            required
+            [required]="true"
           />
         </div>
       </div>
       <div class="form-field">
-        <label
+        <app-label
           for="settings-email"
-          class="field-label"
-          [appFieldRequirement]="fieldRequirementOptions.Mandatory"
+          [requirement]="fieldRequirementOptions.Mandatory"
         >
           Email address
-        </label>
-        <input
+        </app-label>
+        <app-input
           id="settings-email"
           type="email"
-          class="settings-input"
           formControlName="email"
           placeholder="Enter your email"
-          required
+          [required]="true"
         />
         @if (form.get('email')?.touched && form.get('email')?.invalid) {
           <span class="field-error">

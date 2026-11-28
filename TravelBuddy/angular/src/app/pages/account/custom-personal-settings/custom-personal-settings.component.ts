@@ -13,12 +13,14 @@ import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
 import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
 import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
 import { Switch } from 'src/app/shared/components/switch/switch';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
 
 
 @Component({
   selector: 'app-custom-personal-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, BellIcon, CameraIcon, CloseIcon, SaveIcon, FieldRequirement, Switch],
+  imports: [CommonModule, ReactiveFormsModule, BellIcon, CameraIcon, CloseIcon, SaveIcon, FieldRequirement, Switch, Label, AppInput],
   templateUrl: './custom-personal-settings.component.html',
   styleUrls: ['./custom-personal-settings.component.scss'],
 })

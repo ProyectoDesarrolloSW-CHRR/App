@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdminUserManagementComponent } from '../admin-user-management/admin-user-management.component';
 import { ApiMetricas } from '../api-metricas/api-metricas';
-import { AdminSidebar, SidebarItem } from '../admin-sidebar/admin-sidebar';
+import { AdminSidebar, SidebarItem } from 'src/app/shared/components/admin-sidebar/admin-sidebar';
 
 @Component({
   selector: 'app-admin-panel',

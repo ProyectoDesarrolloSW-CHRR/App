@@ -11,7 +11,7 @@ import { DotsIcon } from '../../../../shared/icons/dots-icon/dots-icon';
 import { EditIcon } from '../../../../shared/icons/edit-icon/edit-icon';
 import { DeleteIcon } from '../../../../shared/icons/delete-icon/delete-icon';
 import { TravelExperienceExpansion } from '../travel-experience-expansion/travel-experience-expansion';
-import { formatDate } from 'src/app/shared/helpers/date-format.helper';
+import { DateUtils } from 'src/app/shared/helpers/DateUtils';
 import { ExpandIcon } from 'src/app/shared/icons/expand-icon/expand-icon';
 import { MultipleImagesIcon } from 'src/app/shared/icons/multiple-images-icon/multiple-images-icon';
 import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
@@ -127,7 +127,7 @@ export class TravelExperiencesList implements OnChanges {
   }
 
   formatTravelExperienceDate(date: Date) {
-    return formatDate(date);
+    return DateUtils.formatDate(date);
   }
 
   toggleMenu(travelExperienceId: string): void {

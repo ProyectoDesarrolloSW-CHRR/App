@@ -44,7 +44,7 @@ export class TravelExperienceSearchForm implements OnInit {
         key: 'keyword',
         label: 'Keyword',
         type: FieldType.Text,
-        placeholder: 'Search by keyword (e.g. food, view)'
+        placeholder: 'Search by keyword (e.g. view)'
       },
       {
         key: 'appreciation',
