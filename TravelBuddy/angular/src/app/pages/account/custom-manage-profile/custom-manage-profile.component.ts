@@ -1,15 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ConfigStateService } from '@abp/ng.core';
 import { CustomChangePasswordComponent } from '../custom-change-password/custom-change-password.component';
 import { CustomPersonalSettingsComponent } from '../custom-personal-settings/custom-personal-settings.component';
 import { CustomDeleteAccountComponent } from '../custom-delete-account/custom-delete-account.component';
+import { AdminSidebar, SidebarItem } from '../../admin/admin-sidebar/admin-sidebar';
 
 @Component({
   selector: 'app-custom-manage-profile',
   standalone: true,
   imports: [
-    CommonModule,
+    AdminSidebar,
     CustomChangePasswordComponent,
     CustomPersonalSettingsComponent,
     CustomDeleteAccountComponent,
@@ -18,17 +17,23 @@ import { CustomDeleteAccountComponent } from '../custom-delete-account/custom-de
   styleUrls: ['./custom-manage-profile.component.scss'],
 })
 export class CustomManageProfileComponent implements OnInit {
-  selectedTab = 0;
+  selectedTab = 'password';
   hideChangePasswordTab = false;
   currentUser: any;
 
-  constructor(private configState: ConfigStateService) {}
+  sidebarItems: SidebarItem[] = [];
+
+  constructor() {}
 
   ngOnInit(): void {
-    this.currentUser = this.configState.getOne('currentUser');
-    this.hideChangePasswordTab = this.currentUser?.isExternal ?? false;
+    this.sidebarItems = [
+      { id: 'password', title: 'Change Password' },
+      { id: 'personal', title: 'Personal Settings' },
+      { id: 'delete', title: 'Delete Account' },
+    ];
+
     if (this.hideChangePasswordTab) {
-      this.selectedTab = 1;
+      this.selectedTab = 'personal';
     }
   }
 }

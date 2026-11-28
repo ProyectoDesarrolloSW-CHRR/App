@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EmailIcon } from './email-icon';
+import { AdminSidebar } from './admin-sidebar';
 
-describe('EmailIcon', () => {
-  let component: EmailIcon;
-  let fixture: ComponentFixture<EmailIcon>;
+describe('AdminSidebar', () => {
+  let component: AdminSidebar;
+  let fixture: ComponentFixture<AdminSidebar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EmailIcon]
+      imports: [AdminSidebar]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EmailIcon);
+    fixture = TestBed.createComponent(AdminSidebar);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

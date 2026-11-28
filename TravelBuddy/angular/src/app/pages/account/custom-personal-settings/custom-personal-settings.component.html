@@ -1,171 +1,224 @@
-<div class="tb-personal-settings">
-  <div class="tb-photo-section">
-    <div class="tb-photo-wrapper">
-      <img 
-      [src]="getProfilePhotoUrl()" 
-      alt="Profile photo" 
-      class="tb-photo-img" 
-      id="profile-photo-preview" />
-    </div>
-
-    <div class="tb-photo-actions">
-      <label for="profile-photo-input" class="tb-photo-label">
-        <app-camera-icon 
-          [size]="16" 
-          [color]="'currentColor'" 
-          class="tb-icon-margin tb-custom-icon"></app-camera-icon>
-        {{ selectedFile ? selectedFile.name : 'Change photo' }}
-      </label>
-      <input
-        type="file" 
-        #fileInput 
-        id="profile-photo-input" 
-        accept="image/png,image/jpeg,image/jpg" 
-        class="tb-hidden-input"
-        (change)="onFileSelected($event)" />
-      
-      @if (selectedFile) {
-        <button
-          type="button" 
-          class="tb-cancel-btn" 
-          title="Cancel selection"
-          (click)="clearSelectedFile()"
-          >
-            <app-close-icon 
-              [size]="16" 
-              [color]="'currentColor'" 
-              class="tb-icon-margin tb-custom-icon"></app-close-icon> 
-            Cancel
-        </button>
-      }
-      <small class="tb-photo-hint">
-        Accepted formats: PNG, JPG. Max. 5 MB.
-      </small>
-    </div>
-  </div>
-
-  <hr />
-
-  <form [formGroup]="form" (ngSubmit)="onSave()" id="personal-settings-form" novalidate>
-
-    <div class="tb-form-row">
-      <div class="tb-col-half">
-        <label for="input-name" class="form-label">Name</label>
-        <input 
-          type="text" 
-          id="input-name" 
-          class="form-control" 
-          formControlName="name" 
-          placeholder="Your name" />
-      </div>
-      <div class="tb-col-half">
-        <label for="input-surname" class="form-label">Surname</label>
-        <input type="text" id="input-surname" class="form-control" formControlName="surname"
-          placeholder="Your surname" />
+<form [formGroup]="form" (ngSubmit)="onSave()" class="settings-form">
+  <section class="settings-card photo-section">
+    <div class="section-heading">
+      <div>
+        <h3 class="section-title"
+            [appFieldRequirement]="fieldRequirementOptions.Optional">
+          Profile Photo
+        </h3>
+        <p class="section-description">
+          Update your profile picture
+        </p>
       </div>
     </div>
-
-    <div class="tb-form-group">
-      <label for="input-email" class="form-label">
-        Email <span class="tb-text-danger">*</span>
-      </label>
-      <input type="email" id="input-email" class="form-control" formControlName="email" placeholder="you@email.com" />
-      @if (form.get('email')?.invalid && form.get('email')?.touched) {
-        <div class="tb-error-text">
-            Complete with a valid email.
-        </div>
-      }
-    </div>
-
-    <div class="tb-form-group">
-      <label class="form-label tb-label-semibold">Notifications preferences</label>
-      <div class="form-check tb-pref-item tb-notification-toggle">
-        <input
-          type="checkbox"
-          id="check-by-mail"
-          class="form-check-input"
-          (change)="changeNotificationsEnabled()"
-          formControlName="notificationsEnabled" />
-
-        <label for="check-by-mail" class="form-check-label">
-          <app-bell-icon
-            [color]="'#6c757d'"
-            [size]="16"
-            class="tb-me-1 tb-text-muted tb-custom-icon"></app-bell-icon>
-          Receive Notifications
-        </label>
+    <div class="photo-content">
+      <div class="photo-preview">
+        <img
+          [src]="getProfilePhotoUrl()"
+          alt="Profile photo"
+          class="photo-image"
+        />
       </div>
-      @if (enableNotificationsValue) {
-        <div class="tb-preferences-grid">
-          <div class="form-check tb-pref-item">
-            <input 
-              type="checkbox" 
-              id="check-by-mail" 
-              class="form-check-input" 
-              (change)="changeByMail()"
-              formControlName="byMail" />
-            <label for="check-by-mail" class="form-check-label">
-              <app-email-icon
-                [color]="'#6c757d'"
-                [size]="16"
-                class="tb-me-1 tb-text-muted tb-custom-icon"></app-email-icon>
-              Email notifications
-            </label>
-          </div>
-          <div class="form-check tb-pref-item">
-            <input 
-              type="checkbox" 
-              id="check-by-screen" 
-              class="form-check-input" 
-              formControlName="byScreen" />
-            <label for="check-by-screen" class="form-check-label">
-              <app-bell-icon
-                [color]="'#6c757d'"
-                [size]="16"
-                class="tb-me-1 tb-text-muted tb-custom-icon"></app-bell-icon>
-              On window notifications
-            </label>
-          </div>
-          @if (byMailValue) {
-
-            <div class="form-check tb-pref-item">
-              <input 
-                type="checkbox" 
-                id="check-weekly" 
-                class="form-check-input" 
-                formControlName="weeklySummary" />
-              <label for="check-weekly" class="form-check-label">
-                <app-calendar-icon
-                  [color]="'#6c757d'"
-                  [size]="16"
-                  class="tb-me-1 tb-text-muted tb-custom-icon"></app-calendar-icon>
-                Weekly summary
-              </label>
-            </div>
+      <div class="photo-actions">
+        <div class="photo-buttons">
+          <label for="profile-photo-input" class="photo-change-button">
+            <app-camera-icon [size]="17" [color]="'currentColor'" />
+            <span>Change photo</span>
+          </label>
+          @if (selectedFile) {
+            <button
+              type="button"
+              class="photo-cancel-button"
+              (click)="clearSelectedFile()"
+            >
+              <app-close-icon [size]="15" [color]="'currentColor'" />
+              <span>Cancel</span>
+            </button>
           }
         </div>
-      }
+        <p class="photo-hint">
+          JPG or PNG. Maximum file size: 5 MB.
+        </p>
+        <input
+          #fileInput
+          id="profile-photo-input"
+          type="file"
+          accept="image/jpeg,image/png"
+          (change)="onFileSelected($event)"
+          hidden
+        />
+      </div>
     </div>
+  </section>
+  <section class="settings-card">
+    <div class="section-heading">
+      <div>
+        <h3 class="section-title">
+          Personal Information
+        </h3>
+        <p class="section-description">
+          Manage your personal information
+        </p>
+      </div>
+    </div>
+    <div class="form-fields">
+      <div class="form-row">
+        <div class="form-field">
+          <label
+              for="settings-name"
+              class="field-label"
+              [appFieldRequirement]="fieldRequirementOptions.Mandatory"
+            >
+              Name
+            </label>
 
-    <div class="tb-submit-form">
-      <button 
-        type="submit" 
-        id="btn-save-profile" 
-        class="tb-save-btn"
-        [disabled]="isSaving || isUploadingPhoto || form.invalid"
+            <input
+              id="settings-name"
+              type="text"
+              class="settings-input"
+              formControlName="name"
+              placeholder="Enter your name"
+              required
+            />
+        </div>
+
+        <div class="form-field">
+          <label
+            for="settings-surname"
+            class="field-label"
+            [appFieldRequirement]="fieldRequirementOptions.Mandatory"
           >
-            @if (isSaving || isUploadingPhoto) {
-              <span class="tb-btn-spinner" role="status"></span>
-              Saving…
-            } @else {
-              <app-save-icon 
-                [size]="18" 
-                [color]="'currentColor'" 
-                class="tb-custom-icon"></app-save-icon>
-              Save Changes
+            Surname
+          </label>
+          <input
+            id="settings-surname"
+            type="text"
+            class="settings-input"
+            formControlName="surname"
+            placeholder="Enter your surname"
+            required
+          />
+        </div>
+      </div>
+      <div class="form-field">
+        <label
+          for="settings-email"
+          class="field-label"
+          [appFieldRequirement]="fieldRequirementOptions.Mandatory"
+        >
+          Email address
+        </label>
+        <input
+          id="settings-email"
+          type="email"
+          class="settings-input"
+          formControlName="email"
+          placeholder="Enter your email"
+          required
+        />
+        @if (form.get('email')?.touched && form.get('email')?.invalid) {
+          <span class="field-error">
+            @if (form.get('email')?.hasError('required')) {
+              Email address is required.
+            } @else if (form.get('email')?.hasError('email')) {
+              Please enter a valid email address.
             }
-      </button>
+          </span>
+        }
+      </div>
     </div>
-
-  </form>
-</div>
+  </section>
+  <section class="settings-card notifications-section">
+    <div class="section-heading">
+      <div>
+        <h3
+          class="section-title"
+          [appFieldRequirement]="fieldRequirementOptions.Optional"
+        >
+          Notifications
+        </h3>
+        <p class="section-description">
+          Choose how and when you want to receive notifications
+        </p>
+      </div>
+    </div>
+    <div class="notification-main">
+      <div class="notification-main-info">
+        <div class="notification-icon">
+          <app-bell-icon [size]="21" [color]="'#315d85'" />
+        </div>
+        <div class="option-info">
+          <span class="notification-title">
+            Enable notifications
+          </span>
+          <span class="notification-description">
+            Receive updates about your favorite destinations
+          </span>
+        </div>
+      </div>
+      <app-switch
+        formControlName="notificationsEnabled"
+        ariaLabel="Enable notifications"
+      />
+    </div>
+    <div
+      class="notification-options"
+      [class.disabled]="!form.get('notificationsEnabled')?.value"
+    >
+      <div class="notification-option">
+        <div class="option-info">
+          <span class="option-title">Email notifications</span>
+          <span class="option-description">
+            Receive notifications through your email
+          </span>
+        </div>
+        <app-switch
+          formControlName="byMail"
+          ariaLabel="Email notifications"
+          [disabled]="!form.get('notificationsEnabled')?.value"
+        />
+      </div>
+      <div class="notification-option">
+        <div class="option-info">
+          <span class="option-title">In-app notifications</span>
+          <span class="option-description">
+            Receive notifications directly in TravelBuddy
+          </span>
+        </div>
+        <app-switch
+          formControlName="byScreen"
+          ariaLabel="In-app notifications"
+          [disabled]="!form.get('notificationsEnabled')?.value"
+        />
+      </div>
+      <div class="notification-option">
+        <div class="option-info">
+          <span class="option-title">Weekly summary</span>
+          <span class="option-description">
+            Receive a weekly summary of relevant activity
+          </span>
+        </div>
+        <app-switch
+          formControlName="weeklySummary"
+          ariaLabel="Weekly summary"
+          [disabled]="!form.get('notificationsEnabled')?.value"
+        />
+      </div>
+    </div>
+  </section>
+  <div class="settings-footer">
+    <button
+      type="submit"
+      class="save-button"
+      [disabled]="form.invalid || isSaving || isUploadingPhoto"
+    >
+      @if (isSaving || isUploadingPhoto) {
+        <span class="button-spinner"></span>
+        <span>Saving...</span>
+      } @else {
+        <app-save-icon [size]="17" [color]="'currentColor'" />
+        <span>Save Changes</span>
+      }
+    </button>
+  </div>
+</form>
