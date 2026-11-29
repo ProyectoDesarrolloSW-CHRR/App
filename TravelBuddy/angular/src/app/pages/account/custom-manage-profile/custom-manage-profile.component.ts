@@ -3,6 +3,7 @@ import { CustomChangePasswordComponent } from '../custom-change-password/custom-
 import { CustomPersonalSettingsComponent } from '../custom-personal-settings/custom-personal-settings.component';
 import { CustomDeleteAccountComponent } from '../custom-delete-account/custom-delete-account.component';
 import { AdminSidebar, SidebarItem } from 'src/app/shared/components/admin-sidebar/admin-sidebar';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-custom-manage-profile',
@@ -18,12 +19,13 @@ import { AdminSidebar, SidebarItem } from 'src/app/shared/components/admin-sideb
 })
 export class CustomManageProfileComponent implements OnInit {
   selectedTab = 'password';
-  hideChangePasswordTab = false;
   currentUser: any;
 
   sidebarItems: SidebarItem[] = [];
 
-  constructor() {}
+  constructor(
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
     this.sidebarItems = [
@@ -32,8 +34,21 @@ export class CustomManageProfileComponent implements OnInit {
       { id: 'delete', title: 'Delete Account' },
     ];
 
-    if (this.hideChangePasswordTab) {
-      this.selectedTab = 'personal';
-    }
+    this.route.queryParamMap.subscribe(params => {
+      const tab = params.get('tab');
+
+      if (tab === 'personal') {
+          this.selectedTab = 'personal';
+
+          setTimeout(() => {
+              document
+                  .getElementById('notifications-section')
+                  ?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start'
+                  });
+          }, 100);
+      }
+    });
   }
 }

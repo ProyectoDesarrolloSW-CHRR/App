@@ -10,6 +10,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
+using TravelBuddy.Errors;
 using TravelBuddy.Metricas.Events;
 using Volo.Abp.Application.Services;
 
@@ -29,7 +30,7 @@ namespace TravelBuddy.Events
         {
             _httpClient = httpClient;
             _eventsApiSearchMetricaService = eventsApiSearchMetricaService;
-            _apiKey = configuration["ExternalApis:TicketMaster:ApiKey"] ?? string.Empty;
+            _apiKey = configuration["ExternalApis:TicketMaster:ApiKey"] ?? throw new InvalidOperationException(ErrorNames.TicketMasterApiKeyMissing);
         }
         public async Task<List<EventDTO>> SearchEventsAsync(SearchEventsRequestDTO searchEventsRequestDTO)
         {

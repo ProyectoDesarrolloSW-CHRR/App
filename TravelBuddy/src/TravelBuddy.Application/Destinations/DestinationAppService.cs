@@ -169,7 +169,7 @@ namespace TravelBuddy.Destinations
         public async Task<DestinationDTO> GetByApiIdAsync(int apiId)
         {
             var destination = await _repository.FirstOrDefaultAsync(d => d.ApiId == apiId);
-            return destination != null ? ObjectMapper.Map<Destination, DestinationDTO>(destination) : throw new EntityNotFoundException();
+            return destination != null ? ObjectMapper.Map<Destination, DestinationDTO>(destination) : throw new EntityNotFoundException(ErrorNames.DestinationNotFound);
         }
         public async Task<CalificationAverage> GetCalificationAverageForDestinationAsync(Guid destinationId)
         {

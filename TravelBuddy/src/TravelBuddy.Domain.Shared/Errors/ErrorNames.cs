@@ -11,6 +11,9 @@ namespace TravelBuddy.Errors
         public const string AppPrefix = "TravelBuddy";
         public const string UserIsNotOwner = "You have not permission to perform this action";
 
+        //Destinations
+        public const string DestinationNotFound = "Destination not found";
+
         //Califications
         public const string DuplicateCalification = "You cannot rate the same destination more than one time";
         public const string DuplicateCalificationCode = $"{AppPrefix}:DuplicateCalification";
@@ -52,5 +55,10 @@ namespace TravelBuddy.Errors
         //Favorite Destinations
         public const string DuplicateFavoriteDestination = "You cannot add the same destination to favorites more than one time";
         public const string DuplicateFavoriteDestinationCode = $"{AppPrefix}:DuplicateFavorite";
+
+        //Missing Configuration
+        public const string GeoDBApiKeyMissing = "Geo DB Cities API Key is not configured";
+        public const string TicketMasterApiKeyMissing = "Ticket Master API Key is not configured";
+        public const string WikimediaUserAgentHeadersMissing = "WikiMedia Headers are not configured";
     }
 }

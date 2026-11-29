@@ -137,7 +137,9 @@
                 <p class="not-enabled-notifications-msg">You have not notifications enabled, 
                 </p>
                 <p class="enable-not-message">
-                    <a href="/account/manage">click here to enable</a>
+                    <a href="/account/manage?tab=personal#notifications-section">
+                        <span>click here to enable</span>
+                    </a>
                 </p>
             }
             @if (!isLoadingNotifications && notificationsList.length === 0 && notificationsEnabled) {
