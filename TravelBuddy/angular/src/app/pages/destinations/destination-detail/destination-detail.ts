@@ -6,18 +6,18 @@ import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationInfo } from '../destination-info/destination-info';
 import { DestinationComments } from '../destination-comments/destination-comments';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
-import { TravelExperiencesList } from 'src/app/pages/travel-experiences/components/travel-experiences-list/travel-experiences-list';
 import { Appreciation, FilterTravelExperienceRequestDTO, TravelExperienceAppreciationsDto, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
-import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/components/create-travel-experience-modal/create-travel-experience-modal';
+import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/create-travel-experience-modal/create-travel-experience-modal';
 import { Loader } from 'src/app/shared/components/loader/loader';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
-import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
-import { TravelExperienceAppreciations } from '../../travel-experiences/components/travel-experience-appreciations/travel-experience-appreciations';
+import { TravelExperienceSearchForm, SearchCriteria } from '../../travel-experiences/travel-experience-search-form/travel-experience-search-form';
+import { TravelExperienceAppreciations } from '../../travel-experiences/travel-experience-appreciations/travel-experience-appreciations';
 import { CalificationAverage, CalificationDTO, CalificationResponseDTO, CalificationsRequestDTO, CreateUpdateCalificationDTO } from 'src/app/proxy/califications';
 import { CreateFavDestinationDTO } from 'src/app/proxy/favorite-destinations';
 import { CreateCalificationModal } from '../create-calification-modal/create-calification-modal';
 import { AddButton } from 'src/app/shared/components/add-button/add-button';
 import { CountsPerRating } from '../counts-per-rating/counts-per-rating';
+import { TravelExperiencesList } from '../../travel-experiences/travel-experiences-list/travel-experiences-list';
 
 @Component({
   selector: 'app-destination-detail',

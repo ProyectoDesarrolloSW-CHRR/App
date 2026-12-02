@@ -6,12 +6,12 @@ import { environment } from 'src/environments/environment';
 import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { Appreciation, FilterTravelExperiencesByUserRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
 import { ProfileInfo } from '../profile-info/profile-info';
-import { TravelExperiencesList } from 'src/app/pages/travel-experiences/components/travel-experiences-list/travel-experiences-list';
 import { ActivatedRoute } from '@angular/router';
 import { Loader } from 'src/app/shared/components/loader/loader';
-import { SearchCriteria, TravelExperienceSearchForm } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
-import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/components/create-travel-experience-modal/create-travel-experience-modal';
+import { SearchCriteria, TravelExperienceSearchForm } from '../../travel-experiences/travel-experience-search-form/travel-experience-search-form';
+import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/create-travel-experience-modal/create-travel-experience-modal';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
+import { TravelExperiencesList } from '../../travel-experiences/travel-experiences-list/travel-experiences-list';
 
 @Component({
   selector: 'app-profile-details',

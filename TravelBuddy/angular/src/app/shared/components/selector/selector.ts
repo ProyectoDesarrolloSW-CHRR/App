@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, forwardRef, HostListener, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { OpenChevronIcon } from '../../icons/open-chevron-icon/open-chevron-icon';
 
 export interface SelectorOption {
   label: string;
@@ -10,7 +11,7 @@ export interface SelectorOption {
 @Component({
   selector: 'app-selector',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, OpenChevronIcon],
   templateUrl: './selector.html',
   styleUrl: './selector.scss',
   providers: [
