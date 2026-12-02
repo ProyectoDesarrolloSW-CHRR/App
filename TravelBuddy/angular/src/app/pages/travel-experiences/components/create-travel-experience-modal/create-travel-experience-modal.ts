@@ -10,7 +10,10 @@ import { SaveIcon } from '../../../../shared/icons/save-icon/save-icon';
 import { PlusIcon } from '../../../../shared/icons/plus-icon/plus-icon';
 import { CancelIcon } from '../../../../shared/icons/cancel-icon/cancel-icon';
 import { AddButton } from 'src/app/shared/components/add-button/add-button';
-import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
+import { Selector, SelectorOption } from 'src/app/shared/components/selector/selector';
 
 @Component({
   selector: 'app-create-travel-experience-modal',
@@ -22,7 +25,9 @@ import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/direct
     PlusIcon,
     CancelIcon,
     AddButton,
-    FieldRequirement
+    Label,
+    AppInput,
+    Selector
   ],
   templateUrl: './create-travel-experience-modal.html',
   styleUrl: './create-travel-experience-modal.scss'
@@ -53,6 +58,10 @@ export class CreateTravelExperienceModal implements OnChanges {
   maxKeywords = MAX_TRAVEL_EXPERIENCES_KEYWORDS;
 
   readonly appreciationOptions = appreciationOptions;
+  readonly appreciationSelectOptions: SelectorOption[] = appreciationOptions.map(opt => ({
+    label: opt.key,
+    value: opt.value
+  }));
 
   get isEditMode(): boolean {
     return !!this.travelExperience;

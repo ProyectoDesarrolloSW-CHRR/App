@@ -14,8 +14,9 @@
                 @if (te.travelExperience.lastModificationTime) {
                   <span class="edited-indicator">Edited · </span>
                 }
-                {{ (formatTravelExperienceDate(te.travelExperience.lastModificationTime) ??
-                    formatTravelExperienceDate(te.travelExperience.creationTime)) }}
+                {{ te.travelExperience.lastModificationTime
+                  ? formatTravelExperienceDate(te.travelExperience.lastModificationTime) 
+                  :  formatTravelExperienceDate(te.travelExperience.creationTime) }}
               </span>
             </app-user-badge>
 

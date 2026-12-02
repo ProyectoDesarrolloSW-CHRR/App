@@ -32,17 +32,16 @@
           @for (field of fields; track field.key) {
             <div 
               class="input-container" 
-              [class.autocomplete]="field.type === FieldType.Autocomplete || field.type === FieldType.Select"
+              [class.autocomplete]="field.type === FieldType.Autocomplete"
             >
-              <label [for]="field.key" class="field-label">{{ field.label }}</label>
+              <app-label [for]="field.key" requirement="none">{{ field.label }}</app-label>
 
               @switch (field.type) {
                 @case (FieldType.Text) {
-                  <input 
+                  <app-input
                     [id]="field.key"
                     [name]="field.key"
                     type="text"
-                    class="form-control"
                     [placeholder]="field.placeholder || ''"
                     [disabled]="field.disabled || false"
                     [ngModel]="values[field.key]"
@@ -51,11 +50,10 @@
                 }
 
                 @case (FieldType.Number) {
-                  <input 
+                  <app-input
                     [id]="field.key"
                     [name]="field.key"
                     type="number"
-                    class="form-control"
                     [placeholder]="field.placeholder || ''"
                     [disabled]="field.disabled || false"
                     [ngModel]="values[field.key]"
@@ -64,54 +62,22 @@
                 }
 
                 @case (FieldType.Select) {
-                  <div class="custom-select-wrapper">
-                    <button
-                      type="button"
-                      [id]="field.key"
-                      class="form-control custom-select-trigger"
-                      [disabled]="field.disabled || false"
-                      (click)="toggleSelect(field.key, $event)"
-                    >
-                      <span>{{ getSelectLabel(field) }}</span>
-                      <svg 
-                        class="chevron-icon" 
-                        [class.open]="openSelectKey === field.key"
-                        xmlns="http://www.w3.org/2000/svg" 
-                        width="16" 
-                        height="16" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="#475569" 
-                        stroke-width="2" 
-                        stroke-linecap="round" 
-                        stroke-linejoin="round"
-                      >
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                      </svg>
-                    </button>
-
-                    @if (openSelectKey === field.key && !field.disabled) {
-                      <ul class="suggestions-list" (click)="$event.stopPropagation()">
-                        @for (opt of field.options || []; track $index) {
-                          <li
-                            class="suggestion-item"
-                            [class.selected]="values[field.key] === opt.value"
-                            (click)="onChooseSelectOption(field.key, opt.value, $event)"
-                          >
-                            {{ opt.label }}
-                          </li>
-                        }
-                      </ul>
-                    }
-                  </div>
+                  <app-selector
+                    [id]="field.key"
+                    [name]="field.key"
+                    [placeholder]="field.placeholder || ''"
+                    [options]="field.options || []"
+                    [disabled]="field.disabled || false"
+                    [ngModel]="values[field.key]"
+                    (ngModelChange)="onValueChange(field.key, $event)"
+                  />
                 }
 
                 @case (FieldType.Autocomplete) {
-                  <input
+                  <app-input
                     [id]="field.key"
                     [name]="field.key"
                     type="text"
-                    class="form-control"
                     autocomplete="off"
                     [placeholder]="field.placeholder || ''"
                     [disabled]="field.disabled || false"

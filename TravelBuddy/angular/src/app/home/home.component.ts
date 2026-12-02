@@ -29,6 +29,7 @@ export class HomeComponent implements OnInit {
   currentPage: number = 1;
   itemsPerPage: number = MAX_RESULT_COUNTS;
   lastSearchParams: CitySearchFormModel | null = null;
+  lastSearchWasExecuted: boolean | null = null;
 
   floatingNotification: NotificationResponseDTO | WeeklySummaryReady | null = null;
 
@@ -47,6 +48,7 @@ export class HomeComponent implements OnInit {
       const country = params['country'] || '';
       const region = params['region'] || '';
       const minPopulation = params['minPopulation'] ? Number(params['minPopulation']) : 0;
+      const isSearch = params['search'] === 'true';
 
       const newSearchModel: CitySearchFormModel = {
         namePrefix,
@@ -55,14 +57,13 @@ export class HomeComponent implements OnInit {
         minPopulation
       };
 
-      if (this.isSameSearch(this.lastSearchParams, newSearchModel)) {
-        return;
-      }
+      if (this.isSameSearch(this.lastSearchParams, newSearchModel) && this.lastSearchWasExecuted === isSearch) return;
 
       this.lastSearchParams = newSearchModel;
+      this.lastSearchWasExecuted = isSearch;
       this.currentPage = 1;
 
-      if (namePrefix || country || region || minPopulation) {
+      if (isSearch) {
         this.performSearch();
       } else {
         this.loadPopularDestinations();
@@ -117,6 +118,7 @@ export class HomeComponent implements OnInit {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        search: true,
         city: event.namePrefix || null,
         country: event.country || null,
         region: event.region || null,
@@ -127,7 +129,8 @@ export class HomeComponent implements OnInit {
 
   onPageChange(page: number) {
     this.currentPage = page;
-    if (this.lastSearchParams && (this.lastSearchParams.namePrefix || this.lastSearchParams.country || this.lastSearchParams.region || this.lastSearchParams.minPopulation)) {
+
+    if (this.lastSearchWasExecuted) {
       this.performSearch();
     } else {
       this.loadPopularDestinations();

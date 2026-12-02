@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.tb-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  color: #344b63;
+  background: #fff;
+  border: 1px solid #dce3e9;
+  border-radius: 6px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #a0acb8;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: #b9c9d8;
+  }
+
+  &:focus {
+    border-color: #5b83a8;
+    box-shadow: 0 0 0 3px rgba(49, 93, 133, 0.12);
+  }
+
+  &:disabled {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+    border-color: #dce3e9;
+  }
+}
+

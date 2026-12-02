@@ -5,8 +5,8 @@ import { Appreciation, appreciationOptions } from 'src/app/proxy/travel-experien
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
 import { DetailedTravelExperienceList } from '../travel-experiences-list/travel-experiences-list';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
-import { formatDate } from 'src/app/shared/helpers/date-format.helper';
 import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
+import { DateUtils } from 'src/app/shared/helpers/DateUtils';
 
 @Component({
   selector: 'app-travel-experience-expansion',
@@ -39,8 +39,8 @@ export class TravelExperienceExpansion implements OnChanges {
   }
 
   get formattedDate() {
-    return formatDate(this.experience.travelExperience.lastModificationTime) 
-          ?? formatDate(this.experience.travelExperience.creationTime);
+    return DateUtils.formatDate(this.experience.travelExperience.lastModificationTime) 
+          ?? DateUtils.formatDate(this.experience.travelExperience.creationTime);
   }
 
   transformAppreciationToText(appreciation: number) {

@@ -1,0 +1,30 @@
+@if (type === 'file') {
+  <input
+    class="tb-input"
+    [attr.id]="id || null"
+    [attr.name]="name || null"
+    type="file"
+    [attr.accept]="accept || null"
+    [multiple]="multiple"
+    [required]="required"
+    [disabled]="isDisabled"
+    (focus)="onFocus($event)"
+    (blur)="onBlur($event)"
+  />
+} @else {
+  <input
+    class="tb-input"
+    [attr.id]="id || null"
+    [attr.name]="name || null"
+    [type]="type"
+    [placeholder]="placeholder"
+    [attr.autocomplete]="autocomplete || null"
+    [required]="required"
+    [disabled]="isDisabled"
+    [value]="value ?? ''"
+    (input)="onInput($event)"
+    (focus)="onFocus($event)"
+    (blur)="onBlur($event)"
+  />
+}
+

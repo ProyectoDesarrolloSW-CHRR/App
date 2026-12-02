@@ -11,11 +11,12 @@ import { AuthService } from '@abp/ng.core';
 import { ProfileService } from '../../../proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { DeleteIcon } from 'src/app/shared/icons/delete-icon/delete-icon';
+import { AppInput } from 'src/app/shared/components/input/input';
 
 @Component({
   selector: 'app-custom-delete-account',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DeleteIcon],
+  imports: [CommonModule, ReactiveFormsModule, DeleteIcon, AppInput],
   templateUrl: './custom-delete-account.component.html',
   styleUrls: ['./custom-delete-account.component.scss'],
 })

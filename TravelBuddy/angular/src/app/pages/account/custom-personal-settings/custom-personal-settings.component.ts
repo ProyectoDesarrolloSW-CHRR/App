@@ -1,51 +1,42 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService as ProfileController } from '../../../proxy/controllers/profile.service';
 import { ProfileService } from '../../../proxy/profiles/profile.service';
 import { AuthService, ConfigStateService, EnvironmentService } from '@abp/ng.core';
 import { finalize } from 'rxjs/operators';
 import { PublicProfileDTO } from 'src/app/proxy/profiles';
-import { EmailIcon } from 'src/app/shared/icons/email-icon/email-icon';
 import { BellIcon } from 'src/app/shared/icons/bell-icon/bell-icon';
-import { CalendarIcon } from 'src/app/shared/icons/calendar-icon/calendar-icon';
 import { CameraIcon } from 'src/app/shared/icons/camera-icon/camera-icon';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
 import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
+import { FieldRequirement, FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { Switch } from 'src/app/shared/components/switch/switch';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
 
 
 @Component({
   selector: 'app-custom-personal-settings',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, EmailIcon, BellIcon, CalendarIcon, CameraIcon, CloseIcon, SaveIcon],
+  imports: [CommonModule, ReactiveFormsModule, BellIcon, CameraIcon, CloseIcon, SaveIcon, FieldRequirement, Switch, Label, AppInput],
   templateUrl: './custom-personal-settings.component.html',
   styleUrls: ['./custom-personal-settings.component.scss'],
 })
 export class CustomPersonalSettingsComponent implements OnInit {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   form!: FormGroup;
-
   user: any;
-
   isSaving = false;
   isUploadingPhoto = false;
-
   currentPhotoBlob: string | null = null;
-
   previewUrl: string | null = null;
-
   selectedFile: File | null = null;
-
   photoTimestamp = Date.now();
-
   enableNotificationsValue: boolean = false;
   byMailValue: boolean = false;
+  fieldRequirementOptions = FieldRequirementOptions;
 
   getProfilePhotoUrl(): string | null {
     if (this.previewUrl) return this.previewUrl;
@@ -76,9 +67,9 @@ export class CustomPersonalSettingsComponent implements OnInit {
     const user = this.user;
 
     this.form = this.fb.group({
-      name: [user.name ?? ''],
-      surname: [user.surName ?? ''],
-      email: [user.email ?? '', [Validators.email]],
+      name: [user.name ?? '', Validators.required],
+      surname: [user.surName ?? '', Validators.required],
+      email: [user.email ?? '', [Validators.required, Validators.email]],
       notificationsEnabled: [false],
       byMail: [false],
       byScreen: [false],
@@ -106,11 +97,13 @@ export class CustomPersonalSettingsComponent implements OnInit {
   }
 
   changeNotificationsEnabled(): void {
-    this.enableNotificationsValue = !this.enableNotificationsValue;
+    this.enableNotificationsValue =
+      this.form.get('notificationsEnabled')?.value ?? false;
   }
 
   changeByMail(): void {
-    this.byMailValue = !this.byMailValue;
+    this.byMailValue =
+      this.form.get('byMail')?.value ?? false;
   }
 
   onFileSelected(event: Event): void {

@@ -7,10 +7,8 @@
 
 .tb-delete-account {
   padding: 0.5rem 0;
-  min-height: calc(100vh - 195px);
 }
 
-/* ── Danger zone card ── */
 .tb-danger-zone {
   border: 1px solid #fca5a5;
   border-radius: 0.5rem;
@@ -48,7 +46,6 @@
   justify-content: flex-start;
 }
 
-/* ── Delete button ── */
 .tb-delete-btn {
   display: inline-flex;
   align-items: center;
@@ -69,16 +66,14 @@
   }
 }
 
-/* ── Modal backdrop ── */
 .tb-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: #00000073;
   z-index: 1040;
   animation: tb-fade-in 0.15s ease;
 }
 
-/* ── Modal panel ── */
 .tb-modal {
   position: fixed;
   top: 50%;
@@ -88,7 +83,7 @@
   width: min(480px, calc(100vw - 2rem));
   background: #fff;
   border-radius: 0.6rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 40px #00000033;
   overflow: hidden;
   animation: tb-slide-in 0.2s ease;
 }
@@ -130,7 +125,6 @@
   color: #b91c1c;
 }
 
-/* ── Confirm input ── */
 .tb-confirm-input {
   &:focus {
     border-color: #dc3545;
@@ -139,7 +133,6 @@
   }
 }
 
-/* ── Modal footer ── */
 .tb-modal-footer {
   display: flex;
   justify-content: flex-end;
@@ -147,7 +140,6 @@
   margin-top: 1.25rem;
 }
 
-/* ── Cancel button ── */
 .tb-cancel-btn {
   padding: 0.45rem 1rem;
   font-size: 0.875rem;
@@ -169,7 +161,6 @@
   }
 }
 
-/* ── Confirm delete button ── */
 .tb-delete-confirm-btn {
   display: inline-flex;
   align-items: center;
@@ -196,7 +187,6 @@
   }
 }
 
-/* ── Spinner ── */
 .tb-btn-spinner {
   display: inline-block;
   width: 1rem;
@@ -207,7 +197,6 @@
   border-radius: 50%;
 }
 
-/* ── Form helpers ── */
 .tb-form-group {
   margin-bottom: 0.25rem;
 }
@@ -224,7 +213,6 @@
   line-height: 1;
 }
 
-/* ── Animations ── */
 @keyframes tb-fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }

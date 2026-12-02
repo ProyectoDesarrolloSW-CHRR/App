@@ -1,39 +1,41 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  ReactiveFormsModule,
-  AbstractControl,
-  ValidationErrors,
-  ValidatorFn,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService } from '../../../proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { SaveIcon } from 'src/app/shared/icons/save-icon/save-icon';
+import { FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
 
-export const passwordMatchValidator: ValidatorFn = (
-  control: AbstractControl
-): ValidationErrors | null => {
+export const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
   const newPassword = control.get('newPassword');
   const confirmNewPassword = control.get('confirmNewPassword');
-  return newPassword && confirmNewPassword && newPassword.value !== confirmNewPassword.value
+
+  return newPassword &&
+    confirmNewPassword &&
+    newPassword.value !== confirmNewPassword.value
     ? { passwordMismatch: true }
     : null;
 };
-
 @Component({
   selector: 'app-custom-change-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SaveIcon],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    SaveIcon,
+    Label,
+    AppInput
+  ],
   templateUrl: './custom-change-password.component.html',
   styleUrls: ['./custom-change-password.component.scss'],
 })
 export class CustomChangePasswordComponent implements OnInit {
   form!: FormGroup;
   isSaving = false;
+  fieldRequirementOptions = FieldRequirementOptions;
 
   constructor(
     private fb: FormBuilder,
@@ -57,7 +59,10 @@ export class CustomChangePasswordComponent implements OnInit {
   }
 
   onSave(): void {
-    if (this.form.invalid) return;
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
 
     const value = this.form.value;
     this.isSaving = true;

@@ -1,0 +1,43 @@
+<div class="tb-selector-wrapper">
+  <button
+    type="button"
+    class="tb-selector-trigger"
+    [attr.id]="id || null"
+    [disabled]="isDisabled"
+    [class.open]="isOpen"
+    [class.has-value]="hasSelection"
+    (click)="toggleOpen($event)"
+  >
+    <span class="tb-selector-label">{{ selectedLabel }}</span>
+    <svg
+      class="tb-selector-chevron"
+      [class.open]="isOpen"
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#475569"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+
+  @if (isOpen && !isDisabled) {
+    <ul class="tb-selector-list" (click)="$event.stopPropagation()">
+      @for (option of options; track $index) {
+        <li
+          class="tb-selector-item"
+          [class.selected]="value === option.value"
+          (click)="selectOption(option, $event)"
+        >
+          {{ option.label }}
+        </li>
+      }
+    </ul>
+  }
+</div>
+

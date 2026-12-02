@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
@@ -25,22 +26,23 @@ namespace TravelBuddy.SearchCities
         private const string Host = "wft-geo-db.p.rapidapi.com";
         private const string BaseWikiDataUrl = "https://www.wikidata.org/wiki/Special:EntityData";
         private const string BaseWikiMediaUrl = "https://commons.wikimedia.org/wiki/Special:FilePath";
-        private const string RequestImageHeaders =
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            + "AppleWebKit/537.36 (KHTML, like Gecko) "
-            + "Chrome/140.0.0.0 Safari/537.36";
         private readonly HttpClient _httpClient;
         private readonly IDestinationApiSearchMetricaService _destinationApiSearchMetricaService;
         private readonly string _apiKey;
+        private readonly IMemoryCache _memoryCache;
+        private readonly string _wikimediaUserAgent;
 
         public GeoDBCitiesSearchService(
             HttpClient httpClient,
             IDestinationApiSearchMetricaService destinationApiSearchMetricaService,
-            IConfiguration configuration)
+            IConfiguration configuration,
+            IMemoryCache memoryCache)
         {
             _httpClient = httpClient;
             _destinationApiSearchMetricaService = destinationApiSearchMetricaService;
-            _apiKey = configuration["ExternalApis:GeoDB:ApiKey"] ?? string.Empty;
+            _apiKey = configuration["ExternalApis:GeoDB:ApiKey"] ?? throw new InvalidOperationException(ErrorNames.GeoDBApiKeyMissing);
+            _memoryCache = memoryCache;
+            _wikimediaUserAgent = configuration["Wikimedia:UserAgent"] ?? throw new InvalidOperationException(ErrorNames.WikimediaUserAgentHeadersMissing);
         }
 
         public async Task<List<CountryResponseDTO>> SearchCountries(string countryNamePrefix)
@@ -309,13 +311,32 @@ namespace TravelBuddy.SearchCities
         {
             if (string.IsNullOrEmpty(wikiDataId)) return string.Empty;
 
+            var cacheKey = $"wikidata-image-{wikiDataId}";
+
+            if (_memoryCache.TryGetValue(cacheKey, out string? cachedImage))
+                return cachedImage ?? string.Empty;
+
             try
             {
                 var wikidataUrl = $"{BaseWikiDataUrl}/{wikiDataId}.json";
 
-                _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(RequestImageHeaders);
+                _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(_wikimediaUserAgent);
 
                 var response = await _httpClient.GetAsync(wikidataUrl);
+
+                if ((int)response.StatusCode == 429)
+                {
+                    var retryTime = response.Headers.RetryAfter?.Delta
+                        ?? TimeSpan.FromMinutes(5);
+
+                    if (retryTime <= TimeSpan.Zero)
+                        retryTime = TimeSpan.FromMinutes(5);
+
+                    _memoryCache.Set(cacheKey, string.Empty, retryTime);
+
+                    return string.Empty;
+                }
+
                 response.EnsureSuccessStatusCode();
 
                 var json = await response.Content.ReadAsStringAsync();
@@ -343,9 +364,23 @@ namespace TravelBuddy.SearchCities
                     var value = valueElement.GetString();
                     if (!string.IsNullOrEmpty(value))
                     {
-                        return $"{BaseWikiMediaUrl}/{Uri.EscapeDataString(value)}";
+                        var imageUrl = $"{BaseWikiMediaUrl}/{Uri.EscapeDataString(value)}";
+
+                        _memoryCache.Set(
+                            cacheKey,
+                            imageUrl,
+                            TimeSpan.FromDays(30)
+                        );
+
+                        return imageUrl;
                     }
                 }
+
+                _memoryCache.Set(
+                    cacheKey,
+                    string.Empty,
+                    TimeSpan.FromDays(7)
+                );
 
                 return string.Empty;
             }

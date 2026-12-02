@@ -2,11 +2,13 @@ import { Directive, ElementRef, Input, OnChanges, Renderer2, SimpleChanges } fro
 
 export enum FieldRequirementOptions {
   Mandatory = 'mandatory',
-  Optional = 'optional'
+  Optional = 'optional',
+  None = 'none'
 }
 
 @Directive({
-  selector: '[appFieldRequirement]'
+  selector: '[appFieldRequirement]',
+  standalone: true
 })
 export class FieldRequirement implements OnChanges {
   @Input('appFieldRequirement') fieldRequirement: FieldRequirementOptions = FieldRequirementOptions.Mandatory;
@@ -30,6 +32,11 @@ export class FieldRequirement implements OnChanges {
         this.element.nativeElement,
         this.indicator
       );
+      this.indicator = undefined;
+    }
+
+    if (this.fieldRequirement === FieldRequirementOptions.None) {
+      return;
     }
 
     this.indicator = this.renderer.createElement('span');

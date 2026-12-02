@@ -1,53 +1,36 @@
-<div class="tb-admin-panel-wrapper">
-  <div class="tb-row">
+<div class="panel-layout">
+  <aside class="panel-sidebar">
+    <app-admin-sidebar
+      title="Administration"
+      [items]="sidebarItems"
+      [selectedItem]="selectedTab"
+      (selectedItemChange)="selectedTab = $event"
+    />
+  </aside>
 
-    <div class="tb-sidebar-col tb-admin-sidebar">
-      <ul class="nav flex-column nav-pills tb-nav" id="admin-nav-tab" role="tablist">
+  <main class="panel-content">
+    @if (selectedTab === 'users') {
+      <section
+        class="panel-section"
+        id="sidebar-panel-users"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-users"
+      >
+        <h2 class="panel-section-title">User Management</h2>
+        <app-admin-user-management />
+      </section>
+    }
 
-        <li class="nav-item" (click)="changeSelectedTab(0)">
-          <a
-            class="nav-link"
-            id="tab-user-management"
-            [class.active]="selectedTab === 0"
-            role="tab"
-            href="javascript:void(0)">
-            User Management
-          </a>
-        </li>
-
-        <li class="nav-item" (click)="changeSelectedTab(1)">
-          <a
-            class="nav-link"
-            id="tab-user-management"
-            [class.active]="selectedTab === 1"
-            role="tab"
-            href="javascript:void(0)">
-            Api Metrics
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="tb-content-col tb-admin-content">
-
-      @if (selectedTab === 0) {
-        <div class="tab-content">
-          <div class="tab-pane active" role="tabpanel">
-            <h4>User Management<hr /></h4>
-            <app-admin-user-management></app-admin-user-management>
-          </div>
-        </div>
-      }
-
-      @if (selectedTab === 1) {
-        <div class="tab-content">
-          <div class="tab-pane active" role="tabpanel">
-            <h4>Api Metricas<hr /></h4>
-            <app-api-metricas></app-api-metricas>
-          </div>
-        </div>
-      }
-    </div>
-
-  </div>
+    @if (selectedTab === 'metrics') {
+      <section
+        class="panel-section"
+        id="sidebar-panel-metrics"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-metrics"
+      >
+        <h2 class="panel-section-title">API Metrics</h2>
+        <app-api-metricas />
+      </section>
+    }
+  </main>
 </div>

@@ -7,11 +7,14 @@ import { SearchButton } from 'src/app/shared/components/search-button/search-but
 import { ClearButton } from 'src/app/shared/components/clear-button/clear-button';
 import { FieldConfig, FieldType, AutocompleteSuggestion, SearchFormFieldChangeEvent, AutocompleteInputEvent, AutocompleteSelectEvent } from './search-form.types';
 import { FilterButton } from '../filter-button/filter-button';
+import { Label } from '../label/label';
+import { AppInput } from '../input/input';
+import { Selector } from '../selector/selector';
 
 @Component({
   selector: 'app-search-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, FilterIcon, CloseIcon, SearchButton, ClearButton, FilterButton],
+  imports: [CommonModule, FormsModule, FilterIcon, CloseIcon, SearchButton, ClearButton, FilterButton, Label, AppInput, Selector],
   templateUrl: './search-form.html',
   styleUrl: './search-form.scss'
 })
