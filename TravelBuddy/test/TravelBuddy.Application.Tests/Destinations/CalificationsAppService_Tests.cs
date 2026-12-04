@@ -193,8 +193,6 @@ namespace TravelBuddy.Destinations
         {
             using (var uow = _unitOfWorkManager.Begin())
             {
-                _currentUser.IsAuthenticated.Returns(false);
-
                 var destination = await CreateDestinationAsync(uow);
 
                 var createCalificationDto = new CreateUpdateCalificationDTO
@@ -204,10 +202,13 @@ namespace TravelBuddy.Destinations
                     Comment = "First calification"
                 };
 
-                var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+                using (LoginAsNotAuthenticatedUser())
                 {
-                    await _calificationService.CreateAsync(createCalificationDto);
-                });
+                    var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+                    {
+                        await _calificationService.CreateAsync(createCalificationDto);
+                    });
+                }
 
                 await uow.CompleteAsync();
             }
@@ -222,15 +223,17 @@ namespace TravelBuddy.Destinations
                 var destination = await CreateDestinationAsync(uow);
                 var userRepository = uow.ServiceProvider.GetRequiredService<IRepository<IdentityUser, Guid>>();
 
-                // Create the current user's calification first (oldest) so default sorting would not put it first on page 1
-                var userCalification = await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+                CalificationDTO userCalification;
+                using (LoginAs(currentUserId, "testuser"))
                 {
-                    DestinationId = destination.Id,
-                    Rating = 5,
-                    Comment = "Current user comment"
-                });
+                    userCalification = await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+                    {
+                        DestinationId = destination.Id,
+                        Rating = 5,
+                        Comment = "Current user comment"
+                    });
+                }
 
-                // Create 6 other users and their califications after the current user's
                 for (int i = 1; i <= 6; i++)
                 {
                     var otherUserId = Guid.NewGuid();
@@ -239,51 +242,53 @@ namespace TravelBuddy.Destinations
                         autoSave: true
                     );
 
-                    _currentUser.Id.Returns(otherUserId);
-                    await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+                    using (LoginAs(otherUserId, $"otheruser{i}"))
                     {
-                        DestinationId = destination.Id,
-                        Rating = (i % 5) + 1,
-                        Comment = $"Other user comment {i}"
-                    });
+                        await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+                        {
+                            DestinationId = destination.Id,
+                            Rating = (i % 5) + 1,
+                            Comment = $"Other user comment {i}"
+                        });
+                    }
                 }
 
                 await uow.SaveChangesAsync();
 
-                // Restore current user
-                _currentUser.Id.Returns(currentUserId);
-
-                var page1 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
+                using (LoginAs(currentUserId, "testuser"))
                 {
-                    DestinationId = destination.Id,
-                    PagingAndSorting = new PagedAndSortedResultRequestDto
+                    var page1 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
                     {
-                        SkipCount = 0,
-                        MaxResultCount = 5
-                    }
-                });
+                        DestinationId = destination.Id,
+                        PagingAndSorting = new PagedAndSortedResultRequestDto
+                        {
+                            SkipCount = 0,
+                            MaxResultCount = 5
+                        }
+                    });
 
-                page1.TotalCount.ShouldBe(7);
-                page1.Items.Count.ShouldBe(5);
-                page1.Items[0].Id.ShouldBe(userCalification.Id);
-                page1.Items[0].UserId.ShouldBe(currentUserId);
+                    page1.TotalCount.ShouldBe(7);
+                    page1.Items.Count.ShouldBe(5);
+                    page1.Items[0].Id.ShouldBe(userCalification.Id);
+                    page1.Items[0].UserId.ShouldBe(currentUserId);
 
-                var page2 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
-                {
-                    DestinationId = destination.Id,
-                    PagingAndSorting = new PagedAndSortedResultRequestDto
+                    var page2 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
                     {
-                        SkipCount = 5,
-                        MaxResultCount = 5
-                    }
-                });
+                        DestinationId = destination.Id,
+                        PagingAndSorting = new PagedAndSortedResultRequestDto
+                        {
+                            SkipCount = 5,
+                            MaxResultCount = 5
+                        }
+                    });
 
-                page2.TotalCount.ShouldBe(7);
-                page2.Items.Count.ShouldBe(2);
-                page2.Items.ShouldNotContain(c => c.Id == userCalification.Id);
+                    page2.TotalCount.ShouldBe(7);
+                    page2.Items.Count.ShouldBe(2);
+                    page2.Items.ShouldNotContain(c => c.Id == userCalification.Id);
 
-                var allReturnedIds = page1.Items.Concat(page2.Items).Select(c => c.Id).ToList();
-                allReturnedIds.Distinct().Count().ShouldBe(7);
+                    var allReturnedIds = page1.Items.Concat(page2.Items).Select(c => c.Id).ToList();
+                    allReturnedIds.Distinct().Count().ShouldBe(7);
+                }
 
                 await uow.CompleteAsync();
             }
@@ -306,46 +311,49 @@ namespace TravelBuddy.Destinations
                         autoSave: true
                     );
 
-                    _currentUser.Id.Returns(otherUserId);
-                    await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+                    using (LoginAs(otherUserId, $"otheruser{i}"))
                     {
-                        DestinationId = destination.Id,
-                        Rating = (i % 5) + 1,
-                        Comment = $"Other user comment {i}"
-                    });
+                        await _calificationService.CreateAsync(new CreateUpdateCalificationDTO
+                        {
+                            DestinationId = destination.Id,
+                            Rating = (i % 5) + 1,
+                            Comment = $"Other user comment {i}"
+                        });
+                    }
                 }
 
                 await uow.SaveChangesAsync();
 
-                _currentUser.Id.Returns(currentUserId);
-
-                var page1 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
+                using (LoginAs(currentUserId, "testuser"))
                 {
-                    DestinationId = destination.Id,
-                    PagingAndSorting = new PagedAndSortedResultRequestDto
+                    var page1 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
                     {
-                        SkipCount = 0,
-                        MaxResultCount = 5
-                    }
-                });
+                        DestinationId = destination.Id,
+                        PagingAndSorting = new PagedAndSortedResultRequestDto
+                        {
+                            SkipCount = 0,
+                            MaxResultCount = 5
+                        }
+                    });
 
-                var page2 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
-                {
-                    DestinationId = destination.Id,
-                    PagingAndSorting = new PagedAndSortedResultRequestDto
+                    var page2 = await _calificationService.GetCalificationsByDestinationIdAsync(new CalificationsRequestDTO
                     {
-                        SkipCount = 5,
-                        MaxResultCount = 5
-                    }
-                });
+                        DestinationId = destination.Id,
+                        PagingAndSorting = new PagedAndSortedResultRequestDto
+                        {
+                            SkipCount = 5,
+                            MaxResultCount = 5
+                        }
+                    });
 
-                page1.TotalCount.ShouldBe(6);
-                page1.Items.Count.ShouldBe(5);
-                page2.TotalCount.ShouldBe(6);
-                page2.Items.Count.ShouldBe(1);
+                    page1.TotalCount.ShouldBe(6);
+                    page1.Items.Count.ShouldBe(5);
+                    page2.TotalCount.ShouldBe(6);
+                    page2.Items.Count.ShouldBe(1);
 
-                var allReturnedIds = page1.Items.Concat(page2.Items).Select(c => c.Id).ToList();
-                allReturnedIds.Distinct().Count().ShouldBe(6);
+                    var allReturnedIds = page1.Items.Concat(page2.Items).Select(c => c.Id).ToList();
+                    allReturnedIds.Distinct().Count().ShouldBe(6);
+                }
 
                 await uow.CompleteAsync();
             }

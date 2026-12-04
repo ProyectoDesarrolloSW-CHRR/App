@@ -114,6 +114,8 @@ public class ProfileAppService : ApplicationService, IProfileAppService
     }
     public async Task ChangePasswordAsync(ChangePasswordDTO input)
     {
+        ArgumentNullException.ThrowIfNull(input);
+
         var user = await _userManager.GetByIdAsync(_currentUser.GetId());
 
         await EnsurePasswordIsCorrect(user, input.CurrentPassword);

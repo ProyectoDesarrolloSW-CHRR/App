@@ -1,5 +1,6 @@
 using Volo.Abp.Modularity;
 using TravelBuddy.Destinations;
+using TravelBuddy.FavoriteDestinations;
 using Volo.Abp;
 using Shouldly;
 using Xunit;
@@ -14,6 +15,7 @@ using Volo.Abp.Domain.Services;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Identity;
 using TravelBuddy.Destinations;
+using TravelBuddy.FavoriteDestinations;
 using NSubstitute;
 
 namespace TravelBuddy.Notifications;
@@ -92,18 +94,18 @@ public abstract class NotificationsAppService_Tests<TStartupModule> : TravelBudd
 
     [Fact]
     public async Task Should_Not_Create_A_Notification_If_Not_Authenticated(){
+        var destination = await _destinationAppService.CreateAsync(
+            new CreateUpdateDestinationDTO
+            {
+                Name = "Gilbert",
+                Country = "Argentina",
+                Population = 963,
+                Image = "https://example.com/gilbert.jpg",
+                Latitude = 32.53m,
+                Longitude = 58.93m
+            });
+
         using (LoginAsNotAuthenticatedUser()){
-            var destination = await _destinationAppService.CreateAsync(
-                new CreateUpdateDestinationDTO
-                {
-                    Name = "Gilbert",
-                    Country = "Argentina",
-                    Population = 963,
-                    Image = "https://example.com/gilbert.jpg",
-                    Latitude = 32.53m,
-                    Longitude = 58.93m
-                });
-            
             var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
             {
                 await _notificationService.CreateAsync(
@@ -206,10 +208,10 @@ public abstract class NotificationsAppService_Tests<TStartupModule> : TravelBudd
 
         using (LoginAsCommonUser()){
 
-            var result = await _notificationService.GetNotificationsForUserAsync(CommonUserId);
+            var result = await _notificationService.GetNotificationsForUserAsync(new PagedAndSortedResultRequestDto());
 
             result.ShouldNotBeNull();
-            result.Count.ShouldBe(1);
+            result.Items.Count.ShouldBe(1);
         }
     }
         

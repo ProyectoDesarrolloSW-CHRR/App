@@ -127,7 +127,7 @@ namespace TravelBuddy.Destinations
                         })
                     );
 
-                    ex.Code.ShouldBe("TravelBuddy:DuplicateFavDestination");
+                    ex.Code.ShouldBe("TravelBuddy:DuplicateFavorite");
                 }
             });
         }
@@ -181,7 +181,7 @@ namespace TravelBuddy.Destinations
 
                     var result = await _service.GetAsync(fav.Id);
 
-                    result.Destination.Id.ShouldBe(_destinationId);
+                    result.DestinationId.ShouldBe(_destinationId);
                 }
             });
         }

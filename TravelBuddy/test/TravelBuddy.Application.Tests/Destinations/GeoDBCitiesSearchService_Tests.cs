@@ -1,4 +1,7 @@
-﻿using Shouldly;
+﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Configuration;
+using NSubstitute;
+using Shouldly;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,6 +9,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using TravelBuddy.Metricas.Cities;
 using TravelBuddy.SearchCities;
 using Xunit;
 
@@ -22,11 +26,17 @@ namespace TravelBuddy.Destinations
             }
         }
 
-        private GeoDBCitiesSearchService CreateService()
+        private GeoDBCitiesSearchService CreateService(HttpClient? httpClient = null)
         {
-            System.Threading.Thread.Sleep(1000);
-            var httpClient = new HttpClient();
-            return new GeoDBCitiesSearchService(httpClient);
+            if (httpClient == null)
+            {
+                System.Threading.Thread.Sleep(1000);
+                httpClient = new HttpClient();
+            }
+            var metricService = Substitute.For<IDestinationApiSearchMetricaService>();
+            var configuration = new ConfigurationBuilder().Build();
+            var memoryCache = new MemoryCache(new MemoryCacheOptions());
+            return new GeoDBCitiesSearchService(httpClient, metricService, configuration, memoryCache);
         }
 
         [Fact]
@@ -35,7 +45,7 @@ namespace TravelBuddy.Destinations
         {
             var service = CreateService();
             var request = "Unite";
-            var result = await service.searchCountries(request);
+            var result = await service.SearchCountries(request);
 
             Assert.NotNull(result);
             Assert.NotEmpty(result);
@@ -47,7 +57,7 @@ namespace TravelBuddy.Destinations
         {
             var service = CreateService();
             var request = "";
-            var result = await service.searchCountries(request);
+            var result = await service.SearchCountries(request);
 
             Assert.NotNull(result);
             Assert.Empty(result);
@@ -60,7 +70,7 @@ namespace TravelBuddy.Destinations
             var service = CreateService();
             var country = "US";
             var region = "Calif";
-            var result = await service.searchRegions(country, region);
+            var result = await service.SearchRegions(country, region);
 
             Assert.NotNull(result);
             Assert.NotEmpty(result);
@@ -73,7 +83,7 @@ namespace TravelBuddy.Destinations
             var service = CreateService();
             var country = "US";
             var region = "";
-            var result = await service.searchRegions(country, region);
+            var result = await service.SearchRegions(country, region);
 
             Assert.NotNull(result);
             Assert.NotEmpty(result);
@@ -86,7 +96,7 @@ namespace TravelBuddy.Destinations
             var service = CreateService();
             var country = "";
             var region = "";
-            var result = await service.searchRegions(country, region);
+            var result = await service.SearchRegions(country, region);
             
             Assert.NotNull(result);
             Assert.Empty(result);
@@ -114,7 +124,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.NotEmpty(result);
+            Assert.NotEmpty(result.Items);
         }
 
         [Fact]
@@ -127,7 +137,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.NotEmpty(result);
+            Assert.NotEmpty(result.Items);
         }
 
         [Fact]
@@ -140,7 +150,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.NotEmpty(result);
+            Assert.NotEmpty(result.Items);
         }
 
         [Fact]
@@ -153,7 +163,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.NotEmpty(result);
+            Assert.NotEmpty(result.Items);
         }
 
         [Fact]
@@ -166,7 +176,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.Empty(result);
+            Assert.Empty(result.Items);
         }
 
         [Fact]
@@ -178,7 +188,7 @@ namespace TravelBuddy.Destinations
             var result = await service.SearchCities(request);
 
             Assert.NotNull(result);
-            Assert.Empty(result);
+            Assert.Empty(result.Items);
         }
 
         [Fact]
@@ -186,13 +196,13 @@ namespace TravelBuddy.Destinations
         public async Task Should_Return_An_Empty_List_Cause_Of_Http_Client_Exception()
         {
             var httpClient = new HttpClient(new FailingHandler());
-            var service = new GeoDBCitiesSearchService(httpClient);
+            var service = CreateService(httpClient);
 
             var request = new SearchRequestDTO { PartialCityName = "Santiag" };
             var result = await service.SearchCities(request);
             
             Assert.NotNull(result);
-            Assert.Empty(result);
+            Assert.Empty(result.Items);
         }
     }
 }

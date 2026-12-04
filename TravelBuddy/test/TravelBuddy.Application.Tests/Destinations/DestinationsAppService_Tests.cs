@@ -89,24 +89,27 @@ namespace TravelBuddy.Destinations
                 }
             };
 
-            _citySearchService.SearchCities(request).Returns(response);
+            var pagedResponse = new Volo.Abp.Application.Dtos.PagedResultDto<DestinationDTO>(response.Count, response);
+
+            _citySearchService.SearchCities(request).Returns(pagedResponse);
 
             var service = new DestinationAppService(
-                _repository, 
+                _repository,
                 _citySearchService,
-                _calificationService, 
-                _profileAppService, 
+                _calificationService,
+                _profileAppService,
                 _calificationRepository,
-                _favDestinationService,
-                _eventSearchService,
-                _notificationService
-            );
+                _favDestinationService
+            )
+            {
+                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+            };
 
-            var result = await service.searchCitiesAsync(request);
+            var result = await service.SearchCitiesAsync(request);
 
-            Assert.Equal(response, result);
+            Assert.Equal(pagedResponse, result);
 
-            _citySearchService.Received(1).SearchCities(request);
+            await _citySearchService.Received(1).SearchCities(request);
         }
 
         [Fact]
@@ -117,7 +120,7 @@ namespace TravelBuddy.Destinations
                 PartialCityName = "asldkfjalskdfj"
             };
 
-            var response = new List<DestinationDTO>();
+            var response = new Volo.Abp.Application.Dtos.PagedResultDto<DestinationDTO>(0, new List<DestinationDTO>());
 
             _citySearchService.SearchCities(request).Returns(response);
 
@@ -127,16 +130,17 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService,
-                _eventSearchService,
-                _notificationService
-            );
+                _favDestinationService
+            )
+            {
+                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+            };
 
-            var result = await service.searchCitiesAsync(request);
+            var result = await service.SearchCitiesAsync(request);
 
-            Assert.Empty(result);
+            Assert.Empty(result.Items);
 
-            _citySearchService.Received(1).SearchCities(request);
+            await _citySearchService.Received(1).SearchCities(request);
         }
 
         [Fact]
@@ -157,14 +161,15 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService,
-                _eventSearchService,
-                _notificationService
-            );
+                _favDestinationService
+            )
+            {
+                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+            };
 
-            await Assert.ThrowsAsync<Exception>(async () => await service.searchCitiesAsync(request));
+            await Assert.ThrowsAsync<Exception>(async () => await service.SearchCitiesAsync(request));
 
-            _citySearchService.Received(1).SearchCities(request);
+            await _citySearchService.Received(1).SearchCities(request);
         }
 
         [Fact]
@@ -175,7 +180,7 @@ namespace TravelBuddy.Destinations
                 PartialCityName = ""
             };
 
-            var response = new List<DestinationDTO>();
+            var response = new Volo.Abp.Application.Dtos.PagedResultDto<DestinationDTO>(0, new List<DestinationDTO>());
 
             _citySearchService.SearchCities(request).Returns(response);
 
@@ -185,16 +190,17 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService,
-                _eventSearchService,
-                _notificationService
-            );
+                _favDestinationService
+            )
+            {
+                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+            };
 
-            var result = await service.searchCitiesAsync(request);
+            var result = await service.SearchCitiesAsync(request);
 
-            Assert.Empty(result);
+            Assert.Empty(result.Items);
 
-            _citySearchService.Received(1).SearchCities(request);
+            await _citySearchService.Received(1).SearchCities(request);
         }
 
         [Fact]
@@ -233,20 +239,21 @@ namespace TravelBuddy.Destinations
                 _calificationService,
                 _profileAppService,
                 _calificationRepository,
-                _favDestinationService,
-                _eventSearchService,
-                _notificationService
-            );
+                _favDestinationService
+            )
+            {
+                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+            };
 
-            var result = await service.GetPopularDestinationsAsync(5);
+            var result = await service.GetPopularDestinationsAsync(new Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto { MaxResultCount = 5 });
 
             result.ShouldNotBeNull();
-            result.Count.ShouldBe(1);
+            result.Items.Count.ShouldBe(1);
 
-            var dto = result[0];
+            var dto = result.Items[0];
             dto.Id.ShouldBe(destination.Id);
             dto.Name.ShouldBe(destination.Name);
-            dto.countCalifications.ShouldBe(1);
+            dto.CountCalifications.ShouldBe(1);
             dto.AvgCalification.ShouldBe(5);
         }
         

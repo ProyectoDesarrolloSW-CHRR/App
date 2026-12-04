@@ -70,9 +70,9 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
             {
                 DestinationId = destination.Id,
                 Comment = "Test Comment",
-                Images = new List<string>
+                Images = new List<ImageUploadInput>
                 {
-                    "https://example.com/image.jpg"
+                    new ImageUploadInput { Content = new byte[] { 1, 2, 3 }, FileName = "image.jpg", ContentType = "image/jpeg" }
                 },
                 KeyWords = new List<string>
                 {
@@ -82,7 +82,7 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
 
         result.ShouldNotBeNull();
         result.Comment.ShouldBe("Test Comment");
-        result.Images[0].ImageUrl.ShouldBe("https://example.com/image.jpg");
+        result.Images[0].ImageUrl.ShouldStartWith($"/api/travel-experience/{result.Id}/images/");
         result.DestinationId.ShouldBe(destination.Id);
 
         result.KeyWords[0].word.ShouldBe("Test");
@@ -108,12 +108,12 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
                 {
                     DestinationId = destination.Id,
                     Comment = "",
-                    Images = new List<string>(),
+                    Images = new List<ImageUploadInput>(),
                     KeyWords = new List<string>()
                 });
         });
 
-        exception.Code.ShouldBe("TravelBuddy:MissedInformation");
+        exception.Code.ShouldBe("TravelBuddy:TravelExperienceMissedInformation");
     }
 
     [Fact]
@@ -146,9 +146,9 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
             {
                 DestinationId = destination1.Id,
                 Comment = "Test Comment",
-                Images = new List<string>
+                Images = new List<ImageUploadInput>
                 {
-                    "https://example.com/image.jpg"
+                    new ImageUploadInput { Content = new byte[] { 1, 2, 3 }, FileName = "image.jpg", ContentType = "image/jpeg" }
                 },
                 KeyWords = new List<string>
                 {
@@ -161,9 +161,9 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
             {
                 DestinationId = destination2.Id,
                 Comment = "Test Comment",
-                Images = new List<string>
+                Images = new List<ImageUploadInput>
                 {
-                    "https://example.com/image.jpg"
+                    new ImageUploadInput { Content = new byte[] { 1, 2, 3 }, FileName = "image.jpg", ContentType = "image/jpeg" }
                 },
                 KeyWords = new List<string>
                 {
@@ -195,9 +195,9 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
             {
                 DestinationId = destination.Id,
                 Comment = "Test Comment",
-                Images = new List<string>
+                Images = new List<ImageUploadInput>
                 {
-                    "https://example.com/image.jpg"
+                    new ImageUploadInput { Content = new byte[] { 1, 2, 3 }, FileName = "image.jpg", ContentType = "image/jpeg" }
                 },
                 KeyWords = new List<string>
                 {
@@ -230,9 +230,9 @@ public abstract class TravelExperiencesAppService_Tests<TStartupModule>
             {
                 DestinationId = destination.Id,
                 Comment = "Test Comment",
-                Images = new List<string>
+                Images = new List<ImageUploadInput>
                 {
-                    "https://example.com/image.jpg"
+                    new ImageUploadInput { Content = new byte[] { 1, 2, 3 }, FileName = "image.jpg", ContentType = "image/jpeg" }
                 }
             });
 
