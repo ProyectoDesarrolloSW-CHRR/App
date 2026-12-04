@@ -9,21 +9,12 @@
     (click)="toggleOpen($event)"
   >
     <span class="tb-selector-label">{{ selectedLabel }}</span>
-    <svg
-      class="tb-selector-chevron"
-      [class.open]="isOpen"
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#475569"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
+    <app-open-chevron-icon
+      [size]="16"
+      [color]="'#475569'"
+      [strokeWidth]="2"
+      [isOpen]="isOpen">
+    </app-open-chevron-icon>
   </button>
 
   @if (isOpen && !isDisabled) {

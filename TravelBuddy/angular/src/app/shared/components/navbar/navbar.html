@@ -1,168 +1,210 @@
+
 <nav class="navbar">
     <div class="navbar-left">
         <button
+            type="button"
             class="menu-btn"
-            (click)="toggleMenu()">
+            (click)="toggleMenu()"
+            aria-label="Toggle navigation menu"
+            [attr.aria-expanded]="mobileMenuOpen">
+
             <app-nav-menu-icon
-                [size]="30"
-                [color]="'#fff'">
+                [size]="23"
+                [color]="'#344b63'">
             </app-nav-menu-icon>
         </button>
+
         <ul class="nav-links">
             <li>
                 <a href="/">
                     <app-home-icon
                         class="nav-icon"
-                        [size]="16"
-                        [fill]="'#fff'">
+                        [size]="17"
+                        [fill]="'currentColor'">
                     </app-home-icon>
-                    Home
+                    <span>Home</span>
                 </a>
             </li>
+
             <li>
                 <a href="/profiles">
                     <app-search-icon
                         class="nav-icon"
-                        [size]="16"
-                        [stroke]="'#fff'"
+                        [size]="17"
+                        [stroke]="'currentColor'"
                         [strokeWidth]="2">
                     </app-search-icon>
-                    Profiles
+                    <span>Profiles</span>
                 </a>
             </li>
+
             <li>
                 <a href="/travel-experiences">
                     <app-search-icon
                         class="nav-icon"
-                        [size]="16"
-                        [stroke]="'#fff'"
+                        [size]="17"
+                        [stroke]="'currentColor'"
                         [strokeWidth]="2">
                     </app-search-icon>
-                    Travel Experiences
+                    <span>Travel Experiences</span>
                 </a>
             </li>
+
             <li>
                 <a href="/destinations/favourite-list">
                     <app-add-to-fav-list-icon
                         class="nav-icon"
-                        [size]="16"
-                        [color]="'#fff'"
+                        [size]="17"
+                        [color]="'currentColor'"
                         [strokeWidth]="2"
-                        [fill]="'#fff'">
+                        [fill]="'currentColor'">
                     </app-add-to-fav-list-icon>
-                    Favourite List
+                    <span>Favourite List</span>
                 </a>
             </li>
+
             @if (isAdmin) {
-                <li class="nav-link-admin">
+                <li>
                     <a href="/admin">
                         <app-settings-icon
                             class="nav-icon"
-                            [size]="16"
-                            [color]="'#ffd97d'"
-                        ></app-settings-icon>
-                        Admin Panel
+                            [size]="17"
+                            [color]="'currentColor'">
+                        </app-settings-icon>
+                        <span>Admin Panel</span>
                     </a>
                 </li>
             }
         </ul>
     </div>
+
     <div class="navbar-right">
-        <div>
+        <div class="account-container">
             <button
+                type="button"
                 class="nav-division-link"
-                (click)="toggleAccountDropdown()">
-                <img [src]="profileImage" [alt]="username"/>
-                <span>{{username}}</span>
+                (click)="toggleAccountDropdown()"
+                aria-label="Open account menu"
+                [attr.aria-expanded]="accountDropdown">
+                @if (profileImageLoaded && profileImage) {
+                    <img
+                        class="profile-avatar"
+                        [src]="profileImage"
+                        [alt]="username"
+                    />
+                } @else {
+                    <span class="profile-avatar-placeholder" aria-hidden="true">
+                        <span></span>
+                    </span>
+                }
+                <span class="username">{{ username }}</span>
+                <app-open-chevron-icon
+                    [size]="16"
+                    [color]="'#718397'"
+                    [strokeWidth]="1.8"
+                    [isOpen]="accountDropdown">
+                </app-open-chevron-icon>
             </button>
             <div
                 class="dropdown account-dropdown"
                 [class.show]="accountDropdown">
                 <ul>
                     <li>
-                        <a href="profiles/{{username}}">
+                        <a href="/profiles/{{username}}">
                             <app-profile-icon
                                 [size]="18"
-                                [color]="'#444'"
-                                [strokeWidth]="2"
-                            ></app-profile-icon>
-                                <span>Profile</span>
+                                [color]="'currentColor'"
+                                [strokeWidth]="2">
+                            </app-profile-icon>
+                            <span>Profile</span>
                         </a>
                     </li>
                     <li>
                         <a href="/account/manage">
                             <app-settings-icon
                                 [size]="18"
-                                [color]="'#444'"
-                            ></app-settings-icon>
-                                <span>Account</span>
+                                [color]="'currentColor'">
+                            </app-settings-icon>
+                            <span>Account</span>
                         </a>
                     </li>
-                    <li>
+                    <li class="logout-item">
                         <button
-                        (click)="logout()">
+                            type="button"
+                            (click)="logout()">
                             <app-logout-icon
                                 [size]="18"
-                                [stroke]="'#f00'"
-                                [strokeWidth]="2"
-                            ></app-logout-icon>
-                                <span>Log out</span>
+                                [stroke]="'currentColor'"
+                                [strokeWidth]="2">
+                            </app-logout-icon>
+                            <span>Log out</span>
                         </button>
                     </li>
                 </ul>
             </div>
         </div>
-        <button
-            (click)="toggleNotificationsDropdown()"
-            class="notifications-button">
-            @if (hasNotificationsUnread) {
-                <app-notification-unread-icon
-                        [size]="18"
-                        [color]="'#fa461e'"
-                    ></app-notification-unread-icon>
-            } @else {
-                <app-bell-icon
-                    [size]="18"
-                    [color]="'#fff'"
-                ></app-bell-icon>
-            }
-        </button>
-        <div
-            class="dropdown notifications-dropdown"
-            [class.show]="notificationsDropdown">
-            @if (isLoadingNotifications) {
-                <app-loader></app-loader>
-            }
-            @if (!notificationsEnabled) {
-                <p class="not-enabled-notifications-msg">You have not notifications enabled, 
-                </p>
-                <p class="enable-not-message">
-                    <a href="/account/manage?tab=personal#notifications-section">
-                        <span>click here to enable</span>
+        <div class="notifications-container">
+            <button
+                type="button"
+                class="notifications-button"
+                (click)="toggleNotificationsDropdown()"
+                aria-label="Open notifications"
+                [attr.aria-expanded]="notificationsDropdown">
+                @if (hasNotificationsUnread) {
+                    <span class="notification-indicator"></span>
+                } 
+                    <app-bell-icon
+                        [size]="20"
+                        [color]="'#465d73'">
+                    </app-bell-icon>
+                
+            </button>
+            <div
+                class="dropdown notifications-dropdown"
+                [class.show]="notificationsDropdown">
+                <div class="notifications-header">
+                    <span>Notifications</span>
+                </div>
+                @if (isLoadingNotifications) {
+                    <div class="notifications-loading">
+                        <app-loader></app-loader>
+                    </div>
+                }
+                @if (!isLoadingNotifications && !notificationsEnabled) {
+                    <div class="notifications-empty">
+                        <p>You don't have notifications enabled.</p>
+                        <a href="/account/manage?tab=personal#notifications-section">
+                            Enable notifications
+                        </a>
+                    </div>
+                }
+                @if (!isLoadingNotifications && notificationsEnabled && notificationsList.length === 0) {
+                    <div class="notifications-empty">
+                        <p>You don't have any notifications.</p>
+                    </div>
+                }
+                @if (notificationsList.length > 0) {
+                    <ul class="notifications-list">
+                        @for (not of notificationsList; track $index) {
+                            <li
+                                class="notification"
+                                [class.unread]="!not.isRead">
+                                <article>
+                                    <header class="notification-title">
+                                        {{ not.title }}
+                                    </header>
+                                    <aside class="notification-message">
+                                        {{ not.message }}
+                                    </aside>
+                                </article>
+                            </li>
+                        }
+                    </ul>
+                    <a class="see-all-notifications" href="/notifications">
+                        See all notifications
                     </a>
-                </p>
-            }
-            @if (!isLoadingNotifications && notificationsList.length === 0 && notificationsEnabled) {
-                <p class="no-notifications-msg">You have not any notifications</p>
-            }
-            @if (notificationsList.length > 0) {
-                <ul class="notifications-list">
-                    @for (not of notificationsList; track $index) {
-                        <li class="notification"
-                            [class.unread]="!not.isRead"
-                        >
-                            <article>
-                                <header class="notification-title">{{ not.title }}</header>
-                                <aside class="notification-message">{{ not.message }}</aside>
-                            </article>
-                            <hr />
-                        </li>
-                    }
-                </ul>
-                <a class="see-all-notifications" href="/notifications">
-                    See all notifications
-                </a>
-            }
+                }
+            </div>
         </div>
     </div>
     <div
@@ -173,55 +215,55 @@
                 <a href="/">
                     <app-home-icon
                         class="nav-icon"
-                        [size]="16"
-                        [fill]="'#fff'">
+                        [size]="18"
+                        [fill]="'currentColor'">
                     </app-home-icon>
-                    Home
+                    <span>Home</span>
                 </a>
             </li>
             <li>
                 <a href="/profiles">
                     <app-search-icon
                         class="nav-icon"
-                        [size]="16"
-                        [stroke]="'#fff'"
+                        [size]="18"
+                        [stroke]="'currentColor'"
                         [strokeWidth]="2">
                     </app-search-icon>
-                    Profiles
+                    <span>Profiles</span>
                 </a>
             </li>
             <li>
                 <a href="/travel-experiences">
                     <app-search-icon
                         class="nav-icon"
-                        [size]="16"
-                        [stroke]="'#fff'"
+                        [size]="18"
+                        [stroke]="'currentColor'"
                         [strokeWidth]="2">
                     </app-search-icon>
-                    Travel Experiences
+                    <span>Travel Experiences</span>
                 </a>
             </li>
             <li>
                 <a href="/destinations/favourite-list">
                     <app-add-to-fav-list-icon
                         class="nav-icon"
-                        [size]="16"
-                        [color]="'#fff'"
+                        [size]="18"
+                        [color]="'currentColor'"
                         [strokeWidth]="2"
-                        [fill]="'#fff'">
+                        [fill]="'currentColor'">
                     </app-add-to-fav-list-icon>
-                    Favourite List
+                    <span>Favourite List</span>
                 </a>
             </li>
             @if (isAdmin) {
-                <li class="nav-link-admin">
+                <li>
                     <a href="/admin">
                         <app-settings-icon
                             class="nav-icon"
-                            [size]="16"
-                            [color]="'#ffd97d'"
-                        ></app-settings-icon>
-                        Admin Panel
+                            [size]="18"
+                            [color]="'currentColor'">
+                        </app-settings-icon>
+                        <span>Admin Panel</span>
                     </a>
                 </li>
             }

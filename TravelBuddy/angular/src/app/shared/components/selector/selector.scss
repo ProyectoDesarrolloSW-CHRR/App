@@ -59,16 +59,6 @@
   white-space: nowrap;
 }
 
-.tb-selector-chevron {
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-  margin-left: 8px;
-
-  &.open {
-    transform: rotate(180deg);
-  }
-}
-
 .tb-selector-list {
   position: absolute;
   top: calc(100% + 6px);

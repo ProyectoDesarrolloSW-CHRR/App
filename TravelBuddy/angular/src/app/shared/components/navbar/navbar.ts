@@ -1,126 +1,200 @@
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { NavMenuIcon } from '../../icons/nav-menu-icon/nav-menu-icon';
 import { AddToFavListIcon } from '../../icons/add-to-fav-list-icon/add-to-fav-list-icon';
 import { SearchIcon } from '../../icons/search-icon/search-icon';
 import { HomeIcon } from '../../icons/home-icon/home-icon';
-import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from '@abp/ng.core';
-import { ProfileService } from '../../../proxy/profiles';
-import { environment } from 'src/environments/environment';
 import { ProfileIcon } from '../../icons/profile-icon/profile-icon';
 import { SettingsIcon } from '../../icons/settings-icon/settings-icon';
 import { LogoutIcon } from '../../icons/logout-icon/logout-icon';
 import { BellIcon } from '../../icons/bell-icon/bell-icon';
-import { NotificationUnreadIcon } from '../../icons/notification-unread-icon/notification-unread-icon';
+import { ProfileService } from '../../../proxy/profiles';
 import { NotificationResponseDTO, NotificationService } from '../../../proxy/notifications';
+import { environment } from 'src/environments/environment';
 import { MAX_RESULT_COUNTS } from '../../../constants';
 import { Loader } from '../loader/loader';
+import { OpenChevronIcon } from '../../icons/open-chevron-icon/open-chevron-icon';
 
 @Component({
-  selector: 'app-navbar',
-  imports: [CommonModule, RouterModule, NavMenuIcon, HomeIcon, SearchIcon, AddToFavListIcon, ProfileIcon, SettingsIcon, LogoutIcon, BellIcon, NotificationUnreadIcon, Loader],
-  templateUrl: './navbar.html',
-  styleUrl: './navbar.scss'
+    selector: 'app-navbar',
+    imports: [
+        CommonModule,
+        RouterModule,
+        NavMenuIcon,
+        HomeIcon,
+        SearchIcon,
+        AddToFavListIcon,
+        ProfileIcon,
+        SettingsIcon,
+        LogoutIcon,
+        BellIcon,
+        OpenChevronIcon,
+        Loader
+    ],
+    templateUrl: './navbar.html',
+    styleUrl: './navbar.scss'
 })
 export class Navbar implements OnInit {
-  mobileMenuOpen: boolean = false;
-  accountDropdown: boolean = false;
-  notificationsDropdown: boolean = false;
-  user: any;
-  profileImage: string = ''
-  username: string = ''
-  isAdmin: boolean = false;
-  notificationsEnabled: boolean = false;
-  hasNotificationsUnread: boolean = false;
-  notificationsList: NotificationResponseDTO[] = [];
-  isLoadingNotifications: boolean = false;
-  areNotificationsFetched: boolean = false;
+    mobileMenuOpen: boolean = false;
+    accountDropdown: boolean = false;
+    notificationsDropdown: boolean = false;
+    user: any;
+    username: string = '';
+    profileImage: string = '';
+    profileImageLoaded: boolean = false;
+    isAdmin: boolean = false;
+    notificationsEnabled: boolean = false;
+    hasNotificationsUnread: boolean = false;
+    notificationsList: NotificationResponseDTO[] = [];
+    isLoadingNotifications: boolean = false;
+    areNotificationsFetched: boolean = false;
 
-  constructor(
-    private profileService: ProfileService,
-    private config: ConfigStateService,
-    private authService: AuthService,
-    private notificationService: NotificationService
-  ) {}
+    private readonly defaultProfileImage = 'assets/images/default-avatar.png';
 
-  ngOnInit(): void {
-      const user = this.config.getOne("currentUser");
-      if (user) {
-        this.username = user?.userName ?? ''
+    constructor(
+        private profileService: ProfileService,
+        private config: ConfigStateService,
+        private authService: AuthService,
+        private notificationService: NotificationService
+    ) {}
+
+    ngOnInit(): void {
+        const currentUser = this.config.getOne('currentUser');
+
+        if (!currentUser) {
+            return;
+        }
+
+        this.username = currentUser?.userName ?? '';
+
+        const roles: string[] = currentUser?.roles ?? [];
+        this.isAdmin = roles.includes('admin');
+
+        this.loadUserProfile();
+    }
+
+    loadUserProfile(): void {
         this.profileService.getProfileByUserName(this.username).subscribe({
             next: user => {
-              this.user = user;
-              this.profileImage = user.profilePhoto
-                ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
-                : 'assets/images/default-avatar.png';     
-                
-              this.profileService.getProfile(this.user.id ?? '').subscribe(res => {
-                if (res.notificationsEnabled) {
-                  this.notificationsEnabled = res.notificationsEnabled;
-                  this.hasUnreadNotifications();
-                }
-              })
+                this.user = user;
+
+                const imageUrl = user.profilePhoto
+                    ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
+                    : this.defaultProfileImage;
+
+                this.loadProfileImage(imageUrl);
+
+                this.loadNotificationSettings(user?.id ?? '');
             },
-            error: () => this.profileImage = ''
-          });
-
-        this.username = user?.userName ?? ''
-
-        const roles: string[] = user?.roles ?? [];
-        this.isAdmin = roles.includes('admin');
-      }
-
-  }
-
-  hasUnreadNotifications() {
-    this.notificationService.hasUnreadNotifications().subscribe(res => {
-      this.hasNotificationsUnread = res;
-    })
-  }
-
-  toggleMenu(): void {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
-
-    if (this.mobileMenuOpen) {
-      this.accountDropdown = false;
-      this.notificationsDropdown = false;
+            error: () => {
+                this.loadProfileImage(this.defaultProfileImage);
+            }
+        });
     }
-  }
 
-  toggleAccountDropdown(): void {
-    this.accountDropdown = !this.accountDropdown;
-    
-    if (this.accountDropdown) {
-      this.notificationsDropdown = false;
-      this.mobileMenuOpen = false;
+    loadProfileImage(imageUrl: string): void {
+        const image = new Image();
+
+        image.onload = () => {
+            this.profileImage = imageUrl;
+            this.profileImageLoaded = true;
+        };
+
+        image.onerror = () => {
+            if (imageUrl !== this.defaultProfileImage) {
+                this.loadProfileImage(this.defaultProfileImage);
+            } else {
+                this.profileImage = '';
+                this.profileImageLoaded = false;
+            }
+        };
+
+        image.src = imageUrl;
     }
-  }
 
-  toggleNotificationsDropdown(): void {
-    this.notificationsDropdown = !this.notificationsDropdown;
+    loadNotificationSettings(userId: string): void {
+        this.profileService.getProfile(userId).subscribe({
+            next: res => {
+                this.notificationsEnabled = !!res.notificationsEnabled;
 
-    if (this.notificationsDropdown) {
-      this.accountDropdown = false;
-      this.mobileMenuOpen = false;
+                if (this.notificationsEnabled) {
+                    this.hasUnreadNotifications();
+                }
+            }
+        });
+    }
 
-      if (!this.areNotificationsFetched && this.notificationsEnabled) {
+    hasUnreadNotifications(): void {
+        this.notificationService.hasUnreadNotifications().subscribe({
+            next: res => {
+                this.hasNotificationsUnread = res;
+            }
+        });
+    }
+
+    toggleMenu(): void {
+        this.mobileMenuOpen = !this.mobileMenuOpen;
+
+        if (this.mobileMenuOpen) {
+            this.accountDropdown = false;
+            this.notificationsDropdown = false;
+        }
+    }
+
+    toggleAccountDropdown(): void {
+        this.accountDropdown = !this.accountDropdown;
+
+        if (this.accountDropdown) {
+            this.notificationsDropdown = false;
+            this.mobileMenuOpen = false;
+        }
+    }
+
+    toggleNotificationsDropdown(): void {
+        this.notificationsDropdown = !this.notificationsDropdown;
+
+        if (this.notificationsDropdown) {
+            this.accountDropdown = false;
+            this.mobileMenuOpen = false;
+
+            if (!this.areNotificationsFetched && this.notificationsEnabled) {
+                this.loadNotifications();
+            }
+        }
+    }
+
+    /**
+     * Fetches the user's notifications.
+     */
+    private loadNotifications(): void {
         this.isLoadingNotifications = true;
 
         const pagedRequest: PagedAndSortedResultRequestDto = {
-          maxResultCount: MAX_RESULT_COUNTS,
-          skipCount: 0
-        }
+            maxResultCount: MAX_RESULT_COUNTS,
+            skipCount: 0
+        };
 
-        this.notificationService.getNotificationsForUser(pagedRequest).subscribe(res => {
-          this.notificationsList = res?.items ?? [];
-        }).add(() => this.isLoadingNotifications = false)
-      }
+        this.notificationService
+            .getNotificationsForUser(pagedRequest)
+            .subscribe({
+                next: res => {
+                    this.notificationsList = res?.items ?? [];
+                    this.areNotificationsFetched = true;
+                },
+                error: () => {
+                    this.notificationsList = [];
+                }
+            })
+            .add(() => {
+                this.isLoadingNotifications = false;
+            });
     }
-  }
 
-  logout(): void {
-    this.authService.logout().subscribe()
-    this.authService.navigateToLogin()
-  }
+    logout(): void {
+        this.authService.logout().subscribe();
+        this.authService.navigateToLogin();
+    }
 }

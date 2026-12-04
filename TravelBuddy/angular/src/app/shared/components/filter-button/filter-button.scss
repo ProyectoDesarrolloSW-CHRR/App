@@ -29,3 +29,13 @@
     border-radius: 50%;
   }
 }
+
+@media (max-width: 768px) {
+  .filter-trigger-btn {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}
