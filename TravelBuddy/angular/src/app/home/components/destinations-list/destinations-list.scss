@@ -19,8 +19,20 @@
   }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 900px) {
   .destinations-grid {
-    margin: auto;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .destinations-grid  {
+    gap: 18px;
+  }
+
+  .destinations-grid  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }

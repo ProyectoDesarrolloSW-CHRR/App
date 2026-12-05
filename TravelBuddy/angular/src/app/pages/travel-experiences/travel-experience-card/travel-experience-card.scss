@@ -1,21 +1,3 @@
-.travel-experiences-section {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1320px;
-  min-width: 0;
-  margin: 0 auto 24px;
-  gap: 24px;
-}
-
-.travel-experiences-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
-  justify-content: center;
-  align-items: start;
-  gap: 22px;
-}
-
 .travel-experience {
   width: 100%;
   min-width: 0;
@@ -272,29 +254,7 @@
   text-decoration: underline;
 }
 
-.travel-experiences-section > app-pagination {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-@media (max-width: 900px) {
-  .travel-experiences-grid {
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 16px;
-  }
-}
-
 @media (max-width: 600px) {
-  .travel-experiences-section {
-    gap: 18px;
-  }
-
-  .travel-experiences-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
   .travel-experience-preview {
     aspect-ratio: 1.25 / 1;
   }

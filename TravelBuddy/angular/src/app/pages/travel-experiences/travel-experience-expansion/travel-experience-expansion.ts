@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Appreciation, appreciationOptions } from 'src/app/proxy/travel-experiences';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
-import { DetailedTravelExperienceList } from '../travel-experiences-list/travel-experiences-list';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
 import { UserBadge } from 'src/app/shared/components/user-badge/user-badge';
 import { DateUtils } from 'src/app/shared/helpers/DateUtils';
+import { DetailedTravelExperienceList } from '../travel-experience-card/travel-experience-card';
 
 @Component({
   selector: 'app-travel-experience-expansion',
@@ -22,14 +22,11 @@ import { DateUtils } from 'src/app/shared/helpers/DateUtils';
   styleUrls: ['./travel-experience-expansion.scss']
 })
 export class TravelExperienceExpansion implements OnChanges {
-  @Input({ required: true })
-  experience!: DetailedTravelExperienceList;
+  @Input({ required: true }) experience!: DetailedTravelExperienceList;
 
-  @Output()
-  close = new EventEmitter<void>();
+  @Output() close = new EventEmitter<void>();
 
   appreciations = Appreciation;
-
   currentImagePage = 1;
 
   ngOnChanges(changes: SimpleChanges): void {

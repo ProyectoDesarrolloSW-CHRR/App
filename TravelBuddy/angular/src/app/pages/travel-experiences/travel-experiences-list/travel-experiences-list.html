@@ -1,0 +1,34 @@
+@if (detailedTravelExperienceList.length > 0) {
+  <section class="travel-experiences-section">
+
+    <div class="travel-experiences-grid">
+      @for (te of detailedTravelExperienceList; track te.travelExperience.id) {
+        <app-travel-experience-card
+          [experience]="te"
+          [currentUserId]="currentUserId"
+          (expand)="openExpansion($event)"
+          (edit)="onEdit($event)"
+          (delete)="onDelete($event)"
+        />
+      }
+    </div>
+
+    @if (totalCount > itemsPerPage) {
+      <app-pagination
+        [currentPage]="currentPage"
+        [itemsPerPage]="itemsPerPage"
+        [totalItems]="totalCount"
+        [position]="paginationPosition"
+        (pageChange)="onPageChange($event)"
+      />
+    }
+
+  </section>
+}
+
+@if (expandedTravelExperience) {
+  <app-travel-experience-expansion
+    [experience]="expandedTravelExperience"
+    (close)="closeExpansion()"
+  />
+}

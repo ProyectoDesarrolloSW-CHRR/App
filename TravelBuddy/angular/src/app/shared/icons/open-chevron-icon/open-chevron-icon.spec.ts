@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NotificationUnreadIcon } from './notification-unread-icon';
+import { OpenChevronIcon } from './open-chevron-icon';
 
-describe('NotificationUnreadIcon', () => {
-  let component: NotificationUnreadIcon;
-  let fixture: ComponentFixture<NotificationUnreadIcon>;
+describe('OpenChevronIcon', () => {
+  let component: OpenChevronIcon;
+  let fixture: ComponentFixture<OpenChevronIcon>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NotificationUnreadIcon]
+      imports: [OpenChevronIcon]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NotificationUnreadIcon);
+    fixture = TestBed.createComponent(OpenChevronIcon);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
