@@ -1,0 +1,130 @@
+<article class="travel-experience">
+  <header class="travel-experience-header">
+    <app-user-badge
+      [userName]="experience.user.userName"
+      [photoUrl]="experience.photoUrl"
+    >
+      <span class="travel-experience-header-creation-time">
+        @if (experience.travelExperience.lastModificationTime) {
+          <span class="edited-indicator">Edited · </span>
+        }
+        {{ formattedTravelExperienceDate }}
+      </span>
+    </app-user-badge>
+    @if (isOwner()) {
+      <div class="travel-experience-menu-container">
+        <button
+          type="button"
+          class="travel-experience-menu-button"
+          (click)="toggleMenu(); $event.stopPropagation()"
+          [attr.aria-expanded]="openMenu"
+          aria-label="Travel experience options"
+        >
+          <app-dots-icon [size]="22" [color]="'#536273'" />
+        </button>
+        @if (openMenu) {
+          <div class="travel-experience-menu">
+            <button
+              type="button"
+              class="travel-experience-menu-item"
+              (click)="onEdit()"
+            >
+              <app-edit-icon
+                [size]="17"
+                [color]="'#536273'"
+                [strokeWidth]="2"
+              />
+              Edit
+            </button>
+            <button
+              type="button"
+              class="travel-experience-menu-item delete"
+              (click)="onDelete()"
+            >
+              <app-delete-icon
+                [size]="17"
+                [color]="'#dc4545'"
+                [strokeWidth]="2"
+              />
+              Delete
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </header>
+  @if (experience.imageUrls.length > 0) {
+    <button
+      type="button"
+      class="travel-experience-preview"
+      (click)="openExpansion()"
+      [attr.aria-label]="'Expand travel experience from ' + experience.user.userName"
+    >
+      <img
+        class="travel-experience-preview-image"
+        [src]="experience.imageUrls[0]"
+        [alt]="experience.destination.name"
+        loading="lazy"
+      />
+      @if (experience.imageUrls.length > 1) {
+        <span
+          class="travel-experience-multiple-images"
+          aria-label="Multiple images"
+        >
+          <app-multiple-images-icon
+            [size]="26"
+            [color]="'#ededed'"
+          />
+        </span>
+      }
+      <span class="travel-experience-expand-overlay">
+        <app-expand-icon
+          [size]="28"
+          [color]="'#fff'"
+          [strokeWidth]="2"
+        >
+          <span>View experience</span>
+        </app-expand-icon>
+      </span>
+    </button>
+  }
+  <div class="travel-experience-content">
+    <div class="travel-experience-info">
+      <span
+        class="travel-experience-appreciation"
+        [ngClass]="{
+          'appreciation-positive': experience.travelExperience.appreciation === appreciations.Positive,
+          'appreciation-neutral': experience.travelExperience.appreciation === appreciations.Neutral,
+          'appreciation-negative': experience.travelExperience.appreciation === appreciations.Negative
+        }"
+      >
+        {{ transformAppreciationToText(experience.travelExperience.appreciation) }}
+      </span>
+      <a
+        class="travel-experience-destination"
+        [routerLink]="['/destinations/by-apiId', experience.destination.apiId]"
+        (click)="$event.stopPropagation()"
+      >
+        {{ experience.destination.name }}
+      </a>
+    </div>
+    @if (experience.travelExperience.comment) {
+      <p class="travel-experience-comment">
+        {{ experience.travelExperience.comment }}
+      </p>
+    }
+    @if (experience.travelExperience.keyWords.length > 0) {
+      <div class="travel-experience-keywords">
+        @for (keyWord of experience.travelExperience.keyWords; track $index) {
+          <a
+            class="travel-experience-keyword"
+            [href]="'/travel-experiences?keyword=' + keyWord.word"
+            (click)="$event.stopPropagation()"
+          >
+            #{{ keyWord.word }}
+          </a>
+        }
+      </div>
+    }
+  </div>
+</article>
