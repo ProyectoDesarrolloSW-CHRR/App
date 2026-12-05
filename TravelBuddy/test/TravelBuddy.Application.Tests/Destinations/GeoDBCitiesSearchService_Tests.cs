@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Caching.Memory;
+﻿using AutoMapper;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using NSubstitute;
 using Shouldly;
@@ -11,6 +12,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using TravelBuddy.Metricas.Cities;
 using TravelBuddy.SearchCities;
+using Volo.Abp.DependencyInjection;
+using Volo.Abp.ObjectMapping;
 using Xunit;
 
 namespace TravelBuddy.Destinations
@@ -26,6 +29,28 @@ namespace TravelBuddy.Destinations
             }
         }
 
+        private sealed class TestObjectMapper : IObjectMapper
+        {
+            private readonly IMapper _mapper;
+
+            public TestObjectMapper(IMapper mapper)
+            {
+                _mapper = mapper;
+            }
+
+            public IAutoObjectMappingProvider AutoObjectMappingProvider => throw new NotImplementedException();
+
+            public TDestination Map<TSource, TDestination>(TSource source)
+            {
+                return _mapper.Map<TSource, TDestination>(source);
+            }
+
+            public TDestination Map<TSource, TDestination>(TSource source, TDestination destination)
+            {
+                return _mapper.Map(source, destination);
+            }
+        }
+
         private GeoDBCitiesSearchService CreateService(HttpClient? httpClient = null)
         {
             if (httpClient == null)
@@ -34,9 +59,28 @@ namespace TravelBuddy.Destinations
                 httpClient = new HttpClient();
             }
             var metricService = Substitute.For<IDestinationApiSearchMetricaService>();
-            var configuration = new ConfigurationBuilder().Build();
+            var configuration = BuildConfiguration();
             var memoryCache = new MemoryCache(new MemoryCacheOptions());
-            return new GeoDBCitiesSearchService(httpClient, metricService, configuration, memoryCache);
+            var mapper = new MapperConfiguration(cfg => cfg.AddProfile<TravelBuddyApplicationAutoMapperProfile>()).CreateMapper();
+            var objectMapper = new TestObjectMapper(mapper);
+            var lazyServiceProvider = Substitute.For<IAbpLazyServiceProvider>();
+            lazyServiceProvider.LazyGetRequiredService<IObjectMapper>().Returns(objectMapper);
+            lazyServiceProvider.LazyGetService<IObjectMapper>(Arg.Any<Func<IServiceProvider, object>>()).Returns(objectMapper);
+
+            return new GeoDBCitiesSearchService(httpClient, metricService, configuration, memoryCache)
+            {
+                LazyServiceProvider = lazyServiceProvider
+            };
+        }
+
+        private static IConfiguration BuildConfiguration()
+        {
+            return new ConfigurationBuilder()
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: true)
+                .AddJsonFile("appsettings.secrets.json", optional: true)
+                .AddEnvironmentVariables()
+                .Build();
         }
 
         [Fact]
