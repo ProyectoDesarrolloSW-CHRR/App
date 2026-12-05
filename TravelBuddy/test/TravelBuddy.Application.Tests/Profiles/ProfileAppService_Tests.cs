@@ -3,6 +3,7 @@ using Shouldly;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.Authorization;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Identity;
@@ -117,7 +118,7 @@ namespace TravelBuddy.Profiles
             var result = await profileService.GetProfilesByUsernameAsync(new SearchProfileDTO
             {
                 PartialUserName = "Test",
-                PagingAndSorting = new Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto { SkipCount = 0, MaxResultCount = 10 }
+                PagingAndSorting = new PagedAndSortedResultRequestDto { SkipCount = 0, MaxResultCount = 10 }
             });
 
             result.ShouldNotBeNull();
@@ -143,7 +144,7 @@ namespace TravelBuddy.Profiles
             var result = await profileService.GetProfilesByUsernameAsync(new SearchProfileDTO
             {
                 PartialUserName = "Test",
-                PagingAndSorting = new Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto { SkipCount = 0, MaxResultCount = 10 }
+                PagingAndSorting = new PagedAndSortedResultRequestDto { SkipCount = 0, MaxResultCount = 10 }
             });
 
             result.ShouldNotBeNull();

@@ -14,6 +14,7 @@ using TravelBuddy.Profiles;
 using TravelBuddy.SearchCities;
 using Volo.Abp;
 using Volo.Abp.Application.Dtos;
+using Volo.Abp.DependencyInjection;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Modularity;
 using Volo.Abp.Uow;
@@ -89,7 +90,7 @@ namespace TravelBuddy.Destinations
                 }
             };
 
-            var pagedResponse = new Volo.Abp.Application.Dtos.PagedResultDto<DestinationDTO>(response.Count, response);
+            var pagedResponse = new PagedResultDto<DestinationDTO>(response.Count, response);
 
             _citySearchService.SearchCities(request).Returns(pagedResponse);
 
@@ -102,7 +103,7 @@ namespace TravelBuddy.Destinations
                 _favDestinationService
             )
             {
-                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+                LazyServiceProvider = GetRequiredService<IAbpLazyServiceProvider>()
             };
 
             var result = await service.SearchCitiesAsync(request);
@@ -120,7 +121,7 @@ namespace TravelBuddy.Destinations
                 PartialCityName = "asldkfjalskdfj"
             };
 
-            var response = new Volo.Abp.Application.Dtos.PagedResultDto<DestinationDTO>(0, new List<DestinationDTO>());
+            var response = new PagedResultDto<DestinationDTO>(0, new List<DestinationDTO>());
 
             _citySearchService.SearchCities(request).Returns(response);
 
@@ -133,7 +134,7 @@ namespace TravelBuddy.Destinations
                 _favDestinationService
             )
             {
-                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+                LazyServiceProvider = GetRequiredService<IAbpLazyServiceProvider>()
             };
 
             var result = await service.SearchCitiesAsync(request);
@@ -164,7 +165,7 @@ namespace TravelBuddy.Destinations
                 _favDestinationService
             )
             {
-                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+                LazyServiceProvider = GetRequiredService<IAbpLazyServiceProvider>()
             };
 
             await Assert.ThrowsAsync<Exception>(async () => await service.SearchCitiesAsync(request));
@@ -180,7 +181,7 @@ namespace TravelBuddy.Destinations
                 PartialCityName = ""
             };
 
-            var response = new Volo.Abp.Application.Dtos.PagedResultDto<DestinationDTO>(0, new List<DestinationDTO>());
+            var response = new PagedResultDto<DestinationDTO>(0, new List<DestinationDTO>());
 
             _citySearchService.SearchCities(request).Returns(response);
 
@@ -193,7 +194,7 @@ namespace TravelBuddy.Destinations
                 _favDestinationService
             )
             {
-                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+                LazyServiceProvider = GetRequiredService<IAbpLazyServiceProvider>()
             };
 
             var result = await service.SearchCitiesAsync(request);
@@ -242,10 +243,10 @@ namespace TravelBuddy.Destinations
                 _favDestinationService
             )
             {
-                LazyServiceProvider = GetRequiredService<Volo.Abp.DependencyInjection.IAbpLazyServiceProvider>()
+                LazyServiceProvider = GetRequiredService<IAbpLazyServiceProvider>()
             };
 
-            var result = await service.GetPopularDestinationsAsync(new Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto { MaxResultCount = 5 });
+            var result = await service.GetPopularDestinationsAsync(new PagedAndSortedResultRequestDto { MaxResultCount = 5 });
 
             result.ShouldNotBeNull();
             result.Items.Count.ShouldBe(1);
