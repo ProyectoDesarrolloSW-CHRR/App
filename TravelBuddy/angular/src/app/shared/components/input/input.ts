@@ -1,9 +1,12 @@
 import { Component, EventEmitter, forwardRef, Input, Output } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { EyeIcon } from 'src/app/shared/icons/eye-icon/eye-icon';
+import { EyeOffIcon } from 'src/app/shared/icons/eye-off-icon/eye-off-icon';
 
 @Component({
   selector: 'app-input',
   standalone: true,
+  imports: [EyeIcon, EyeOffIcon],
   templateUrl: './input.html',
   styleUrl: './input.scss',
   providers: [
@@ -24,18 +27,38 @@ export class AppInput implements ControlValueAccessor {
   @Input() multiple = false;
   @Input() required = false;
   @Input() disabled = false;
+  @Input() showPasswordToggle = true;
   @Input() value: string | number | null = '';
 
   @Output() focus = new EventEmitter<FocusEvent>();
   @Output() blur = new EventEmitter<FocusEvent>();
 
   controlDisabled = false;
+  showPassword = false;
 
   private onChange: (value: any) => void = () => {};
   private onTouched: () => void = () => {};
 
   get isDisabled(): boolean {
     return this.disabled || this.controlDisabled;
+  }
+
+  get hasPasswordToggle(): boolean {
+    return this.type === 'password' && this.showPasswordToggle;
+  }
+
+  get effectiveType(): string {
+    if (this.hasPasswordToggle && this.showPassword) {
+      return 'text';
+    }
+    return this.type;
+  }
+
+  togglePasswordVisibility(): void {
+    if (this.isDisabled) {
+      return;
+    }
+    this.showPassword = !this.showPassword;
   }
 
   writeValue(value: any): void {
