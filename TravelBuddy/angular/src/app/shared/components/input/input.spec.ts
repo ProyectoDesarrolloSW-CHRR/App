@@ -34,6 +34,8 @@ describe('AppInput', () => {
     expect(input.type).toBe('password');
     expect(toggle.getAttribute('aria-label')).toBe('Show password');
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.querySelector('app-eye-off-icon')).toBeTruthy();
+    expect(toggle.querySelector('app-eye-icon')).toBeNull();
 
     toggle.click();
     fixture.detectChanges();
@@ -41,6 +43,8 @@ describe('AppInput', () => {
     expect(input.type).toBe('text');
     expect(toggle.getAttribute('aria-label')).toBe('Hide password');
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.querySelector('app-eye-icon')).toBeTruthy();
+    expect(toggle.querySelector('app-eye-off-icon')).toBeNull();
 
     toggle.click();
     fixture.detectChanges();
@@ -48,6 +52,8 @@ describe('AppInput', () => {
     expect(input.type).toBe('password');
     expect(toggle.getAttribute('aria-label')).toBe('Show password');
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.querySelector('app-eye-off-icon')).toBeTruthy();
+    expect(toggle.querySelector('app-eye-icon')).toBeNull();
   });
 
   it('should disable password toggle when input is disabled', () => {
