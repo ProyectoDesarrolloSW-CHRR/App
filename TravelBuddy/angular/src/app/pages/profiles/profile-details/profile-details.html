@@ -9,11 +9,13 @@
   ></app-profile-info>
 
   <section class="travel-experience-section">
-    <app-travel-experience-search-form
-      [initialKeyword]="keyWord"
-      [initialAppreciation]="appreciation"
-      (searchTravelExperiences)="onSearchTravelExperiences($event)"
-    ></app-travel-experience-search-form>
+    @if (travelExperienceList.length > 0) {
+      <app-travel-experience-search-form
+        [initialKeyword]="keyWord"
+        [initialAppreciation]="appreciation"
+        (searchTravelExperiences)="onSearchTravelExperiences($event)"
+      ></app-travel-experience-search-form>
+    }
 
     @if (isLoadingTravelExperiences) {
       <app-loader />

@@ -4,11 +4,13 @@
     <p>Find the best experiences shared by other travelers</p>
   </div>
 
-  <app-travel-experience-search-form
-    [initialKeyword]="keyword"
-    [initialAppreciation]="appreciation"
-    (searchTravelExperiences)="onSearchTravelExperiences($event)">
-  </app-travel-experience-search-form>
+  @if (travelExperienceList.length > 0) {
+    <app-travel-experience-search-form
+      [initialKeyword]="keyword"
+      [initialAppreciation]="appreciation"
+      (searchTravelExperiences)="onSearchTravelExperiences($event)">
+    </app-travel-experience-search-form>
+  }
 
   <div class="results-container">
     @if (isLoading) {

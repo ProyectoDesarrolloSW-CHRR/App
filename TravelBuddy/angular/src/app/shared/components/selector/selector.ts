@@ -42,15 +42,16 @@ export class Selector implements ControlValueAccessor {
   }
 
   get selectedLabel(): string {
-    if (this.value !== null) {
-      const matched = this.options.find(opt => opt.value === this.value);
-      if (matched) return matched.label;
-    }
+    const matched = this.options.find(opt => opt.value === this.value);
+    if (matched) return matched.label;
     return this.placeholder;
   }
 
   get hasSelection(): boolean {
-    return this.value !== null && this.value !== undefined;
+    return (
+      this.options.some(opt => opt.value === this.value) ||
+      (this.value !== null && this.value !== undefined)
+    );
   }
 
   writeValue(value: any): void {

@@ -59,12 +59,14 @@
       ></app-travel-experience-appreciations>
     }
     <div class="travel-experience-search-form-content">
-      <app-travel-experience-search-form
-        [initialKeyword]="keyWord"
-        [initialAppreciation]="appreciation"
-        [destinationId]="destination?.id ?? ''"
-        (searchTravelExperiences)="onSearchTravelExperiences($event)"
-      ></app-travel-experience-search-form>
+      @if (travelExperienceList.length > 0) {
+        <app-travel-experience-search-form
+          [initialKeyword]="keyWord"
+          [initialAppreciation]="appreciation"
+          [destinationId]="destination?.id ?? ''"
+          (searchTravelExperiences)="onSearchTravelExperiences($event)"
+        ></app-travel-experience-search-form>
+      }
 
       <app-add-button
         [label]="'Create Travel Experience'"

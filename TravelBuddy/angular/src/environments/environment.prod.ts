@@ -6,7 +6,7 @@ const oAuthConfig = {
   issuer: 'https://localhost:44380/',
   redirectUri: baseUrl,
   clientId: 'TravelBuddy_App',
-  responseType: 'code',
+  responseType: 'password',
   scope: 'offline_access TravelBuddy',
   requireHttps: true,
 };

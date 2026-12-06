@@ -1,0 +1,88 @@
+<div class="tb-login-form-container">
+  <div class="tb-login-header">
+    <h2 class="tb-login-title">Sign In</h2>
+    <p class="tb-login-subtitle">Enter your credentials to access TravelBuddy</p>
+  </div>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    id="login-form"
+    novalidate
+    class="tb-login-form"
+  >
+    <div class="tb-form-group">
+      <app-label
+        for="login-input-username"
+        [requirement]="fieldRequirementOptions.Mandatory"
+      >
+        Username
+      </app-label>
+      <app-input
+        type="text"
+        id="login-input-username"
+        name="username"
+        formControlName="username"
+        placeholder="Enter your username"
+        autocomplete="username"
+        [required]="true"
+      />
+      @if (form.get('username')?.touched && form.get('username')?.invalid) {
+        <div class="tb-error-text">
+          @if (form.get('username')?.hasError('required')) {
+            Username is required.
+          } @else if (form.get('username')?.hasError('maxlength')) {
+            Username is too long.
+          }
+        </div>
+      }
+    </div>
+
+    <div class="tb-form-group">
+      <app-label
+        for="login-input-password"
+        [requirement]="fieldRequirementOptions.Mandatory"
+      >
+        Password
+      </app-label>
+      <app-input
+        type="password"
+        id="login-input-password"
+        name="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        [required]="true"
+      />
+      @if (form.get('password')?.touched && form.get('password')?.invalid) {
+        <div class="tb-error-text">
+          @if (form.get('password')?.hasError('required')) {
+            Password is required.
+          } @else if (form.get('password')?.hasError('maxlength')) {
+            Password is too long.
+          }
+        </div>
+      }
+    </div>
+
+    @if (errorMessage) {
+      <div class="tb-login-alert" role="alert">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <button
+      type="submit"
+      id="btn-login-submit"
+      class="tb-login-button"
+      [disabled]="inProgress || form.invalid"
+    >
+      @if (inProgress) {
+        <span class="tb-button-spinner" role="status"></span>
+        <span>Signing in...</span>
+      } @else {
+        <span>Log In</span>
+      }
+    </button>
+  </form>
+</div>

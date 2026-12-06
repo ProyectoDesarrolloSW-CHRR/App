@@ -41,7 +41,10 @@ export class HomeComponent implements OnInit {
   ) {}
 
   async ngOnInit() {
-    if (!this.hasLoggedIn) this.login();
+    if (!this.hasLoggedIn) {
+      this.login();
+      return;
+    }
 
     this.route.queryParams.subscribe(params => {
       const namePrefix = params['city'] || '';

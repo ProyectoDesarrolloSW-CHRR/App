@@ -166,9 +166,6 @@ export class Navbar implements OnInit {
         }
     }
 
-    /**
-     * Fetches the user's notifications.
-     */
     private loadNotifications(): void {
         this.isLoadingNotifications = true;
 
@@ -194,7 +191,8 @@ export class Navbar implements OnInit {
     }
 
     logout(): void {
-        this.authService.logout().subscribe();
-        this.authService.navigateToLogin();
+        this.authService.logout().subscribe(() => {
+            this.authService.navigateToLogin();
+        });
     }
 }
