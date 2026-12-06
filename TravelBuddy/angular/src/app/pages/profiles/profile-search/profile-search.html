@@ -1,42 +1,23 @@
 <div class="profile-search-page">
 
-  <form class="search-form" (submit)="searchUsers()">
-    <input
-      type="text"
-      name="userName"
-      [(ngModel)]="userName"
-      placeholder="Search username..."
-    />
-  
-    <button type="submit">
-      <app-search-icon
-        [size]="18"
-        [stroke]="'#fff'"
-        [strokeWidth]="1.5"
-      ></app-search-icon>
-      Search
-    </button>
-  </form>
+  <app-profile-search-form
+    [initialUsername]="userName"
+    (searchUsers)="onSearchUsers($event)">
+  </app-profile-search-form>
   
   <main class="users-container">
-    @for (user of users; track $index) {
-      <article class="user">
-          <header class="info">
-              <div class="avatar">
-                  <img [src]="user.profilePhoto || 'assets/images/default-avatar.png'" />
-              </div>
-            <div>
-                <h3>{{ user.userName }}</h3>
-                <p>{{ user.name }} {{ user.surname }}</p>
-            </div>
-        </header>
-    
-        <aside class="view-details">
-            <a href="/profiles/{{user.userName}}">View Details</a>
-        </aside>
-      </article>
+    @if (isLoadingProfiles) {
+      <app-loader />
     }
-  
+    @if (!isLoadingProfiles && users.length === 0) {
+      <div class="no-results">
+        <p>No users found matching your criteria.</p>
+      </div>
+    }
+
+    <app-profiles-list
+      [users]="users"
+    ></app-profiles-list>
   
   </main>
   

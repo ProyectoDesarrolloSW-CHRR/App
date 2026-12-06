@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { ProfileService, PublicProfileDTO } from 'src/app/proxy/profiles';
+import { PublicProfileDTO } from 'src/app/proxy/profiles';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { environment } from 'src/environments/environment';
 import { AuthService, ConfigStateService } from '@abp/ng.core';
 import { Appreciation, FilterTravelExperiencesByUserRequestDTO, TravelExperienceDTO, TravelExperienceService } from 'src/app/proxy/travel-experiences';
-import { ProfileInfo } from './components/profile-info/profile-info';
-import { TravelExperiencesList } from 'src/app/travel-experiences-list/travel-experiences-list';
+import { ProfileInfo } from '../profile-info/profile-info';
 import { ActivatedRoute } from '@angular/router';
 import { Loader } from 'src/app/shared/components/loader/loader';
-import { SearchCriteria, TravelExperienceSearchForm } from '../../travel-experiences/components/travel-experience-search-form/travel-experience-search-form';
-import { CreateTravelExperienceModal } from 'src/app/create-travel-experience-modal/create-travel-experience-modal';
+import { SearchCriteria, TravelExperienceSearchForm } from '../../travel-experiences/travel-experience-search-form/travel-experience-search-form';
+import { CreateTravelExperienceModal } from 'src/app/pages/travel-experiences/create-travel-experience-modal/create-travel-experience-modal';
 import { ConfirmModal } from 'src/app/shared/components/confirm-modal/confirm-modal';
+import { TravelExperiencesList } from '../../travel-experiences/travel-experiences-list/travel-experiences-list';
 
 @Component({
   selector: 'app-profile-details',
@@ -42,34 +42,27 @@ export class ProfileDetails implements OnInit {
   constructor(
     private config: ConfigStateService,
     private authService: AuthService,
-    private profileService: ProfileService,
     private travelExperienceService: TravelExperienceService,
     private route: ActivatedRoute,
     private http: HttpClient
   ) { }
 
   ngOnInit(): void {
-    this.currentUser = this.config.getOne("currentUser")
+    this.currentUser = this.config.getOne("currentUser");
 
-    if (!this.currentUser) this.authService.navigateToLogin()
+    if (!this.currentUser) this.authService.navigateToLogin();
 
-    this.route.paramMap.subscribe(params => {
-      const userName = params.get('userName') ?? '';
+    this.route.data.subscribe(data => {
+      const user = data['profileData'];
+      if (!user) return;
 
-      this.getUserInformation(userName);
+      this.user = user;
+      this.photoUrl = user.profilePhoto
+        ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
+        : 'assets/images/default-avatar.png';
+
+      this.onSearchTravelExperiences();
     });
-  }
-
-  getUserInformation(username: string): void {
-    this.profileService.getProfileByUserName(username).subscribe({
-      next: user => {
-        this.user = user;
-        this.photoUrl = user.profilePhoto
-          ? `${environment.apis.default.url}/api/profile/photo/${user.id}`
-          : 'assets/images/default-avatar.png';
-      },
-      error: () => this.error = 'profile cannot be loaded'
-    }).add(() => this.onSearchTravelExperiences());
   }
 
   onSearchTravelExperiences(criteria?: SearchCriteria): void {

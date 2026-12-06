@@ -3,6 +3,7 @@ using System;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using TravelBuddy.FavoriteDestinations;
 using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Identity;
@@ -126,7 +127,7 @@ namespace TravelBuddy.Destinations
                         })
                     );
 
-                    ex.Code.ShouldBe("TravelBuddy:DuplicateFavDestination");
+                    ex.Code.ShouldBe("TravelBuddy:DuplicateFavorite");
                 }
             });
         }
@@ -180,7 +181,7 @@ namespace TravelBuddy.Destinations
 
                     var result = await _service.GetAsync(fav.Id);
 
-                    result.Destination.Id.ShouldBe(_destinationId);
+                    result.DestinationId.ShouldBe(_destinationId);
                 }
             });
         }

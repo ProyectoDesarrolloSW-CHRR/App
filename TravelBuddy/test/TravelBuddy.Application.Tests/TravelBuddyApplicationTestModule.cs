@@ -4,7 +4,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using NSubstitute;
 using System;
 using System.Threading.Tasks;
-using TravelBuddy.Destinations;
+using TravelBuddy.Events;
+using TravelBuddy.SearchCities;
 using Volo.Abp;
 using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
@@ -26,8 +27,8 @@ public class TravelBuddyApplicationTestModule : AbpModule
         var citySearchServiceMock = Substitute.For<ICitySearchService>();
         context.Services.AddSingleton(citySearchServiceMock);
 
-        var calificationServiceMock = Substitute.For<ICalificationService>();
-        context.Services.AddSingleton(calificationServiceMock);
+        var eventSearchServiceMock = Substitute.For<IEventSearchService>();
+        context.Services.AddSingleton(eventSearchServiceMock);
 
         //var userId = Guid.Parse("11111111-1111-1111-1111-111111111111");
 

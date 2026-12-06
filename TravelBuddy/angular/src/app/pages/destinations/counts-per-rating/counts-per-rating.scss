@@ -1,0 +1,88 @@
+.rating-summary {
+  width: 100%;
+  max-width: 450px;
+  font-family: inherit;
+}
+
+.rating-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.average-rating {
+  color: #232323;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.rating-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.total-ratings {
+  color: #777;
+  font-size: 14px;
+}
+
+.ratings-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 14px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 5px;
+  overflow: hidden;
+  background-color: #e3e3e3;
+  border-radius: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: gold;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.rating-star-count, .rating-count {
+  width: 20px;
+  color: #777;
+  font-size: 14px;
+  text-align: right;
+}
+
+.rating-star {
+  width: 14px;
+  color: gold;
+  font-size: 14px;
+  line-height: 1;
+}
+
+::ng-deep app-star-rating .star {
+  color: #3478f6;
+  font-size: 24px;
+}
+
+@media (max-width: 480px) {
+  .average-rating {
+    font-size: 46px;
+  }
+
+  .rating-header {
+    gap: 16px;
+  }
+}

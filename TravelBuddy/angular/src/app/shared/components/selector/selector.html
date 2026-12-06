@@ -1,0 +1,34 @@
+<div class="tb-selector-wrapper">
+  <button
+    type="button"
+    class="tb-selector-trigger"
+    [attr.id]="id || null"
+    [disabled]="isDisabled"
+    [class.open]="isOpen"
+    [class.has-value]="hasSelection"
+    (click)="toggleOpen($event)"
+  >
+    <span class="tb-selector-label">{{ selectedLabel }}</span>
+    <app-open-chevron-icon
+      [size]="16"
+      [color]="'#475569'"
+      [strokeWidth]="2"
+      [isOpen]="isOpen">
+    </app-open-chevron-icon>
+  </button>
+
+  @if (isOpen && !isDisabled) {
+    <ul class="tb-selector-list" (click)="$event.stopPropagation()">
+      @for (option of options; track $index) {
+        <li
+          class="tb-selector-item"
+          [class.selected]="value === option.value"
+          (click)="selectOption(option, $event)"
+        >
+          {{ option.label }}
+        </li>
+      }
+    </ul>
+  }
+</div>
+

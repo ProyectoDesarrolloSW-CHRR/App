@@ -7,7 +7,10 @@ using System.Linq.Dynamic.Core;
 using System.Text;
 using System.Threading.Tasks;
 using TravelBuddy.Destinations;
+using TravelBuddy.Errors;
 using TravelBuddy.Events;
+using TravelBuddy.FavoriteDestinations;
+using TravelBuddy.Metricas.Events;
 using TravelBuddy.Profiles;
 using TravelBuddy.TravelExperiences;
 using Volo.Abp;
@@ -76,19 +79,9 @@ namespace TravelBuddy.Notifications
             _eventSearchService = eventSearchService;
             _distributedEventBus = distributedEventBus;
         }
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = Roles.Admin)]
         public override async Task<NotificationDTO> CreateAsync(CreateUpdateNotificationDTO input)
         {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to create notifications");
-            }
-
-            if (!_currentUser.IsInRole("admin"))
-            {
-                throw new AbpAuthorizationException("You do not have permission to create notifications");
-            }
-
             var queryable = await _favDestinationRepository.GetQueryableAsync();
 
             var users = await AsyncExecuter.ToListAsync(
@@ -139,44 +132,24 @@ namespace TravelBuddy.Notifications
             return notificationDTO;
         }
 
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = Roles.Admin)]
         public override async Task<NotificationDTO> GetAsync(Guid id)
         {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to create notifications");
-            }
-
-            if (!_currentUser.IsInRole("admin"))
-            {
-                throw new AbpAuthorizationException("You do not have permission to create notifications");
-            }
-
             var queryable = await _repository.WithDetailsAsync(n => n.NotificationUsers);
 
-            var notification = await AsyncExecuter.FirstOrDefaultAsync(
-                queryable.Where(n => n.Id == id)
-            );
+            var notification = await AsyncExecuter.FirstOrDefaultAsync(queryable.Where(n => n.Id == id));
 
             if (notification == null)
             {
-                throw new EntityNotFoundException(typeof(Notification), id);
+                throw new EntityNotFoundException(ErrorNames.NotificationNotFound);
             }
 
             return ObjectMapper.Map<Notification, NotificationDTO>(notification);
         }
 
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = Roles.Admin)]
         public override async Task<PagedResultDto<NotificationDTO>> GetListAsync(PagedAndSortedResultRequestDto input)
         {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to create notifications");
-            }
-            if (!_currentUser.IsInRole("admin"))
-            {
-                throw new AbpAuthorizationException("You do not have permission to create notifications");
-            }
             var queryable = await _repository.WithDetailsAsync(n => n.NotificationUsers);
 
             var notifications = await AsyncExecuter.ToListAsync(
@@ -192,43 +165,14 @@ namespace TravelBuddy.Notifications
                 ObjectMapper.Map<List<Notification>, List<NotificationDTO>>(notifications)
             );
         }
-
-        [Authorize(Roles = "admin")]
-        public override async Task DeleteAsync(Guid id)
-        {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to delete notifications");
-            }
-            if (!_currentUser.IsInRole("admin"))
-            {
-                throw new AbpAuthorizationException("You do not have permission to delete notifications");
-            }
-
-            await base.DeleteAsync(id);
-        }
-        [Authorize(Roles = "admin")]
-        public override async Task<NotificationDTO> UpdateAsync(Guid id, CreateUpdateNotificationDTO input)
-        {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to update notifications");
-            }
-            if (!_currentUser.IsInRole("admin"))
-            {
-                throw new AbpAuthorizationException("You do not have permission to update notifications");
-            }
-            return await base.UpdateAsync(id, input);
-        }
-
         public async Task SendWeeklySummaryNotificationsAsync()
         {
             var users = await _userRepository.GetListAsync();
 
             var eligibleUsers = users.Where(u =>
-                                        u.GetProperty<bool>("NotificationsEnabled") &&
-                                        u.GetProperty<bool>("NotificationByMail") &&
-                                        u.GetProperty<bool>("WeeklySummary")
+                                        u.GetProperty<bool>(CustomProperties.NotificationsEnabled) &&
+                                        u.GetProperty<bool>(CustomProperties.ByMail) &&
+                                        u.GetProperty<bool>(CustomProperties.WeeklySummary)
                                     ).ToList();
 
             if (!eligibleUsers.Any()) return;
@@ -252,7 +196,7 @@ namespace TravelBuddy.Notifications
 
                     await _emailSender.SendAsync(user.Email, "Weekly Event Summary - TravelBuddy", emailBody);
 
-                    if (user.GetProperty<bool>("NotificationByScreen"))
+                    if (user.GetProperty<bool>(CustomProperties.ByScreen))
                     {
                         await _distributedEventBus.PublishAsync(new WeeklySummaryReadyEto
                             {
@@ -261,13 +205,9 @@ namespace TravelBuddy.Notifications
                         );
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    Logger.LogError(
-                        ex,
-                        "Failed to send weekly summary to user {UserId}",
-                        user.Id
-                    );
+                    throw new Exception(ErrorNames.EmailSendError);
                 }
             }
         }
@@ -275,20 +215,16 @@ namespace TravelBuddy.Notifications
         [Authorize]
         public async Task<PagedResultDto<NotificationResponseDTO>> GetNotificationsForUserAsync(PagedAndSortedResultRequestDto pagedAndSorted)
         {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to view notifications");
-            }
-
             var queryable = await _notificationUserRepository.GetQueryableAsync();
             queryable = queryable.Where(nu => nu.UserId == _currentUser.GetId());
 
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
-            queryable = queryable
-                .OrderByDescending(q => q.CreationTime)
-                .Skip(pagedAndSorted.SkipCount)
-                .Take(pagedAndSorted.MaxResultCount);
+            if (totalCount == 0) return new PagedResultDto<NotificationResponseDTO>();
+
+            queryable = queryable.OrderByDescending(q => q.CreationTime)
+                                 .Skip(pagedAndSorted.SkipCount)
+                                 .Take(pagedAndSorted.MaxResultCount);
 
             var notifications = new List<NotificationResponseDTO>();
 
@@ -311,18 +247,13 @@ namespace TravelBuddy.Notifications
         [Authorize]
         public async Task<NotificationUserDTO> MarkNotificationAsRead(Guid notificationId)
         {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to mark notifications as read");
-            }
-
             var notificationUser = await _notificationUserRepository.FirstOrDefaultAsync(
                 nu => nu.UserId == _currentUser.GetId() && nu.NotificationId == notificationId
             );
 
             if (notificationUser == null)
             {
-                throw new EntityNotFoundException("Notification not found");
+                throw new EntityNotFoundException(ErrorNames.NotificationNotFound);
             }
 
             notificationUser.IsRead = true;
@@ -335,17 +266,11 @@ namespace TravelBuddy.Notifications
         [Authorize]
         public async Task<bool> HasUnreadNotifications()
         {
-            if (!_currentUser.IsAuthenticated)
-            {
-                throw new AbpAuthorizationException("You must be logged in to check notifications");
-            }
-
             var queryable = await _notificationUserRepository.GetQueryableAsync();
             var unread = await AsyncExecuter.AnyAsync(queryable.Where(nu => nu.UserId == _currentUser.GetId() && !nu.IsRead));
 
             return unread;
         }
-
         public async Task SendNotificationTo(PublicProfileDTO user, NotificationDTO notification)
         {
             if (!user.ByMail) return;
@@ -363,20 +288,15 @@ namespace TravelBuddy.Notifications
 
                 await _emailSender.SendAsync(user.Email, notification.Title, emailBody);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                Logger.LogError(
-                    ex,
-                    "Failed to send notification email to user {UserId}",
-                    user.Id
-                );
+                throw new Exception(ErrorNames.EmailSendError);
             }
         }
-
         public async Task SendNotificationsForEventsAsync()
         {
             var users = await _userRepository.GetListAsync();
-            var eligibleUsers = users.Where(u => u.GetProperty<bool>("NotificationsEnabled") && !u.GetProperty<bool>("WeeklySummary"))
+            var eligibleUsers = users.Where(u => u.GetProperty<bool>(CustomProperties.NotificationsEnabled) && !u.GetProperty<bool>(CustomProperties.WeeklySummary))
                                      .ToList();
 
             if (!eligibleUsers.Any()) return;
@@ -402,7 +322,13 @@ namespace TravelBuddy.Notifications
 
                 if (destination == null || destination.Coordinates == null) continue;
 
-                var events = await _eventSearchService.SearchEventsAsync(destination.Coordinates.Latitude,  destination.Coordinates.Longitude);
+                var searchRequest = new SearchEventsRequestDTO
+                {
+                    Latitude = destination.Coordinates.Latitude,
+                    Longitude = destination.Coordinates.Longitude
+                };
+
+                var events = await _eventSearchService.SearchEventsAsync(searchRequest);
 
                 foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
                 {
@@ -460,13 +386,16 @@ namespace TravelBuddy.Notifications
 
                 if (destination == null || destination.Coordinates == null) continue;
 
+                var searchRequest = new SearchEventsRequestDTO
+                {
+                    Latitude = destination.Coordinates.Latitude,
+                    Longitude = destination.Coordinates.Longitude,
+                    StartDate = startDateTime,
+                    EndDate = endDateTime,
+                };
+
                 var events =
-                    await _eventSearchService.SearchEventsAsync(
-                        destination.Coordinates.Latitude,
-                        destination.Coordinates.Longitude,
-                        startDateTime,
-                        endDateTime
-                    );
+                    await _eventSearchService.SearchEventsAsync(searchRequest);
 
                 foreach (var ev in events ?? Enumerable.Empty<EventDTO>())
                 {
@@ -493,7 +422,6 @@ namespace TravelBuddy.Notifications
 
             return result;
         }
-
         private async Task PublishNotificationToScreenAsync(Guid userId, Notification notification)
         {
             var notificationResponse = ObjectMapper.Map<Notification, NotificationResponseDTO>(notification);

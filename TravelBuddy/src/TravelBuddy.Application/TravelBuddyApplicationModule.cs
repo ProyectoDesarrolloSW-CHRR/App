@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
-using TravelBuddy.Destinations;
 using TravelBuddy.Events;
+using TravelBuddy.SearchCities;
 using TravelBuddy.Workers;
 using Volo.Abp;
 using Volo.Abp.Account;

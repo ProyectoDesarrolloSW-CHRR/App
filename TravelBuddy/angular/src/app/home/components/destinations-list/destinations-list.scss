@@ -1,0 +1,38 @@
+.destination-page {
+  min-height: 100vh;
+}
+
+.destinations-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 40px;
+
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 300px);
+    justify-content: center;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .destinations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .destinations-grid  {
+    gap: 18px;
+  }
+
+  .destinations-grid  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

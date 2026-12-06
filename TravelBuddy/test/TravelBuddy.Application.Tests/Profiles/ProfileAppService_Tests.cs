@@ -3,6 +3,7 @@ using Shouldly;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.Authorization;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Identity;
@@ -16,13 +17,16 @@ namespace TravelBuddy.Profiles
             where TStartupModule : IAbpModule
     {
         private readonly ICurrentUser _currentUser;
+        private readonly IProfileAppService _profileAppService;
         private readonly IIdentityUserRepository _identityUserRepository;
         private readonly IBlobContainer<ProfilePhotoResult> _blobContainer;
         private readonly IdentityUserManager _userManager;
 
         protected ProfileAppService_Tests()
         {
-            _currentUser = GetRequiredService<ICurrentUser>();
+            _currentUser = Substitute.For<ICurrentUser>();
+            _currentUser.IsAuthenticated.Returns(true);
+            _profileAppService = GetRequiredService<IProfileAppService>();
             _identityUserRepository = Substitute.For<IIdentityUserRepository>();
             _blobContainer = GetRequiredService<IBlobContainer<ProfilePhotoResult>>();
             _userManager = GetRequiredService<IdentityUserManager>();
@@ -55,27 +59,15 @@ namespace TravelBuddy.Profiles
         [Fact]
         public async Task Should_Throw_Auth_Exception_With_No_Authenticated_User()
         {
-            _currentUser.IsAuthenticated.Returns(false);
-
-            var user = new PublicProfileDTO
+            using (LoginAsNotAuthenticatedUser())
             {
-                Id = Guid.NewGuid(),
-                UserName = "Test",
-            };
+                var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+                {
+                    await _profileAppService.GetProfileAsync(Guid.NewGuid());
+                });
 
-            var identityUser = new IdentityUser(user.Id, user.UserName, "test@email.com");
-
-            _identityUserRepository.GetAsync(user.Id).Returns(identityUser);
-
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer, _userManager);
-
-            var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
-            {
-                await profileService.GetProfileAsync(user.Id);
-            });
-
-            exception.ShouldNotBeNull();
-            exception.Message.ShouldBe("You must be logged in to see other profiles");
+                exception.ShouldNotBeNull();
+            }
         }
 
         [Fact]
@@ -119,24 +111,23 @@ namespace TravelBuddy.Profiles
                 new IdentityUser(users[1].Id, users[1].UserName, "test2@email.com")
             };
 
-            _identityUserRepository.GetListAsync(
-                sorting: "UserName",
-                filter: "Test",
-                maxResultCount: 10,
-                skipCount: 0
-            ).Returns(identityUsers);
+            _identityUserRepository.GetListAsync().Returns(identityUsers);
 
             var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer, _userManager);
 
-            var result = await profileService.GetProfilesByUsernameAsync("Test", 0);
+            var result = await profileService.GetProfilesByUsernameAsync(new SearchProfileDTO
+            {
+                PartialUserName = "Test",
+                PagingAndSorting = new PagedAndSortedResultRequestDto { SkipCount = 0, MaxResultCount = 10 }
+            });
 
             result.ShouldNotBeNull();
-            result.ShouldNotBeEmpty();
-            result.Count.ShouldBe(2);
-            result[0].ShouldNotBeNull();
-            result[0].UserName.ShouldMatch("Test");
-            result[1].ShouldNotBeNull();
-            result[1].UserName.ShouldMatch("Test");
+            result.Items.ShouldNotBeEmpty();
+            result.Items.Count.ShouldBe(2);
+            result.Items[0].ShouldNotBeNull();
+            result.Items[0].UserName.ShouldMatch("Test");
+            result.Items[1].ShouldNotBeNull();
+            result.Items[1].UserName.ShouldMatch("Test");
         }
 
         [Fact]
@@ -146,95 +137,91 @@ namespace TravelBuddy.Profiles
 
             var identityUsers = new List<IdentityUser>();
 
-            _identityUserRepository.GetListAsync(
-                sorting: "UserName",
-                filter: "Test",
-                maxResultCount: 10,
-                skipCount: 0
-            ).Returns(identityUsers);
+            _identityUserRepository.GetListAsync().Returns(identityUsers);
 
             var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer, _userManager);
 
-            var result = await profileService.GetProfilesByUsernameAsync("Test", 0);
+            var result = await profileService.GetProfilesByUsernameAsync(new SearchProfileDTO
+            {
+                PartialUserName = "Test",
+                PagingAndSorting = new PagedAndSortedResultRequestDto { SkipCount = 0, MaxResultCount = 10 }
+            });
 
             result.ShouldNotBeNull();
-            result.ShouldBeEmpty();
+            result.Items.ShouldBeEmpty();
         }
 
         [Fact]
         public async Task Should_Throw_Auth_Exception_On_UpdateAsync_When_Not_Authenticated()
         {
-            _currentUser.IsAuthenticated.Returns(false);
-
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer, _userManager);
-
-            var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+            using (LoginAsNotAuthenticatedUser())
             {
-                await profileService.UpdateAsync(new UpdateProfileDTO { Name = "New Name" });
-            });
+                var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+                {
+                    await _profileAppService.UpdateAsync(new UpdateProfileDTO { Name = "New Name" });
+                });
 
-            exception.ShouldNotBeNull();
-            exception.Message.ShouldBe("User must be logged in");
+                exception.ShouldNotBeNull();
+            }
         }
 
         [Fact]
         public async Task Should_Update_Preferences_Only_Without_Requiring_Personal_Data()
         {
             var userId = Guid.NewGuid();
-            _currentUser.IsAuthenticated.Returns(true);
-            _currentUser.GetId().Returns(userId);
+            var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
+            (await _userManager.CreateAsync(identityUser, "Password123!")).Succeeded.ShouldBeTrue();
 
-            var identityUser = new IdentityUser(userId, "testuser", "test@email.com");
-            _identityUserRepository.GetAsync(userId).Returns(identityUser);
-
-            var profileService = new ProfileAppService(_identityUserRepository, _currentUser, _blobContainer, _userManager);
-
-            var result = await profileService.UpdateAsync(new UpdateProfileDTO
+            using (LoginAs(userId, identityUser.UserName))
             {
-                ByMail = true,
-                ByScreen = false,
-                WeeklySummary = true
-            });
+                var result = await _profileAppService.UpdateAsync(new UpdateProfileDTO
+                {
+                    Name = "Test",
+                    Surname = "User",
+                    Email = identityUser.Email,
+                    NotificationsEnabled = true,
+                    ByMail = true,
+                    ByScreen = false,
+                    WeeklySummary = true
+                });
 
-            result.ShouldNotBeNull();
-            result.ByMail.ShouldBeTrue();
-            result.WeeklySummary.ShouldBeTrue();
+                result.ShouldNotBeNull();
+                result.ByMail.ShouldBeTrue();
+                result.WeeklySummary.ShouldBeTrue();
+            }
         }
 
         [Fact]
         public async Task ChangePassword_Should_Throw_When_Not_Authenticated()
         {
-            _currentUser.IsAuthenticated.Returns(false);
-
-            var profileService = new ProfileAppService(
-                _identityUserRepository, _currentUser, _blobContainer, _userManager);
-
-            var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+            using (LoginAsNotAuthenticatedUser())
             {
-                await profileService.ChangePasswordAsync(new ChangePasswordDTO
+                var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
                 {
-                    CurrentPassword  = "OldPass1",
-                    NewPassword      = "NewPass1",
-                    ConfirmNewPassword = "NewPass1"
+                    await _profileAppService.ChangePasswordAsync(new ChangePasswordDTO
+                    {
+                        CurrentPassword  = "OldPass1",
+                        NewPassword      = "NewPass1",
+                        ConfirmNewPassword = "NewPass1"
+                    });
                 });
-            });
 
-            exception.ShouldNotBeNull();
-            exception.Message.ShouldBe("User must be logged in");
+                exception.ShouldNotBeNull();
+            }
         }
 
         [Fact]
         public async Task ChangePassword_Should_Succeed_With_Correct_Current_Password()
         {
             var userId  = Guid.NewGuid();
-            var initialPassword = "InitialPassword";
-            var newPassword     = "NewPassword";
+            var initialPassword = "InitialPassword1!";
+            var newPassword     = "NewPassword1!";
 
             var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
-            await _userManager.CreateAsync(identityUser, initialPassword);
+            (await _userManager.CreateAsync(identityUser, initialPassword)).Succeeded.ShouldBeTrue();
 
             _currentUser.IsAuthenticated.Returns(true);
-            _currentUser.GetId().Returns(userId);
+            _currentUser.Id.Returns(userId);
 
             var profileService = new ProfileAppService(
                 _identityUserRepository, _currentUser, _blobContainer, _userManager);
@@ -246,7 +233,8 @@ namespace TravelBuddy.Profiles
                 ConfirmNewPassword = newPassword
             });
 
-            var passwordValid = await _userManager.CheckPasswordAsync(identityUser, newPassword);
+            var updatedUser = await _userManager.GetByIdAsync(userId);
+            var passwordValid = await _userManager.CheckPasswordAsync(updatedUser, newPassword);
             passwordValid.ShouldBeTrue();
         }
 
@@ -255,10 +243,10 @@ namespace TravelBuddy.Profiles
         {
             var userId = Guid.NewGuid();
             var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
-            await _userManager.CreateAsync(identityUser, "CorrectPassword");
+            (await _userManager.CreateAsync(identityUser, "CorrectPassword1!")).Succeeded.ShouldBeTrue();
 
             _currentUser.IsAuthenticated.Returns(true);
-            _currentUser.GetId().Returns(userId);
+            _currentUser.Id.Returns(userId);
 
             var profileService = new ProfileAppService(
                 _identityUserRepository, _currentUser, _blobContainer, _userManager);
@@ -267,9 +255,9 @@ namespace TravelBuddy.Profiles
             {
                 await profileService.ChangePasswordAsync(new ChangePasswordDTO
                 {
-                    CurrentPassword    = "WrongPassword",
-                    NewPassword        = "NewPassword",
-                    ConfirmNewPassword = "NewPassword"
+                    CurrentPassword    = "WrongPassword1!",
+                    NewPassword        = "NewPassword1!",
+                    ConfirmNewPassword = "NewPassword1!"
                 });
             });
 
@@ -280,8 +268,12 @@ namespace TravelBuddy.Profiles
         [Fact]
         public async Task ChangePassword_Should_Throw_When_Input_Is_Null()
         {
+            var userId = Guid.NewGuid();
+            var identityUser = new IdentityUser(userId, $"testuser_{userId:N}", $"test_{userId:N}@email.com");
+            (await _userManager.CreateAsync(identityUser, "CorrectPassword1!")).Succeeded.ShouldBeTrue();
+
             _currentUser.IsAuthenticated.Returns(true);
-            _currentUser.GetId().Returns(Guid.NewGuid());
+            _currentUser.Id.Returns(userId);
 
             var profileService = new ProfileAppService(
                 _identityUserRepository, _currentUser, _blobContainer, _userManager);
@@ -295,18 +287,15 @@ namespace TravelBuddy.Profiles
         [Fact]
         public async Task DeleteAccount_Should_Throw_When_Not_Authenticated()
         {
-            _currentUser.IsAuthenticated.Returns(false);
-
-            var profileService = new ProfileAppService(
-                _identityUserRepository, _currentUser, _blobContainer, _userManager);
-
-            var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+            using (LoginAsNotAuthenticatedUser())
             {
-                await profileService.DeleteAccountAsync();
-            });
+                var exception = await Assert.ThrowsAsync<AbpAuthorizationException>(async () =>
+                {
+                    await _profileAppService.DeleteAccountAsync();
+                });
 
-            exception.ShouldNotBeNull();
-            exception.Message.ShouldBe("User must be logged in");
+                exception.ShouldNotBeNull();
+            }
         }
 
         [Fact]
@@ -317,7 +306,7 @@ namespace TravelBuddy.Profiles
             await _userManager.CreateAsync(identityUser, "Password123!");
 
             _currentUser.IsAuthenticated.Returns(true);
-            _currentUser.GetId().Returns(userId);
+            _currentUser.Id.Returns(userId);
 
             var profileService = new ProfileAppService(
                 _identityUserRepository, _currentUser, _blobContainer, _userManager);

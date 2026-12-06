@@ -24,7 +24,7 @@ namespace TravelBuddy.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TravelBuddy.Destinations.Calification", b =>
+            modelBuilder.Entity("TravelBuddy.Califications.Calification", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -121,7 +121,7 @@ namespace TravelBuddy.Migrations
                     b.ToTable("AppDestinations", (string)null);
                 });
 
-            modelBuilder.Entity("TravelBuddy.Destinations.FavDestination", b =>
+            modelBuilder.Entity("TravelBuddy.FavoriteDestinations.FavDestination", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -192,7 +192,7 @@ namespace TravelBuddy.Migrations
                     b.ToTable("AppDestinationApiSearchMetricas", (string)null);
                 });
 
-            modelBuilder.Entity("TravelBuddy.Metricas.EventsApiSearchMetrica", b =>
+            modelBuilder.Entity("TravelBuddy.Metricas.Events.EventsApiSearchMetrica", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -227,6 +227,44 @@ namespace TravelBuddy.Migrations
                     b.HasIndex("SearchEventRequestId");
 
                     b.ToTable("AppEventsApiSearchMetricas", (string)null);
+                });
+
+            modelBuilder.Entity("TravelBuddy.Metricas.Events.SearchEventRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreationTime");
+
+                    b.Property<Guid?>("CreatorId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("CreatorId");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("LastModificationTime");
+
+                    b.Property<Guid?>("LastModifierId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("LastModifierId");
+
+                    b.Property<decimal>("Latitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Longitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AppSearchEventsRequests", (string)null);
                 });
 
             modelBuilder.Entity("TravelBuddy.Metricas.SearchCityRequest", b =>
@@ -268,38 +306,6 @@ namespace TravelBuddy.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("AppSearchCityRequests", (string)null);
-                });
-
-            modelBuilder.Entity("TravelBuddy.Metricas.SearchEventRequest", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreationTime")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("CreationTime");
-
-                    b.Property<Guid?>("CreatorId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("CreatorId");
-
-                    b.Property<DateTime?>("LastModificationTime")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("LastModificationTime");
-
-                    b.Property<Guid?>("LastModifierId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("LastModifierId");
-
-                    b.Property<decimal>("Latitude")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("Longitude")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("AppSearchEventsRequests", (string)null);
                 });
 
             modelBuilder.Entity("TravelBuddy.Notifications.Notification", b =>
@@ -400,7 +406,7 @@ namespace TravelBuddy.Migrations
                     b.Property<Guid>("TravelExperienceId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("word")
+                    b.Property<string>("Word")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -2359,7 +2365,7 @@ namespace TravelBuddy.Migrations
                     b.ToTable("AbpTenantConnectionStrings", (string)null);
                 });
 
-            modelBuilder.Entity("TravelBuddy.Destinations.Calification", b =>
+            modelBuilder.Entity("TravelBuddy.Califications.Calification", b =>
                 {
                     b.HasOne("TravelBuddy.Destinations.Destination", null)
                         .WithMany()
@@ -2395,7 +2401,7 @@ namespace TravelBuddy.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TravelBuddy.Destinations.FavDestination", b =>
+            modelBuilder.Entity("TravelBuddy.FavoriteDestinations.FavDestination", b =>
                 {
                     b.HasOne("TravelBuddy.Destinations.Destination", null)
                         .WithMany()
@@ -2413,9 +2419,9 @@ namespace TravelBuddy.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TravelBuddy.Metricas.EventsApiSearchMetrica", b =>
+            modelBuilder.Entity("TravelBuddy.Metricas.Events.EventsApiSearchMetrica", b =>
                 {
-                    b.HasOne("TravelBuddy.Metricas.SearchEventRequest", null)
+                    b.HasOne("TravelBuddy.Metricas.Events.SearchEventRequest", null)
                         .WithMany()
                         .HasForeignKey("SearchEventRequestId")
                         .OnDelete(DeleteBehavior.Cascade)

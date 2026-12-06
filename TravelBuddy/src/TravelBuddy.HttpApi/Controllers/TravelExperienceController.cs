@@ -5,9 +5,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using TravelBuddy.Errors;
 using TravelBuddy.TravelExperiences;
 using Volo.Abp;
 using Volo.Abp.AspNetCore.Mvc;
+using Volo.Abp.Domain.Entities;
 
 namespace TravelBuddy.Controllers
 {
@@ -61,11 +63,11 @@ namespace TravelBuddy.Controllers
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> UploadImages(Guid travelExperienceId, [FromForm] List<IFormFile> files)
         {
-            if (files == null || files.Count == 0) return BadRequest("At least one file is required.");
+            if (files == null || files.Count == 0) return BadRequest(ErrorNames.TravelExperienceFilesRequired);
 
             var images = await ConvertFilesAsync(files);
 
-            if (images.Count == 0) return BadRequest("No valid files were provided.");
+            if (images.Count == 0) return BadRequest(ErrorNames.TravelExperienceInvalidFiles);
 
             await _travelExperienceService.UploadImagesAsync(travelExperienceId, images);
 
@@ -76,11 +78,17 @@ namespace TravelBuddy.Controllers
         [HttpGet("{travelExperienceId}/images/{imageId}")]
         public async Task<IActionResult> GetImage(Guid travelExperienceId, Guid imageId)
         {
-            var result = await _travelExperienceService.GetImageInternalAsync(travelExperienceId, imageId);
+            try
+            {
+                var result = await _travelExperienceService.GetImageInternalAsync(travelExperienceId, imageId);
 
-            Response.Headers["Cache-Control"] = "public,max-age=86400";
+                Response.Headers["Cache-Control"] = "public,max-age=86400";
 
-            return File(result.Content, result.ContentType);
+                return File(result.Content, result.ContentType);
+            } catch (EntityNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         private static async Task<List<ImageUploadInput>> ConvertFilesAsync(List<IFormFile>? files)

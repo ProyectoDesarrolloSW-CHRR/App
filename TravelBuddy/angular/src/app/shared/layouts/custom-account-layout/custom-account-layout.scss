@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #f4f7fa;
+}
+
+.account-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 32px;
+  background-color: #ffffff;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(31, 58, 89, 0.08);
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .account-card {
+    padding: 28px 20px;
+  }
+}

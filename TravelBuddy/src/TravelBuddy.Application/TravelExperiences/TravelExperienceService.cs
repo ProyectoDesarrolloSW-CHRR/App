@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 
 using TravelBuddy.Destinations;
-
+using TravelBuddy.Errors;
+using TravelBuddy.Settings;
 using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -20,6 +21,7 @@ using Volo.Abp.Users;
 
 namespace TravelBuddy.TravelExperiences
 {
+    [Authorize]
     public class TravelExperienceService :
         CrudAppService<
             TravelExperience,
@@ -34,7 +36,7 @@ namespace TravelBuddy.TravelExperiences
         private readonly IRepository<KeyWord, Guid> _keyWordRepository;
         private readonly ICurrentUser _currentUser;
         private readonly IGuidGenerator _guidGenerator;
-        private readonly IBlobContainer<TravelExperienceImageResult>  _blobContainer;
+        private readonly IBlobContainer<TravelExperienceImageResult> _blobContainer;
 
 
         public TravelExperienceService(
@@ -57,8 +59,6 @@ namespace TravelBuddy.TravelExperiences
         [RemoteService(false)]
         public override async Task<TravelExperienceDTO> CreateAsync(CreateUpdateTravelExperienceDTO dto)
         {
-            EnsureAuthenticated();
-
             ValidateExperienceData(dto);
 
             var experienceId = _guidGenerator.Create();
@@ -91,8 +91,6 @@ namespace TravelBuddy.TravelExperiences
         [RemoteService(false)]
         public override async Task<TravelExperienceDTO> UpdateAsync(Guid id, CreateUpdateTravelExperienceDTO dto)
         {
-            EnsureAuthenticated();
-
             var experience = await _repository.GetAsync(id);
 
             EnsureOwner(experience);
@@ -119,7 +117,7 @@ namespace TravelBuddy.TravelExperiences
             }
 
             var existingImages = await _imageRepository.GetListAsync(i => i.TravelExperienceId == id);
-            
+
             var existingImageIds = dto.ExistingImageIds ?? new List<Guid>();
             var imagesToDelete = existingImages.Where(image => !existingImageIds.Contains(image.Id)).ToList();
 
@@ -144,8 +142,6 @@ namespace TravelBuddy.TravelExperiences
         }
         public override async Task DeleteAsync(Guid id)
         {
-            EnsureAuthenticated();
-
             var experience = await _repository.GetAsync(id);
 
             EnsureOwner(experience);
@@ -171,47 +167,28 @@ namespace TravelBuddy.TravelExperiences
 
             await _repository.DeleteAsync(id);
         }
-
         public override async Task<TravelExperienceDTO> GetAsync(Guid id)
         {
-            EnsureAuthenticated();
-
-            var experience = await _repository.FindAsync(id);
-
-            if (experience == null)
-            {
-                throw new EntityNotFoundException(typeof(TravelExperience), id);
-            }
-
+            var experience = await _repository.GetAsync(id);
             return await BuildTravelExperienceDtoAsync(experience);
         }
-
         public override async Task<PagedResultDto<TravelExperienceDTO>> GetListAsync(PagedAndSortedResultRequestDto input)
         {
-            EnsureAuthenticated();
-
             var queryable = await _repository.GetQueryableAsync();
 
             var totalCount = await AsyncExecuter.CountAsync(queryable);
 
-            if (totalCount == 0)
-            {
-                return new PagedResultDto<TravelExperienceDTO>(0,new List<TravelExperienceDTO>());
-            }
+            if (totalCount == 0) return new PagedResultDto<TravelExperienceDTO>();
 
-            queryable = ApplySorting(queryable,input);
-
-            queryable = ApplyPaging(queryable,input);
+            queryable = ApplySorting(queryable, input);
+            queryable = ApplyPaging(queryable, input);
 
             var experiences = await AsyncExecuter.ToListAsync(queryable);
 
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
-
         public async Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiences(FilterTravelExperienceRequestDTO filter)
         {
-            EnsureAuthenticated();
-
             var queryable = await _repository.GetQueryableAsync();
 
             if (filter.DestinationId != null && filter.DestinationId != Guid.Empty)
@@ -221,7 +198,7 @@ namespace TravelBuddy.TravelExperiences
 
             if (!filter.KeyWord.IsNullOrWhiteSpace())
             {
-                var keyWords = await _keyWordRepository.GetListAsync(k => k.word.Contains(filter.KeyWord));
+                var keyWords = await _keyWordRepository.GetListAsync(k => k.Word.Contains(filter.KeyWord));
 
                 var experienceIds = keyWords.Select(k => k.TravelExperienceId)
                                             .Distinct()
@@ -239,17 +216,57 @@ namespace TravelBuddy.TravelExperiences
 
             if (totalCount == 0) return new PagedResultDto<TravelExperienceDTO>(0, new List<TravelExperienceDTO>());
 
-            queryable = ApplySorting(queryable, filter.PagingAndSorting);
-            queryable = ApplyPaging(queryable, filter.PagingAndSorting);
+            var currentUserId = _currentUser.Id;
+            var userCount = currentUserId.HasValue
+                ? await AsyncExecuter.CountAsync(queryable.Where(te => te.UserId == currentUserId.Value))
+                : 0;
 
-            var experiences = await AsyncExecuter.ToListAsync(queryable);
+            List<TravelExperience> experiences;
+            if (userCount == 0)
+            {
+                queryable = ApplySorting(queryable, filter.PagingAndSorting);
+                queryable = ApplyPaging(queryable, filter.PagingAndSorting);
+                experiences = await AsyncExecuter.ToListAsync(queryable);
+            }
+            else
+            {
+                var skipCount = filter.PagingAndSorting.SkipCount;
+                var maxResultCount = filter.PagingAndSorting.MaxResultCount;
+
+                var userQuery = ApplySorting(
+                    queryable.Where(te => te.UserId == currentUserId!.Value),
+                    filter.PagingAndSorting
+                );
+                var othersQuery = ApplySorting(
+                    queryable.Where(te => te.UserId != currentUserId!.Value),
+                    filter.PagingAndSorting
+                );
+
+                if (skipCount < userCount)
+                {
+                    experiences = await AsyncExecuter.ToListAsync(
+                        userQuery.Skip(skipCount).Take(maxResultCount)
+                    );
+
+                    var remaining = maxResultCount - experiences.Count;
+                    if (remaining > 0)
+                    {
+                        var otherItems = await AsyncExecuter.ToListAsync(othersQuery.Take(remaining));
+                        experiences.AddRange(otherItems);
+                    }
+                }
+                else
+                {
+                    experiences = await AsyncExecuter.ToListAsync(
+                        othersQuery.Skip(skipCount - userCount).Take(maxResultCount)
+                    );
+                }
+            }
 
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
-        public async Task<PagedResultDto<TravelExperienceDTO>>FilterTravelExperiencesForUser(FilterTravelExperiencesByUserRequestDTO filter)
+        public async Task<PagedResultDto<TravelExperienceDTO>> FilterTravelExperiencesForUser(FilterTravelExperiencesByUserRequestDTO filter)
         {
-            EnsureAuthenticated();
-
             var queryable = await _repository.GetQueryableAsync();
             queryable = queryable.Where(te => te.UserId == filter.UserId);
 
@@ -260,7 +277,7 @@ namespace TravelBuddy.TravelExperiences
 
             if (!filter.KeyWord.IsNullOrWhiteSpace())
             {
-                var keyWords = await _keyWordRepository.GetListAsync(k => k.word.Contains(filter.KeyWord));
+                var keyWords = await _keyWordRepository.GetListAsync(k => k.Word.Contains(filter.KeyWord));
                 var experienceIds = keyWords.Select(k => k.TravelExperienceId)
                                             .Distinct()
                                             .ToList();
@@ -276,11 +293,8 @@ namespace TravelBuddy.TravelExperiences
 
             return await BuildTravelExperienceDtoListAsync(experiences, totalCount);
         }
-
         public async Task<TravelExperienceAppreciationsDto> GetTravelExperienceAppreciations(Guid destinationId)
         {
-            EnsureAuthenticated();
-
             var queryable = await _repository.GetQueryableAsync();
             var groupedByQueryable = queryable.Where(te => te.DestinationId == destinationId)
                                               .GroupBy(te => te.Appreciation)
@@ -295,11 +309,10 @@ namespace TravelBuddy.TravelExperiences
                 Negative = appreciationResponse.TryGetValue(Appreciation.Negative, out var neg) ? neg : 0
             };
         }
+
         [RemoteService(false)]
         public async Task UploadImagesAsync(Guid travelExperienceId, List<ImageUploadInput> images)
         {
-            EnsureAuthenticated();
-
             var experience = await _repository.GetAsync(travelExperienceId);
 
             EnsureOwner(experience);
@@ -311,23 +324,18 @@ namespace TravelBuddy.TravelExperiences
         [RemoteService(false)]
         public async Task<TravelExperienceImageResult> GetImageInternalAsync(Guid travelExperienceId, Guid imageId)
         {
-            var image = await _imageRepository.FindAsync(imageId);
+            var image = await _imageRepository.GetAsync(imageId);
 
-            if (image == null)
+            if (image == null || image.TravelExperienceId != travelExperienceId)
             {
-                throw new EntityNotFoundException(typeof(TravelExperienceImage), imageId);
-            }
-
-            if (image.TravelExperienceId != travelExperienceId)
-            {
-                throw new EntityNotFoundException(typeof(TravelExperienceImage), imageId);
+                throw new EntityNotFoundException(ErrorNames.TravelExperienceImageNotFound);
             }
 
             var blobName = image.ImageUrl;
 
             if (string.IsNullOrWhiteSpace(blobName))
             {
-                throw new EntityNotFoundException("Image blob not found");
+                throw new EntityNotFoundException(ErrorNames.TravelExperienceImageNotFound);
             }
 
             var content = await _blobContainer.GetAllBytesAsync(blobName);
@@ -351,19 +359,15 @@ namespace TravelBuddy.TravelExperiences
 
             if (currentImages.Count + validImages.Count > 5)
             {
-                throw new BusinessException("TravelBuddy:MaxImagesExceeded")
-                            .WithData("message", "You cannot add more than 5 images to your travel experience");
+                throw new BusinessException(ErrorNames.MaxImagesExceededCode)
+                            .WithData("message", ErrorNames.MaxImagesExceeded);
             }
 
             foreach (var image in validImages)
             {
                 var extension = Path.GetExtension(image.FileName).ToLowerInvariant();
 
-                if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
-                {
-                    throw new BusinessException("TravelBuddy:InvalidImageFormat")
-                                .WithData("message", "Only PNG and JPG images are allowed");
-                }
+                EnsureImageFormatIsValid(extension);
 
                 var imageId = _guidGenerator.Create();
                 var blobName = $"{experience.Id}_{imageId}{extension}";
@@ -378,21 +382,15 @@ namespace TravelBuddy.TravelExperiences
                 await _repository.UpdateAsync(experience, autoSave: true);
             }
         }
-
         private async Task<TravelExperienceDTO> BuildTravelExperienceDtoAsync(TravelExperience experience)
         {
-            var result = await BuildTravelExperienceDtoListAsync(
-                new List<TravelExperience>{ 
-                    experience 
-                },
-                1
-            );
-            
+            var result = await BuildTravelExperienceDtoListAsync(new List<TravelExperience> { experience }, 1);
+
             return result.Items.First();
         }
         private async Task<PagedResultDto<TravelExperienceDTO>> BuildTravelExperienceDtoListAsync(List<TravelExperience> experiences, long totalCount)
         {
-            if (experiences.Count == 0) return new PagedResultDto<TravelExperienceDTO>(totalCount, new List<TravelExperienceDTO>());
+            if (experiences.Count == 0) return new PagedResultDto<TravelExperienceDTO>();
 
             var experienceIds = experiences.Select(e => e.Id)
                                            .ToList();
@@ -401,7 +399,8 @@ namespace TravelBuddy.TravelExperiences
 
             var keyWords = await _keyWordRepository.GetListAsync(k => experienceIds.Contains(k.TravelExperienceId));
 
-            var result = experiences.Select(te => new TravelExperienceDTO {
+            var result = experiences.Select(te => new TravelExperienceDTO
+            {
                 Id = te.Id,
                 UserId = te.UserId,
                 DestinationId = te.DestinationId,
@@ -410,31 +409,29 @@ namespace TravelBuddy.TravelExperiences
                 CreationTime = te.CreationTime,
                 LastModificationTime = te.LastModificationTime,
                 Images = images.Where(i => i.TravelExperienceId == te.Id)
-                               .Select(i => new TravelExperienceImageDTO {
-                                    Id = i.Id,
-                                    ImageUrl = BuildImageUrl(te.Id, i.Id)
+                               .Select(i => new TravelExperienceImageDTO
+                               {
+                                   Id = i.Id,
+                                   ImageUrl = BuildImageUrl(te.Id, i.Id)
                                }
                         ).ToList(),
                 KeyWords = keyWords.Where(k => k.TravelExperienceId == te.Id)
-                                   .Select(k => new KeyWordDTO {
-                                            Id = k.Id,
-                                            word = k.word
-                                        }
+                                   .Select(k => new KeyWordDTO
+                                   {
+                                       Id = k.Id,
+                                       word = k.Word
+                                   }
                         ).ToList()
-                }
+            }
             ).ToList();
 
             return new PagedResultDto<TravelExperienceDTO>(totalCount, result);
-        }
-        private void EnsureAuthenticated()
-        {
-            if (!_currentUser.IsAuthenticated) throw new AbpAuthorizationException("You must be logged in");
         }
         private void EnsureOwner(TravelExperience experience)
         {
             if (experience.UserId != _currentUser.GetId())
             {
-                throw new AbpAuthorizationException("You can only modify your own travel experiences");
+                throw new AbpAuthorizationException(ErrorNames.UserIsNotOwner);
             }
         }
         private static void ValidateExperienceData(CreateUpdateTravelExperienceDTO dto)
@@ -445,19 +442,26 @@ namespace TravelBuddy.TravelExperiences
 
             if (!hasComment && !hasKeyWords)
             {
-                throw new BusinessException("TravelBuddy:MissedInformation")
-                             .WithData("message", "You must provide at least a comment or a keyword for your travel experience");
+                throw new BusinessException(ErrorNames.TravelExperienceMissedInformationCode)
+                             .WithData("message", ErrorNames.TravelExperienceMissedInformation);
             }
 
             var imagesCount = dto.Images?.Count ?? 0;
 
-            if (imagesCount > 5)
+            if (imagesCount > SettingKeys.MaxImagesPerTravelExperience)
             {
-                throw new BusinessException("TravelBuddy:ExceedImagesQuantity")
-                              .WithData("message", "You cannot upload more than 5 images on a travel experience");
+                throw new BusinessException(ErrorNames.MaxImagesExceededCode)
+                              .WithData("message", ErrorNames.MaxImagesExceeded);
+            }
+
+            var keyWordsCount = dto.KeyWords?.Count(k => !string.IsNullOrWhiteSpace(k)) ?? 0;
+
+            if (keyWordsCount > SettingKeys.MaxKeywordsPerTravelExperience)
+            {
+                throw new BusinessException(ErrorNames.MaxKeywordsExceededCode)
+                              .WithData("message", ErrorNames.MaxImagesExceeded);
             }
         }
-
         private static string BuildImageUrl(Guid travelExperienceId, Guid imageId)
         {
             return $"/api/travel-experience/{travelExperienceId}/images/{imageId}";
@@ -468,11 +472,19 @@ namespace TravelBuddy.TravelExperiences
 
             return extension switch
             {
-                ".png" =>"image/png",
-                ".jpg" =>"image/jpeg",
+                ".png" => "image/png",
+                ".jpg" => "image/jpeg",
                 ".jpeg" => "image/jpeg",
-                _=>"application/octet-stream"
+                _ => "application/octet-stream"
             };
+        }
+        private void EnsureImageFormatIsValid(string extension)
+        {
+            if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
+            {
+                throw new BusinessException(ErrorNames.FormatNotValidCode)
+                            .WithData("message", ErrorNames.FormatNotValid);
+            }
         }
     }
 }

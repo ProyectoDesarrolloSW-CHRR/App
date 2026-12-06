@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { DestinationDTO } from 'src/app/proxy/destinations';
-import { StarRatingComponent } from 'src/app/star-rating/star-rating';
+import { StarRatingComponent } from 'src/app/shared/components/star-rating/star-rating';
 import { LocationIcon } from 'src/app/shared/icons/location-icon/location-icon';
 import { PopulationIcon } from 'src/app/shared/icons/population-icon/population-icon';
 import { AddToFavListIcon } from 'src/app/shared/icons/add-to-fav-list-icon/add-to-fav-list-icon';

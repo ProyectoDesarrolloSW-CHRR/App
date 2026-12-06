@@ -1,8 +1,10 @@
 import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { LeftChevronIcon } from '../../icons/left-chevron-icon/left-chevron-icon';
+import { RightChevronIcon } from '../../icons/right-chevron-icon/right-chevron-icon';
 
 @Component({
   selector: 'app-pagination',
-  imports: [],
+  imports: [LeftChevronIcon, RightChevronIcon],
   templateUrl: './pagination.html',
   styleUrl: './pagination.scss'
 })
@@ -10,9 +12,12 @@ export class Pagination implements OnChanges {
   @Input() totalItems: number = 0;
   @Input() itemsPerPage: number = 5;
   @Input() currentPage: number = 1;
+  @Input() position: 'fixed' | 'inline' = 'fixed';
+  @Input() showResultsInfo: boolean = true;
 
   @Output() pageChange = new EventEmitter<number>();
 
+  readonly Math = Math;
   totalPages: number = 1;
   pages: (number | string)[] = [];
 

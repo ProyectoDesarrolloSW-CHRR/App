@@ -9,32 +9,16 @@ namespace TravelBuddy.Profiles
 {
     public interface IProfileAppService
     {
-        public Task<PublicProfileDTO> CreateAsync(CreateProfileDTO input);
-        public Task<PublicProfileDTO> GetProfileAsync(Guid id);
-        public Task<PublicProfileDTO> GetProfileInternalAsync(Guid id);
-
-        public Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName);
-
-        public Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input);
-        public Task<PagedResultDto<PublicProfileDTO>> GetProfilesByUsernameAsync(SearchProfileDTO searchProfileDTO);
-
-        public Task<PublicProfileDTO> AdminUpdateUserAsync(
-            Guid userId,
-            AdminUpdateProfileDTO input);
-        public Task UpdatePreferences(bool notificationsEnabled, bool byMail, bool byScreen, bool weekly);
-
-        public Task ChangePasswordAsync(ChangePasswordDTO input);
-
-        public Task DeleteAccountAsync();
-
-        public Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType);
-
-        public Task UploadPhotoForUserAsync(
-            Guid userId,
-            byte[] content,
-            string fileName,
-            string contentType);
-
-        public Task<ProfilePhotoResult> GetProfilePhotoInternalAsync(Guid userId);
+        Task<PublicProfileDTO> CreateAsync(CreateProfileDTO input);
+        Task<PublicProfileDTO> GetProfileAsync(Guid id);
+        Task<PublicProfileDTO> GetProfileInternalAsync(Guid id);
+        Task<PublicProfileDTO> GetProfileByUserNameAsync(string userName);
+        Task<PublicProfileDTO> UpdateAsync(UpdateProfileDTO input);
+        Task<PagedResultDto<PublicProfileDTO>> GetProfilesByUsernameAsync(SearchProfileDTO searchProfileDTO);
+        Task<PublicProfileDTO> AdminUpdateUserAsync(Guid userId, AdminUpdateProfileDTO input);
+        Task ChangePasswordAsync(ChangePasswordDTO input);
+        Task DeleteAccountAsync();
+        Task UploadProfilePhotoAsync(byte[] content, string fileName, string contentType);
+        Task<ProfilePhotoResult> GetProfilePhotoInternalAsync(Guid userId);
     }
 }

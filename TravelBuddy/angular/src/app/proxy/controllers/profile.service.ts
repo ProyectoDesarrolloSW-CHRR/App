@@ -25,15 +25,6 @@ export class ProfileService {
       body: file,
     },
     { apiName: this.apiName,...config });
-  
-
-  uploadPhotoForUserByFileAndUserId = (file: IFormFile, userId: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, IActionResult>({
-      method: 'POST',
-      url: `/api/profile/upload-photo/${userId}`,
-      body: file,
-    },
-    { apiName: this.apiName,...config });
 
   constructor(private restService: RestService) {}
 }

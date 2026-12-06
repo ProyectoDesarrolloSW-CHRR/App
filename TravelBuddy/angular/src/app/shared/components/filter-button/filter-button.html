@@ -1,0 +1,15 @@
+<button
+    type="button"
+    class="filter-trigger-btn"
+    [disabled]="disabled"
+    (click)="onClick()"
+>
+    <app-filter-icon
+        [size]="20"
+        color="#ffffff"
+    ></app-filter-icon>
+    <span>{{ label }}</span>
+    @if (hasActiveFilters) {
+        <span class="active-badge"></span>
+    }
+</button>

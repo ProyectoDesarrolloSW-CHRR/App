@@ -8,11 +8,9 @@ namespace TravelBuddy.Profiles
 {
     public class UpdateProfileDTO
     {
-        public string? Name { get; set; }
-        public string? Surname { get; set; }
-
-        public string? Email { get; set; }
-
+        public string Name { get; set; } = string.Empty;
+        public string Surname { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
         public bool NotificationsEnabled { get; set; } = false;
         public bool ByMail { get; set; } = false;
         public bool ByScreen { get; set; } = false;

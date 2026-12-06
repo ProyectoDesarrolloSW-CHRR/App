@@ -20,6 +20,9 @@ using Volo.Abp.SettingManagement.EntityFrameworkCore;
 using Volo.Abp.TenantManagement;
 using Volo.Abp.TenantManagement.EntityFrameworkCore;
 using Volo.Abp.Users.EntityFrameworkCore;
+using TravelBuddy.Califications;
+using TravelBuddy.FavoriteDestinations;
+using TravelBuddy.Metricas.Events;
 
 namespace TravelBuddy.EntityFrameworkCore;
 
@@ -169,7 +172,7 @@ public class TravelBuddyDbContext :
             k.ToTable(TravelBuddyConsts.DbTablePrefix + "KeyWords", TravelBuddyConsts.DbSchema);
             k.ConfigureByConvention();
 
-            k.Property(k => k.word)
+            k.Property(k => k.Word)
                 .IsRequired();
         });
 

@@ -1,0 +1,41 @@
+.filter-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: #4a74a7;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 12px;
+  border: 1px solid #315886;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+
+  &:hover {
+    background: #315886;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  .active-badge {
+    width: 8px;
+    height: 8px;
+    background-color: #60a5fa;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-trigger-btn {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}

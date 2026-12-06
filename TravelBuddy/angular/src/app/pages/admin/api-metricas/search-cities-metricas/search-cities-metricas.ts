@@ -2,9 +2,9 @@ import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from 
 import { Component, OnInit } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { MAX_API_METRICAS_COUNT } from 'src/app/constants';
-import { DestinationApiSearchMetricaService, DestinationApiSearchMetricaSummaryDTO, SearchCitiesMetricaResponseDTO } from 'src/app/proxy/metricas';
 import { MetricasCards } from '../metricas-cards/metricas-cards';
 import { TableComponent, TableColumn } from 'src/app/shared/components/table/table';
+import { DestinationApiSearchMetricaService, DestinationApiSearchMetricaSummaryDTO, SearchCitiesMetricaResponseDTO } from 'src/app/proxy/metricas/cities';
 
 @Component({
   selector: 'app-search-cities-metricas',

@@ -1,67 +1,57 @@
-<h3>Comments</h3>
-<section class="destination-comments">
+<section class="comments-panel" id="comment-section">
+  <header class="comments-heading">
+    <div class="comment-header-group">
+      <div class="comments-title-group">
+        <h2>Comments</h2>
+      </div>
+  
+      <p class="comments-description">
+        Opinions and ratings from travelers
+      </p>
+    </div>  
+    <div class="comments-header-group">
+      @if (acceptCreation) {
+        <app-add-button
+          [label]="'Create Calification'"
+          (btnClick)="onOpenCreationModal($event)"
+        ></app-add-button>
+      }
+    </div>
+  </header>
+
   @if (isLoading) {
-    <app-loader />
-  }
-  @if (!isLoading && califications.length === 0) {
-    <p class="destination-comments-msg">There are not califications for this destination</p>
-  }
-  @for (cal of califications; track $index) {
-    <article class="comment-card">
-      <header class="comment-header">
-        <div class="comment-author-section">
-          <span class="comment-author">{{ cal.userName }}</span>
-          @if (cal.calification.lastModificationTime) {
-            <span class="comment-edited">
-              (edited)
-            </span>
-          }
-        </div>
-        <p class="comment-date">
-          {{
-            cal.calification.lastModificationTime
-              ? (cal.calification.lastModificationTime | date:'dd/MM/yyyy HH:mm')
-              : (cal.calification.creationTime | date:'dd/MM/yyyy HH:mm')
-          }}
-        </p>
-      </header>
-      <aside>
-        <app-star-rating
-          [rating]="cal.calification.rating">
-        </app-star-rating>
+    <div class="comments-loading">
+      <app-loader />
+    </div>
+  } @else if (califications.length === 0) {
+    <div class="comments-empty">
+      <h3>No comments yet</h3>
+      <p>Be the first to share your experience with this destination.</p>
+    </div>
+  } @else {
+    <div class="comments-list">
+      @for (cal of califications; track cal.calification.id) {
+        <app-destination-comment
+          [comment]="cal"
+          [userId]="userId"
+          [destinationApiId]="destinationApiId"
+          (editCalification)="onEdit($event)"
+          (deleteCalification)="onDelete($event)"
+        />
+      }
+    </div>
 
-        <p class="comment-text">{{ cal.calification.comment }}</p>
-
-        <div class="comment-actions">
-          @if (cal.calification.userId === userId) {
-            <a
-              [routerLink]="['/destinations/by-apiId', destinationApiId]"
-              fragment="comment-section"
-              type="button"
-              class="edit-btn"
-              (click)="onEdit(cal.calification)">
-              <app-edit-icon
-                [size]="20"
-                [color]="'#1F2937'"
-                [strokeWidth]="2"
-              />
-              Edit
-            </a>
-          }
-          @if (cal.calification.userId === userId) {
-            <button
-              class="delete-btn"
-              (click)="onDelete(cal.calification?.id ?? '')">
-              <app-delete-icon
-                [size]="20"
-                [color]="'#1f2937'"
-                [strokeWidth]="2">
-              </app-delete-icon>
-              Delete
-            </button>
-          }
-        </div>
-      </aside>
-    </article>
+    @if (totalCount > itemsPerPage) {
+      <div class="comments-pagination">
+        <app-pagination
+          [currentPage]="currentPage"
+          [itemsPerPage]="itemsPerPage"
+          [totalItems]="totalCount"
+          [position]="'inline'"
+          [showResultsInfo]="false"
+          (onPageChange)="onPageChanged($event)"
+        />
+      </div>
+    }
   }
 </section>

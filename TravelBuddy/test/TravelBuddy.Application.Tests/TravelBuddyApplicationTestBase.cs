@@ -28,7 +28,7 @@ public abstract class TravelBuddyApplicationTestBase<TStartupModule> : TravelBud
         return GetRequiredService<ICurrentPrincipalAccessor>().Change(new ClaimsPrincipal(new ClaimsIdentity()));
     }
 
-    private IDisposable LoginAs(Guid userId, string userName)
+    protected IDisposable LoginAs(Guid userId, string userName)
     {
         var identity = new ClaimsIdentity(new[]
         {

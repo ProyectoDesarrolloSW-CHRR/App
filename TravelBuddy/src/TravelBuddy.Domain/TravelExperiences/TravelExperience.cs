@@ -9,6 +9,8 @@ using Volo.Abp.Domain.Entities.Auditing;
 using Volo.Abp.Domain.Entities;
 using Volo.Abp.Guids;
 using Volo.Abp.Auditing;
+using TravelBuddy.Errors;
+using TravelBuddy.Settings;
 
 namespace TravelBuddy.TravelExperiences
 {
@@ -44,10 +46,13 @@ namespace TravelBuddy.TravelExperiences
             KeyWords = new List<KeyWord>();
         }
 
-        public void AddImage (Guid idImage, string imageUrl)
+        public void AddImage(Guid idImage, string imageUrl)
         {
-            if (Images.Count == 5) throw new BusinessException("TravelBuddy:MaxImagesExceeded")
-                                        .WithData("message", "You cannot add more than 5 images to your travel experience");
+            if (Images.Count == SettingKeys.MaxImagesPerTravelExperience)
+            {
+                throw new BusinessException(ErrorNames.MaxImagesExceededCode)
+                            .WithData("message", ErrorNames.MaxImagesExceeded);
+            }
 
             Images.Add(
                 new TravelExperienceImage(
@@ -65,8 +70,11 @@ namespace TravelBuddy.TravelExperiences
 
         public void AddKeyWord(Guid idKeyword, string keyWord)
         {
-            if (KeyWords.Count == 5) throw new BusinessException("TravelBuddy:MaxKeywordsExceeded")
-                                        .WithData("message", "You cannot add more than 5 keywords to your travel experience");
+            if (KeyWords.Count == SettingKeys.MaxKeywordsPerTravelExperience)
+            {
+                throw new BusinessException(ErrorNames.MaxKeywordsExceededCode)
+                            .WithData("message", ErrorNames.MaxKeywordsExceeded);
+            }
 
             KeyWords.Add(
                 new KeyWord (

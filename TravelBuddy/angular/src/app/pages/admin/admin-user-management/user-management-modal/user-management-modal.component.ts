@@ -5,11 +5,17 @@ import { ToasterService } from '@abp/ng.theme.shared';
 import { ProfileService } from 'src/app/proxy/profiles/profile.service';
 import { finalize } from 'rxjs/operators';
 import { CloseIcon } from 'src/app/shared/icons/close-icon/close-icon';
+import { FieldRequirementOptions } from 'src/app/shared/directives/field-requirement/field-requirement';
+import { CancelIcon } from 'src/app/shared/icons/cancel-icon/cancel-icon';
+import { PlusIcon } from 'src/app/shared/icons/plus-icon/plus-icon';
+import { Label } from 'src/app/shared/components/label/label';
+import { AppInput } from 'src/app/shared/components/input/input';
+import { Selector, SelectorOption } from 'src/app/shared/components/selector/selector';
 
 @Component({
   selector: 'app-user-management-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, CloseIcon],
+  imports: [CommonModule, ReactiveFormsModule, CloseIcon, CancelIcon, PlusIcon, Label, AppInput, Selector],
   templateUrl: './user-management-modal.component.html',
   styleUrls: ['./user-management-modal.component.scss']
 })
@@ -18,6 +24,11 @@ export class UserManagementModalComponent {
   @Output() closeModalEvent = new EventEmitter<void>();
   @Output() userCreated = new EventEmitter<void>();
 
+  fieldRequirementOptions = FieldRequirementOptions;
+  roleOptions: SelectorOption[] = [
+    { label: 'User', value: 'user' },
+    { label: 'Admin', value: 'admin' }
+  ];
   createForm: FormGroup;
   isCreating = false;
 

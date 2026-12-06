@@ -2,8 +2,9 @@ import { AuthService, ConfigStateService, PagedAndSortedResultRequestDto } from 
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MAX_RESULT_COUNTS } from 'src/app/constants';
-import { DestinationCard } from 'src/app/destination-card/destination-card';
-import { DestinationService, FavDestinationDTO } from 'src/app/proxy/destinations';
+import { DestinationCard } from 'src/app/home/components/destination-card/destination-card';
+import { DestinationService } from 'src/app/proxy/destinations';
+import { FavDestinationDTO } from 'src/app/proxy/favorite-destinations';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
 
 @Component({
@@ -43,7 +44,7 @@ export class FavouriteList implements OnInit {
       maxResultCount: this.itemsPerPage
     }
 
-    this.destinationService.getDestinationFavouriteListByPagedAndSortedResultRequestDto(pagedRequest)
+    this.destinationService.getFavDestinationsForUser(pagedRequest)
       .subscribe(favList => {
           this.favList = favList?.items ?? []
           this.totalCount = favList?.totalCount ?? 0;

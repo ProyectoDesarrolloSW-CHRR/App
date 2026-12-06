@@ -1,0 +1,79 @@
+<article class="comment-row">
+  <header class="comment-header">
+    <div class="comment-content">
+      <div class="comment-top-line">
+        <app-user-badge
+          [userName]="comment.userName"
+          [photoUrl]="profilePhotoUrl"
+          [size]="'sm'"
+          [isCurrentUser]="comment.calification.userId === userId"
+        />
+
+        <div class="comment-top-right">
+          @if (comment.calification.lastModificationTime) {
+            <span class="comment-edited">Edited ·</span>
+          }
+          <span
+            class="comment-date"
+            [attr.datetime]="comment.calification.lastModificationTime || comment.calification.creationTime">
+            {{ formattedDate }}
+          </span>
+
+          @if (comment.calification.userId === userId) {
+            <div class="comment-menu-container">
+              <button
+                type="button"
+                class="comment-menu-button"
+                (click)="toggleMenu()"
+                [attr.aria-expanded]="menuOpen"
+                aria-label="Comment options"
+              >
+                <app-dots-icon
+                  [size]="20"
+                  [color]="'#555'"
+                />
+              </button>
+              @if (menuOpen) {
+                <div class="comment-menu">
+                  <button
+                    type="button"
+                    class="comment-menu-item"
+                    (click)="onEdit()"
+                  >
+                    <app-edit-icon
+                      [size]="17"
+                      [color]="'#536273'"
+                      [strokeWidth]="2"
+                    ></app-edit-icon>
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="comment-menu-item delete"
+                    (click)="onDelete()"
+                  >
+                    <app-delete-icon
+                      [size]="17"
+                      [color]="'#dc4545'"
+                      [strokeWidth]="2"
+                    ></app-delete-icon>
+                    Delete
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="comment-rating">
+        <app-star-rating [rating]="comment.calification.rating" />
+      </div>
+
+      @if (comment.calification.comment) {
+        <p class="comment-text">{{ comment.calification.comment }}</p>
+      }
+    </div>
+  </header>
+</article>

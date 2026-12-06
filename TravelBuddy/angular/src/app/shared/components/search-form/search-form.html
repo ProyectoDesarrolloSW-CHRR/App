@@ -1,0 +1,136 @@
+<div class="filter-trigger-wrapper">
+  <app-filter-button
+    [label]="triggerButtonText"
+    [hasActiveFilters]="hasActiveFilters()"
+    (btnClick)="openModal()"
+  ></app-filter-button>
+</div>
+
+@if (isModalOpen) {
+  <div class="modal-overlay" (mousedown)="onOverlayMouseDown($event)">
+    <div 
+      class="modal-card" 
+      role="dialog" 
+      aria-modal="true" 
+      (mousedown)="$event.stopPropagation()"
+      (click)="dismissDropdowns()"
+    >
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="header-icon-badge">
+            <app-filter-icon [size]="20" color="#3b82f6"></app-filter-icon>
+          </div>
+          <h3>{{ filterTitle }}</h3>
+        </div>
+        <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Close">
+          <app-close-icon [size]="20" color="#64748b"></app-close-icon>
+        </button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="onSearch()">
+        <div class="modal-body">
+          @for (field of fields; track field.key) {
+            <div 
+              class="input-container" 
+              [class.autocomplete]="field.type === FieldType.Autocomplete"
+            >
+              <app-label [for]="field.key" requirement="none">{{ field.label }}</app-label>
+
+              @switch (field.type) {
+                @case (FieldType.Text) {
+                  <app-input
+                    [id]="field.key"
+                    [name]="field.key"
+                    type="text"
+                    [placeholder]="field.placeholder || ''"
+                    [disabled]="field.disabled || false"
+                    [ngModel]="values[field.key]"
+                    (ngModelChange)="onValueChange(field.key, $event)"
+                  />
+                }
+
+                @case (FieldType.Number) {
+                  <app-input
+                    [id]="field.key"
+                    [name]="field.key"
+                    type="number"
+                    [placeholder]="field.placeholder || ''"
+                    [disabled]="field.disabled || false"
+                    [ngModel]="values[field.key]"
+                    (ngModelChange)="onValueChange(field.key, $event)"
+                  />
+                }
+
+                @case (FieldType.Select) {
+                  <app-selector
+                    [id]="field.key"
+                    [name]="field.key"
+                    [placeholder]="field.placeholder || 'Select option'"
+                    [options]="field.options || []"
+                    [disabled]="field.disabled || false"
+                    [ngModel]="values[field.key]"
+                    (ngModelChange)="onValueChange(field.key, $event)"
+                  />
+                }
+
+                @case (FieldType.Autocomplete) {
+                  <app-input
+                    [id]="field.key"
+                    [name]="field.key"
+                    type="text"
+                    autocomplete="off"
+                    [placeholder]="field.placeholder || ''"
+                    [disabled]="field.disabled || false"
+                    [value]="getDisplayValue(field)"
+                    (focus)="onAutocompleteFocus(field.key, $event)"
+                    (click)="onAutocompleteFocus(field.key, $event)"
+                    (input)="onAutocompleteInputChange(field.key, $event)"
+                  />
+
+                  @if (shouldShowSuggestions(field)) {
+                    <ul class="suggestions-list" (click)="$event.stopPropagation()">
+                      @for (item of field.suggestions || []; track $index) {
+                        <li
+                          class="suggestion-item"
+                          (click)="onSelectSuggestion(field.key, item, $event)"
+                        >
+                          {{ item.label }}
+                        </li>
+                      }
+
+                      @if (field.isLoading) {
+                        <li class="suggestion-item loading">
+                          Loading...
+                        </li>
+                      }
+
+                      @if (!field.isLoading && (!field.suggestions || field.suggestions.length === 0) && getDisplayValue(field).trim() !== '') {
+                        <li class="suggestion-item no-results">
+                          {{ field.noResultsText || 'No results' }}
+                        </li>
+                      }
+                    </ul>
+                  }
+                }
+              }
+            </div>
+          }
+        </div>
+
+        <div class="modal-footer" (click)="$event.stopPropagation()">
+          @if (showClearButton) {
+            <app-clear-button
+              [label]="clearButtonText"
+              (btnClick)="onClear()"
+            ></app-clear-button>
+          }
+
+          <app-search-button
+            [label]="searchButtonText"
+            type="submit"
+          ></app-search-button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

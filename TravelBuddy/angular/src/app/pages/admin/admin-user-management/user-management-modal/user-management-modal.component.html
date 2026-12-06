@@ -2,7 +2,7 @@
   <div class="tb-modal-backdrop" (click)="closeModal()"></div>
   <div class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="tb-modal-header">
-      <h5 id="modal-title">New User</h5>
+      <h5 id="modal-title">Create User</h5>
       <button
         type="button"
         class="tb-modal-close"
@@ -24,11 +24,10 @@
 
         <div class="tb-form-row">
           <div class="tb-col-half">
-            <label for="input-create-name" class="tb-form-label">Name <span class="tb-text-danger">*</span></label>
-            <input
+            <app-label for="input-create-name" [requirement]="fieldRequirementOptions.Mandatory">Name</app-label>
+            <app-input
               type="text"
               id="input-create-name"
-              class="tb-form-control"
               formControlName="name"
               placeholder="First name" />
             @if (createForm.get('name')?.invalid && createForm.get('name')?.touched) {
@@ -36,11 +35,10 @@
             }
           </div>
           <div class="tb-col-half">
-            <label for="input-create-surname" class="tb-form-label">Surname <span class="tb-text-danger">*</span></label>
-            <input
+            <app-label for="input-create-surname" [requirement]="fieldRequirementOptions.Mandatory">Surname</app-label>
+            <app-input
               type="text"
               id="input-create-surname"
-              class="tb-form-control"
               formControlName="surname"
               placeholder="Last name" />
             @if (createForm.get('surname')?.invalid && createForm.get('surname')?.touched) {
@@ -50,11 +48,10 @@
         </div>
 
         <div class="tb-form-group">
-          <label for="input-create-username" class="tb-form-label">Username <span class="tb-text-danger">*</span></label>
-          <input
+          <app-label for="input-create-username" [requirement]="fieldRequirementOptions.Mandatory">Username</app-label>
+          <app-input
             type="text"
             id="input-create-username"
-            class="tb-form-control"
             formControlName="userName"
             placeholder="username" />
           @if (createForm.get('userName')?.invalid && createForm.get('userName')?.touched) {
@@ -63,11 +60,10 @@
         </div>
 
         <div class="tb-form-group">
-          <label for="input-create-email" class="tb-form-label">Email <span class="tb-text-danger">*</span></label>
-          <input
+          <app-label for="input-create-email" [requirement]="fieldRequirementOptions.Mandatory">Email</app-label>
+          <app-input
             type="email"
             id="input-create-email"
-            class="tb-form-control"
             formControlName="email"
             placeholder="user@email.com" />
           @if (createForm.get('email')?.invalid && createForm.get('email')?.touched) {
@@ -76,11 +72,10 @@
         </div>
 
         <div class="tb-form-group">
-          <label for="input-create-password" class="tb-form-label">Password <span class="tb-text-danger">*</span></label>
-          <input
+          <app-label for="input-create-password" [requirement]="fieldRequirementOptions.Mandatory">Password</app-label>
+          <app-input
             type="password"
             id="input-create-password"
-            class="tb-form-control"
             formControlName="password"
             placeholder="Min. 6 characters" />
           @if (createForm.get('password')?.invalid && createForm.get('password')?.touched) {
@@ -89,14 +84,11 @@
         </div>
 
         <div class="tb-form-group">
-          <label for="input-create-role" class="tb-form-label">Role</label>
-          <select
+          <app-label for="input-create-role" [requirement]="fieldRequirementOptions.Mandatory">Role</app-label>
+          <app-selector
             id="input-create-role"
-            class="tb-form-control"
-            formControlName="role">
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
+            formControlName="role"
+            [options]="roleOptions" />
         </div>
 
         <div class="tb-modal-footer">
@@ -104,6 +96,11 @@
             type="button"
             class="tb-btn-secondary"
             (click)="closeModal()">
+              <app-cancel-icon
+                  [size]="16"
+                  [color]="'#555'"
+                  [strokeWidth]="2"
+              ></app-cancel-icon>
             Cancel
           </button>
           <button
@@ -111,12 +108,17 @@
             id="btn-submit-create-user"
             class="tb-btn-primary"
             [disabled]="isCreating || createForm.invalid">
+              <app-plus-icon
+                [size]="16"
+                [stroke]="'#fff'"
+                [strokeWidth]="2"
+              ></app-plus-icon>
             @if (isCreating) {
               <span class="tb-btn-spinner" role="status"></span>
               Creating…
             } @else {
               Create User
-            }
+            } 
           </button>
         </div>
 

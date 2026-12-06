@@ -1,0 +1,173 @@
+$border-color: #e7e9ec;
+$value-color: #2f3337;
+$positive-background: #e8f4ec;
+$positive-color: #3c8d5a;
+$neutral-background: #e8eef5;
+$neutral-color: #4a74a7;
+$negative-background: #fceaea;
+$negative-color: #d9534f;
+
+.appreciations-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 20px 0 12px;
+  width: 100%;
+  padding: 0 12px;
+}
+
+.appreciation-card {
+  position: relative;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  overflow: hidden;
+
+  animation: appreciation-card-enter 0.45s ease-out both;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.appreciation-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.appreciation-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.positive .appreciation-icon {
+  background: $positive-background;
+  color: $positive-color;
+}
+
+.neutral .appreciation-icon {
+  background: $neutral-background;
+  color: $neutral-color;
+}
+
+.negative .appreciation-icon {
+  background: $negative-background;
+  color: $negative-color;
+}
+
+.appreciation-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.appreciation-label {
+  color: #777;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.appreciation-value {
+  color: $value-color;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  font-weight: 700;
+
+  small {
+    margin-left: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #777;
+  }
+}
+
+.appreciation-progress {
+  width: 100%;
+  height: 5px;
+  margin-top: 1.2rem;
+
+  background: #eef0f2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.appreciation-progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  animation: appreciation-progress-grow 0.8s ease-out forwards;
+}
+
+.positive .appreciation-progress-bar {
+  background: $positive-color;
+}
+
+.neutral .appreciation-progress-bar {
+  background: $neutral-color;
+}
+
+.negative .appreciation-progress-bar {
+  background: $negative-color;
+}
+
+.appreciation-description {
+  display: block;
+  margin-top: 0.65rem;
+
+  color: #8a8f94;
+  font-size: 0.75rem;
+}
+
+@keyframes appreciation-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes appreciation-progress-grow {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (max-width: 900px) {
+  .appreciations-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .appreciation-card {
+    padding: 1rem;
+  }
+
+  .appreciation-value {
+    font-size: 1.4rem;
+  }
+}

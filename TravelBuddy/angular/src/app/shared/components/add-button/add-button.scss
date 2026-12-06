@@ -1,0 +1,40 @@
+.btn-add {
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #547bae;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #396fa4;
+  color: #edf2fa;
+  transition: background 0.2s ease, transform 0.15s ease;
+
+  &:hover:not([disabled]) {
+    background: #2e5780;
+    color: #e7ecf4;
+  }
+
+  &:active:not([disabled]) {
+    transform: scale(0.98);
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 768px) {
+  .btn-add {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}

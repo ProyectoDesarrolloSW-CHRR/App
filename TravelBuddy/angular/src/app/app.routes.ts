@@ -12,6 +12,11 @@ export const APP_ROUTES: Routes = [
     loadComponent: () => import('./home/home.component').then(c => c.HomeComponent),
   },
   {
+    path: 'account/register',
+    redirectTo: 'account/login',
+    pathMatch: 'full',
+  },
+  {
     path: 'account',
     loadChildren: () => import('@abp/ng.account').then(c => c.createRoutes()),
   },
@@ -47,6 +52,14 @@ export const APP_ROUTES: Routes = [
     path: 'admin',
     canActivate: [authGuard],
     loadChildren: () => import('./pages/admin/admin.routes').then(c => c.ADMIN_ROUTES),
+  },
+  {
+    path: '404',
+    loadComponent: () => import('./shared/components/not-found/not-found').then(c => c.NotFoundComponent),
+  },
+  {
+    path: '**',
+    redirectTo: '404',
   },
 ];
 

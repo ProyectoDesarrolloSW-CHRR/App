@@ -1,0 +1,9 @@
+<app-search-form
+  [fields]="fields"
+  [values]="formValues"
+  [displayValues]="formDisplayValues"
+  (autocompleteInput)="onAutocompleteInput($event)"
+  (autocompleteSelect)="onAutocompleteSelect($event)"
+  (searchSubmit)="searchCities()"
+  (clear)="onClear()">
+</app-search-form>

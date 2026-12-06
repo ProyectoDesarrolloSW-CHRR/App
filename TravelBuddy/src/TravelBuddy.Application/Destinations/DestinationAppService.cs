@@ -1,20 +1,27 @@
+using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TravelBuddy.Califications;
+using TravelBuddy.Errors;
 using TravelBuddy.Events;
+using TravelBuddy.FavoriteDestinations;
 using TravelBuddy.Notifications;
 using TravelBuddy.Profiles;
+using TravelBuddy.SearchCities;
 using Volo.Abp.Account;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
+using Volo.Abp.Domain.Entities;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Uow;
 using IProfileAppService = TravelBuddy.Profiles.IProfileAppService;
 
 namespace TravelBuddy.Destinations
 {
+    [Authorize]
     public class DestinationAppService :
         CrudAppService<
             Destination,
@@ -30,17 +37,13 @@ namespace TravelBuddy.Destinations
         private readonly IRepository<Destination, Guid> _repository;
         private readonly IRepository<Calification, Guid> _calificationRepository;
         private readonly IFavDestinationService _favDestinationService;
-        private readonly IEventSearchService _eventSearchService;
-        private readonly INotificationService _notificationService;
         public DestinationAppService(
             IRepository<Destination, Guid> repository,
             ICitySearchService citySearchService,
             ICalificationService calificationService,
             IProfileAppService profileAppService,
             IRepository<Calification, Guid> calificationRepository,
-            IFavDestinationService favDestinationService,
-            IEventSearchService eventSearchService,
-            INotificationService notificationService
+            IFavDestinationService favDestinationService
         ) : base(repository)
         {
             _repository = repository;
@@ -49,32 +52,27 @@ namespace TravelBuddy.Destinations
             _profileAppService = profileAppService;
             _calificationRepository = calificationRepository;
             _favDestinationService = favDestinationService;
-            _eventSearchService = eventSearchService;
-            _notificationService = notificationService;
         }
-
         public override async Task<DestinationDTO> CreateAsync(CreateUpdateDestinationDTO createUpdateDestinationDTO)
         {
             try {
-                var existing = await this.GetByApiIdAsync(createUpdateDestinationDTO.ApiId);
+                var existing = await GetByApiIdAsync(createUpdateDestinationDTO.ApiId);
                 return existing;
-            } catch (Exception) {
+            } catch (EntityNotFoundException) {
                 var dest = ObjectMapper.Map<CreateUpdateDestinationDTO, Destination>(createUpdateDestinationDTO);
                 var createdDest = await _repository.InsertAsync(dest);
                 return ObjectMapper.Map<Destination, DestinationDTO>(createdDest);
             }
         }
-        public async Task<List<RegionResponseDTO>> searchRegionsAsync(string CountryCode, string? regionNamePrefix)
+        public async Task<List<RegionResponseDTO>> SearchRegionsAsync(string CountryCode, string? regionNamePrefix)
         {
-            return await _citySearchService.searchRegions(CountryCode, regionNamePrefix);
+            return await _citySearchService.SearchRegions(CountryCode, regionNamePrefix);
         }
-
-        public async Task<List<CountryResponseDTO>> searchCountriesAsync(string countryNamePrefix)
+        public async Task<List<CountryResponseDTO>> SearchCountriesAsync(string countryNamePrefix)
         {
-            return await _citySearchService.searchCountries(countryNamePrefix);
+            return await _citySearchService.SearchCountries(countryNamePrefix);
         }
-
-        public async Task<PagedResultDto<DestinationDTO>> searchCitiesAsync(SearchRequestDTO request)
+        public async Task<PagedResultDto<DestinationDTO>> SearchCitiesAsync(SearchRequestDTO request)
         {
             var pagedResult = await _citySearchService.SearchCities(request);
 
@@ -85,11 +83,10 @@ namespace TravelBuddy.Destinations
                 );
                 if (existing != null)
                 {
-                    var avgRating = await _calificationService.GetAvgCalification(existing.Id);
-                    var countCalifications = await _calificationService.GetCalificationsCount(existing.Id);
+                    var calResponse = await _calificationService.GetCalificationAverageForDestination(existing.Id);
 
-                    dest.AvgCalification = avgRating;
-                    dest.countCalifications = countCalifications;
+                    dest.AvgCalification = calResponse.Average;
+                    dest.CountCalifications = calResponse.TotalCount;
                 }
             }
 
@@ -97,158 +94,112 @@ namespace TravelBuddy.Destinations
         }
         public async Task<PagedResultDto<CalificationResponseDTO>> GetCalifications(CalificationsRequestDTO calificationsRequestDTO)
         {
-            try {
-                var result = new PagedResultDto<CalificationResponseDTO>
+            var result = new PagedResultDto<CalificationResponseDTO>();
+
+            var califications = await _calificationService.GetCalificationsByDestinationIdAsync(calificationsRequestDTO);
+
+            var calificationsResponseList = new List<CalificationResponseDTO>();
+
+            foreach (var cal in califications.Items)
+            {
+                var user = await _profileAppService.GetProfileAsync(cal.UserId);
+                var newCalReponse = new CalificationResponseDTO
                 {
-                    TotalCount = 0,
-                    Items = new List<CalificationResponseDTO>()
+                    Calification = cal,
+                    UserName = user.UserName,
                 };
-
-                var califications = await _calificationService.GetCalificationsByDestinationIdAsync(calificationsRequestDTO);
-
-                var calificationsResponseList = new List<CalificationResponseDTO>();
-
-                foreach (var cal in califications.Items)
-                {
-                    var user = await _profileAppService.GetProfileAsync(cal.UserId);
-                    var newCalReponse = new CalificationResponseDTO
-                    {
-                        Calification = cal,
-                        UserName = user.UserName,
-                    };
-                    calificationsResponseList.Add(newCalReponse);
-                }
-
-                return new PagedResultDto<CalificationResponseDTO>
-                {
-                    TotalCount = califications.TotalCount,
-                    Items = calificationsResponseList
-                };
-            } catch (Exception) {
-                return new PagedResultDto<CalificationResponseDTO> { 
-                    TotalCount = 0,
-                    Items = new List<CalificationResponseDTO>()
-                };
+                calificationsResponseList.Add(newCalReponse);
             }
 
+            return new PagedResultDto<CalificationResponseDTO>
+            {
+                TotalCount = califications.TotalCount,
+                Items = calificationsResponseList
+            };
         }
-
-        public async Task<PagedResultDto<CalificationResponseDTO>> GetListForUserAsync(PagedAndSortedResultRequestDto input)
+        public async Task<PagedResultDto<CalificationResponseDTO>> GetCalificationListForUserAsync(PagedAndSortedResultRequestDto input)
         {
-            try
+            var result = new PagedResultDto<CalificationResponseDTO>();
+
+            var califications = await _calificationService.GetListForUser(input);
+
+            var calificationsResponseList = new List<CalificationResponseDTO>();
+
+            foreach (var cal in califications.Items)
             {
-                var result = new PagedResultDto<CalificationResponseDTO>
+                var user = await _profileAppService.GetProfileAsync(cal.UserId);
+                var newCalReponse = new CalificationResponseDTO
                 {
-                    TotalCount = 0,
-                    Items = new List<CalificationResponseDTO>()
+                    Calification = cal,
+                    UserName = user.UserName,
                 };
-
-                var califications = await _calificationService.GetListForUser(input);
-
-                var calificationsResponseList = new List<CalificationResponseDTO>();
-
-                foreach (var cal in califications.Items)
-                {
-                    var user = await _profileAppService.GetProfileAsync(cal.UserId);
-                    var newCalReponse = new CalificationResponseDTO
-                    {
-                        Calification = cal,
-                        UserName = user.UserName,
-                    };
-                    calificationsResponseList.Add(newCalReponse);
-                }
-
-                return new PagedResultDto<CalificationResponseDTO>
-                {
-                    TotalCount = califications.TotalCount,
-                    Items = calificationsResponseList
-                };
+                calificationsResponseList.Add(newCalReponse);
             }
-            catch (Exception)
+
+            return new PagedResultDto<CalificationResponseDTO>
             {
-                return new PagedResultDto<CalificationResponseDTO>
-                {
-                    TotalCount = 0,
-                    Items = new List<CalificationResponseDTO>()
-                };
-            }
+                TotalCount = califications.TotalCount,
+                Items = calificationsResponseList
+            };
         }
         public async Task<DestinationDTO> GetDestinationByApiIdFromApi(int apiId)
         {
             var result = new DestinationDTO();
-            try
+
+            var destination = await _citySearchService.SearchCityByApiId(apiId);
+
+            var existing = await _repository.FirstOrDefaultAsync(d => d.ApiId == destination.ApiId);
+
+            if (existing != null)
             {
+                destination.Id = existing.Id;
 
-                var destination = await _citySearchService.searchCityByApiId(apiId);
+                var calResponse = await _calificationService.GetCalificationAverageForDestination(existing.Id);
 
-                if (destination == null) return result;
-
-                var existing = await _repository.FirstOrDefaultAsync(d =>
-                        d.ApiId == destination.ApiId
-                    );
-                if (existing != null)
-                {
-                    var avgRating = await _calificationService.GetAvgCalification(existing.Id);
-                    var countCalifications = await _calificationService.GetCalificationsCount(existing.Id);
-
-                    destination.Id = existing.Id;
-                    destination.AvgCalification = avgRating;
-                    destination.countCalifications = countCalifications;
-                }
-
-                return destination;
-            } catch (Exception)
-            {
-                return result;
+                destination.AvgCalification = calResponse.Average;
+                destination.CountCalifications = calResponse.TotalCount;
             }
-        }
 
+            return destination;
+        }
         public async Task<CalificationDTO> CreateCalification(CreateUpdateCalificationDTO createUpdateCalificationDTO)
         {
             return await _calificationService.CreateAsync(createUpdateCalificationDTO);
         }
-
         public async Task<DestinationDTO> GetByApiIdAsync(int apiId)
         {
             var destination = await _repository.FirstOrDefaultAsync(d => d.ApiId == apiId);
-            if (destination == null)
-            {
-                throw new Exception("Destination not found");
-            }
-            return ObjectMapper.Map<Destination, DestinationDTO>(destination);
+            return destination != null ? ObjectMapper.Map<Destination, DestinationDTO>(destination) : throw new EntityNotFoundException(ErrorNames.DestinationNotFound);
         }
-
-        public async Task<float> GetAvgCalificationByDestinationId(Guid destinationId)
+        public async Task<CalificationAverage> GetCalificationAverageForDestinationAsync(Guid destinationId)
         {
-            return await _calificationService.GetAvgCalification(destinationId);
+            return await _calificationService.GetCalificationAverageForDestination(destinationId);
         }
-        
-        public async Task<int> GetCalificationsCountByDestinationId(Guid destinationId)
-        {
-            return await _calificationService.GetCalificationsCount(destinationId);
-        }
-
-        public async Task<PagedResultDto<DestinationDTO>> GetPopularDestinationsAsync(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto)
+        public async Task<PagedResultDto<DestinationDTO>> GetPopularDestinationsAsync(PagedAndSortedResultRequestDto input)
         {
             var califications = await _calificationRepository.GetQueryableAsync();
             var destinations = await _repository.GetQueryableAsync();
 
-            var query =
-                from cal in califications
-                join dest in destinations on cal.DestinationId equals dest.Id
-                group cal by new
+            var destinationCalifications = califications.Join
+                                                            (destinations, calification => calification.DestinationId, destination => destination.Id,
+                                                            (calification, destination) => new
+                                                            {
+                                                                Destination = destination,
+                                                                Rating = calification.Rating
+                                                            });
+
+            var query = destinationCalifications
+                .GroupBy(x => new
                 {
-                    dest.Id,
-                    dest.Name,
-                    dest.Country,
-                    dest.Coordinates,
-                    dest.Population,
-                    dest.Image,
-                    dest.ApiId
-                }
-                into g
-                orderby g.Count() descending
-                select new DestinationDTO
+                    x.Destination.Id,
+                    x.Destination.Name,
+                    x.Destination.Country,
+                    x.Destination.Coordinates,
+                    x.Destination.Population,
+                    x.Destination.Image,
+                    x.Destination.ApiId
+                })
+                .Select(g => new DestinationDTO
                 {
                     Id = g.Key.Id,
                     Name = g.Key.Name,
@@ -258,95 +209,63 @@ namespace TravelBuddy.Destinations
                     Population = g.Key.Population,
                     Image = g.Key.Image,
                     ApiId = g.Key.ApiId,
-                    countCalifications = g.Count(),
-                    AvgCalification = (float)g.Average(c => c.Rating)
-                };
+                    CountCalifications = g.Count(),
+                    AvgCalification = (float)g.Average(x => x.Rating)
+                });
 
             var totalCount = await AsyncExecuter.CountAsync(query);
 
-            var items = await AsyncExecuter.ToListAsync(query
-                .Skip(pagedAndSortedResultRequestDto.SkipCount)
-                .Take(pagedAndSortedResultRequestDto.MaxResultCount));
+            var items = await AsyncExecuter.ToListAsync(query.OrderByDescending(x => x.CountCalifications)
+                                                             .Skip(input.SkipCount)
+                                                             .Take(input.MaxResultCount));
 
             return new PagedResultDto<DestinationDTO>
             {
-                Items = items,
-                TotalCount = totalCount
+                TotalCount = totalCount,
+                Items = items
             };
         }
-   
         public async Task<FavDestinationDTO> AddDestinationToFavList(CreateFavDestinationDTO createFavDestinationDTO)
         {
-            var favDestination = await _favDestinationService.CreateAsync(createFavDestinationDTO);
-
-            var dest = await this.GetAsync(favDestination.Destination.Id);
-
-            return await this.MapDestinationToFavDestinationDTO(dest, favDestination);
+            return await _favDestinationService.CreateAsync(createFavDestinationDTO);
         }
-
         public async Task<FavDestinationDTO> GetDestinationFromFavList(Guid idFavDest)
         {
-            var favDest = await _favDestinationService.GetAsync(idFavDest);
-
-            var dest = await this.GetAsync(favDest.Destination.Id);
-
-            return await this.MapDestinationToFavDestinationDTO(dest, favDest);
-        }
-      
-        public async Task<FavDestinationDTO> GetDestinationInFavouriteList(Guid idDestination)
+            return await _favDestinationService.GetAsync(idFavDest);
+        } 
+        public async Task<FavDestinationDTO?> GetDestinationInFavouriteList(Guid idDestination)
         {
-
-            var favDest = await _favDestinationService.GetDestinationInFavouriteList(idDestination);
-
-            if (favDest.Destination.Id != Guid.Empty)
-            {
-                var dest = await this.GetAsync(favDest.Destination.Id);
-                return await this.MapDestinationToFavDestinationDTO(dest, favDest);
-            }
-
-            return favDest;
+            var fav = await _favDestinationService.GetDestinationInFavouriteList(idDestination);
+            return fav.Id != Guid.Empty ? fav : null;
         }
-        public async Task<PagedResultDto<FavDestinationDTO>> GetDestinationFavouriteList(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto)
+        public async Task<PagedResultDto<FavDestinationDetailDTO>> GetFavDestinationsForUserAsync(PagedAndSortedResultRequestDto pagedAndSortedResultRequestDto)
         {
             var favListResult = await _favDestinationService.GetFavDestinationsForUser(pagedAndSortedResultRequestDto);
 
-            var newFavList = new List<FavDestinationDTO>();
+            var newFavList = new List<FavDestinationDetailDTO>();
 
             foreach (var fav in favListResult.Items)
             {
-                var dest = await this.GetAsync(fav.Destination.Id);
-                newFavList.Add(await this.MapDestinationToFavDestinationDTO(dest, fav));
+                var dest = await GetAsync(fav.Destination.Id);
+
+                var calResponse = await _calificationService.GetCalificationAverageForDestination(dest.Id);
+
+                fav.Destination = dest;
+                fav.Destination.AvgCalification = calResponse.Average;
+                fav.Destination.CountCalifications = calResponse.TotalCount;
+
+                newFavList.Add(fav);
             }
 
-            return new PagedResultDto<FavDestinationDTO>
+            return new PagedResultDto<FavDestinationDetailDTO>
             {
                 TotalCount = favListResult.TotalCount,
                 Items = newFavList
             };
-        }
-       
+        }      
         public async Task DeleteDestinationFromFavouriteList(Guid idFavDest)
         {
             await _favDestinationService.DeleteAsync(idFavDest);
-        }
-        private async Task<FavDestinationDTO> MapDestinationToFavDestinationDTO(DestinationDTO dest, FavDestinationDTO favDestination)
-        {
-            favDestination.Destination.Id = dest.Id;
-            favDestination.Destination.Name = dest.Name;
-            favDestination.Destination.ApiId = dest.ApiId;
-            favDestination.Destination.Latitude = dest.Latitude;
-            favDestination.Destination.Longitude = dest.Longitude;
-            favDestination.Destination.Population = dest.Population;
-            favDestination.Destination.CreatorId = dest.CreatorId;
-            favDestination.Destination.CreationTime = dest.CreationTime;
-            favDestination.Destination.LastModificationTime = dest.LastModificationTime;
-            favDestination.Destination.LastModifierId = dest.LastModifierId;
-            favDestination.Destination.Country = dest.Country;
-            favDestination.Destination.Image = dest.Image;
-            favDestination.Destination.AvgCalification = await this.GetAvgCalificationByDestinationId(dest.Id);
-            favDestination.Destination.countCalifications = await this.GetCalificationsCountByDestinationId(dest.Id);
-
-            return favDestination;
         }
     }
 }
