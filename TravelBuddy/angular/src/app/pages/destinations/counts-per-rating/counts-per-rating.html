@@ -1,0 +1,48 @@
+@if (calificationAverage)
+{
+  <div class="rating-summary">
+    <div class="rating-header">
+  
+      <span class="average-rating">
+        {{ calificationAverage.average | number:'1.1-1' }}
+      </span>
+  
+      <div class="rating-details">
+        <app-star-rating
+          [rating]="calificationAverage.average"
+          [selectable]="false">
+        </app-star-rating>
+  
+        <span class="total-ratings">
+          {{ calificationAverage.totalCount}} ratings
+        </span>
+      </div>
+  
+    </div>
+  
+    <div class="ratings-breakdown">
+  
+      @for (item of ratings; track $index) {
+        <div class="rating-row">
+          <span class="rating-count">
+            {{ item.count | number }}
+          </span>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [style.width.%]="item.percentage">
+            </div>
+          </div>
+    
+          <span class="rating-star-count">
+            {{ 5 - $index | number }}
+          </span>
+    
+          <span class="rating-star">★</span> 
+        </div>
+      }
+  
+    </div>
+  </div>
+}

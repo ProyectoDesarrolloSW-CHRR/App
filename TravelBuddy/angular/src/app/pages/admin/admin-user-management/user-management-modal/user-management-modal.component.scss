@@ -1,0 +1,227 @@
+$primary: #2d79bb;
+$primary-hover: #24659e;
+$primary-disabled: #6c93b5;
+$secondary: #6c757d;
+$danger: #dc3545;
+$border-color: #dee2e6;
+$bg-light: #f8f9fa;
+$text-muted: #6c757d;
+
+.tb-btn-primary {
+  min-width: 120px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background-color: $primary;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    background-color: $primary-disabled;
+    cursor: not-allowed;
+  }
+}
+
+.tb-btn-secondary {
+  min-width: 90px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid $border-color;
+  background-color: #fff;
+  color: $secondary;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: baseline;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $bg-light;
+  }
+}
+
+.tb-btn-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 0.2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: tb-spin 0.6s linear infinite;
+}
+
+@keyframes tb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1040;
+  animation: tb-fade-in 0.15s ease;
+}
+
+@keyframes tb-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.tb-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  background: #fff;
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  animation: tb-slide-in 0.2s ease;
+}
+
+@keyframes tb-slide-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.tb-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem 0.75rem;
+  border-bottom: 1px solid $border-color;
+
+  h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #212529;
+  }
+
+  .tb-modal-close {
+    padding: 2px 4px;
+    border-radius: 50%;
+  }
+
+  .tb-modal-close:hover {
+    background-color: #eceff1;
+  }
+}
+
+.tb-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  color: $secondary;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.tb-modal-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.tb-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid $border-color;
+}
+
+.tb-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: calc(-0.5 * 1.5rem);
+  margin-left: calc(-0.5 * 1.5rem);
+  margin-bottom: .8rem;
+}
+
+.tb-col-half {
+  flex: 0 0 auto;
+  width: 50%;
+  padding-right: calc(1.5rem * 0.5);
+  padding-left: calc(1.5rem * 0.5);
+
+  @media (max-width: 767.98px) {
+    width: 100%;
+  }
+}
+
+.tb-form-group {
+  margin-bottom: 1rem;
+}
+
+.tb-text-danger {
+  color: $danger;
+}
+
+.tb-error-text {
+  color: $danger;
+  font-size: 0.875em;
+  margin-top: 0.25rem;
+}
+
+.tb-form-label {
+  display: inline-block;
+  text-align: center;
+}
+
+.tb-form-control {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #f4f6f8;
+  background-clip: padding-box;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s ease-in-out;
+  box-sizing: border-box;
+
+  &:focus {
+    color: #495057;
+    background-color: #fff;
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(45, 121, 187, 0.25);
+  }
+
+  &::placeholder {
+    color: $text-muted;
+    opacity: 1;
+  }
+}

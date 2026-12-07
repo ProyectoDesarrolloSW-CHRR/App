@@ -1,0 +1,119 @@
+<div class="destination-page">
+
+  <div class="destination-page-info">
+    <div>
+      <app-destination-info 
+        [destination]="destination" 
+        [isFavourite]="isFavourite"
+        (toggleFavourite)="onToggleFavourite()">
+      </app-destination-info>
+    </div>
+
+    <div class="destination-comments-section-container">
+      <app-destination-comments
+        [califications]="califications"
+        [userId]="user?.id"
+        [acceptCreation]="!userCalification"
+        [destinationApiId]="destination?.apiId"
+        [isLoading]="isLoadingComments"
+        (openCreationModal)="onOpenCreateCalificationModal($event)"
+        (editCalification)="onEditCalification($event)"
+        (deleteCalification)="deleteCalification($event)"
+      ></app-destination-comments>
+
+      @if (!isLoadingComments && totalCount > itemsPerPage) {
+        <app-pagination
+          [totalItems]="totalCount"
+          [currentPage]="currentPage"
+          [itemsPerPage]="itemsPerPage"
+          position="inline"
+          (pageChange)="onPageChange($event)"
+        ></app-pagination>
+      }
+    </div>
+
+  </div>
+
+  <hr />
+
+  <app-counts-per-rating
+    [calificationAverage]="calificationAverage"
+  ></app-counts-per-rating>
+
+  <app-create-calification-modal
+    [isOpen]="isCreateCalificationModalOpen"
+    [destinationId]="destination?.id ?? ''"
+    [calification]="selectedCalification"
+    (close)="closeCreateCalificationModal()"
+    (saved)="onCalificationSaved()"
+  ></app-create-calification-modal>
+
+  <section class="travel-experiences-section">
+    <div class="travel-experiences-header">
+      <h2 class="travel-experiences-title">Travel Experiences</h2>
+    </div>
+    
+    @if (appreciationsData) {
+      <app-travel-experience-appreciations
+        [appreciationsData]="appreciationsData"
+      ></app-travel-experience-appreciations>
+    }
+    <div class="travel-experience-search-form-content">
+      @if (travelExperienceList.length > 0) {
+        <app-travel-experience-search-form
+          [initialKeyword]="keyWord"
+          [initialAppreciation]="appreciation"
+          [destinationId]="destination?.id ?? ''"
+          (searchTravelExperiences)="onSearchTravelExperiences($event)"
+        ></app-travel-experience-search-form>
+      }
+
+      <app-add-button
+        [label]="'Create Travel Experience'"
+        (btnClick)="openCreateTravelExperienceModal()"
+      ></app-add-button>
+    </div>
+
+    @if (isLoadingTravelExperiences) {
+      <app-loader />
+    }
+
+    @if (!isLoadingTravelExperiences && travelExperienceList.length === 0) {
+      <p class="no-travel-experiences-message">
+        This destination doesn't have any travel experiences yet.
+      </p>
+    }
+    @if (travelExperienceList.length > 0) {
+
+      <app-travel-experiences-list
+        [travelExperienceList]="travelExperienceList"
+        [totalCount]="totalCountTE"
+        [currentPage]="currentPageTE"
+        [itemsPerPage]="itemsPerPageTE"
+        [currentUserId]="user?.id ?? null"
+        [paginationPosition]="'inline'"
+        [showResultsInfo]="false"
+        (pageChange)="onTravelExperiencePageChange($event)"
+        (edit)="onEditTravelExperience($event)"
+        (delete)="onDeleteTravelExperience($event)"
+      ></app-travel-experiences-list>
+    }
+  </section>
+
+  <app-create-travel-experience-modal
+    [isOpen]="isCreateTravelExperienceModalOpen"
+    [destinationId]="destination?.id ?? ''"
+    [travelExperience]="selectedTravelExperience"
+    (close)="closeCreateTravelExperienceModal()"
+    (saved)="onTravelExperienceSaved()"
+  ></app-create-travel-experience-modal>
+
+  <app-confirm-modal
+    [isOpen]="isConfirmDeleteModalOpen"
+    [title]="'Delete Travel Experience'"
+    [message]="'Are you sure you want to delete this travel experience?'"
+    [isLoading]="isDeletingTravelExperience"
+    (confirm)="confirmDeleteTravelExperience()"
+    (cancel)="cancelDeleteTravelExperience()"
+  ></app-confirm-modal>
+</div>

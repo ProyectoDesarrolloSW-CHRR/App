@@ -1,0 +1,40 @@
+.travel-experiences-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  padding-bottom: 80px;
+  min-height: calc(100vh - 70px);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 2rem;
+    color: #262626;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: #8e8e8e;
+    font-size: 1rem;
+  }
+}
+
+.results-container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.no-results {
+  padding: 3rem;
+  text-align: center;
+  color: #8e8e8e;
+  font-size: 1.1rem;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #dbdbdb;
+  width: 100%;
+}

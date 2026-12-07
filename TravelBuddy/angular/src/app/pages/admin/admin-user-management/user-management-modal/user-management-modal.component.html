@@ -1,0 +1,128 @@
+@if (showModal) {
+  <div class="tb-modal-backdrop" (click)="closeModal()"></div>
+  <div class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="tb-modal-header">
+      <h5 id="modal-title">Create User</h5>
+      <button
+        type="button"
+        class="tb-modal-close"
+        aria-label="Close"
+        (click)="closeModal()">
+          <app-close-icon
+            [size]="18"
+            [color]="'#444'"
+          ></app-close-icon>
+      </button>
+    </div>
+
+    <div class="tb-modal-body">
+      <form
+        [formGroup]="createForm"
+        (ngSubmit)="onSubmitCreate()"
+        id="create-user-form"
+        novalidate>
+
+        <div class="tb-form-row">
+          <div class="tb-col-half">
+            <app-label for="input-create-name" [requirement]="fieldRequirementOptions.Mandatory">Name</app-label>
+            <app-input
+              type="text"
+              id="input-create-name"
+              formControlName="name"
+              placeholder="First name" />
+            @if (createForm.get('name')?.invalid && createForm.get('name')?.touched) {
+              <div class="tb-error-text">Required.</div>
+            }
+          </div>
+          <div class="tb-col-half">
+            <app-label for="input-create-surname" [requirement]="fieldRequirementOptions.Mandatory">Surname</app-label>
+            <app-input
+              type="text"
+              id="input-create-surname"
+              formControlName="surname"
+              placeholder="Last name" />
+            @if (createForm.get('surname')?.invalid && createForm.get('surname')?.touched) {
+              <div class="tb-error-text">Required.</div>
+            }
+          </div>
+        </div>
+
+        <div class="tb-form-group">
+          <app-label for="input-create-username" [requirement]="fieldRequirementOptions.Mandatory">Username</app-label>
+          <app-input
+            type="text"
+            id="input-create-username"
+            formControlName="userName"
+            placeholder="username" />
+          @if (createForm.get('userName')?.invalid && createForm.get('userName')?.touched) {
+            <div class="tb-error-text">At least 3 characters required.</div>
+          }
+        </div>
+
+        <div class="tb-form-group">
+          <app-label for="input-create-email" [requirement]="fieldRequirementOptions.Mandatory">Email</app-label>
+          <app-input
+            type="email"
+            id="input-create-email"
+            formControlName="email"
+            placeholder="user@email.com" />
+          @if (createForm.get('email')?.invalid && createForm.get('email')?.touched) {
+            <div class="tb-error-text">Enter a valid email.</div>
+          }
+        </div>
+
+        <div class="tb-form-group">
+          <app-label for="input-create-password" [requirement]="fieldRequirementOptions.Mandatory">Password</app-label>
+          <app-input
+            type="password"
+            id="input-create-password"
+            formControlName="password"
+            placeholder="Min. 6 characters" />
+          @if (createForm.get('password')?.invalid && createForm.get('password')?.touched) {
+            <div class="tb-error-text">At least 6 characters required.</div>
+          }
+        </div>
+
+        <div class="tb-form-group">
+          <app-label for="input-create-role" [requirement]="fieldRequirementOptions.Mandatory">Role</app-label>
+          <app-selector
+            id="input-create-role"
+            formControlName="role"
+            [options]="roleOptions" />
+        </div>
+
+        <div class="tb-modal-footer">
+          <button
+            type="button"
+            class="tb-btn-secondary"
+            (click)="closeModal()">
+              <app-cancel-icon
+                  [size]="16"
+                  [color]="'#555'"
+                  [strokeWidth]="2"
+              ></app-cancel-icon>
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="btn-submit-create-user"
+            class="tb-btn-primary"
+            [disabled]="isCreating || createForm.invalid">
+              <app-plus-icon
+                [size]="16"
+                [stroke]="'#fff'"
+                [strokeWidth]="2"
+              ></app-plus-icon>
+            @if (isCreating) {
+              <span class="tb-btn-spinner" role="status"></span>
+              Creating…
+            } @else {
+              Create User
+            } 
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+}

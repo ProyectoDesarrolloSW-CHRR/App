@@ -1,0 +1,104 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 11px;
+}
+
+.user-badge-avatar-link {
+  display: flex;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.user-badge-avatar-link:hover {
+  opacity: 0.85;
+}
+
+.user-badge-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e8edf2;
+  background: #f1f5f9;
+}
+
+.user-badge-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.user-badge-name-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  color: #26384b;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.user-badge-name-link:hover {
+  color: #1685d5;
+  text-decoration: underline;
+}
+
+.user-badge-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-badge-you {
+  flex-shrink: 0;
+  color: #66788a;
+  font-weight: 500;
+}
+
+.user-badge--sm {
+  gap: 0.6rem;
+}
+
+.user-badge--sm .user-badge-avatar-link {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.user-badge--sm .user-badge-avatar {
+  border: none;
+}
+
+.user-badge--sm .user-badge-name-link {
+  color: #262626;
+  font-size: 0.8rem;
+}
+
+.user-badge--sm .user-badge-name-link:hover {
+  color: #1685d5;
+}
+
+@media (max-width: 480px) {
+  .user-badge--sm .user-badge-avatar-link {
+    flex: 0 0 1.8rem;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}

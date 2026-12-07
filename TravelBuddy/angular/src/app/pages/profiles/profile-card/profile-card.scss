@@ -1,0 +1,144 @@
+.user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 20px;
+    background-color: transparent;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    &:hover {
+        background-color: #f8fafc;
+        border-color: #cbd5e1;
+
+        .user-arrow {
+        color: #2563eb;
+        transform: translateX(4px);
+        }
+
+        .user-username {
+        color: #2563eb;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 3px;
+    }
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.user-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.user-username {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.user-fullname {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    color: #94a3b8;
+    border-radius: 8px;
+    transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (max-width: 480px) {
+    .user-card {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .user-avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    .user-info {
+        gap: 12px;
+    }
+
+    .user-username {
+        font-size: 14px;
+    }
+
+    .user-fullname {
+        font-size: 12px;
+    }
+
+    .user-arrow {
+        width: 24px;
+        height: 24px;
+
+        svg {
+        width: 18px;
+        height: 18px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .user-card,
+    .user-arrow,
+    .user-username {
+        transition: none;
+    }
+}

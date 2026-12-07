@@ -1,0 +1,29 @@
+.btn-search {
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #4a74a7;
+  color: #ffffff;
+  transition: background 0.2s ease, transform 0.15s ease;
+
+  &:hover:not([disabled]) {
+    background: #315886;
+  }
+
+  &:active:not([disabled]) {
+    transform: scale(0.98);
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

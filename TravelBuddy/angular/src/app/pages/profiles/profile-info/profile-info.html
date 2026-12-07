@@ -1,0 +1,63 @@
+
+@if (user) {
+  <article class="profile-container">
+    <div class="profile-cover"></div>
+    <div class="profile-content">
+      <label
+        class="image-container"
+        [class.uploading]="uploading"
+        [class.editable]="user.id === currentUser?.id"
+        [attr.aria-label]="user.id === currentUser?.id ? 'Change profile photo' : null"
+      >
+        <img
+          class="profile-photo"
+          [src]="photoUrl"
+          [alt]="'Profile photo of ' + user.userName"
+        />
+        @if (user.id === currentUser?.id && !uploading) {
+          <div class="image-overlay">
+            <app-camera-icon
+              [size]="30"
+              [color]="'#fff'"
+            />
+            <span>Change photo</span>
+          </div>
+          <input
+            type="file"
+            accept="image/png,image/jpeg"
+            hidden
+            (change)="onFileSelected($event)"
+          />
+        }
+      </label>
+      <div class="profile-details">
+        <div class="profile-identity">
+          <span class="profile-label">USER PROFILE</span>
+          <h1 class="profile-info-name">
+            @if (user.name || user.surname) {
+              {{ user.name }} {{ user.surname }}
+            } @else {
+              {{ user.userName }}
+            }
+          </h1>
+          <span class="profile-info-username">
+            {{ '@' + user.userName }}
+          </span>
+        </div>
+        <div class="profile-contact">
+          <div class="profile-contact-item">
+            <span class="contact-label">Email address</span>
+            <span class="profile-info-email">
+              {{ user.email ?? '-' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (error) {
+      <div class="error">
+        {{ error }}
+      </div>
+    }
+  </article>
+}

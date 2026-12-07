@@ -1,0 +1,45 @@
+<h1 class="tb-notifications-page-title">Notifications</h1>
+<main class="tb-notifications">
+    <section class="tb-notifications-list">
+        @for (not of notificationList; track not.notificationId) {
+            <article
+                class="tb-notification"
+                [class.tb-notification-unread]="!not.isRead">
+                <div class="tb-notification-indicator">
+                    @if (!not.isRead) {
+                        <span class="tb-notification-dot"></span>
+                    }
+                </div>
+                <div class="tb-notification-main">
+                    <header class="tb-notification-header">
+                        <div class="tb-notification-title">
+                            <h3>{{ not.title }}</h3>
+                        </div>
+                        <time class="tb-notification-date">
+                            {{ formatNotificationDate(not.creationTime) }}
+                        </time>
+                    </header>
+                    <div class="tb-notification-content">
+                        <p>{{ not.message }}</p>
+                    </div>
+                    <footer class="tb-notification-footer">
+                        @if (!not.isRead) {
+                            <button
+                                type="button"
+                                (click)="markAsRead(not.notificationId ?? '')"
+                                class="tb-notification-read-btn">
+                                Mark as read
+                            </button>
+                        }
+                    </footer>
+                </div>
+            </article>
+        }
+    </section>
+    <app-pagination
+        [itemsPerPage]="itemsPerPage"
+        [currentPage]="currentPage"
+        [totalItems]="totalCount"
+        (pageChange)="onPageChange($event)">
+    </app-pagination>
+</main>

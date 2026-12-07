@@ -1,0 +1,33 @@
+@if (user) {  
+    <a
+        class="user-card"
+        [routerLink]="['/profiles', user.userName]"
+    >
+        <div class="user-info">
+            <div class="user-avatar">
+                <img
+                [src]="user.profilePhoto || 'assets/images/default-avatar.png'"
+                [alt]="user.userName"
+                loading="lazy"
+                />
+            </div>
+            <div class="user-details">
+                <h3 class="user-username">{{ user.userName }}</h3>
+
+                @if (user.name || user.surname) {
+                <p class="user-fullname">
+                    {{ user.name }} {{ user.surname }}
+                </p>
+                }
+            </div>
+        </div>
+
+        <span class="user-arrow" aria-hidden="true">
+            <app-right-arrow-icon
+                [size]="20"
+                [color]="'currentColor'"
+                [strokeWidth]="2"
+            ></app-right-arrow-icon>
+        </span>
+    </a>
+}

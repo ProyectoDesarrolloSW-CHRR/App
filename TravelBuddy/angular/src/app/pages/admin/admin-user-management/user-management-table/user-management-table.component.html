@@ -1,0 +1,25 @@
+<div class="tb-user-management">
+  <div class="tb-um-toolbar">
+    <app-add-button
+      [label]="'Create user'"
+      (btnClick)="openModal()"
+    ></app-add-button>
+  </div>
+
+  <app-table
+    [data]="users"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [emptyText]="'No users found.'"
+    [totalCount]="totalCount"
+    [itemsPerPage]="itemsPerPage"
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)">
+  </app-table>
+</div>
+
+<app-user-management-modal
+  [showModal]="showModal"
+  (closeModalEvent)="showModal = false"
+  (userCreated)="loadUsers()">
+</app-user-management-modal>

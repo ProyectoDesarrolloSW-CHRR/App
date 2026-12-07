@@ -1,0 +1,146 @@
+.destination-info {
+  width: 100%;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+.destination-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.53 / 1;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-bottom: 17px;
+}
+
+.destination-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.destination-heading {
+  margin-bottom: 17px;
+}
+
+.destination-name {
+  margin: 0;
+  color: #536b83;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.destination-country {
+  margin: 3px 0 0;
+  color: #777;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.destination-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.rating-count {
+  color: #536b83;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.destination-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.destination-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #536b83;
+  font-size: 15px;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.meta-item span {
+  overflow-wrap: anywhere;
+}
+
+.add-to-favourite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.add-to-favourite:hover {
+  background-color: #edf2f7;
+  transform: scale(1.08);
+}
+
+.add-to-favourite:active {
+  transform: scale(0.95);
+}
+
+.add-to-favourite:focus-visible {
+  outline: 2px solid #3b75a9;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .destination-info {
+    padding-right: 0;
+  }
+
+  .destination-image {
+    margin-bottom: 14px;
+  }
+
+  .destination-name {
+    font-size: 22px;
+  }
+
+  .destination-heading {
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .destination-name {
+    font-size: 20px;
+  }
+
+  .destination-country {
+    font-size: 15px;
+  }
+
+  .meta-item {
+    font-size: 14px;
+  }
+}

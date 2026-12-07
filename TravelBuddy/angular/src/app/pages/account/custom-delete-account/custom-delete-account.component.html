@@ -1,0 +1,91 @@
+<div class="tb-delete-account">
+  <div class="tb-danger-zone">
+    <div class="tb-danger-header">
+      <h3 class="tb-danger-title">Danger Zone</h3>
+    </div>
+
+    <p class="tb-danger-description">
+      Once you delete your account, all your data will be permanently removed and cannot be recovered.
+      This includes your profile, travel experiences, comments, and ratings.
+    </p>
+
+    <div class="tb-danger-action">
+      <button
+        type="button"
+        id="btn-open-delete-dialog"
+        class="tb-delete-btn"
+        (click)="openConfirmDialog()">
+          <app-delete-icon
+            [size]="18"
+            [color]="'currentColor'"
+            [strokeWidth]="1"
+            class="tb-custom-icon">
+          </app-delete-icon>
+          Delete My Account
+      </button>
+    </div>
+  </div>
+</div>
+
+@if (showConfirmDialog) {
+  <div class="tb-modal-backdrop" (click)="closeConfirmDialog()"></div>
+  <div class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="tb-modal-header">
+      <h4 class="tb-modal-title" id="delete-modal-title">Confirm Account Deletion</h4>
+    </div>
+
+    <div class="tb-modal-body">
+      <p class="tb-modal-warning">
+        This action is <strong>irreversible</strong>. All your data will be permanently deleted.
+      </p>
+      <p class="tb-modal-instruction">
+        To confirm, please type <strong class="tb-confirm-word">DELETE</strong> in the field below:
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="onDeleteAccount()" id="delete-account-form" novalidate>
+        <div class="tb-form-group">
+          <app-input
+            type="text"
+            id="input-confirm-delete"
+            formControlName="confirmText"
+            placeholder="Type DELETE to confirm"
+            autocomplete="off" />
+          @if (form.get('confirmText')?.touched && form.get('confirmText')?.invalid) {
+            <div class="tb-error-text">
+              You must type exactly <strong>DELETE</strong> to proceed.
+            </div>
+          }
+        </div>
+
+        <div class="tb-modal-footer">
+          <button
+            type="button"
+            id="btn-cancel-delete"
+            class="tb-cancel-btn"
+            (click)="closeConfirmDialog()"
+            [disabled]="isDeleting">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="btn-confirm-delete"
+            class="tb-delete-confirm-btn"
+            [disabled]="isDeleting || form.invalid">
+              @if (isDeleting) {
+                <span class="tb-btn-spinner" role="status"></span>
+                Deleting…
+              } @else {
+                <app-delete-icon
+                  [size]="18"
+                  [color]="'currentColor'"
+                  [strokeWidth]="1"
+                  class="tb-custom-icon">
+                </app-delete-icon>
+                Delete Account
+              }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

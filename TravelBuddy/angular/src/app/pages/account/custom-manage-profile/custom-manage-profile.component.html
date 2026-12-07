@@ -1,0 +1,46 @@
+<div id="AbpContentToolbar"></div>
+<div class="profile-layout">
+  <aside class="profile-sidebar">
+    <app-admin-sidebar
+      title="Profile Settings"
+      [items]="sidebarItems"
+      [selectedItem]="selectedTab"
+      (selectedItemChange)="selectedTab = $event"
+    />
+  </aside>
+  <main class="profile-content">
+    @if (selectedTab === 'password') {
+      <section
+        class="profile-section"
+        id="sidebar-panel-password"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-password"
+      >
+        <h2 class="profile-section-title">Change Password</h2>
+        <app-custom-change-password />
+      </section>
+    }
+    @if (selectedTab === 'personal') {
+      <section
+        class="profile-section"
+        id="sidebar-panel-personal"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-personal"
+      >
+        <h2 class="profile-section-title">Personal Settings</h2>
+        <app-custom-personal-settings />
+      </section>
+    }
+    @if (selectedTab === 'delete') {
+      <section
+        class="profile-section"
+        id="sidebar-panel-delete"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-delete"
+      >
+        <h2 class="profile-section-title delete-section-title">Delete Account</h2>
+        <app-custom-delete-account />
+      </section>
+    }
+  </main>
+</div>

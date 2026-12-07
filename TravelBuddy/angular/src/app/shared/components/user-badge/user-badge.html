@@ -1,0 +1,31 @@
+<div class="user-badge" [class.user-badge--sm]="size === 'sm'">
+  <a
+    class="user-badge-avatar-link"
+    [routerLink]="['/profiles', userName]"
+    (click)="onUserClick($event)"
+    [attr.aria-label]="'View profile of ' + userName"
+  >
+    <img
+      class="user-badge-avatar"
+      [src]="resolvedPhotoUrl"
+      (error)="onPhotoError()"
+      [alt]="'Profile photo of ' + userName"
+      loading="lazy"
+    />
+  </a>
+
+  <div class="user-badge-details">
+    <a
+      class="user-badge-name-link"
+      [routerLink]="['/profiles', userName]"
+      (click)="onUserClick($event)"
+    >
+      <span class="user-badge-name">{{ userName }}</span>
+      @if (isCurrentUser) {
+        <span class="user-badge-you">(you)</span>
+      }
+    </a>
+
+    <ng-content />
+  </div>
+</div>

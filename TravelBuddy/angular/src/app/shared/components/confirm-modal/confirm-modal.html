@@ -1,0 +1,42 @@
+@if (isOpen) {
+    <div
+        class="confirm-modal-overlay"
+        (click)="onOverlayClick()"
+    >
+        <div
+            class="confirm-modal"
+            role="dialog"
+            aria-modal="true"
+            (click)="$event.stopPropagation()"
+        >
+            <header class="confirm-modal-header">
+                <h2>{{ title }}</h2>
+            </header>
+            <div class="confirm-modal-body">
+                <p>{{ message }}</p>
+            </div>
+            <footer class="confirm-modal-actions">
+                <button
+                    type="button"
+                    class="confirm-modal-no-button"
+                    (click)="onCancel()"
+                    [disabled]="isLoading"
+                >
+                    No
+                </button>
+                <button
+                    type="button"
+                    class="confirm-modal-yes-button"
+                    (click)="onConfirm()"
+                    [disabled]="isLoading"
+                >
+                    @if (isLoading) {
+                        Deleting...
+                    } @else {
+                        Yes
+                    }
+                </button>
+            </footer>
+        </div>
+    </div>
+}

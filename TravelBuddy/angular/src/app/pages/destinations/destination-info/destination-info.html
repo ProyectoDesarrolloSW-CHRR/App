@@ -1,0 +1,66 @@
+<aside class="destination-info">
+  <img
+    class="destination-image"
+    [src]="destination?.image ?? ''"
+    [alt]="destination?.name ?? 'Destination image'"
+  />
+
+  <div class="destination-content">
+    <div class="destination-heading">
+      <h2 class="destination-name">
+        {{ destination?.name ?? '' }}
+      </h2>
+      <p class="destination-country">
+        {{ destination?.country ?? '' }}
+      </p>
+    </div>
+
+    <div class="destination-rating">
+      <app-star-rating
+        [rating]="destination?.avgCalification ?? 0">
+      </app-star-rating>
+
+      <span class="rating-count">
+        ({{ destination?.countCalifications ?? 0 }})
+      </span>
+    </div>
+
+    <div class="destination-meta">
+      <div class="destination-details">
+        <div class="meta-item">
+          <app-population-icon
+            [size]="17"
+            [stroke]="'#1F3A59'"
+            [strokeWidth]="2"
+          />
+          <span>{{ destination?.population ?? 0 }}</span>
+        </div>
+        <div class="meta-item">
+          <app-location-icon
+            [size]="17"
+            [stroke]="'#1F3A59'"
+            [strokeWidth]="2"
+          />
+          <span>
+            {{ destination?.latitude ?? 0 }},
+            {{ destination?.longitude ?? 0 }}
+          </span>
+        </div>
+      </div>
+      <button
+        type="button"
+        (click)="onToggleFavourite()"
+        class="add-to-favourite"
+        [attr.aria-label]="isFavourite ? 'Remove from favourites' : 'Add to favourites'"
+        [title]="isFavourite ? 'Remove from favourites' : 'Add to favourites'"
+      >
+        <app-add-to-fav-list-icon
+          [size]="21"
+          [color]="'#1F3A59'"
+          [strokeWidth]="1.5"
+          [fill]="isFavourite ? '#1F3A59' : '#fff'"
+        />
+      </button>
+    </div>
+  </div>
+</aside>

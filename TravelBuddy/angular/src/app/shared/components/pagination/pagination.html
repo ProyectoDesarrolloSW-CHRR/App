@@ -1,0 +1,79 @@
+
+<div
+  class="tb-pagination-container"
+  [class.tb-pagination-container--fixed]="position === 'fixed'"
+  [class.tb-pagination-container--inline]="position === 'inline'"
+  [class.tb-pagination-container--no-info]="!showResultsInfo"
+>
+  @if (showResultsInfo) {
+    <div class="tb-pagination-info">
+      Showing
+      <strong>
+        {{ totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1 }}
+        –
+        {{ Math.min(currentPage * itemsPerPage, totalItems) }}
+      </strong>
+      of
+      <strong>{{ totalItems }}</strong>
+      results
+    </div>
+  }
+  <ul class="tb-pagination">
+    <li
+      class="page-item"
+      [class.disabled]="currentPage === 1"
+    >
+      <button
+        type="button"
+        class="page-link page-arrow"
+        [disabled]="currentPage === 1"
+        (click)="previousPage()"
+        aria-label="Previous page"
+      >
+        <app-left-chevron-icon
+          [size]="18"
+          [strokeWidth]="2"
+        ></app-left-chevron-icon>
+      </button>
+    </li>
+
+    @for (page of pages; track $index) {
+      <li
+        class="page-item"
+        [class.active]="page === currentPage"
+        [class.dots]="page === '...'"
+      >
+        @if (page === '...') {
+          <span class="page-ellipsis">...</span>
+        } @else {
+          <button
+            type="button"
+            class="page-link"
+            [attr.aria-current]="page === currentPage ? 'page' : null"
+            (click)="goToPage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+      </li>
+    }
+
+    <li
+      class="page-item"
+      [class.disabled]="currentPage === totalPages || totalPages === 0"
+    >
+      <button
+        type="button"
+        class="page-link page-arrow"
+        [disabled]="currentPage >= totalPages"
+        (click)="nextPage()"
+        aria-label="Next page"
+      >
+        <app-right-chevron-icon
+          [size]="18"
+          [strokeWidth]="2"
+        ></app-right-chevron-icon>
+      </button>
+    </li>
+  </ul>
+</div>

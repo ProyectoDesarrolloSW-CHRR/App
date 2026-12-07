@@ -1,0 +1,36 @@
+<div class="panel-layout">
+  <aside class="panel-sidebar">
+    <app-admin-sidebar
+      title="Administration"
+      [items]="sidebarItems"
+      [selectedItem]="selectedTab"
+      (selectedItemChange)="selectedTab = $event"
+    />
+  </aside>
+
+  <main class="panel-content">
+    @if (selectedTab === 'users') {
+      <section
+        class="panel-section"
+        id="sidebar-panel-users"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-users"
+      >
+        <h2 class="panel-section-title">User Management</h2>
+        <app-admin-user-management />
+      </section>
+    }
+
+    @if (selectedTab === 'metrics') {
+      <section
+        class="panel-section"
+        id="sidebar-panel-metrics"
+        role="tabpanel"
+        aria-labelledby="sidebar-item-metrics"
+      >
+        <h2 class="panel-section-title">API Metrics</h2>
+        <app-api-metricas />
+      </section>
+    }
+  </main>
+</div>

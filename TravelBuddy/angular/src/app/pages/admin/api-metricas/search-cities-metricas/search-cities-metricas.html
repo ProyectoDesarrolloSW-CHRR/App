@@ -1,0 +1,18 @@
+<app-metricas-cards
+    [averageResponseTimeMs]="response.averageResponseTimeMs"
+    [totalSearches]="response.totalSearches"
+    [failedSearches]="response.failedSearches"
+></app-metricas-cards>
+
+<app-table
+    [data]="response.searchCitiesRequests?.items ?? []"
+    [columns]="columns"
+    [isLoading]="isLoading"
+    [emptyText]="'No metricas found.'"
+    [totalCount]="totalCount"
+    [itemsPerPage]="itemsPerPage"
+    [currentPage]="currentPage"
+    [alignCenter]="true"
+    (pageChange)="onPageChange($event)">
+</app-table>
+

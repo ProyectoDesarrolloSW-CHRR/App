@@ -1,0 +1,29 @@
+
+<nav class="sidebar" [attr.aria-label]="title">
+  <div class="sidebar-heading">
+    <span class="sidebar-title">{{ title }}</span>
+  </div>
+  <div class="sidebar-navigation" role="tablist" [attr.aria-label]="title">
+    @for (item of items; track item.id) {
+      <button
+        type="button"
+        class="sidebar-item"
+        [class.active]="selectedItem === item.id"
+        [id]="'sidebar-item-' + item.id"
+        [attr.aria-selected]="selectedItem === item.id"
+        [attr.aria-controls]="'sidebar-panel-' + item.id"
+        role="tab"
+        (click)="selectItem(item.id)"
+      >
+        <span class="sidebar-item-indicator"></span>
+        <span class="sidebar-item-title">{{ item.title }}</span>
+        <app-right-chevron-icon
+          class="sidebar-item-arrow"
+          [size]="18"
+          [color]="'currentColor'"
+          [strokeWidth]="2"
+        />
+      </button>
+    }
+  </div>
+</nav>

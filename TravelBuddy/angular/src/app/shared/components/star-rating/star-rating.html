@@ -1,0 +1,11 @@
+<div class="stars">
+  @for (star of stars; track $index) {
+    <span
+      class="star"
+      [ngClass]="star"
+      (click)="selectStar($index)"
+      [class.clickable]="selectable">
+      ★
+    </span>
+  }
+</div>

@@ -1,0 +1,93 @@
+@if (isOpen) {
+    <div class="modal-overlay" (click)="closeModal()">
+        <div class="calification-modal" (click)="$event.stopPropagation()">
+            <header class="modal-header">
+                <h2>{{ modalTitle }}</h2>
+                <button
+                    type="button"
+                    class="close-button"
+                    (click)="closeModal()"
+                    [disabled]="isSubmitting"
+                >
+                    <app-close-icon
+                        [size]="16"
+                        [color]="'#000'"
+                    ></app-close-icon>
+                </button>
+            </header>
+            <form class="calification-form" (ngSubmit)="createCalification()">
+                <div class="form-group">
+                    <app-label for="rating" [requirement]="fieldRequirementOptions.Mandatory">
+                        Rating
+                    </app-label>
+                    <app-star-rating
+                        [rating]="selectedRating"
+                        [selectable]="true"
+                        (ratingChange)="onRatingSelected($event)">
+                    </app-star-rating>
+                </div>
+                <div class="form-group">
+                    <app-label for="comment" [requirement]="fieldRequirementOptions.Optional">
+                        Comment
+                    </app-label>
+                    <textarea
+                        id="comment"
+                        name="comment"
+                        [(ngModel)]="comment"
+                        placeholder="Share your opinion..."
+                        rows="5"
+                        [disabled]="isSubmitting"
+                    ></textarea>
+                </div>
+
+                @if (error) {
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                }
+
+                <footer class="modal-actions">
+                    <button
+                        type="button"
+                        class="cancel-button"
+                        (click)="closeModal()"
+                        [disabled]="isSubmitting"
+                    >
+                        <app-cancel-icon
+                            [size]="18"
+                            [color]="'#555'"
+                            [strokeWidth]="2"
+                        ></app-cancel-icon>
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        [disabled]="isSubmitting || !formIsValid()"
+                    >
+                    
+                        @if (isSubmitting) {
+                            Saving...
+                        } @else {
+                            @if (isEditMode) {
+                                <app-save-icon
+                                    [size]="18"
+                                    [color]="'#fff'"
+                                    [strokeWidth]="2"
+                                ></app-save-icon>
+                            } @else {
+                                <app-plus-icon
+                                    [size]="18"
+                                    [stroke]="'#fff'"
+                                    [strokeWidth]="2"
+                                ></app-plus-icon>
+                            }
+                            {{ submitButtonText }}
+                        }
+                    </button>
+                </footer>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,44 @@
+.panel-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
+  gap: 30px;
+  min-height: calc(100vh - 70px);
+  padding: 1.5rem;
+}
+
+.panel-sidebar {
+  min-width: 0;
+  padding-right: 22px;
+  border-right: 1px solid #e5eaf0;
+}
+
+.panel-content {
+  min-width: 0;
+}
+
+.panel-section-title {
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  color: #344b63;
+  font-size: 21px;
+  font-weight: 650;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+@media (max-width: 767px) {
+  .panel-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 1rem;
+  }
+
+  .panel-sidebar {
+    padding: 0 0 18px;
+    border-right: none;
+    border-bottom: 1px solid #e5eaf0;
+  }
+
+  .panel-section-title {
+    font-size: 19px;
+  }
+}

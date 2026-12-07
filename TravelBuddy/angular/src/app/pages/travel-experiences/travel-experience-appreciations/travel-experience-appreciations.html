@@ -1,0 +1,113 @@
+
+<div class="appreciations-container">
+  <div class="appreciation-card positive">
+    <div class="appreciation-header">
+      <div class="appreciation-icon">
+        <app-plus-icon
+            [size]="22"
+            [stroke]="'#3c8d5a'"
+            [strokeWidth]="3"
+        ></app-plus-icon>
+      </div>
+
+      <div class="appreciation-info">
+        <span class="appreciation-label">Positive</span>
+        <strong class="appreciation-value">
+          {{ positiveCount }}
+          <small>{{ positivePercent | number:'1.0-1' }}%</small>
+        </strong>
+      </div>
+    </div>
+
+    <div
+      class="appreciation-progress"
+      role="progressbar"
+      aria-label="Positive appreciations"
+      [attr.aria-valuenow]="positivePercent"
+      aria-valuemin="0"
+      aria-valuemax="100">
+      <div
+        class="appreciation-progress-bar"
+        [style.width.%]="positivePercent">
+      </div>
+    </div>
+
+    <span class="appreciation-description">
+      Positive travel experiences
+    </span>
+  </div>
+
+  <div class="appreciation-card neutral">
+    <div class="appreciation-header">
+      <div class="appreciation-icon">
+        <app-equal-icon
+          [size]="22"
+          [color]="'#4a74a7'"
+          [strokeWidth]="3"
+        ></app-equal-icon>
+      </div>
+
+      <div class="appreciation-info">
+        <span class="appreciation-label">Neutral</span>
+        <strong class="appreciation-value">
+          {{ neutralCount }}
+          <small>{{ neutralPercent | number:'1.0-1' }}%</small>
+        </strong>
+      </div>
+    </div>
+
+    <div
+      class="appreciation-progress"
+      role="progressbar"
+      aria-label="Neutral appreciations"
+      [attr.aria-valuenow]="neutralPercent"
+      aria-valuemin="0"
+      aria-valuemax="100">
+      <div
+        class="appreciation-progress-bar"
+        [style.width.%]="neutralPercent">
+      </div>
+    </div>
+
+    <span class="appreciation-description">
+      Neutral travel experiences
+    </span>
+  </div>
+
+  <div class="appreciation-card negative">
+    <div class="appreciation-header">
+      <div class="appreciation-icon">
+        <app-negative-icon
+          [size]="22"
+          [color]="'#d9534f'"
+          [strokeWidth]="3"
+        ></app-negative-icon>
+      </div>
+
+      <div class="appreciation-info">
+        <span class="appreciation-label">Negative</span>
+        <strong class="appreciation-value">
+          {{ negativeCount }}
+          <small>{{ negativePercent | number:'1.0-1' }}%</small>
+        </strong>
+      </div>
+    </div>
+
+    <div
+      class="appreciation-progress"
+      role="progressbar"
+      aria-label="Negative appreciations"
+      [attr.aria-valuenow]="negativePercent"
+      aria-valuemin="0"
+      aria-valuemax="100">
+      <div
+        class="appreciation-progress-bar"
+        [style.width.%]="negativePercent">
+      </div>
+    </div>
+
+    <span class="appreciation-description">
+      Negative travel experiences
+    </span>
+  </div>
+</div>

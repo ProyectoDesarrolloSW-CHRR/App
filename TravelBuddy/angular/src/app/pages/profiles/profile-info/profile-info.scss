@@ -1,0 +1,253 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-container {
+  position: relative;
+  width: 100%;
+  min-height: 235px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(31, 58, 89, 0.04);
+}
+
+.profile-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+}
+
+.profile-content {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 35px 36px 28px;
+}
+
+.image-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 142px;
+  height: 142px;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 5px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: 50%;
+
+  &.editable {
+    cursor: pointer;
+
+    &:hover .image-overlay {
+      opacity: 1;
+    }
+
+    &:focus-within {
+      outline: 2px solid #3b75a9;
+      outline-offset: 3px;
+    }
+  }
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff;
+  background: #192a3ea6;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  span {
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+.image-container.uploading {
+  pointer-events: none;
+}
+
+.image-container.uploading::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 5;
+  background: #192a3ea6;
+  border-radius: 50%;
+}
+
+.image-container.uploading::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #ffffff4d;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 23px;
+  padding-top: 8px;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 6px;
+}
+
+.profile-label {
+  color: #8292a3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.profile-info-name {
+  max-width: 100%;
+  margin: 0;
+  color: #344b63;
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.profile-info-username {
+  color: #718196;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.profile-contact {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f3;
+}
+
+.profile-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.contact-label {
+  color: #8292a3;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.profile-info-email {
+  color: #536b83;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0 36px 20px;
+  padding: 11px 14px;
+  color: #dc4545;
+  background: #fff1f1;
+  border: 1px solid #fbd5d5;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .profile-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 20px;
+  }
+
+  .image-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-details {
+    align-items: center;
+    width: 100%;
+    padding-top: 0;
+    gap: 18px;
+  }
+
+  .profile-identity {
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-info-name {
+    font-size: 24px;
+  }
+
+  .profile-contact {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .error {
+    margin: 0 20px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-overlay {
+    transition: none;
+  }
+
+  .image-container.uploading::after {
+    animation-duration: 2s;
+  }
+}

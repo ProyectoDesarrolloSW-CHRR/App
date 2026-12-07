@@ -1,0 +1,95 @@
+<div class="metrics-container">
+    <div class="metric-card response-time">
+        <div class="metric-header">
+        <div class="metric-icon">
+            <app-bolt-icon
+                [color]="'#4a74a7'"
+                [size]="28"
+            ></app-bolt-icon>
+        </div>
+
+        <div class="metric-info">
+            <span class="metric-label">Average Response Time</span>
+            <strong class="metric-value">
+            {{ transformAvgResponseTime() ?? 0 }}
+            <small>ms</small>
+            </strong>
+        </div>
+        </div>
+
+        <div class="metric-progress">
+        <div
+            class="metric-progress-bar"
+            [style.width.%]="transformWidth()"
+        ></div>
+        </div>
+
+        <span class="metric-description">
+        Average time to process a search
+        </span>
+    </div>
+
+    <div class="metric-card failed-searches">
+        <div class="metric-header">
+        <div class="metric-icon">
+            <app-exclamation-icon
+                [color]="'#d9534f'"
+                [size]="28"
+                [strokeWidth]="3"
+            ></app-exclamation-icon>
+        </div>
+
+        <div class="metric-info">
+            <span class="metric-label">Failed Searches</span>
+            <strong class="metric-value">
+            {{ failedSearches ?? 0 }}
+            </strong>
+        </div>
+        </div>
+
+        <div class="metric-progress">
+        <div
+            class="metric-progress-bar"
+            [style.width.%]="
+            (totalSearches ?? 0) > 0
+                ? ((failedSearches ?? 0) / (totalSearches ?? 0)) * 100
+                : 0
+            "
+        ></div>
+        </div>
+
+        <span class="metric-description">
+        Searches that failed to complete
+        </span>
+    </div>
+
+    <div class="metric-card total-searches">
+        <div class="metric-header">
+        <div class="metric-icon">
+            <app-search-icon
+                [stroke]="'#3c8d5a'"
+                [size]="28"
+                [strokeWidth]="2"
+            ></app-search-icon>
+        </div>
+
+        <div class="metric-info">
+            <span class="metric-label">Total Searches</span>
+            <strong class="metric-value">
+                {{ totalSearches ?? 0 }}
+            </strong>
+        </div>
+        </div>
+
+        <div class="metric-progress">
+        <div
+            class="metric-progress-bar"
+            [style.width.%]="(totalSearches ?? 0) > 0 ? 100 : 0"
+        ></div>
+        </div>
+
+        <span class="metric-description">
+        Total searches performed
+        </span>
+    </div>
+</div>

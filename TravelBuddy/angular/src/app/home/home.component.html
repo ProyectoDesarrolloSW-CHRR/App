@@ -1,0 +1,35 @@
+@if (floatingNotification) { 
+  <app-floating-notification 
+    [notification]="floatingNotification"
+  ></app-floating-notification> 
+}
+
+<div class="home-page-content">
+  <app-city-search-form
+    [initialNamePrefix]="lastSearchParams?.namePrefix || ''"
+    [initialCountry]="lastSearchParams?.country || ''"
+    [initialRegion]="lastSearchParams?.region || ''"
+    [initialMinPopulation]="lastSearchParams?.minPopulation || 0"
+    [countriesList]="countriesList"
+    [regionsList]="regionsList"
+    [isLoadingCountries]="isLoadingCountries"
+    [isLoadingRegions]="isLoadingRegions"
+    (getCountries)="onGetCountries($event)"
+    (getRegions)="onGetRegions($event)"
+    (startLoadingCountries)="onStartLoadingCountries()"
+    (startLoadingRegions)="onStartLoadingRegions()"
+    (citySearch)="onCitySearch($event)">
+  </app-city-search-form>
+
+  @if (isLoading) {
+    <app-loader />
+  } @else {
+    <app-destinations-list
+      [destinations]="destinationsList"
+      [totalCount]="totalCount"
+      [itemsPerPage]="itemsPerPage"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-destinations-list>
+  }
+</div>

@@ -1,0 +1,32 @@
+<div class="profile-search-page">
+
+  <app-profile-search-form
+    [initialUsername]="userName"
+    (searchUsers)="onSearchUsers($event)">
+  </app-profile-search-form>
+  
+  <main class="users-container">
+    @if (isLoadingProfiles) {
+      <app-loader />
+    }
+    @if (!isLoadingProfiles && users.length === 0) {
+      <div class="no-results">
+        <p>No users found matching your criteria.</p>
+      </div>
+    }
+
+    <app-profiles-list
+      [users]="users"
+    ></app-profiles-list>
+  
+  </main>
+  
+  @if (totalCount > itemsPerPage) {
+    <app-pagination
+        [totalItems]="totalCount"
+        [itemsPerPage]="itemsPerPage"
+        [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+    ></app-pagination>
+  }
+</div>

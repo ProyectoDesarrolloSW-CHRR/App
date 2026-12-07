@@ -1,0 +1,8 @@
+# Docker local
+compose.yml
+
+# Secretos locales de ABP
+**/appsettings.secrets.json
+
+# Configuraciones de desarrollo modificadas localmente
+**/appsettings.Development.json

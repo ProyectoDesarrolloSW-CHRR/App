@@ -1,0 +1,44 @@
+$primary: #2d79bb;
+$primary-hover: #24659e;
+$primary-disabled: #6c93b5;
+$secondary: #6c757d;
+$border-color: #dee2e6;
+$bg-light: #f8f9fa;
+$text-muted: #6c757d;
+
+.tb-um-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.tb-btn-primary {
+  min-width: 120px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background-color: $primary;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s;
+
+  app-plus-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    background-color: $primary-disabled;
+    cursor: not-allowed;
+  }
+}.tb-user-management { padding: 0.5rem 0; }
+

@@ -1,0 +1,389 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.travel-experience-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: rgba(12, 20, 30, 0.78);
+  backdrop-filter: blur(3px);
+  animation: backdrop-appear 0.2s ease;
+}
+
+.travel-experience-modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+  width: 100%;
+  max-width: 1120px;
+  height: min(720px, 85vh);
+  min-height: 420px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.3);
+  animation: modal-appear 0.25s ease;
+}
+
+.travel-experience-close {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.travel-experience-close:hover {
+  background: #ededed;
+}
+
+.travel-experience-modal-images {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #101820;
+}
+
+.travel-experience-modal-image-container {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.travel-experience-modal-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.travel-experience-modal-pagination {
+  display: flex;
+  flex: 0 0 58px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  background: #fff;
+}
+
+.travel-experience-modal-pagination app-pagination {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.travel-experience-no-image {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: #c4ccd5;
+  font-size: 14px;
+}
+
+.travel-experience-modal-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+}
+
+.travel-experience-modal-header {
+  display: flex;
+  flex: 0 0 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 58px 0 20px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.travel-experience-modal-date {
+  color: #8793a1;
+  font-size: 11px;
+}
+
+.edited-indicator {
+  color: #66788a;
+  font-style: italic;
+}
+
+.travel-experience-modal-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 20px;
+  padding: 22px 20px;
+  overflow-y: auto;
+}
+
+.travel-experience-modal-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.travel-experience-appreciation {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.appreciation-positive {
+  color: #14734c;
+  background: #e4f5ed;
+}
+
+.appreciation-neutral {
+  color: #536273;
+  background: #eef1f4;
+}
+
+.appreciation-negative {
+  color: #b83d3d;
+  background: #fceaea;
+}
+
+.travel-experience-modal-destination {
+  overflow: hidden;
+  color: #1685d5;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.travel-experience-modal-destination:hover {
+  color: #075fa5;
+  text-decoration: underline;
+}
+
+.travel-experience-modal-description {
+  color: #35465a;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.travel-experience-modal-comment {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.travel-experience-modal-empty-comment {
+  margin: 0;
+  color: #929eaa;
+  font-style: italic;
+}
+
+.travel-experience-modal-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 12px;
+}
+
+.travel-experience-modal-keyword {
+  color: #285b89;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.travel-experience-modal-keyword:hover {
+  color: #1685d5;
+  text-decoration: underline;
+}
+
+.travel-experience-modal-footer {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  padding: 0 20px;
+  color: #8995a2;
+  font-size: 11px;
+  border-top: 1px solid #edf0f3;
+}
+
+@keyframes backdrop-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .travel-experience-modal-backdrop {
+    padding: 16px;
+  }
+
+  .travel-experience-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    height: min(850px, 92vh);
+    min-height: 0;
+  }
+
+  .travel-experience-modal-images {
+    flex: 0 0 48%;
+    min-height: 180px;
+  }
+
+  .travel-experience-modal-pagination {
+    flex-basis: 48px;
+  }
+
+  .travel-experience-modal-header {
+    flex-basis: 66px;
+  }
+
+  .travel-experience-modal-body {
+    gap: 15px;
+    padding: 17px 18px;
+  }
+
+  .travel-experience-modal-footer {
+    flex-basis: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .travel-experience-modal-backdrop {
+    padding: 8px;
+  }
+
+  .travel-experience-modal {
+    height: 94vh;
+    border-radius: 9px;
+  }
+
+  .travel-experience-modal-header {
+    padding-left: 14px;
+  }
+
+  .travel-experience-modal-body {
+    padding: 15px 14px;
+  }
+
+  .travel-experience-modal-footer {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 780px) {
+  .travel-experience-modal-backdrop {
+    padding: 16px;
+  }
+
+  .travel-experience-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    height: min(850px, 92vh);
+    min-height: 0;
+  }
+
+  .travel-experience-modal-details {
+    display: contents;
+  }
+
+  .travel-experience-modal-header {
+    order: 0;
+    flex: 0 0 66px;
+    padding: 0 58px 0 20px;
+  }
+
+  .travel-experience-modal-images {
+    order: 1;
+    flex: 0 0 48%;
+    min-height: 180px;
+  }
+
+  .travel-experience-modal-pagination {
+    flex-basis: 48px;
+  }
+
+  .travel-experience-modal-body {
+    order: 2;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 15px;
+    padding: 17px 18px;
+    overflow-y: auto;
+  }
+
+  .travel-experience-modal-footer {
+    order: 3;
+    flex: 0 0 40px;
+  }
+
+  .travel-experience-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .travel-experience-modal-backdrop {
+    padding: 8px;
+  }
+
+  .travel-experience-modal {
+    height: 94vh;
+    border-radius: 9px;
+  }
+
+  .travel-experience-modal-header {
+    padding-left: 14px;
+  }
+
+  .travel-experience-modal-body {
+    padding: 15px 14px;
+  }
+
+  .travel-experience-modal-footer {
+    padding: 0 14px;
+  }
+}

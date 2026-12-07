@@ -1,0 +1,28 @@
+.fav-destination-list-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #262626;
+  margin-bottom: 0.5rem;
+}
+
+.fav-destination-msg {
+  text-align: center;
+  color: #666;
+}
+
+.fav-destination-list {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  margin: 0 auto;
+  min-height: calc(100vh - 70px);
+}
+
+.fav-grid {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(auto-fill, 300px);
+  gap: 5px;
+  margin-top: 16px;
+}
