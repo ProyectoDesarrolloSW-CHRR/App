@@ -4,6 +4,10 @@
     <p class="fav-destination-msg">You have not any destination in your favourite list</p>
   }
 
+  @if (isLoading) {
+    <app-loader></app-loader>
+  }
+
   <div class="fav-grid">
     @for (dest of favList; track $index) {
       <app-destination-card

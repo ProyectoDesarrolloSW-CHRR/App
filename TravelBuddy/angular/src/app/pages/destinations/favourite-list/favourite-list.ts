@@ -5,11 +5,12 @@ import { MAX_RESULT_COUNTS } from 'src/app/constants';
 import { DestinationCard } from 'src/app/home/components/destination-card/destination-card';
 import { DestinationService } from 'src/app/proxy/destinations';
 import { FavDestinationDTO } from 'src/app/proxy/favorite-destinations';
+import { Loader } from 'src/app/shared/components/loader/loader';
 import { Pagination } from 'src/app/shared/components/pagination/pagination';
 
 @Component({
   selector: 'app-favourite-list',
-  imports: [CommonModule, DestinationCard, Pagination],
+  imports: [CommonModule, DestinationCard, Pagination, Loader],
   templateUrl: './favourite-list.html',
   styleUrl: './favourite-list.scss'
 })
